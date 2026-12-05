@@ -1262,7 +1262,13 @@
       "title": "Hakkında",
       "version": {
         "title": "Sürüm",
-        "description": "Kusema'nin mevcut sürümü"
+        "description": "Kusema'nin mevcut sürümü",
+        "beta": "Beta"
+      },
+      "betaUpdates": {
+        "label": "Beta güncellemelerini al",
+        "description": "Beta sürümler yeni özellikleri ilk alır ve hata içerebilir. Bunu istediğiniz zaman kapatabilirsiniz; bir sonraki kararlı sürüm mevcut sürümünüzü geçene kadar bu sürümde kalırsınız.",
+        "msiDescription": "Kusema MSI paketiyle yüklendiyse beta güncellemeleri kullanılamaz. MSI kurulumları yalnızca kararlı sürümleri alır."
       },
       "whatsNewUpdates": {
         "label": "Yenilikleri Göster",

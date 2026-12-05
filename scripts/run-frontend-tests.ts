@@ -1,8 +1,11 @@
-// Runs every standalone frontend check (src/**/*.test.ts), each with bun, and
+// Runs every standalone frontend check (src/**/*.test.ts, plus the release
+// scripts' scripts/ci/**/*.test.ts), each with bun, and
 // fails if any does. `bun run test:frontend`.
 import { Glob } from "bun";
 
-const files = [...new Glob("src/**/*.test.ts").scanSync(".")].sort();
+const files = ["src/**/*.test.ts", "scripts/ci/**/*.test.ts"]
+  .flatMap((pattern) => [...new Glob(pattern).scanSync(".")])
+  .sort();
 let failed = 0;
 for (const file of files) {
   const run = Bun.spawnSync(["bun", file], { stdout: "pipe", stderr: "pipe" });

@@ -1494,14 +1494,6 @@ async exportPrivacyLedger(path: string) : Promise<Result<number, string>> {
     else return { status: "error", error: e  as any };
 }
 },
-/**
- * Logs the updater plugin's request, and says whether it may go. The plugin
- * makes it from the webview, where it can't be stopped from Rust, so this is
- * the nearest point.
- */
-async authorizeUpdateCheck() : Promise<boolean> {
-    return await TAURI_INVOKE("authorize_update_check");
-},
 async changePrivilegedModeSetting(enabled: boolean) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("change_privileged_mode_setting", { enabled }) };
@@ -1791,6 +1783,37 @@ async openWebSource(url: string) : Promise<Result<null, string>> {
 async getAdminPolicy() : Promise<AdminPolicy> {
     return await TAURI_INVOKE("get_admin_policy");
 },
+async getUpdateChannelInfo() : Promise<UpdateChannelInfo> {
+    return await TAURI_INVOKE("get_update_channel_info");
+},
+async changeBetaUpdatesSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_beta_updates_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async checkForUpdate() : Promise<Result<UpdateCheckResult, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("check_for_update") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Downloads and installs the update the last check found (checking again if
+ * there's none). Returns whether one was installed; the webview relaunches.
+ */
+async installUpdate() : Promise<Result<boolean, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("install_update") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * Kusema web search: the searches and links read, newest first.
  */
@@ -1911,7 +1934,12 @@ hidden_providers: string[];
 /**
  * The SearXNG server set for everyone; the user can't change it.
  */
-searxng_url: string | null }
+searxng_url: string | null; 
+/**
+ * Hides "Get beta updates"; the stable channel is used whatever the
+ * setting says.
+ */
+disable_beta_updates: boolean }
 /**
  * What the Cleanup settings say about AI cleanup's provider.
  */
@@ -1965,6 +1993,10 @@ shortcut_activation?: ShortcutActivation;
  * anything shorter is a tap that locks recording on.
  */
 hold_threshold_ms?: number; audio_feedback?: boolean; audio_feedback_volume?: number; sound_theme?: SoundTheme; start_hidden?: boolean; autostart_enabled?: boolean; update_checks_enabled?: boolean; show_whats_new_on_update?: boolean; 
+/**
+ * Kusema: "Get beta updates". Off by default; see `update_channel`.
+ */
+beta_updates?: boolean; 
 /**
  * The app version whose What's New the user has already seen. Fresh installs
  * default to the current version (nothing is "new" to them). Existing users
@@ -2262,6 +2294,18 @@ model_answered: boolean;
  * A failure, as a translation key with its `{{name}}`, and the English.
  */
 problem_key: string | null; problem_name: string | null; problem: string | null }
+/**
+ * Whether this copy may use the beta channel.
+ */
+export type BetaAvailability = "available" | 
+/**
+ * `DisableBetaUpdates` is set: the switch is hidden.
+ */
+"disabled_by_policy" | 
+/**
+ * Installed from the MSI, which betas don't have.
+ */
+"msi_install"
 export type BindingResponse = { success: boolean; binding: ShortcutBinding | null; error: string | null }
 /**
  * Why the built-in search needs the user's go-ahead.
@@ -2900,6 +2944,22 @@ export type TranscriptionOutcome =
  */
 "failed"
 export type TypingTool = "auto" | "wtype" | "kwtype" | "dotool" | "ydotool" | "xdotool"
+export type UpdateChannel = "stable" | "beta"
+export type UpdateChannelInfo = { channel: UpdateChannel; beta_availability: BetaAvailability; 
+/**
+ * The version shown in About and the footer.
+ */
+version: string; 
+/**
+ * This copy is a beta ("Beta" next to the version).
+ */
+running_beta: boolean }
+export type UpdateCheckResult = 
+/**
+ * Privileged mode (with downloads blocked) refused the request.
+ */
+{ status: "blocked" } | { status: "up_to_date" } | { status: "available"; version: string; raw_json: string }
+export type UpdateProgress = { event: "started"; content_length: number | null } | { event: "progress"; chunk_length: number } | { event: "finished" }
 export type VadBackend = "silero" | "earshot"
 /**
  * One vocabulary entry.

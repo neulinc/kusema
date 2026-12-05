@@ -1262,7 +1262,13 @@
       "title": "Giới thiệu",
       "version": {
         "title": "Phiên bản",
-        "description": "Phiên bản hiện tại của Kusema"
+        "description": "Phiên bản hiện tại của Kusema",
+        "beta": "Beta"
+      },
+      "betaUpdates": {
+        "label": "Nhận bản cập nhật beta",
+        "description": "Các phiên bản beta nhận tính năng mới sớm nhất và có thể có lỗi. Bạn có thể tắt tùy chọn này bất cứ lúc nào; bạn sẽ ở lại phiên bản hiện tại cho đến khi bản ổn định tiếp theo vượt qua nó.",
+        "msiDescription": "Bản cập nhật beta không khả dụng khi Kusema được cài bằng gói MSI. Bản cài MSI chỉ nhận các phiên bản ổn định."
       },
       "whatsNewUpdates": {
         "label": "Hiển thị điểm mới",

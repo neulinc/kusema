@@ -1265,7 +1265,13 @@
       "title": "À propos",
       "version": {
         "title": "Version",
-        "description": "Version actuelle de Kusema"
+        "description": "Version actuelle de Kusema",
+        "beta": "Bêta"
+      },
+      "betaUpdates": {
+        "label": "Recevoir les mises à jour bêta",
+        "description": "Les versions bêta reçoivent les nouveautés en premier et peuvent contenir des bugs. Vous pouvez désactiver cette option à tout moment ; vous resterez sur votre version actuelle jusqu'à ce que la prochaine version stable la dépasse.",
+        "msiDescription": "Les mises à jour bêta ne sont pas disponibles lorsque Kusema a été installé avec le paquet MSI. Les installations MSI ne reçoivent que les versions stables."
       },
       "whatsNewUpdates": {
         "label": "Afficher les nouveautés",

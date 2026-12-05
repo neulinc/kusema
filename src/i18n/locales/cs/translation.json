@@ -1268,7 +1268,13 @@
       "title": "O aplikaci",
       "version": {
         "title": "Verze",
-        "description": "Aktuální verze Kusema"
+        "description": "Aktuální verze Kusema",
+        "beta": "Beta"
+      },
+      "betaUpdates": {
+        "label": "Dostávat beta aktualizace",
+        "description": "Beta verze dostávají nové funkce jako první a mohou obsahovat chyby. Můžete to kdykoli vypnout; zůstanete na aktuální verzi, dokud ji nepřekoná další stabilní verze.",
+        "msiDescription": "Beta aktualizace nejsou k dispozici, pokud byla Kusema nainstalována balíčkem MSI. Instalace MSI dostávají pouze stabilní verze."
       },
       "whatsNewUpdates": {
         "label": "Zobrazovat novinky",

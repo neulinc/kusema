@@ -3,11 +3,12 @@
 //! `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Neulinc\Kusema` (Group Policy or
 //! Intune can deploy them; users without admin rights can't change them):
 //!
-//! | Value              | Type      | Effect                                              |
-//! |--------------------|-----------|-----------------------------------------------------|
-//! | `DisableWebAccess` | REG_DWORD | 1: no web search and no link reading, in any mode   |
-//! | `HiddenProviders`  | REG_SZ    | AI providers to hide, by id, comma-separated        |
-//! | `SearxngUrl`       | REG_SZ    | The firm's SearXNG server, fixed for every user     |
+//! | Value                | Type      | Effect                                                |
+//! |----------------------|-----------|-------------------------------------------------------|
+//! | `DisableWebAccess`   | REG_DWORD | 1: no web search and no link reading, in any mode     |
+//! | `HiddenProviders`    | REG_SZ    | AI providers to hide, by id, comma-separated          |
+//! | `SearxngUrl`         | REG_SZ    | The firm's SearXNG server, fixed for every user       |
+//! | `DisableBetaUpdates` | REG_DWORD | 1: no "Get beta updates" switch; stable updates only  |
 //!
 //! Read once at startup: a change applies the next time Kusema starts.
 //! See docs/it-admin.md.
@@ -28,6 +29,9 @@ pub struct AdminPolicy {
     pub hidden_providers: Vec<String>,
     /// The SearXNG server set for everyone; the user can't change it.
     pub searxng_url: Option<String>,
+    /// Hides "Get beta updates"; the stable channel is used whatever the
+    /// setting says.
+    pub disable_beta_updates: bool,
 }
 
 impl AdminPolicy {
@@ -72,10 +76,14 @@ fn read_registry() -> AdminPolicy {
         .get_value::<String, _>("SearxngUrl")
         .ok()
         .and_then(|v| parse_url(&v));
+    let disable_beta_updates = key
+        .get_value::<u32, _>("DisableBetaUpdates")
+        .is_ok_and(|v| v != 0);
     AdminPolicy {
         disable_web_access,
         hidden_providers,
         searxng_url,
+        disable_beta_updates,
     }
 }
 
@@ -175,5 +183,6 @@ mod tests {
         assert!(!policy.disable_web_access);
         assert!(policy.hidden_providers.is_empty());
         assert!(policy.searxng_url.is_none());
+        assert!(!policy.disable_beta_updates);
     }
 }

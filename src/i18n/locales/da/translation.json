@@ -1262,7 +1262,13 @@
       "title": "Om",
       "version": {
         "title": "Version",
-        "description": "Nuværende version af Kusema"
+        "description": "Nuværende version af Kusema",
+        "beta": "Beta"
+      },
+      "betaUpdates": {
+        "label": "Få betaopdateringer",
+        "description": "Betaversioner får nye funktioner først og kan have fejl. Du kan slå det fra når som helst; du bliver på din nuværende version, indtil den næste stabile version overhaler den.",
+        "msiDescription": "Betaopdateringer er ikke tilgængelige, når Kusema er installeret med MSI-pakken. MSI-installationer får kun stabile versioner."
       },
       "whatsNewUpdates": {
         "label": "Vis nyheder",

@@ -9,7 +9,7 @@ use specta::Type;
 use tauri::{AppHandle, Emitter};
 
 use super::ledger::to_csv;
-use super::{ledger, prune_now, DestinationCount, LedgerEntry, LedgerFilter, Purpose};
+use super::{ledger, prune_now, DestinationCount, LedgerEntry, LedgerFilter};
 use crate::actions::ShortcutAction;
 use crate::settings::{get_settings, write_settings};
 
@@ -154,29 +154,6 @@ pub fn export_privacy_ledger(path: String) -> Result<u32, String> {
     });
     std::fs::write(&path, csv).map_err(|e| e.to_string())?;
     Ok(entries.len() as u32)
-}
-
-/// Logs the updater plugin's request, and says whether it may go. The plugin
-/// makes it from the webview, where it can't be stopped from Rust, so this is
-/// the nearest point.
-#[tauri::command]
-#[specta::specta]
-pub fn authorize_update_check(app: AppHandle) -> bool {
-    let url = updater_endpoint(&app);
-    super::announce(Purpose::UpdateCheck, &url).is_ok()
-}
-
-/// The endpoint in `tauri.conf.json`.
-fn updater_endpoint(app: &AppHandle) -> String {
-    app.config()
-        .plugins
-        .0
-        .get("updater")
-        .and_then(|updater| updater.get("endpoints"))
-        .and_then(|endpoints| endpoints.get(0))
-        .and_then(|endpoint| endpoint.as_str())
-        .unwrap_or("https://github.com")
-        .to_string()
 }
 
 #[tauri::command]

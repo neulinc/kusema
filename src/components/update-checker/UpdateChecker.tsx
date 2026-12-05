@@ -1,14 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { arch, platform } from "@tauri-apps/plugin-os";
 import { ProgressBar } from "../shared";
 import { useSettings } from "../../hooks/useSettings";
-import { commands } from "../../bindings";
+import { commands, type UpdateProgress } from "../../bindings";
 import {
   resolvePortableInstallerUrl,
   PORTABLE_RELEASES_URL,
@@ -81,26 +80,33 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   const checkForUpdates = async () => {
     if (!updateChecksEnabled || isChecking) return;
 
-    // Kusema: logs the request, or refuses it in Privileged mode.
-    if (!(await commands.authorizeUpdateCheck())) {
-      if (isManualCheckRef.current) {
-        isManualCheckRef.current = false;
-        toast.info(t("settings.privacy.updateBlocked"));
-      }
-      return;
-    }
-
     try {
       setIsChecking(true);
-      const update = await check();
+      // Kusema: the backend picks the stable or beta manifest, logs the
+      // request in the ledger, or refuses it in Privileged mode.
+      const result = await commands.checkForUpdate();
+      if (result.status === "error") throw new Error(result.error);
+      const update = result.data;
 
-      if (update) {
+      if (update.status === "blocked") {
+        setUpdateAvailable(false);
+        if (isManualCheckRef.current) {
+          toast.info(t("settings.privacy.updateBlocked"));
+        }
+        return;
+      }
+
+      if (update.status === "available") {
         setUpdateAvailable(true);
         setShowUpToDate(false);
         // Portable installs can't self-update in place — the manual dialog links
         // straight at the matching installer from this manifest instead.
         setPortableInstallerUrl(
-          resolvePortableInstallerUrl(update.rawJson, platform(), arch()),
+          resolvePortableInstallerUrl(
+            JSON.parse(update.raw_json),
+            platform(),
+            arch(),
+          ),
         );
       } else {
         setUpdateAvailable(false);
@@ -143,36 +149,50 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
       setDownloadProgress(0);
       downloadedBytesRef.current = 0;
       contentLengthRef.current = 0;
-      if (!(await commands.authorizeUpdateCheck())) {
-        toast.info(t("settings.privacy.updateBlocked"));
-        return;
+      const unlisten = await listen<UpdateProgress>(
+        "update-download-progress",
+        (e) => {
+          const event = e.payload;
+          switch (event.event) {
+            case "started":
+              downloadedBytesRef.current = 0;
+              contentLengthRef.current = event.content_length ?? 0;
+              break;
+            case "progress": {
+              downloadedBytesRef.current += event.chunk_length;
+              const progress =
+                contentLengthRef.current > 0
+                  ? Math.round(
+                      (downloadedBytesRef.current / contentLengthRef.current) *
+                        100,
+                    )
+                  : 0;
+              setDownloadProgress(Math.min(progress, 100));
+              break;
+            }
+            case "finished":
+              setDownloadProgress(100);
+              break;
+          }
+        },
+      );
+      let result;
+      try {
+        result = await commands.installUpdate();
+      } finally {
+        unlisten();
       }
-      const update = await check();
-
-      if (!update) {
+      if (result.status === "error") {
+        if (result.error === "blocked") {
+          toast.info(t("settings.privacy.updateBlocked"));
+          return;
+        }
+        throw new Error(result.error);
+      }
+      if (!result.data) {
         console.log("No update available during install attempt");
         return;
       }
-
-      await update.downloadAndInstall((event) => {
-        switch (event.event) {
-          case "Started":
-            downloadedBytesRef.current = 0;
-            contentLengthRef.current = event.data.contentLength ?? 0;
-            break;
-          case "Progress":
-            downloadedBytesRef.current += event.data.chunkLength;
-            const progress =
-              contentLengthRef.current > 0
-                ? Math.round(
-                    (downloadedBytesRef.current / contentLengthRef.current) *
-                      100,
-                  )
-                : 0;
-            setDownloadProgress(Math.min(progress, 100));
-            break;
-        }
-      });
       await relaunch();
     } catch (error) {
       console.error("Failed to install update:", error);

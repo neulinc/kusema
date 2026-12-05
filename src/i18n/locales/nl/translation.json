@@ -1262,7 +1262,13 @@
       "title": "Over Kusema",
       "version": {
         "title": "Versie",
-        "description": "Huidige versie van Kusema"
+        "description": "Huidige versie van Kusema",
+        "beta": "Bèta"
+      },
+      "betaUpdates": {
+        "label": "Bèta-updates ontvangen",
+        "description": "Bètaversies krijgen nieuwe functies als eerste en kunnen fouten bevatten. Je kunt dit altijd uitzetten; je blijft dan op je huidige versie tot de volgende stabiele versie die inhaalt.",
+        "msiDescription": "Bèta-updates zijn niet beschikbaar als Kusema met het MSI-pakket is geïnstalleerd. MSI-installaties krijgen alleen stabiele versies."
       },
       "whatsNewUpdates": {
         "label": "Toon 'Wat is er nieuw'",

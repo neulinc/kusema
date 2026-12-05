@@ -1262,7 +1262,13 @@
       "title": "關於",
       "version": {
         "title": "版本",
-        "description": "Kusema 的目前版本"
+        "description": "Kusema 的目前版本",
+        "beta": "測試版"
+      },
+      "betaUpdates": {
+        "label": "取得測試版更新",
+        "description": "測試版會率先取得新功能，但可能有問題。你可以隨時關閉此選項；關閉後，你會停留在目前版本，直到下一個穩定版超過它。",
+        "msiDescription": "使用 MSI 安裝套件安裝的 Kusema 無法取得測試版更新。MSI 安裝僅接收穩定版。"
       },
       "whatsNewUpdates": {
         "label": "顯示新功能",

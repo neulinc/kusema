@@ -101,6 +101,74 @@ endpoint in `tauri.conf.json`.
    install it; Kusema restarts on the new version with settings, models,
    Kokoro voices and the API key still there, and shows the release notes.
 
+## Betas
+
+Betas are for users who turn on **Get beta updates** (Settings → About). Aim
+to ship a beta about a week before the stable release that follows it; nothing
+enforces that.
+
+**Versions.** A beta is a semver pre-release of the stable version it leads
+to: `0.6.0-beta.1`, `0.6.0-beta.2`, …, then `0.6.0`. Semver puts
+`0.6.0-beta.N` after `0.5.x` and before `0.6.0`, so beta users move onto
+`0.6.0` when it ships. Use `beta.N` with a number (`beta.10` sorts after
+`beta.9`).
+
+**Tagging a beta.** The same steps as [Every release](#every-release), with
+the pre-release version in all three files and its own release notes
+(`src/content/release-notes/0.6.0-beta.1.md`; start the notes with "Beta"):
+
+```powershell
+git commit -am "Release 0.6.0-beta.1"
+git tag v0.6.0-beta.1
+git push origin main v0.6.0-beta.1
+```
+
+**What the workflow publishes for a beta.** It sees the `-` in the version and:
+
+- builds the **NSIS installer only** (`--bundles nsis`, from `build.yml`): MSI
+  accepts numeric versions only. Stable releases keep both.
+- publishes a GitHub **pre-release**, never marked Latest, so
+  `releases/latest/download/latest.json` (what stable users read) is untouched.
+- requires `latest.json`, the setup `.exe` and its `.sig` before publishing (no
+  MSI).
+- signs the update with the same updater key as stable releases.
+
+**How `latest-beta.json` stays current.** Beta users read
+
+<https://github.com/neulinc/kusema/releases/download/updater-beta/latest-beta.json>
+
+an asset on a fixed pre-release called `updater-beta` (the workflow creates it
+the first time). After **every** release, beta or stable, the
+`update-beta-manifest` job takes that release's `latest.json` and replaces
+`latest-beta.json` with it only if its version is newer than the one
+`latest-beta.json` names (`scripts/ci/beta-manifest.ts`, tested by
+`bun run test:frontend`). So:
+
+- a new beta replaces an older beta or stable;
+- a stable release replaces the betas before it, so beta users are never left
+  on an old beta;
+- a stable patch for an older line (say `0.5.8` while `0.6.0-beta.2` is out)
+  leaves it alone, so beta users don't go backwards.
+
+Copied from a stable release, the manifest's plain Windows entry is pointed at
+the NSIS installer and the MSI entry dropped: MSI installs can't use the beta
+channel (it would install a second copy), so beta users are all on NSIS.
+
+**Promoting to stable.** When the beta is ready, release the plain version
+(`0.6.0`) as in [Every release](#every-release). It becomes Latest for stable
+users and, being newer than every `0.6.0-beta.N`, also replaces
+`latest-beta.json`.
+
+**Checking it.** After a beta release: the release is marked Pre-release (not
+Latest), `releases/latest/download/latest.json` still names the last stable,
+and `latest-beta.json` names the beta. If the job failed, re-run it from the
+Actions tab; it's safe to run twice.
+
+**Turning beta updates off** keeps a beta install where it is (Kusema only
+offers newer versions) until a stable release passes it, then updates to that.
+The `DisableBetaUpdates` admin policy hides the switch (see
+[it-admin.md](it-admin.md)).
+
 ## Checks and CI
 
 Every push to `main` runs the workflows in `.github/workflows/`. The local

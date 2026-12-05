@@ -85,6 +85,19 @@ jobs:
           VERSION=$(grep -o '"version": "[^"]*"' src-tauri/tauri.conf.json | cut -d'"' -f4)
           echo "Application version from tauri.conf.json: $VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          # Kusema: betas (0.6.0-beta.1) are NSIS-only, because MSI accepts
+          # numeric versions only. See docs/releasing.md.
+          ARGS="${{ inputs.build-args }}"
+          case "$VERSION" in
+            *-*)
+              if [ "${{ contains(inputs.platform, 'windows') }}" = "true" ]; then
+                ARGS="$ARGS --bundles nsis"
+              fi
+              echo "prerelease=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+          echo "build-args=$ARGS" >> "$GITHUB_OUTPUT"
 
       - name: Determine build profile
         id: build-profile
@@ -477,7 +490,7 @@ jobs:
           releaseName: ${{ inputs.release-id && format('v{0}', steps.get-version.outputs.version) || '' }}
           releaseId: ${{ inputs.release-id }}
           assetNamePattern: ${{ steps.patch-release-name.outputs.platform }}
-          args: ${{ inputs.build-args }}
+          args: ${{ steps.get-version.outputs.build-args }}
 
       # tauri-action uploads release assets before returning. All AppImage
       # filtering therefore happens inside linuxdeploy above; this verifies the
@@ -788,8 +801,9 @@ jobs:
           }
 
           # Administrative install extracts the MSI payload without elevation.
+          # Betas have no MSI (see "Get version").
           $msiPackages = Get-ChildItem (Join-Path $bundleBase "msi") -Filter "*.msi" -ErrorAction SilentlyContinue
-          if (-not $msiPackages) {
+          if (-not $msiPackages -and "${{ steps.get-version.outputs.prerelease }}" -ne "true") {
             throw "No MSI packages found under $bundleBase for runtime DLL audit"
           }
 

@@ -1262,7 +1262,13 @@
       "title": "Tentang",
       "version": {
         "title": "Versi",
-        "description": "Versi Kusema saat ini"
+        "description": "Versi Kusema saat ini",
+        "beta": "Beta"
+      },
+      "betaUpdates": {
+        "label": "Dapatkan pembaruan beta",
+        "description": "Versi beta mendapatkan fitur baru lebih dulu dan mungkin memiliki bug. Anda dapat mematikannya kapan saja; Anda akan tetap di versi saat ini sampai rilis stabil berikutnya melampauinya.",
+        "msiDescription": "Pembaruan beta tidak tersedia jika Kusema dipasang dengan paket MSI. Instalasi MSI hanya mendapatkan rilis stabil."
       },
       "whatsNewUpdates": {
         "label": "Tampilkan Yang Baru",

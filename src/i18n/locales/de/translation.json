@@ -1262,7 +1262,13 @@
       "title": "Info",
       "version": {
         "title": "Version",
-        "description": "Aktuelle Version von Kusema"
+        "description": "Aktuelle Version von Kusema",
+        "beta": "Beta"
+      },
+      "betaUpdates": {
+        "label": "Beta-Updates erhalten",
+        "description": "Beta-Versionen erhalten neue Funktionen zuerst und können Fehler enthalten. Du kannst das jederzeit ausschalten; du bleibst dann auf deiner aktuellen Version, bis die nächste stabile Version sie überholt.",
+        "msiDescription": "Beta-Updates sind nicht verfügbar, wenn Kusema mit dem MSI-Paket installiert wurde. MSI-Installationen erhalten nur stabile Versionen."
       },
       "whatsNewUpdates": {
         "label": "Neuerungen anzeigen",

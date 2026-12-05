@@ -1,13 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { getVersion } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { SettingsGroup } from "../../ui/SettingsGroup";
 import { SettingContainer } from "../../ui/SettingContainer";
 import { Button } from "../../ui/Button";
 import { AppDataDirectory } from "../AppDataDirectory";
 import { AppLanguageSelector } from "../AppLanguageSelector";
+import { BetaUpdatesToggle } from "../BetaUpdatesToggle";
 import { ShowWhatsNewOnUpdate } from "../ShowWhatsNewOnUpdate";
+import { VersionLabel } from "../VersionLabel";
 import { ThemeSelector } from "../ThemeSelector";
 import { LogDirectory } from "../debug";
 import { CreditsSettings } from "./CreditsSettings";
@@ -18,22 +19,6 @@ const REPORT_URL = "https://github.com/neulinc/kusema/issues/new/choose";
 
 export const AboutSettings: React.FC = () => {
   const { t } = useTranslation();
-  const [version, setVersion] = useState("");
-
-  useEffect(() => {
-    const fetchVersion = async () => {
-      try {
-        const appVersion = await getVersion();
-        setVersion(appVersion);
-      } catch (error) {
-        console.error("Failed to get app version:", error);
-        setVersion("0.1.2");
-      }
-    };
-
-    fetchVersion();
-  }, []);
-
   const open = (url: string) => openUrl(url).catch(console.error);
 
   return (
@@ -46,9 +31,10 @@ export const AboutSettings: React.FC = () => {
           description={t("settings.about.version.description")}
           grouped={true}
         >
-          {/* eslint-disable-next-line i18next/no-literal-string */}
-          <span className="text-sm font-mono">v{version}</span>
+          <VersionLabel className="text-sm font-mono" />
         </SettingContainer>
+
+        <BetaUpdatesToggle descriptionMode="tooltip" grouped={true} />
 
         <ShowWhatsNewOnUpdate descriptionMode="tooltip" grouped={true} />
 

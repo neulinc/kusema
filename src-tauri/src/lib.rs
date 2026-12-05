@@ -48,6 +48,7 @@ mod transcription_coordinator;
 mod tray;
 mod tray_i18n;
 mod tts;
+mod update_channel;
 mod utils;
 mod vocabulary;
 mod voice_edit;
@@ -904,7 +905,6 @@ pub fn run(cli_args: CliArgs) {
             network::get_privacy_ledger,
             network::clear_privacy_ledger,
             network::export_privacy_ledger,
-            network::authorize_update_check,
             network::change_privileged_mode_setting,
             network::change_privileged_allow_lan_setting,
             network::change_privileged_block_downloads_setting,
@@ -941,6 +941,10 @@ pub fn run(cli_args: CliArgs) {
             web::test_web_search,
             web::open_web_source,
             web::admin::get_admin_policy,
+            update_channel::get_update_channel_info,
+            update_channel::change_beta_updates_setting,
+            update_channel::check_for_update,
+            update_channel::install_update,
             network::get_web_ledger,
             tts::get_tts_voices,
             tts::preview_tts_voice,
@@ -952,6 +956,8 @@ pub fn run(cli_args: CliArgs) {
             tts::kokoro::assets::cancel_kokoro_download,
             tts::kokoro::assets::delete_kokoro,
         ])
+        // Sent as `update_channel::PROGRESS_EVENT` while an update downloads.
+        .typ::<update_channel::UpdateProgress>()
         .events(collect_events![
             managers::history::HistoryUpdatePayload,
             managers::transcription_jobs::TranscriptionJob,
@@ -1081,6 +1087,7 @@ pub fn run(cli_args: CliArgs) {
         .manage(cli_args.clone())
         .manage(assistant::AssistantState::default())
         .manage(ask_box::AskBoxState::default())
+        .manage(update_channel::PendingUpdate::default())
         .manage(ask_box::AskBoxReady::default())
         .manage(screen::ScreenState::default())
         .manage(dictation::DictationState::default())
