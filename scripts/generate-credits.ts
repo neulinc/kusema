@@ -96,6 +96,30 @@ const OTHER_COMPONENTS: Component[] = [
   },
 ];
 
+// C libraries compiled into Kusema from source by a Rust build dependency, so
+// not among the shipped crates `cargo metadata` lists as normal dependencies.
+// The version is read from the crate's build metadata, so a `cargo update`
+// shows up here (and in `credits --check`); the license is the library's own.
+const BUNDLED_C_LIBRARIES = [
+  {
+    crate: "openssl-src",
+    name: "OpenSSL (bundled, for SQLCipher)",
+    version: (v: string) => v.split("+")[1],
+    license: "Apache-2.0",
+    url: "https://www.openssl.org",
+    licenseFile: "openssl/LICENSE.txt",
+  },
+  {
+    crate: "sqlcipher-src",
+    name: "SQLCipher (bundled)",
+    version: (v: string) => v.match(/sqlcipher-([\d.]+)/)?.[1],
+    license: "BSD-3-Clause",
+    url: "https://www.zetetic.net/sqlcipher/",
+    licenseFile: "sqlcipher/LICENSE-sqlcipher",
+  },
+];
+const bundled: Component[] = [];
+
 /** Identical license texts, each with the packages it came from. */
 const texts = new Map<string, Set<string>>();
 const missingTexts: string[] = [];
@@ -151,6 +175,35 @@ const rustComponents = (): Component[] => {
     }
   };
   walk(root);
+
+  for (const lib of BUNDLED_C_LIBRARIES) {
+    const p = metadata.packages.find(
+      (pkg: any) =>
+        pkg.name === lib.crate &&
+        [...nodes.values()].some((node) =>
+          node.deps?.some((d: any) => d.pkg === pkg.id),
+        ),
+    );
+    if (!p) continue;
+    const version = lib.version(p.version);
+    if (!version)
+      throw new Error(`Can't read the version of ${p.name} ${p.version}`);
+    const text = readFileSync(
+      join(dirname(p.manifest_path), lib.licenseFile),
+      "utf8",
+    )
+      .replace(/\r\n/g, "\n")
+      .trim();
+    const label = `${lib.name} ${version}`;
+    if (!texts.has(text)) texts.set(text, new Set());
+    texts.get(text)!.add(label);
+    bundled.push({
+      name: lib.name,
+      version,
+      license: lib.license,
+      url: lib.url,
+    });
+  }
 
   return [...seen].map((id) => {
     const p = packages.get(id);
@@ -255,7 +308,7 @@ const byName = <T extends { name: string }>(items: T[]): T[] =>
 const rust = byName(rustComponents());
 const js = byName(jsComponents());
 const models = byName([...speechModels(), ...OTHER_MODELS]);
-const others = byName(OTHER_COMPONENTS);
+const others = byName([...OTHER_COMPONENTS, ...bundled]);
 
 const list = `${JSON.stringify(
   {

@@ -37,6 +37,20 @@ This guide covers how to set up the development environment and build Handy from
 
   Open a new terminal afterward so `VULKAN_SDK` is set.
 
+- **A Windows-native Perl**, to build the OpenSSL that Kusema bundles with
+  SQLCipher (the encrypted meetings database). Git's Perl doesn't work. Either
+  install [Strawberry Perl](https://strawberryperl.com/)
+  (`winget install StrawberryPerl.StrawberryPerl`), or unpack the official portable zip somewhere
+  outside the repo (check its SHA-256 against the release page) and point the
+  build at it without putting it on `PATH`, in `%USERPROFILE%\.cargo\config.toml`:
+
+  ```toml
+  [env]
+  OPENSSL_SRC_PERL = "D:/dev/tools/strawberry-perl/perl/bin/perl.exe"
+  ```
+
+  GitHub's Windows runners already have Strawberry Perl.
+
 > [!NOTE]
 > Windows' 260-character path limit used to break the native Vulkan build in
 > most checkouts. Since `transcribe-cpp` 0.1.3 the build works around it

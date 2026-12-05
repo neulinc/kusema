@@ -50,7 +50,7 @@ tauri-plugin-os = "2.3.2"
 tauri-plugin-clipboard-manager = "2.3.2"
 tauri-plugin-macos-permissions = "2.3.0"
 tauri-plugin-process = "2.3.1"
-rusqlite_migration = "2.3"
+rusqlite_migration = "2.9"
 tauri-plugin-fs = "2.4.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -89,7 +89,11 @@ regex = "1"
 whatlang = "0.16"
 isolang = "2"
 chrono = "0.4"
-rusqlite = { version = "0.37", features = ["bundled"] }
+# Kusema: SQLCipher (BSD-3-Clause) with OpenSSL (Apache-2.0) built in, so the
+# meetings database can be encrypted whole, search index included. Databases
+# opened without a key (History, the ledger) stay plain SQLite files. Building
+# OpenSSL needs Perl; on Windows a native one (see BUILD.md).
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl"] }
 sha2 = "0.10"
 libc = "0.2"
 # Every model runs through transcribe-cpp (GGUF/ggml, native backends).
@@ -109,7 +113,7 @@ hf-hub = { git = "https://github.com/cjpais/hf-hub", branch = "cancellable-downl
   "tokio",
 ] }
 # Kusema: unpacks ONNX Runtime from its NuGet package for Kokoro voices
-zip = { version = "4", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [target.'cfg(unix)'.dependencies]
 signal-hook = "0.3"
@@ -118,7 +122,10 @@ signal-hook = "0.3"
 tauri-plugin-autostart = "2.5.1"
 tauri-plugin-global-shortcut = "2.3.1"
 tauri-plugin-single-instance = "2.3.2"
-tauri-plugin-updater = "2.10.1"
+# Kusema: without the `zip` feature (zip 4, with open advisories): Windows
+# updates are NSIS installers, never archives. Turn it back on (with a zip
+# release that has the fixes) for macOS or Linux updates, which are .tar.gz.
+tauri-plugin-updater = { version = "2.10.1", default-features = false, features = ["rustls-tls"] }
 # Kusema: comparing versions for the beta channel (update_channel.rs).
 semver = "1"
 

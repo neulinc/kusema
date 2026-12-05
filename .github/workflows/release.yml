@@ -53,6 +53,16 @@ jobs:
       - name: Check each one answers with the pinned size and SHA-256
         run: python3 scripts/check_downloads.py "${{ runner.temp }}/downloads.json"
 
+      # No release with a known vulnerability in a Rust dependency (OpenSSL and
+      # SQLCipher included). Exceptions: src-tauri/.cargo/audit.toml.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+
+      - name: Check Rust dependencies for advisories
+        working-directory: src-tauri
+        run: cargo audit
+
   create-release:
     needs: check-downloads
     permissions:

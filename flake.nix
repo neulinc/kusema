@@ -147,6 +147,9 @@
               cmake
               rustPlatform.bindgenHook
               shaderc
+              # Builds the OpenSSL bundled with SQLCipher (rusqlite feature
+              # bundled-sqlcipher-vendored-openssl).
+              perl
             ];
 
             # Tests require runtime resources (audio devices, model files, GPU/Vulkan)
@@ -226,6 +229,8 @@
               pkg-config
               rustPlatform.bindgenHook
               cmake
+              # For the OpenSSL bundled with SQLCipher.
+              perl
             ]);
 
             inherit (commonEnv pkgs)

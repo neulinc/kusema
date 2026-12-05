@@ -75,6 +75,17 @@ endpoint in `tauri.conf.json`.
    text. The workflow fails if the file is missing.
 3. **Check:** `bun run check` (see [Checks and CI](#checks-and-ci) below). If
    `credits --check` fails, run `bun run credits` and commit the result.
+   **Security advisories:** run `cargo audit` in `src-tauri` (install once
+   with `cargo install cargo-audit --locked`); the release workflow runs it too
+   and stops on a failure, and the **dependency advisories** workflow runs it
+   weekly. Kusema compiles in OpenSSL and SQLCipher (for the encrypted meetings
+   database), so an advisory against `openssl`, `openssl-src`, `openssl-sys`,
+   `libsqlite3-sys` or `sqlcipher-src` means updating before releasing:
+   `cargo update -p openssl-src` (or `-p rusqlite` for SQLCipher), then
+   `cargo test`, then `bun run credits` so the notices show the new version
+   (OpenSSL's and SQLCipher's versions are in About → Credits). For an
+   advisory that doesn't apply, add it to `src-tauri/.cargo/audit.toml` with
+   the reason.
 4. **Commit and tag**, then push both:
 
    ```powershell

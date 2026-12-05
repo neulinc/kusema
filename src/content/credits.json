@@ -451,6 +451,12 @@
    "url": "https://github.com/marshallpierce/rust-base64"
   },
   {
+   "name": "base64",
+   "version": "0.23.1",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/marshallpierce/rust-base64"
+  },
+  {
    "name": "base64ct",
    "version": "1.8.3",
    "license": "Apache-2.0 OR MIT",
@@ -667,6 +673,12 @@
    "url": "https://github.com/console-rs/console"
   },
   {
+   "name": "constant_time_eq",
+   "version": "0.6.2",
+   "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+   "url": "https://codeberg.org/cesarb/constant_time_eq"
+  },
+  {
    "name": "convert_case",
    "version": "0.4.0",
    "license": "MIT",
@@ -674,7 +686,7 @@
   },
   {
    "name": "cookie",
-   "version": "0.18.1",
+   "version": "0.18.3",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/SergioBenitez/cookie-rs"
   },
@@ -1016,19 +1028,13 @@
   },
   {
    "name": "foldhash",
-   "version": "0.1.5",
-   "license": "Zlib",
-   "url": "https://github.com/orlp/foldhash"
-  },
-  {
-   "name": "foldhash",
    "version": "0.2.0",
    "license": "Zlib",
    "url": "https://github.com/orlp/foldhash"
   },
   {
    "name": "form_urlencoded",
-   "version": "1.2.2",
+   "version": "1.2.3",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/servo/rust-url"
   },
@@ -1154,7 +1160,7 @@
   },
   {
    "name": "h2",
-   "version": "0.4.13",
+   "version": "0.4.21",
    "license": "MIT",
    "url": "https://github.com/hyperium/h2"
   },
@@ -1184,13 +1190,7 @@
   },
   {
    "name": "hashbrown",
-   "version": "0.16.1",
-   "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/rust-lang/hashbrown"
-  },
-  {
-   "name": "hashbrown",
-   "version": "0.15.5",
+   "version": "0.17.2",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/rust-lang/hashbrown"
   },
@@ -1208,9 +1208,9 @@
   },
   {
    "name": "hashlink",
-   "version": "0.10.0",
+   "version": "0.12.2",
    "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/kyren/hashlink"
+   "url": "https://github.com/djc/hashlink"
   },
   {
    "name": "heck",
@@ -1382,7 +1382,7 @@
   },
   {
    "name": "indexmap",
-   "version": "2.13.0",
+   "version": "2.14.2",
    "license": "Apache-2.0 OR MIT",
    "url": "https://github.com/indexmap-rs/indexmap"
   },
@@ -1502,7 +1502,7 @@
   },
   {
    "name": "libsqlite3-sys",
-   "version": "0.35.0",
+   "version": "0.40.0",
    "license": "MIT",
    "url": "https://github.com/rusqlite/rusqlite"
   },
@@ -1699,6 +1699,12 @@
    "url": "https://github.com/Byron/open-rs"
   },
   {
+   "name": "openssl-sys",
+   "version": "0.9.118",
+   "license": "MIT",
+   "url": "https://github.com/rust-openssl/rust-openssl"
+  },
+  {
    "name": "option-ext",
    "version": "0.2.0",
    "license": "MPL-2.0",
@@ -1838,7 +1844,7 @@
   },
   {
    "name": "plist",
-   "version": "1.8.0",
+   "version": "1.10.5",
    "license": "MIT",
    "url": "https://github.com/ebarnard/rust-plist/"
   },
@@ -1934,7 +1940,7 @@
   },
   {
    "name": "quick-xml",
-   "version": "0.38.4",
+   "version": "0.42.0",
    "license": "MIT",
    "url": "https://github.com/tafia/quick-xml"
   },
@@ -2102,13 +2108,13 @@
   },
   {
    "name": "rusqlite",
-   "version": "0.37.0",
+   "version": "0.43.0",
    "license": "MIT",
    "url": "https://github.com/rusqlite/rusqlite"
   },
   {
    "name": "rusqlite_migration",
-   "version": "2.3.0",
+   "version": "2.9.0",
    "license": "Apache-2.0",
    "url": "https://github.com/cljoly/rusqlite_migration"
   },
@@ -2138,7 +2144,7 @@
   },
   {
    "name": "rustls",
-   "version": "0.23.36",
+   "version": "0.23.48",
    "license": "Apache-2.0 OR ISC OR MIT",
    "url": "https://github.com/rustls/rustls"
   },
@@ -2156,7 +2162,7 @@
   },
   {
    "name": "rustls-webpki",
-   "version": "0.103.9",
+   "version": "0.103.17",
    "license": "ISC",
    "url": "https://github.com/rustls/webpki"
   },
@@ -2558,6 +2564,12 @@
   },
   {
    "name": "syn",
+   "version": "3.0.10",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/dtolnay/syn"
+  },
+  {
+   "name": "syn",
    "version": "1.0.109",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/dtolnay/syn"
@@ -2738,7 +2750,7 @@
   },
   {
    "name": "thiserror",
-   "version": "2.0.18",
+   "version": "2.0.21",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/dtolnay/thiserror"
   },
@@ -2750,7 +2762,7 @@
   },
   {
    "name": "thiserror-impl",
-   "version": "2.0.18",
+   "version": "2.0.21",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/dtolnay/thiserror"
   },
@@ -2935,6 +2947,12 @@
    "url": "https://github.com/seanmonstar/try-lock"
   },
   {
+   "name": "typed-path",
+   "version": "0.13.0",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/chipsenkbeil/typed-path"
+  },
+  {
    "name": "typeid",
    "version": "1.0.3",
    "license": "MIT OR Apache-2.0",
@@ -3026,7 +3044,7 @@
   },
   {
    "name": "url",
-   "version": "2.5.8",
+   "version": "2.5.9",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/servo/rust-url"
   },
@@ -3104,13 +3122,13 @@
   },
   {
    "name": "webpki-root-certs",
-   "version": "1.0.6",
+   "version": "1.0.12",
    "license": "CDLA-Permissive-2.0",
    "url": "https://github.com/rustls/webpki-roots"
   },
   {
    "name": "webpki-roots",
-   "version": "1.0.8",
+   "version": "1.0.12",
    "license": "CDLA-Permissive-2.0",
    "url": "https://github.com/rustls/webpki-roots"
   },
@@ -3464,7 +3482,13 @@
   },
   {
    "name": "zeroize",
-   "version": "1.8.2",
+   "version": "1.9.2",
+   "license": "Apache-2.0 OR MIT",
+   "url": "https://github.com/RustCrypto/utils"
+  },
+  {
+   "name": "zeroize_derive",
+   "version": "1.5.0",
    "license": "Apache-2.0 OR MIT",
    "url": "https://github.com/RustCrypto/utils"
   },
@@ -3488,9 +3512,9 @@
   },
   {
    "name": "zip",
-   "version": "4.6.1",
+   "version": "9.9.0",
    "license": "MIT",
-   "url": "https://github.com/zip-rs/zip2.git"
+   "url": "https://github.com/zip-rs/zip2"
   },
   {
    "name": "zlib-rs",
@@ -4701,6 +4725,18 @@
    "version": "1.31.1",
    "license": "MIT",
    "url": "https://onnxruntime.ai"
+  },
+  {
+   "name": "OpenSSL (bundled, for SQLCipher)",
+   "version": "3.6.3",
+   "license": "Apache-2.0",
+   "url": "https://www.openssl.org"
+  },
+  {
+   "name": "SQLCipher (bundled)",
+   "version": "4.20.0",
+   "license": "BSD-3-Clause",
+   "url": "https://www.zetetic.net/sqlcipher/"
   }
  ]
 }

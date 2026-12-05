@@ -1,0 +1,12 @@
+# Kusema: `cargo audit` settings (RustSec advisories). CI fails on any
+# vulnerability advisory not listed here; unmaintained, unsound and yanked
+# crates are shown as warnings. Each ignore says why it doesn't apply, and is
+# removed once the dependency moves on. See docs/releasing.md.
+
+[advisories]
+ignore = [
+  # rkyv 0.7: in Cargo.lock only as an optional dependency of rust_decimal
+  # (via tauri-plugin-log's byte-unit), whose `rkyv` feature is off, so it's
+  # never compiled. Check with: cargo tree -i rkyv --target all
+  "RUSTSEC-2026-0235",
+]
