@@ -66,6 +66,7 @@ export const BUILTIN_SEARCH: Record<string, string> = {
 
 const NO_POLICY: AdminPolicy = {
   disable_web_access: false,
+  disable_beta_updates: false,
   hidden_providers: [],
   searxng_url: null,
 };
