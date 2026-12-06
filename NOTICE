@@ -5,6 +5,9 @@ open-source license. See LICENSE.
 Kusema is built on Handy by CJ Pais, used under the MIT License.
 https://github.com/cjpais/Handy
 
+Parts of Kusema Meetings are adapted from SpeakoFlow by Abhishek Barali, used
+under the MIT License. https://github.com/AbhishekBarali/SpeakoFlow
+
 Licensed by NVIDIA Corporation under the NVIDIA Open Model License
 
 The notice above applies to the NVIDIA models Kusema can download. The agreement

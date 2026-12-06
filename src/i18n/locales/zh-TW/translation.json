@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged 模式已開啟",
     "correctLast": "更正上一次聽寫…",
     "typeToKusema": "向 Kusema 輸入…",
-    "kusemaKeys": "Kusema 按鍵"
+    "kusemaKeys": "Kusema 按鍵",
+    "startMeeting": "開始會議…",
+    "stopMeeting": "停止會議",
+    "meetingRecording": "正在錄製會議"
   },
   "sidebar": {
     "general": "一般",
@@ -25,7 +28,8 @@
     "about": "關於",
     "privacy": "隱私",
     "vocabulary": "詞彙",
-    "label": "設定區段"
+    "label": "設定區段",
+    "meetings": "會議"
   },
   "onboarding": {
     "customModelDescription": "官方不支援",
@@ -1413,6 +1417,10 @@
           "fetch": "頁面"
         },
         "local": "搜尋內容和頁面網址只儲存在這部電腦上。「清除」會將它們與清單其餘部分一起刪除，並在相同天數後自動刪除。"
+      },
+      "meetingAudio": {
+        "title": "傳送到這台電腦以外的會議音訊:0 位元組",
+        "description": "會議會在這台電腦上錄製、轉錄並加密儲存。會議功能不會上傳任何音訊或文字,目前也不使用 AI。"
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "連續聽寫",
         "ask": "問 Kusema",
         "ask_screen": "詢問我的螢幕",
-        "paused": "連續聽寫已暫停（視窗已切換）"
+        "paused": "連續聽寫已暫停（視窗已切換）",
+        "meeting": "正在錄製會議"
       },
       "preview": "預覽",
       "previewLabel": "預覽 {{mode}} 的光暈",
@@ -1966,6 +1975,107 @@
       "boom": "附懸臂麥克風、靠近嘴邊的耳機",
       "usb": "放在你附近的 USB 桌上型麥克風",
       "wired": "使用有線或 USB 連接，而不是藍牙（藍牙在通話時會降低麥克風音質）"
+    }
+  },
+  "meetings": {
+    "title": "會議",
+    "beta": "Beta 版",
+    "intro": "錄製通話,取得在這台電腦上產生的私密逐字稿。你說的話標示為「你」;通話透過喇叭或耳機播放的內容標示為「其他人」。所有內容都加密儲存,不會離開這台電腦。",
+    "start": "開始會議",
+    "stop": "停止",
+    "recording": "錄製中",
+    "finishing": "正在完成逐字稿…",
+    "catchingUp": "正在追趕… 逐字稿有些落後,但不會遺失任何內容。",
+    "you": "你",
+    "others": "其他人",
+    "defaultTitle": "會議,{{date}}",
+    "meter": {
+      "label": "音量",
+      "you": "你的麥克風",
+      "others": "電腦音訊(通話)"
+    },
+    "notices": {
+      "systemAudioLost": "電腦音訊已停止。將僅以你的麥克風繼續錄製。",
+      "systemAudioUnavailable": "目前無法錄製電腦音訊。僅錄製你的麥克風。",
+      "deviceChanged": "喇叭或耳機已更換。將以新裝置繼續錄製。",
+      "headphonesTip": "你的麥克風正從喇叭收到通話聲音,因此其他人的話也可能出現在「你」底下。使用耳機可讓兩者保持分開。",
+      "storageError": "Kusema 無法儲存會議音訊。請檢查磁碟是否有可用空間。",
+      "micFailed": "麥克風已停止,因此會議已結束。在此之前錄製的所有內容都已保留。",
+      "dismiss": "關閉"
+    },
+    "notes": {
+      "label": "私人筆記",
+      "placeholder": "給自己的筆記,會與會議一起加密儲存。"
+    },
+    "transcript": {
+      "title": "逐字稿",
+      "empty": "說話時,逐字稿會在大約 20 秒後顯示在這裡。",
+      "emptyDone": "沒有轉錄到任何語音。",
+      "loadMore": "顯示更多"
+    },
+    "consent": {
+      "title": "錄製之前",
+      "body": "各地關於錄音的法律不同。請確認通話中的每個人都已同意被錄製。",
+      "scriptLabel": "你可以這樣說",
+      "script": "先跟大家說一聲:我正在錄製這通電話,並在我的電腦上產生逐字稿作為筆記。大家都同意嗎?",
+      "confirm": "所有人都已同意。開始錄製",
+      "cancel": "取消",
+      "skip": "在 Kusema 重新啟動前不再提醒"
+    },
+    "list": {
+      "title": "你的會議",
+      "empty": "還沒有會議。",
+      "open": "開啟",
+      "delete": "刪除",
+      "deleteAll": "刪除所有會議",
+      "statusInterrupted": "未完成",
+      "statusProcessing": "正在完成…",
+      "loadMore": "顯示更多"
+    },
+    "detail": {
+      "back": "所有會議",
+      "rename": "重新命名",
+      "save": "儲存",
+      "titleLabel": "標題",
+      "audioKept": "音訊保留至 {{date}}",
+      "noSystemAudio": "這場會議的全部或部分時間只錄製了你的麥克風。"
+    },
+    "interrupted": {
+      "title": "這場會議的逐字稿尚未完成",
+      "description": "Kusema 在逐字稿完成前就停止了。音訊已加密並安全保存;現在就完成逐字稿吧。",
+      "finish": "完成逐字稿",
+      "finishing": "正在完成…"
+    },
+    "confirmDelete": {
+      "title": "要刪除這場會議嗎?",
+      "description": "逐字稿、筆記和保留的音訊都會從這台電腦上刪除。此動作無法復原。",
+      "confirm": "刪除"
+    },
+    "confirmDeleteAll": {
+      "title": "要刪除所有會議嗎?",
+      "description": "所有會議的逐字稿、筆記和保留的音訊都會從這台電腦上刪除。此動作無法復原。",
+      "confirm": "全部刪除"
+    },
+    "storage": {
+      "title": "儲存空間",
+      "used": "會議在這台電腦上占用 {{size}}。",
+      "retention": {
+        "label": "保留會議音訊",
+        "description": "逐字稿完成後會立即刪除音訊,除非你選擇保留一段時間(壓縮並加密)。",
+        "never": "逐字稿完成後刪除",
+        "days_one": "保留 {{count}} 天",
+        "days_other": "保留 {{count}} 天",
+        "limited": "你的管理員最多允許 {{count}} 天。"
+      }
+    },
+    "encryption": "會議使用只有你在這台電腦上的 Windows 帳戶才能解鎖的金鑰加密。如果你的 Windows 設定檔遺失,將無法復原會議。",
+    "duration": {
+      "hm": "{{h}} 小時 {{m}} 分鐘",
+      "m": "{{m}} 分鐘",
+      "s": "{{s}} 秒"
+    },
+    "errors": {
+      "start": "無法開始會議:{{error}}"
     }
   }
 }

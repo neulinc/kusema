@@ -39,14 +39,18 @@ pub enum GlowMode {
     AskScreen,
     /// Continuous dictation, with its window no longer in front.
     Paused,
+    /// Kusema Meetings: a meeting is recording. Steady and fainter, because
+    /// it lasts the whole call; any dictation glow shows over it.
+    Meeting,
 }
 
-const ALL_MODES: [GlowMode; 5] = [
+const ALL_MODES: [GlowMode; 6] = [
     GlowMode::Dictation,
     GlowMode::Continuous,
     GlowMode::Ask,
     GlowMode::AskScreen,
     GlowMode::Paused,
+    GlowMode::Meeting,
 ];
 
 impl GlowMode {
@@ -73,11 +77,13 @@ impl GlowMode {
             (GlowPalette::Standard, GlowMode::Ask) => (0x3B, 0x82, 0xF6),
             (GlowPalette::Standard, GlowMode::AskScreen) => (0xD9, 0x46, 0xEF),
             (GlowPalette::Standard, GlowMode::Paused) => (0xF5, 0x9E, 0x0B),
+            (GlowPalette::Standard, GlowMode::Meeting) => (0x14, 0xB8, 0xA6),
             (GlowPalette::ColorBlind, GlowMode::Dictation) => (0x00, 0x9E, 0x73),
             (GlowPalette::ColorBlind, GlowMode::Continuous) => (0xD5, 0x5E, 0x00),
             (GlowPalette::ColorBlind, GlowMode::Ask) => (0x56, 0xB4, 0xE9),
             (GlowPalette::ColorBlind, GlowMode::AskScreen) => (0xCC, 0x79, 0xA7),
             (GlowPalette::ColorBlind, GlowMode::Paused) => (0xF0, 0xE4, 0x42),
+            (GlowPalette::ColorBlind, GlowMode::Meeting) => (0x00, 0x72, 0xB2),
         }
     }
 }
@@ -119,6 +125,8 @@ impl Look {
 #[derive(Debug)]
 struct Desired {
     recording: Option<GlowMode>,
+    /// Kusema Meetings: a meeting is recording.
+    meeting: bool,
     preview: Option<(GlowMode, Instant)>,
     look: Look,
 }
@@ -133,13 +141,19 @@ impl Desired {
             .preview
             .filter(|(_, until)| now < *until)
             .map(|(mode, _)| mode);
-        let mode = recording.or(preview)?;
+        let meeting = (self.meeting && self.look.enabled).then_some(GlowMode::Meeting);
+        let mode = recording.or(preview).or(meeting)?;
+        let steady = mode == GlowMode::Meeting;
         Some(Style {
             rgb: mode.rgb(self.look.palette),
             dashed: mode.dashed(),
             thickness: self.look.thickness.clamp(MIN_THICKNESS, MAX_THICKNESS),
-            alpha: alpha_for(self.look.intensity),
-            pulses: !mode.dashed(),
+            alpha: if steady {
+                alpha_for(self.look.intensity) / 2
+            } else {
+                alpha_for(self.look.intensity)
+            },
+            pulses: !mode.dashed() && !steady,
         })
     }
 }
@@ -155,6 +169,7 @@ fn update(change: impl FnOnce(&mut Desired), look: Look) {
         let mut desired = DESIRED.lock().unwrap_or_else(|e| e.into_inner());
         let desired = desired.get_or_insert(Desired {
             recording: None,
+            meeting: false,
             preview: None,
             look,
         });
@@ -192,6 +207,12 @@ pub fn recording_started(app: &AppHandle, binding_id: &str) {
 pub fn recording_stopped(app: &AppHandle) {
     let look = Look::from_settings(&settings::get_settings(app));
     update(|desired| desired.recording = None, look);
+}
+
+/// Kusema Meetings: a meeting started or ended recording.
+pub fn set_meeting(app: &AppHandle, recording: bool) {
+    let look = Look::from_settings(&settings::get_settings(app));
+    update(|desired| desired.meeting = recording, look);
 }
 
 /// Continuous dictation's window left the front, or came back.
@@ -382,9 +403,25 @@ mod tests {
     fn desired(recording: Option<GlowMode>) -> Desired {
         Desired {
             recording,
+            meeting: false,
             preview: None,
             look: look(),
         }
+    }
+
+    #[test]
+    fn a_meeting_glows_steady_and_dictation_shows_over_it() {
+        let mut d = desired(None);
+        d.meeting = true;
+        let style = d.style(Instant::now()).unwrap();
+        assert!(!style.pulses);
+        assert_eq!(style.rgb, GlowMode::Meeting.rgb(GlowPalette::Standard));
+        d.recording = Some(GlowMode::Continuous);
+        let style = d.style(Instant::now()).unwrap();
+        assert_eq!(style.rgb, GlowMode::Continuous.rgb(GlowPalette::Standard));
+        d.recording = None;
+        d.look.enabled = false;
+        assert!(d.style(Instant::now()).is_none());
     }
 
     #[test]
@@ -427,11 +464,14 @@ mod tests {
     }
 
     #[test]
-    fn only_paused_is_dashed_and_it_never_pulses() {
+    fn only_paused_is_dashed_and_only_paused_and_meeting_dont_pulse() {
         for mode in ALL_MODES {
             let style = desired(Some(mode)).style(Instant::now()).unwrap();
             assert_eq!(style.dashed, mode == GlowMode::Paused);
-            assert_eq!(style.pulses, mode != GlowMode::Paused);
+            assert_eq!(
+                style.pulses,
+                !matches!(mode, GlowMode::Paused | GlowMode::Meeting)
+            );
         }
     }
 

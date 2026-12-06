@@ -12,7 +12,10 @@
     "privilegedOn": "Đã bật chế độ Privileged",
     "correctLast": "Sửa lần đọc chính tả gần nhất…",
     "typeToKusema": "Gõ cho Kusema…",
-    "kusemaKeys": "Phím Kusema"
+    "kusemaKeys": "Phím Kusema",
+    "startMeeting": "Bắt đầu cuộc họp…",
+    "stopMeeting": "Dừng cuộc họp",
+    "meetingRecording": "Đang ghi cuộc họp"
   },
   "sidebar": {
     "general": "Chung",
@@ -25,7 +28,8 @@
     "about": "Giới thiệu",
     "privacy": "Quyền riêng tư",
     "vocabulary": "Từ vựng",
-    "label": "Các mục cài đặt"
+    "label": "Các mục cài đặt",
+    "meetings": "Cuộc họp"
   },
   "onboarding": {
     "customModelDescription": "Không được hỗ trợ chính thức",
@@ -1413,6 +1417,10 @@
           "fetch": "Trang"
         },
         "local": "Nội dung tìm kiếm và địa chỉ trang chỉ được lưu trên máy tính này. Xóa sẽ xóa chúng cùng phần còn lại của danh sách, và chúng bị xóa sau cùng số ngày đó."
+      },
+      "meetingAudio": {
+        "title": "Âm thanh cuộc họp đã gửi ra khỏi máy tính này: 0 byte",
+        "description": "Cuộc họp được ghi, chép lời và lưu trên máy tính này ở dạng mã hóa. Không có gì trong Cuộc họp tải âm thanh hay văn bản lên, và Cuộc họp chưa dùng AI."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Đọc chính tả liên tục",
         "ask": "Hỏi Kusema",
         "ask_screen": "Hỏi về màn hình của tôi",
-        "paused": "Đọc chính tả liên tục tạm dừng (đã đổi cửa sổ)"
+        "paused": "Đọc chính tả liên tục tạm dừng (đã đổi cửa sổ)",
+        "meeting": "Đang ghi cuộc họp"
       },
       "preview": "Xem trước",
       "previewLabel": "Xem trước vầng sáng cho {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "Tai nghe có cần micrô đặt gần miệng",
       "usb": "Micrô để bàn USB đặt gần bạn",
       "wired": "Kết nối có dây hoặc USB thay vì Bluetooth, vốn làm giảm chất lượng micrô khi bạn nói"
+    }
+  },
+  "meetings": {
+    "title": "Cuộc họp",
+    "beta": "Beta",
+    "intro": "Ghi một cuộc gọi và nhận bản chép lời riêng tư được tạo trên máy tính này. Những gì bạn nói được gắn nhãn \"Bạn\"; những gì cuộc gọi phát qua loa hoặc tai nghe được gắn nhãn \"Người khác\". Mọi thứ được lưu ở dạng mã hóa và không có gì rời khỏi máy tính này.",
+    "start": "Bắt đầu cuộc họp",
+    "stop": "Dừng",
+    "recording": "Đang ghi",
+    "finishing": "Đang hoàn tất bản chép lời…",
+    "catchingUp": "Đang bắt kịp… Bản chép lời đang chậm, nhưng không mất gì cả.",
+    "you": "Bạn",
+    "others": "Người khác",
+    "defaultTitle": "Cuộc họp, {{date}}",
+    "meter": {
+      "label": "Mức âm thanh",
+      "you": "Micrô của bạn",
+      "others": "Âm thanh máy tính (cuộc gọi)"
+    },
+    "notices": {
+      "systemAudioLost": "Âm thanh máy tính đã dừng. Việc ghi tiếp tục chỉ với micrô của bạn.",
+      "systemAudioUnavailable": "Hiện không thể ghi âm thanh máy tính. Chỉ micrô của bạn đang được ghi.",
+      "deviceChanged": "Loa hoặc tai nghe của bạn đã thay đổi. Việc ghi tiếp tục với thiết bị mới.",
+      "headphonesTip": "Micrô của bạn đang thu cuộc gọi từ loa, nên người khác cũng có thể xuất hiện dưới \"Bạn\". Dùng tai nghe thì hai bên được tách riêng.",
+      "storageError": "Kusema không thể lưu âm thanh cuộc họp. Hãy kiểm tra xem ổ đĩa còn chỗ trống không.",
+      "micFailed": "Micrô đã dừng nên cuộc họp đã kết thúc. Mọi thứ đã ghi đến lúc đó đều được giữ lại.",
+      "dismiss": "Đóng"
+    },
+    "notes": {
+      "label": "Ghi chú riêng",
+      "placeholder": "Ghi chú cho bạn, được lưu mã hóa cùng cuộc họp."
+    },
+    "transcript": {
+      "title": "Bản chép lời",
+      "empty": "Bản chép lời xuất hiện ở đây khi mọi người nói, chậm khoảng 20 giây.",
+      "emptyDone": "Không có lời nói nào được chép lại.",
+      "loadMore": "Hiển thị thêm"
+    },
+    "consent": {
+      "title": "Trước khi ghi",
+      "body": "Luật về ghi âm mỗi nơi một khác. Hãy chắc chắn rằng mọi người trong cuộc gọi đều đã đồng ý được ghi lại.",
+      "scriptLabel": "Điều bạn có thể nói",
+      "script": "Xin thông báo: tôi đang ghi cuộc gọi này và tạo bản chép lời trên máy tính của mình để ghi chú. Mọi người có đồng ý không?",
+      "confirm": "Mọi người đã đồng ý. Bắt đầu ghi",
+      "cancel": "Hủy",
+      "skip": "Không nhắc lại cho đến khi Kusema khởi động lại"
+    },
+    "list": {
+      "title": "Cuộc họp của bạn",
+      "empty": "Chưa có cuộc họp nào.",
+      "open": "Mở",
+      "delete": "Xóa",
+      "deleteAll": "Xóa tất cả cuộc họp",
+      "statusInterrupted": "Chưa xong",
+      "statusProcessing": "Đang hoàn tất…",
+      "loadMore": "Hiển thị thêm"
+    },
+    "detail": {
+      "back": "Tất cả cuộc họp",
+      "rename": "Đổi tên",
+      "save": "Lưu",
+      "titleLabel": "Tiêu đề",
+      "audioKept": "Âm thanh được giữ đến {{date}}",
+      "noSystemAudio": "Chỉ micrô của bạn được ghi trong toàn bộ hoặc một phần cuộc họp này."
+    },
+    "interrupted": {
+      "title": "Bản chép lời của cuộc họp này chưa xong",
+      "description": "Kusema đã dừng trước khi bản chép lời hoàn tất. Âm thanh vẫn an toàn và được mã hóa; hãy hoàn tất bản chép lời ngay.",
+      "finish": "Hoàn tất bản chép lời",
+      "finishing": "Đang hoàn tất…"
+    },
+    "confirmDelete": {
+      "title": "Xóa cuộc họp này?",
+      "description": "Bản chép lời, ghi chú và mọi âm thanh được giữ sẽ bị xóa khỏi máy tính này. Không thể hoàn tác.",
+      "confirm": "Xóa"
+    },
+    "confirmDeleteAll": {
+      "title": "Xóa tất cả cuộc họp?",
+      "description": "Bản chép lời, ghi chú và âm thanh được giữ của tất cả cuộc họp sẽ bị xóa khỏi máy tính này. Không thể hoàn tác.",
+      "confirm": "Xóa tất cả"
+    },
+    "storage": {
+      "title": "Dung lượng",
+      "used": "Cuộc họp đang dùng {{size}} trên máy tính này.",
+      "retention": {
+        "label": "Giữ âm thanh cuộc họp",
+        "description": "Âm thanh bị xóa ngay khi bản chép lời hoàn tất, trừ khi bạn giữ lại một thời gian (đã nén và mã hóa).",
+        "never": "Xóa khi bản chép lời hoàn tất",
+        "days_one": "Giữ {{count}} ngày",
+        "days_other": "Giữ {{count}} ngày",
+        "limited": "Quản trị viên của bạn cho phép tối đa {{count}} ngày."
+      }
+    },
+    "encryption": "Cuộc họp được mã hóa bằng một khóa mà chỉ tài khoản Windows của bạn trên máy tính này mới mở được. Nếu hồ sơ Windows của bạn bị mất, không thể khôi phục chúng.",
+    "duration": {
+      "hm": "{{h}} giờ {{m}} phút",
+      "m": "{{m}} phút",
+      "s": "{{s}} giây"
+    },
+    "errors": {
+      "start": "Không thể bắt đầu cuộc họp: {{error}}"
     }
   }
 }

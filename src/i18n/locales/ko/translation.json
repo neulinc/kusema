@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged 모드 켜짐",
     "correctLast": "마지막 받아쓰기 고치기…",
     "typeToKusema": "Kusema에게 입력…",
-    "kusemaKeys": "Kusema 키"
+    "kusemaKeys": "Kusema 키",
+    "startMeeting": "회의 시작…",
+    "stopMeeting": "회의 중지",
+    "meetingRecording": "회의 녹음 중"
   },
   "sidebar": {
     "general": "일반",
@@ -25,7 +28,8 @@
     "about": "정보",
     "privacy": "개인정보 보호",
     "vocabulary": "어휘",
-    "label": "설정 섹션"
+    "label": "설정 섹션",
+    "meetings": "회의"
   },
   "onboarding": {
     "customModelDescription": "공식 지원되지 않음",
@@ -1413,6 +1417,10 @@
           "fetch": "페이지"
         },
         "local": "검색어와 페이지 주소는 이 컴퓨터에만 저장됩니다. 지우기를 누르면 목록의 나머지와 함께 삭제되며, 같은 일수가 지나면 삭제됩니다."
+      },
+      "meetingAudio": {
+        "title": "이 컴퓨터 밖으로 전송된 회의 오디오: 0바이트",
+        "description": "회의는 이 컴퓨터에서 녹음되고 텍스트로 변환되어 암호화된 상태로 저장됩니다. 회의 기능은 오디오나 텍스트를 업로드하지 않으며, 아직 AI를 사용하지 않습니다."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "연속 받아쓰기",
         "ask": "Kusema에게 묻기",
         "ask_screen": "내 화면에 대해 묻기",
-        "paused": "연속 받아쓰기 일시 중지됨(창 전환)"
+        "paused": "연속 받아쓰기 일시 중지됨(창 전환)",
+        "meeting": "회의 녹음 중"
       },
       "preview": "미리 보기",
       "previewLabel": "{{mode}}의 빛 미리 보기",
@@ -1966,6 +1975,107 @@
       "boom": "입 가까이에 붐 마이크가 있는 헤드셋",
       "usb": "가까이 둔 USB 데스크 마이크",
       "wired": "말하는 동안 마이크 음질이 떨어지는 Bluetooth 대신 유선 또는 USB 연결"
+    }
+  },
+  "meetings": {
+    "title": "회의",
+    "beta": "베타",
+    "intro": "통화를 녹음하고 이 컴퓨터에서 만든 비공개 기록을 받아 보세요. 내가 말한 내용은 '나', 통화가 스피커나 헤드폰으로 재생하는 내용은 '다른 사람'으로 표시됩니다. 모든 내용은 암호화되어 저장되며 이 컴퓨터 밖으로 나가지 않습니다.",
+    "start": "회의 시작",
+    "stop": "중지",
+    "recording": "녹음 중",
+    "finishing": "기록을 마무리하는 중…",
+    "catchingUp": "따라잡는 중… 기록이 늦어지고 있지만 사라지는 내용은 없습니다.",
+    "you": "나",
+    "others": "다른 사람",
+    "defaultTitle": "회의, {{date}}",
+    "meter": {
+      "label": "소리 크기",
+      "you": "내 마이크",
+      "others": "컴퓨터 오디오(통화)"
+    },
+    "notices": {
+      "systemAudioLost": "컴퓨터 오디오가 멈췄습니다. 마이크만으로 녹음을 계속합니다.",
+      "systemAudioUnavailable": "지금은 컴퓨터 오디오를 녹음할 수 없습니다. 마이크만 녹음합니다.",
+      "deviceChanged": "스피커 또는 헤드폰이 바뀌었습니다. 새 장치로 녹음을 계속합니다.",
+      "headphonesTip": "마이크가 스피커에서 나오는 통화 소리를 듣고 있어 다른 사람의 말이 '나'에도 나타날 수 있습니다. 헤드폰을 쓰면 분리된 상태로 유지됩니다.",
+      "storageError": "Kusema가 회의 오디오를 저장하지 못했습니다. 디스크에 여유 공간이 있는지 확인하세요.",
+      "micFailed": "마이크가 멈춰 회의가 종료되었습니다. 그때까지 녹음된 내용은 모두 보관됩니다.",
+      "dismiss": "닫기"
+    },
+    "notes": {
+      "label": "개인 메모",
+      "placeholder": "나만 보는 메모로, 회의와 함께 암호화되어 저장됩니다."
+    },
+    "transcript": {
+      "title": "기록",
+      "empty": "말하는 동안 약 20초 뒤에 기록이 여기에 나타납니다.",
+      "emptyDone": "텍스트로 변환된 말이 없습니다.",
+      "loadMore": "더 보기"
+    },
+    "consent": {
+      "title": "녹음하기 전에",
+      "body": "녹음 관련 법은 지역마다 다릅니다. 통화 참여자 모두가 녹음에 동의했는지 확인하세요.",
+      "scriptLabel": "이렇게 말할 수 있습니다",
+      "script": "안내드립니다. 이 통화를 녹음하고 메모용으로 제 컴퓨터에서 기록을 만들고 있습니다. 모두 괜찮으신가요?",
+      "confirm": "모두 동의했습니다. 녹음 시작",
+      "cancel": "취소",
+      "skip": "Kusema를 다시 시작할 때까지 다시 알리지 않기"
+    },
+    "list": {
+      "title": "내 회의",
+      "empty": "아직 회의가 없습니다.",
+      "open": "열기",
+      "delete": "삭제",
+      "deleteAll": "모든 회의 삭제",
+      "statusInterrupted": "미완료",
+      "statusProcessing": "마무리 중…",
+      "loadMore": "더 보기"
+    },
+    "detail": {
+      "back": "모든 회의",
+      "rename": "이름 바꾸기",
+      "save": "저장",
+      "titleLabel": "제목",
+      "audioKept": "오디오 보관 기한: {{date}}",
+      "noSystemAudio": "이 회의의 전체 또는 일부에서는 마이크만 녹음되었습니다."
+    },
+    "interrupted": {
+      "title": "이 회의의 기록이 완료되지 않았습니다",
+      "description": "기록이 완료되기 전에 Kusema가 종료되었습니다. 오디오는 암호화되어 안전하게 보관되어 있으니 지금 기록을 완료하세요.",
+      "finish": "기록 완료",
+      "finishing": "마무리 중…"
+    },
+    "confirmDelete": {
+      "title": "이 회의를 삭제할까요?",
+      "description": "기록, 메모, 보관된 오디오가 이 컴퓨터에서 삭제됩니다. 되돌릴 수 없습니다.",
+      "confirm": "삭제"
+    },
+    "confirmDeleteAll": {
+      "title": "모든 회의를 삭제할까요?",
+      "description": "모든 회의의 기록, 메모, 보관된 오디오가 이 컴퓨터에서 삭제됩니다. 되돌릴 수 없습니다.",
+      "confirm": "모두 삭제"
+    },
+    "storage": {
+      "title": "저장 공간",
+      "used": "회의가 이 컴퓨터에서 {{size}}을(를) 사용하고 있습니다.",
+      "retention": {
+        "label": "회의 오디오 보관",
+        "description": "기록이 완료되면 바로 오디오가 삭제됩니다. 일정 기간 보관하도록 선택할 수도 있습니다(압축 및 암호화).",
+        "never": "기록 완료 시 삭제",
+        "days_one": "{{count}}일 동안 보관",
+        "days_other": "{{count}}일 동안 보관",
+        "limited": "관리자가 최대 {{count}}일까지 허용합니다."
+      }
+    },
+    "encryption": "회의는 이 컴퓨터의 내 Windows 계정만 열 수 있는 키로 암호화됩니다. Windows 프로필을 잃으면 복구할 수 없습니다.",
+    "duration": {
+      "hm": "{{h}}시간 {{m}}분",
+      "m": "{{m}}분",
+      "s": "{{s}}초"
+    },
+    "errors": {
+      "start": "회의를 시작할 수 없습니다: {{error}}"
     }
   }
 }

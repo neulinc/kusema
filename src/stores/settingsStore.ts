@@ -106,6 +106,8 @@ const settingUpdaters: {
   update_checks_enabled: (value) =>
     commands.changeUpdateChecksSetting(value as boolean),
   beta_updates: (value) => commands.changeBetaUpdatesSetting(value as boolean),
+  meeting_audio_retention_days: (value) =>
+    commands.changeMeetingAudioRetentionSetting(value as number),
   show_whats_new_on_update: (value) =>
     commands.changeShowWhatsNewOnUpdateSetting(value as boolean),
   whats_new_last_seen_version: (value) =>

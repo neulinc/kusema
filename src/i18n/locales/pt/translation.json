@@ -12,7 +12,10 @@
     "privilegedOn": "Modo Privileged ativado",
     "correctLast": "Corrigir o último ditado…",
     "typeToKusema": "Escrever para o Kusema…",
-    "kusemaKeys": "Teclas do Kusema"
+    "kusemaKeys": "Teclas do Kusema",
+    "startMeeting": "Iniciar reunião…",
+    "stopMeeting": "Parar reunião",
+    "meetingRecording": "Gravando reunião"
   },
   "sidebar": {
     "general": "Geral",
@@ -25,7 +28,8 @@
     "about": "Sobre",
     "privacy": "Privacidade",
     "vocabulary": "Vocabulário",
-    "label": "Seções das configurações"
+    "label": "Seções das configurações",
+    "meetings": "Reuniões"
   },
   "onboarding": {
     "customModelDescription": "Não suportado oficialmente",
@@ -1419,6 +1423,10 @@
           "fetch": "Página"
         },
         "local": "O texto das pesquisas e os endereços das páginas ficam guardados só neste computador. Limpar os remove junto com o resto da lista, e eles são apagados depois do mesmo número de dias."
+      },
+      "meetingAudio": {
+        "title": "Áudio de reuniões enviado para fora deste computador: 0 bytes",
+        "description": "As reuniões são gravadas, transcritas e armazenadas neste computador, criptografadas. Nada em Reuniões envia áudio ou texto, e Reuniões ainda não usa IA."
       }
     },
     "cleanup": {
@@ -1487,7 +1495,8 @@
         "continuous": "Ditado contínuo",
         "ask": "Perguntar ao Kusema",
         "ask_screen": "Perguntar sobre minha tela",
-        "paused": "Ditado contínuo em pausa (janela trocada)"
+        "paused": "Ditado contínuo em pausa (janela trocada)",
+        "meeting": "Gravando reunião"
       },
       "preview": "Prévia",
       "previewLabel": "Prévia do brilho para {{mode}}",
@@ -1974,6 +1983,108 @@
       "boom": "Um headset com microfone de haste perto da boca",
       "usb": "Um microfone USB de mesa, colocado perto de você",
       "wired": "Uma conexão com fio ou USB em vez de Bluetooth, que reduz a qualidade do microfone enquanto você fala"
+    }
+  },
+  "meetings": {
+    "title": "Reuniões",
+    "beta": "Beta",
+    "intro": "Grave uma chamada e receba uma transcrição privada, feita neste computador. O que você diz aparece como \"Você\"; o que a chamada toca nos seus alto-falantes ou fones, como \"Outros\". Tudo é armazenado criptografado e nada sai deste computador.",
+    "start": "Iniciar reunião",
+    "stop": "Parar",
+    "recording": "Gravando",
+    "finishing": "Finalizando a transcrição…",
+    "catchingUp": "Recuperando o atraso… A transcrição está atrasada, mas nada se perde.",
+    "you": "Você",
+    "others": "Outros",
+    "defaultTitle": "Reunião, {{date}}",
+    "meter": {
+      "label": "Níveis de som",
+      "you": "Seu microfone",
+      "others": "Áudio do computador (a chamada)"
+    },
+    "notices": {
+      "systemAudioLost": "O áudio do computador parou. A gravação continua só com o seu microfone.",
+      "systemAudioUnavailable": "O áudio do computador não pode ser gravado agora. Só o seu microfone está sendo gravado.",
+      "deviceChanged": "Seus alto-falantes ou fones mudaram. A gravação continua com o novo dispositivo.",
+      "headphonesTip": "Seu microfone está captando a chamada pelos alto-falantes, então outras pessoas também podem aparecer como \"Você\". Com fones de ouvido, os dois ficam separados.",
+      "storageError": "O Kusema não conseguiu salvar o áudio da reunião. Verifique se há espaço livre no disco.",
+      "micFailed": "O microfone parou, então a reunião terminou. Tudo o que foi gravado até então é mantido.",
+      "dismiss": "Fechar"
+    },
+    "notes": {
+      "label": "Notas privadas",
+      "placeholder": "Notas para você, armazenadas criptografadas com a reunião."
+    },
+    "transcript": {
+      "title": "Transcrição",
+      "empty": "A transcrição aparece aqui enquanto as pessoas falam, com cerca de 20 segundos de atraso.",
+      "emptyDone": "Nenhuma fala foi transcrita.",
+      "loadMore": "Mostrar mais"
+    },
+    "consent": {
+      "title": "Antes de gravar",
+      "body": "As leis sobre gravação variam. Confirme que todos na chamada concordaram em ser gravados.",
+      "scriptLabel": "Algo que você pode dizer",
+      "script": "Só para avisar: estou gravando esta chamada e fazendo uma transcrição no meu computador para as minhas anotações. Todos estão de acordo?",
+      "confirm": "Todos concordaram. Começar a gravar",
+      "cancel": "Cancelar",
+      "skip": "Não lembrar de novo até o Kusema reiniciar"
+    },
+    "list": {
+      "title": "Suas reuniões",
+      "empty": "Nenhuma reunião ainda.",
+      "open": "Abrir",
+      "delete": "Excluir",
+      "deleteAll": "Excluir todas as reuniões",
+      "statusInterrupted": "Inacabada",
+      "statusProcessing": "Finalizando…",
+      "loadMore": "Mostrar mais"
+    },
+    "detail": {
+      "back": "Todas as reuniões",
+      "rename": "Renomear",
+      "save": "Salvar",
+      "titleLabel": "Título",
+      "audioKept": "Áudio mantido até {{date}}",
+      "noSystemAudio": "Só o seu microfone foi gravado em parte ou em toda esta reunião."
+    },
+    "interrupted": {
+      "title": "A transcrição desta reunião não está concluída",
+      "description": "O Kusema parou antes de concluir a transcrição. O áudio está seguro e criptografado; conclua a transcrição agora.",
+      "finish": "Concluir transcrição",
+      "finishing": "Finalizando…"
+    },
+    "confirmDelete": {
+      "title": "Excluir esta reunião?",
+      "description": "A transcrição, as notas e qualquer áudio mantido são excluídos deste computador. Isso não pode ser desfeito.",
+      "confirm": "Excluir"
+    },
+    "confirmDeleteAll": {
+      "title": "Excluir todas as reuniões?",
+      "description": "As transcrições, notas e áudios mantidos de todas as reuniões são excluídos deste computador. Isso não pode ser desfeito.",
+      "confirm": "Excluir tudo"
+    },
+    "storage": {
+      "title": "Armazenamento",
+      "used": "As reuniões usam {{size}} neste computador.",
+      "retention": {
+        "label": "Manter o áudio das reuniões",
+        "description": "O áudio é excluído assim que a transcrição é concluída, a menos que você o mantenha por um tempo (compactado e criptografado).",
+        "never": "Excluir quando a transcrição for concluída",
+        "days_one": "Manter por {{count}} dia",
+        "days_other": "Manter por {{count}} dias",
+        "days_many": "Manter por {{count}} dias",
+        "limited": "Seu administrador permite no máximo {{count}} dias."
+      }
+    },
+    "encryption": "As reuniões são criptografadas com uma chave que só a sua conta do Windows neste computador consegue desbloquear. Se o seu perfil do Windows for perdido, elas não poderão ser recuperadas.",
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Não foi possível iniciar a reunião: {{error}}"
     }
   }
 }

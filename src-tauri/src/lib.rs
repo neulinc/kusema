@@ -27,6 +27,7 @@ mod language_detection;
 mod llm_client;
 mod local_providers;
 mod managers;
+mod meetings;
 mod memory;
 mod mic_check;
 mod network;
@@ -254,6 +255,16 @@ fn initialize_core_logic(app_handle: &AppHandle) {
     app_handle.manage(history_manager.clone());
     app_handle.manage(tray::TrayState::new());
     app_handle.manage(TranscriptionJobManager::new(app_handle));
+    // Kusema Meetings: opened on first use; at startup only checks for
+    // meetings a crash interrupted (if Meetings has ever been used).
+    match meetings::MeetingsManager::new(app_handle) {
+        Ok(manager) => {
+            let manager = Arc::new(manager);
+            manager.startup();
+            app_handle.manage(manager);
+        }
+        Err(e) => log::error!("Meetings unavailable: {e:#}"),
+    }
 
     // Note: Shortcuts are NOT initialized here.
     // The frontend is responsible for calling the `initialize_shortcuts` command
@@ -354,6 +365,9 @@ fn initialize_core_logic(app_handle: &AppHandle) {
             }
             "privileged_mode" => {
                 network::toggle_privileged(app);
+            }
+            "meeting" => {
+                meetings::toggle_from_tray(app);
             }
             "unload_model" => {
                 let transcription_manager = app.state::<Arc<TranscriptionManager>>();
@@ -945,6 +959,20 @@ pub fn run(cli_args: CliArgs) {
             update_channel::change_beta_updates_setting,
             update_channel::check_for_update,
             update_channel::install_update,
+            meetings::get_meetings_info,
+            meetings::start_meeting,
+            meetings::stop_meeting,
+            meetings::list_meetings,
+            meetings::get_meeting,
+            meetings::get_meeting_segments,
+            meetings::search_meetings,
+            meetings::set_meeting_notes,
+            meetings::rename_meeting,
+            meetings::delete_meeting,
+            meetings::delete_all_meetings,
+            meetings::finish_meeting_transcript,
+            meetings::get_meeting_storage,
+            meetings::change_meeting_audio_retention_setting,
             network::get_web_ledger,
             tts::get_tts_voices,
             tts::preview_tts_voice,
@@ -958,6 +986,11 @@ pub fn run(cli_args: CliArgs) {
         ])
         // Sent as `update_channel::PROGRESS_EVENT` while an update downloads.
         .typ::<update_channel::UpdateProgress>()
+        // Kusema Meetings' event payloads (`meetings::*_EVENT`).
+        .typ::<meetings::MeetingState>()
+        .typ::<meetings::MeetingLevels>()
+        .typ::<meetings::MeetingSegment>()
+        .typ::<meetings::MeetingEndReason>()
         .events(collect_events![
             managers::history::HistoryUpdatePayload,
             managers::transcription_jobs::TranscriptionJob,
@@ -1325,8 +1358,6 @@ pub fn run(cli_args: CliArgs) {
     #[cfg(target_os = "macos")]
     apply_startup_activation_policy(&mut app, headless_mode);
 
-    // `app` is only used by the macOS arm.
-    #[cfg_attr(not(target_os = "macos"), allow(unused_variables))]
     app.run(|app, event| match &event {
         #[cfg(target_os = "macos")]
         tauri::RunEvent::Reopen { .. } => {
@@ -1344,6 +1375,13 @@ pub fn run(cli_args: CliArgs) {
                 tray::recreate_tray_icon(app);
             }
             show_main_window(app);
+        }
+        // Kusema Meetings: a meeting recording at exit saves its audio
+        // (bounded wait); the rest of its transcript is finished next time.
+        tauri::RunEvent::Exit => {
+            if let Some(manager) = app.try_state::<Arc<meetings::MeetingsManager>>() {
+                manager.stop_before_exit();
+            }
         }
         // No transcription teardown on exit: transcribe.cpp runs only in the
         // worker process, which exits by itself as soon as this process's end

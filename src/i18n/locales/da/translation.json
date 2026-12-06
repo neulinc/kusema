@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged-tilstand til",
     "correctLast": "Ret sidste diktat …",
     "typeToKusema": "Skriv til Kusema…",
-    "kusemaKeys": "Kusema-taster"
+    "kusemaKeys": "Kusema-taster",
+    "startMeeting": "Start møde…",
+    "stopMeeting": "Stop møde",
+    "meetingRecording": "Møde optages"
   },
   "sidebar": {
     "general": "Generelt",
@@ -25,7 +28,8 @@
     "about": "Om",
     "privacy": "Privatliv",
     "vocabulary": "Ordforråd",
-    "label": "Indstillingsafsnit"
+    "label": "Indstillingsafsnit",
+    "meetings": "Møder"
   },
   "onboarding": {
     "customModelDescription": "Ikke officielt understøttet",
@@ -1413,6 +1417,10 @@
           "fetch": "Side"
         },
         "local": "Søgetekst og sideadresser gemmes kun på denne computer. Ryd fjerner dem sammen med resten af listen, og de slettes efter det samme antal dage."
+      },
+      "meetingAudio": {
+        "title": "Mødelyd sendt væk fra denne computer: 0 byte",
+        "description": "Møder optages, transskriberes og gemmes krypteret på denne computer. Intet i Møder uploader lyd eller tekst, og Møder bruger endnu ikke AI."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Løbende diktat",
         "ask": "Spørg Kusema",
         "ask_screen": "Spørg om min skærm",
-        "paused": "Løbende diktat på pause (vindue skiftet)"
+        "paused": "Løbende diktat på pause (vindue skiftet)",
+        "meeting": "Møde optages"
       },
       "preview": "Forhåndsvis",
       "previewLabel": "Forhåndsvis lysskæret for {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "Et headset med en mikrofonarm tæt på munden",
       "usb": "En USB-bordmikrofon placeret tæt på dig",
       "wired": "En kablet eller USB-forbindelse i stedet for Bluetooth, som sænker mikrofonkvaliteten, mens du taler"
+    }
+  },
+  "meetings": {
+    "title": "Møder",
+    "beta": "Beta",
+    "intro": "Optag et opkald, og få en privat transskription, lavet på denne computer. Det, du siger, mærkes \"Dig\"; det, opkaldet afspiller i dine højttalere eller hovedtelefoner, mærkes \"Andre\". Alt gemmes krypteret, og intet forlader denne computer.",
+    "start": "Start møde",
+    "stop": "Stop",
+    "recording": "Optager",
+    "finishing": "Gør transskriptionen færdig…",
+    "catchingUp": "Indhenter… Transskriptionen er bagud, men intet går tabt.",
+    "you": "Dig",
+    "others": "Andre",
+    "defaultTitle": "Møde, {{date}}",
+    "meter": {
+      "label": "Lydniveauer",
+      "you": "Din mikrofon",
+      "others": "Computerlyd (opkaldet)"
+    },
+    "notices": {
+      "systemAudioLost": "Computerlyden stoppede. Optagelsen fortsætter kun med din mikrofon.",
+      "systemAudioUnavailable": "Computerlyden kan ikke optages lige nu. Kun din mikrofon optages.",
+      "deviceChanged": "Dine højttalere eller hovedtelefoner blev skiftet. Optagelsen fortsætter med den nye enhed.",
+      "headphonesTip": "Din mikrofon opfanger opkaldet fra dine højttalere, så andre kan også dukke op under \"Dig\". Med hovedtelefoner holdes de adskilt.",
+      "storageError": "Kusema kunne ikke gemme mødelyden. Kontrollér, at der er ledig plads på disken.",
+      "micFailed": "Mikrofonen stoppede, så mødet sluttede. Alt, hvad der var optaget indtil da, bevares.",
+      "dismiss": "Luk"
+    },
+    "notes": {
+      "label": "Private noter",
+      "placeholder": "Noter til dig selv, gemt krypteret sammen med mødet."
+    },
+    "transcript": {
+      "title": "Transskription",
+      "empty": "Transskriptionen vises her, mens der tales, ca. 20 sekunder efter.",
+      "emptyDone": "Der blev ikke transskriberet nogen tale.",
+      "loadMore": "Vis flere"
+    },
+    "consent": {
+      "title": "Før du optager",
+      "body": "Lovene om optagelse varierer. Sørg for, at alle i opkaldet har sagt ja til at blive optaget.",
+      "scriptLabel": "Noget, du kan sige",
+      "script": "Bare så I ved det: Jeg optager dette opkald og laver en transskription på min computer til mine noter. Er det i orden med alle?",
+      "confirm": "Alle har sagt ja. Start optagelsen",
+      "cancel": "Annuller",
+      "skip": "Mind mig ikke om det igen, før Kusema genstartes"
+    },
+    "list": {
+      "title": "Dine møder",
+      "empty": "Ingen møder endnu.",
+      "open": "Åbn",
+      "delete": "Slet",
+      "deleteAll": "Slet alle møder",
+      "statusInterrupted": "Ufærdig",
+      "statusProcessing": "Gøres færdig…",
+      "loadMore": "Vis flere"
+    },
+    "detail": {
+      "back": "Alle møder",
+      "rename": "Omdøb",
+      "save": "Gem",
+      "titleLabel": "Titel",
+      "audioKept": "Lyd gemt indtil {{date}}",
+      "noSystemAudio": "Kun din mikrofon blev optaget i hele eller dele af dette møde."
+    },
+    "interrupted": {
+      "title": "Transskriptionen af dette møde er ikke færdig",
+      "description": "Kusema stoppede, før transskriptionen var færdig. Lyden er sikker og krypteret; gør transskriptionen færdig nu.",
+      "finish": "Gør transskriptionen færdig",
+      "finishing": "Gøres færdig…"
+    },
+    "confirmDelete": {
+      "title": "Slet dette møde?",
+      "description": "Transskriptionen, noterne og eventuel gemt lyd slettes fra denne computer. Det kan ikke fortrydes.",
+      "confirm": "Slet"
+    },
+    "confirmDeleteAll": {
+      "title": "Slet alle møder?",
+      "description": "Transskriptioner, noter og gemt lyd for alle møder slettes fra denne computer. Det kan ikke fortrydes.",
+      "confirm": "Slet alt"
+    },
+    "storage": {
+      "title": "Lagerplads",
+      "used": "Møder bruger {{size}} på denne computer.",
+      "retention": {
+        "label": "Gem mødelyd",
+        "description": "Lyden slettes, så snart transskriptionen er færdig, medmindre du gemmer den i et stykke tid (komprimeret og krypteret).",
+        "never": "Slet, når transskriptionen er færdig",
+        "days_one": "Gem i {{count}} dag",
+        "days_other": "Gem i {{count}} dage",
+        "limited": "Din administrator tillader højst {{count}} dage."
+      }
+    },
+    "encryption": "Møder krypteres med en nøgle, som kun din Windows-konto på denne computer kan låse op. Hvis din Windows-profil går tabt, kan de ikke gendannes.",
+    "duration": {
+      "hm": "{{h}} t {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Mødet kunne ikke startes: {{error}}"
     }
   }
 }

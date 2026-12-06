@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged modu açık",
     "correctLast": "Son dikteyi düzelt…",
     "typeToKusema": "Kusema'ya yaz…",
-    "kusemaKeys": "Kusema tuşları"
+    "kusemaKeys": "Kusema tuşları",
+    "startMeeting": "Toplantı başlat…",
+    "stopMeeting": "Toplantıyı durdur",
+    "meetingRecording": "Toplantı kaydediliyor"
   },
   "sidebar": {
     "general": "Genel",
@@ -25,7 +28,8 @@
     "about": "Hakkında",
     "privacy": "Gizlilik",
     "vocabulary": "Sözcük dağarcığı",
-    "label": "Ayar bölümleri"
+    "label": "Ayar bölümleri",
+    "meetings": "Toplantılar"
   },
   "onboarding": {
     "customModelDescription": "Resmi olarak desteklenmiyor",
@@ -1413,6 +1417,10 @@
           "fetch": "Sayfa"
         },
         "local": "Arama metni ve sayfa adresleri yalnızca bu bilgisayarda saklanır. Temizle bunları listenin geri kalanıyla birlikte kaldırır ve aynı gün sayısından sonra silinirler."
+      },
+      "meetingAudio": {
+        "title": "Bu bilgisayardan gönderilen toplantı sesi: 0 bayt",
+        "description": "Toplantılar bu bilgisayarda kaydedilir, metne dökülür ve şifrelenmiş olarak saklanır. Toplantılar hiçbir ses veya metin yüklemez ve henüz yapay zekâ kullanmaz."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Sürekli dikte",
         "ask": "Kusema'ya sor",
         "ask_screen": "Ekranım hakkında sor",
-        "paused": "Sürekli dikte duraklatıldı (pencere değişti)"
+        "paused": "Sürekli dikte duraklatıldı (pencere değişti)",
+        "meeting": "Toplantı kaydediliyor"
       },
       "preview": "Önizle",
       "previewLabel": "{{mode}} için ışıltıyı önizle",
@@ -1966,6 +1975,107 @@
       "boom": "Ağzınıza yakın duran, kollu mikrofonlu bir kulaklık",
       "usb": "Size yakın konan bir USB masa mikrofonu",
       "wired": "Konuşurken mikrofon kalitesini düşüren Bluetooth yerine kablolu veya USB bağlantı"
+    }
+  },
+  "meetings": {
+    "title": "Toplantılar",
+    "beta": "Beta",
+    "intro": "Bir görüşmeyi kaydedin ve bu bilgisayarda oluşturulan özel bir döküm alın. Sizin söyledikleriniz \"Siz\", görüşmenin hoparlörlerinizden veya kulaklığınızdan çaldıkları \"Diğerleri\" olarak etiketlenir. Her şey şifrelenmiş olarak saklanır ve hiçbir şey bu bilgisayardan çıkmaz.",
+    "start": "Toplantı başlat",
+    "stop": "Durdur",
+    "recording": "Kaydediliyor",
+    "finishing": "Döküm tamamlanıyor…",
+    "catchingUp": "Yetişiliyor… Döküm geride kaldı ama hiçbir şey kaybolmuyor.",
+    "you": "Siz",
+    "others": "Diğerleri",
+    "defaultTitle": "Toplantı, {{date}}",
+    "meter": {
+      "label": "Ses seviyeleri",
+      "you": "Mikrofonunuz",
+      "others": "Bilgisayar sesi (görüşme)"
+    },
+    "notices": {
+      "systemAudioLost": "Bilgisayar sesi kesildi. Kayıt yalnızca mikrofonunuzla devam ediyor.",
+      "systemAudioUnavailable": "Bilgisayar sesi şu anda kaydedilemiyor. Yalnızca mikrofonunuz kaydediliyor.",
+      "deviceChanged": "Hoparlörleriniz veya kulaklığınız değişti. Kayıt yeni cihazla devam ediyor.",
+      "headphonesTip": "Mikrofonunuz görüşmeyi hoparlörlerden duyuyor, bu yüzden diğer kişiler \"Siz\" altında da görünebilir. Kulaklıkla ayrı kalırlar.",
+      "storageError": "Kusema toplantı sesini kaydedemedi. Diskte boş alan olup olmadığını kontrol edin.",
+      "micFailed": "Mikrofon durdu, bu yüzden toplantı sona erdi. O ana kadar kaydedilen her şey saklanıyor.",
+      "dismiss": "Kapat"
+    },
+    "notes": {
+      "label": "Özel notlar",
+      "placeholder": "Kendiniz için notlar; toplantıyla birlikte şifrelenmiş olarak saklanır."
+    },
+    "transcript": {
+      "title": "Döküm",
+      "empty": "Döküm, konuşuldukça yaklaşık 20 saniye gecikmeyle burada görünür.",
+      "emptyDone": "Hiç konuşma metne dökülmedi.",
+      "loadMore": "Daha fazla göster"
+    },
+    "consent": {
+      "title": "Kayda başlamadan önce",
+      "body": "Kayıtla ilgili yasalar farklılık gösterir. Görüşmedeki herkesin kaydedilmeyi kabul ettiğinden emin olun.",
+      "scriptLabel": "Söyleyebileceğiniz bir şey",
+      "script": "Bilginiz olsun: Bu görüşmeyi kaydediyorum ve notlarım için bilgisayarımda dökümünü çıkarıyorum. Herkes için uygun mu?",
+      "confirm": "Herkes kabul etti. Kaydı başlat",
+      "cancel": "İptal",
+      "skip": "Kusema yeniden başlayana kadar bir daha hatırlatma"
+    },
+    "list": {
+      "title": "Toplantılarınız",
+      "empty": "Henüz toplantı yok.",
+      "open": "Aç",
+      "delete": "Sil",
+      "deleteAll": "Tüm toplantıları sil",
+      "statusInterrupted": "Tamamlanmadı",
+      "statusProcessing": "Tamamlanıyor…",
+      "loadMore": "Daha fazla göster"
+    },
+    "detail": {
+      "back": "Tüm toplantılar",
+      "rename": "Yeniden adlandır",
+      "save": "Kaydet",
+      "titleLabel": "Başlık",
+      "audioKept": "Ses {{date}} tarihine kadar saklanıyor",
+      "noSystemAudio": "Bu toplantının tamamında veya bir kısmında yalnızca mikrofonunuz kaydedildi."
+    },
+    "interrupted": {
+      "title": "Bu toplantının dökümü tamamlanmadı",
+      "description": "Kusema, döküm tamamlanmadan kapandı. Ses güvende ve şifrelenmiş; dökümü şimdi tamamlayın.",
+      "finish": "Dökümü tamamla",
+      "finishing": "Tamamlanıyor…"
+    },
+    "confirmDelete": {
+      "title": "Bu toplantı silinsin mi?",
+      "description": "Döküm, notlar ve saklanan ses varsa bu bilgisayardan silinir. Bu işlem geri alınamaz.",
+      "confirm": "Sil"
+    },
+    "confirmDeleteAll": {
+      "title": "Tüm toplantılar silinsin mi?",
+      "description": "Tüm toplantıların dökümleri, notları ve saklanan sesleri bu bilgisayardan silinir. Bu işlem geri alınamaz.",
+      "confirm": "Tümünü sil"
+    },
+    "storage": {
+      "title": "Depolama",
+      "used": "Toplantılar bu bilgisayarda {{size}} yer kaplıyor.",
+      "retention": {
+        "label": "Toplantı sesini sakla",
+        "description": "Ses, döküm tamamlanır tamamlanmaz silinir; bir süre saklamayı seçerseniz sıkıştırılmış ve şifrelenmiş olarak tutulur.",
+        "never": "Döküm tamamlanınca sil",
+        "days_one": "{{count}} gün sakla",
+        "days_other": "{{count}} gün sakla",
+        "limited": "Yöneticiniz en fazla {{count}} güne izin veriyor."
+      }
+    },
+    "encryption": "Toplantılar, yalnızca bu bilgisayardaki Windows hesabınızın açabildiği bir anahtarla şifrelenir. Windows profiliniz kaybolursa kurtarılamazlar.",
+    "duration": {
+      "hm": "{{h}} sa {{m}} dk",
+      "m": "{{m}} dk",
+      "s": "{{s}} sn"
+    },
+    "errors": {
+      "start": "Toplantı başlatılamadı: {{error}}"
     }
   }
 }

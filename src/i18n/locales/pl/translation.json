@@ -12,7 +12,10 @@
     "privilegedOn": "Tryb Privileged włączony",
     "correctLast": "Popraw ostatnie dyktowanie…",
     "typeToKusema": "Napisz do Kusema…",
-    "kusemaKeys": "Klawisze Kusema"
+    "kusemaKeys": "Klawisze Kusema",
+    "startMeeting": "Rozpocznij spotkanie…",
+    "stopMeeting": "Zatrzymaj spotkanie",
+    "meetingRecording": "Trwa nagrywanie spotkania"
   },
   "sidebar": {
     "general": "Ogólne",
@@ -25,7 +28,8 @@
     "about": "O programie",
     "privacy": "Prywatność",
     "vocabulary": "Słownictwo",
-    "label": "Sekcje ustawień"
+    "label": "Sekcje ustawień",
+    "meetings": "Spotkania"
   },
   "onboarding": {
     "customModelDescription": "Nieoficjalnie wspierane",
@@ -1425,6 +1429,10 @@
           "fetch": "Strona"
         },
         "local": "Wyszukiwany tekst i adresy stron są przechowywane tylko na tym komputerze. Wyczyść usuwa je razem z resztą listy, a po tej samej liczbie dni są usuwane."
+      },
+      "meetingAudio": {
+        "title": "Dźwięk spotkań wysłany poza ten komputer: 0 bajtów",
+        "description": "Spotkania są nagrywane, transkrybowane i przechowywane na tym komputerze w postaci zaszyfrowanej. Nic w Spotkaniach nie wysyła dźwięku ani tekstu, a Spotkania nie korzystają jeszcze z AI."
       }
     },
     "cleanup": {
@@ -1493,7 +1501,8 @@
         "continuous": "Dyktowanie ciągłe",
         "ask": "Zapytaj Kusema",
         "ask_screen": "Zapytaj o mój ekran",
-        "paused": "Dyktowanie ciągłe wstrzymane (zmiana okna)"
+        "paused": "Dyktowanie ciągłe wstrzymane (zmiana okna)",
+        "meeting": "Nagrywanie spotkania"
       },
       "preview": "Podgląd",
       "previewLabel": "Podgląd poświaty dla trybu {{mode}}",
@@ -1982,6 +1991,109 @@
       "boom": "Zestaw słuchawkowy z mikrofonem na wysięgniku przy ustach",
       "usb": "Biurkowy mikrofon USB ustawiony blisko ciebie",
       "wired": "Połączenie przewodowe lub USB zamiast Bluetooth, które obniża jakość mikrofonu podczas mówienia"
+    }
+  },
+  "meetings": {
+    "title": "Spotkania",
+    "beta": "Beta",
+    "intro": "Nagraj rozmowę i otrzymaj prywatną transkrypcję, utworzoną na tym komputerze. To, co mówisz, jest oznaczone jako „Ty”, a to, co rozmowa odtwarza przez głośniki lub słuchawki, jako „Inni”. Wszystko jest przechowywane w postaci zaszyfrowanej i nic nie opuszcza tego komputera.",
+    "start": "Rozpocznij spotkanie",
+    "stop": "Zatrzymaj",
+    "recording": "Nagrywanie",
+    "finishing": "Kończenie transkrypcji…",
+    "catchingUp": "Nadrabianie… Transkrypcja jest opóźniona, ale nic nie ginie.",
+    "you": "Ty",
+    "others": "Inni",
+    "defaultTitle": "Spotkanie, {{date}}",
+    "meter": {
+      "label": "Poziomy dźwięku",
+      "you": "Twój mikrofon",
+      "others": "Dźwięk komputera (rozmowa)"
+    },
+    "notices": {
+      "systemAudioLost": "Dźwięk komputera przestał działać. Nagrywanie trwa tylko z Twojego mikrofonu.",
+      "systemAudioUnavailable": "Nie można teraz nagrywać dźwięku komputera. Nagrywany jest tylko Twój mikrofon.",
+      "deviceChanged": "Zmieniły się głośniki lub słuchawki. Nagrywanie trwa z nowego urządzenia.",
+      "headphonesTip": "Twój mikrofon słyszy rozmowę z głośników, więc inne osoby mogą też pojawiać się jako „Ty”. W słuchawkach pozostają rozdzielone.",
+      "storageError": "Kusema nie może zapisać dźwięku spotkania. Sprawdź, czy na dysku jest wolne miejsce.",
+      "micFailed": "Mikrofon przestał działać, więc spotkanie zostało zakończone. Wszystko, co nagrano do tej chwili, zostało zachowane.",
+      "dismiss": "Zamknij"
+    },
+    "notes": {
+      "label": "Prywatne notatki",
+      "placeholder": "Notatki dla Ciebie, przechowywane w postaci zaszyfrowanej razem ze spotkaniem."
+    },
+    "transcript": {
+      "title": "Transkrypcja",
+      "empty": "Transkrypcja pojawia się tutaj w trakcie rozmowy, z opóźnieniem około 20 sekund.",
+      "emptyDone": "Nie przetranskrybowano żadnej mowy.",
+      "loadMore": "Pokaż więcej"
+    },
+    "consent": {
+      "title": "Zanim zaczniesz nagrywać",
+      "body": "Przepisy dotyczące nagrywania są różne. Upewnij się, że wszyscy uczestnicy rozmowy zgodzili się na nagrywanie.",
+      "scriptLabel": "Co możesz powiedzieć",
+      "script": "Informuję, że nagrywam tę rozmowę i tworzę jej transkrypcję na swoim komputerze do moich notatek. Czy wszyscy się zgadzają?",
+      "confirm": "Wszyscy się zgodzili. Zacznij nagrywać",
+      "cancel": "Anuluj",
+      "skip": "Nie przypominaj do ponownego uruchomienia Kusema"
+    },
+    "list": {
+      "title": "Twoje spotkania",
+      "empty": "Nie ma jeszcze spotkań.",
+      "open": "Otwórz",
+      "delete": "Usuń",
+      "deleteAll": "Usuń wszystkie spotkania",
+      "statusInterrupted": "Niedokończone",
+      "statusProcessing": "Kończenie…",
+      "loadMore": "Pokaż więcej"
+    },
+    "detail": {
+      "back": "Wszystkie spotkania",
+      "rename": "Zmień nazwę",
+      "save": "Zapisz",
+      "titleLabel": "Tytuł",
+      "audioKept": "Dźwięk przechowywany do {{date}}",
+      "noSystemAudio": "Podczas całego spotkania lub jego części nagrywany był tylko Twój mikrofon."
+    },
+    "interrupted": {
+      "title": "Transkrypcja tego spotkania nie jest ukończona",
+      "description": "Kusema zamknęła się przed ukończeniem transkrypcji. Dźwięk jest bezpieczny i zaszyfrowany; dokończ transkrypcję teraz.",
+      "finish": "Dokończ transkrypcję",
+      "finishing": "Kończenie…"
+    },
+    "confirmDelete": {
+      "title": "Usunąć to spotkanie?",
+      "description": "Transkrypcja, notatki i ewentualny przechowywany dźwięk zostaną usunięte z tego komputera. Tej operacji nie można cofnąć.",
+      "confirm": "Usuń"
+    },
+    "confirmDeleteAll": {
+      "title": "Usunąć wszystkie spotkania?",
+      "description": "Transkrypcje, notatki i przechowywany dźwięk wszystkich spotkań zostaną usunięte z tego komputera. Tej operacji nie można cofnąć.",
+      "confirm": "Usuń wszystko"
+    },
+    "storage": {
+      "title": "Miejsce na dysku",
+      "used": "Spotkania zajmują {{size}} na tym komputerze.",
+      "retention": {
+        "label": "Przechowuj dźwięk spotkań",
+        "description": "Dźwięk jest usuwany, gdy tylko transkrypcja jest gotowa, chyba że zachowasz go na jakiś czas (skompresowany i zaszyfrowany).",
+        "never": "Usuń po ukończeniu transkrypcji",
+        "days_one": "Przechowuj {{count}} dzień",
+        "days_few": "Przechowuj {{count}} dni",
+        "days_many": "Przechowuj {{count}} dni",
+        "days_other": "Przechowuj {{count}} dnia",
+        "limited": "Twój administrator pozwala na maksymalnie {{count}} dni."
+      }
+    },
+    "encryption": "Spotkania są szyfrowane kluczem, który może odblokować tylko Twoje konto Windows na tym komputerze. Jeśli Twój profil Windows zostanie utracony, nie będzie można ich odzyskać.",
+    "duration": {
+      "hm": "{{h}} godz. {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Nie można rozpocząć spotkania: {{error}}"
     }
   }
 }

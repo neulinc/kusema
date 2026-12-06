@@ -10,12 +10,15 @@ Kusema reads them when it starts: after changing one, restart Kusema (or sign ou
 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Neulinc\Kusema
 ```
 
-| Value                | Type        | Effect                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DisableWebAccess`   | `REG_DWORD` | `1`: no web search and no link reading, whatever the user's settings. The Web search settings say they're turned off by the administrator, and a question that asks for the web says the same. Questions to the AI still work.                                                                                                                                                                                       |
-| `DisableBetaUpdates` | `REG_DWORD` | `1`: no beta versions. The **Get beta updates** switch (Settings → About) is hidden and Kusema only takes stable releases, even if the user had turned beta updates on. A computer already running a beta stays on it until the next stable release passes it, then updates to that.                                                                                                                                 |
-| `HiddenProviders`    | `REG_SZ`    | AI providers to hide, by id, separated by commas. Hidden providers don't appear in the provider lists and can't be chosen. One a user had already chosen stays visible so they can switch away from it, and a question to it says it's turned off by the administrator. Ids: `ollama`, `lmstudio`, `anthropic`, `deepseek`, `gemini`, `openai`, `zai`, `openrouter`, `groq`, `cerebras`, `bedrock_mantle`, `custom`. |
-| `SearxngUrl`         | `REG_SZ`    | The firm's SearXNG server, for example `https://search.yourfirm.example`. Used for every SearXNG search and shown as set by the administrator; the user can't change it. Only `http://` and `https://` addresses are accepted. See [Running a private SearXNG server](searxng-hosting.md).                                                                                                                           |
+| Value                    | Type        | Effect                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DisableWebAccess`       | `REG_DWORD` | `1`: no web search and no link reading, whatever the user's settings. The Web search settings say they're turned off by the administrator, and a question that asks for the web says the same. Questions to the AI still work.                                                                                                                                                                                       |
+| `DisableBetaUpdates`     | `REG_DWORD` | `1`: no beta versions. The **Get beta updates** switch (Settings → About) is hidden and Kusema only takes stable releases, even if the user had turned beta updates on. A computer already running a beta stays on it until the next stable release passes it, then updates to that.                                                                                                                                 |
+| `HiddenProviders`        | `REG_SZ`    | AI providers to hide, by id, separated by commas. Hidden providers don't appear in the provider lists and can't be chosen. One a user had already chosen stays visible so they can switch away from it, and a question to it says it's turned off by the administrator. Ids: `ollama`, `lmstudio`, `anthropic`, `deepseek`, `gemini`, `openai`, `zai`, `openrouter`, `groq`, `cerebras`, `bedrock_mantle`, `custom`. |
+| `SearxngUrl`             | `REG_SZ`    | The firm's SearXNG server, for example `https://search.yourfirm.example`. Used for every SearXNG search and shown as set by the administrator; the user can't change it. Only `http://` and `https://` addresses are accepted. See [Running a private SearXNG server](searxng-hosting.md).                                                                                                                           |
+| `DisableMeetings`        | `REG_DWORD` | `1`: no Meetings. The Meetings page and the tray's **Start Meeting** are hidden, and no meeting can be recorded. Meetings already on the computer stay there, encrypted, until the policy is removed and the user deletes them.                                                                                                                                                                                      |
+| `MaxAudioRetentionDays`  | `REG_DWORD` | The most days a meeting's audio may be kept after its transcript is final. `0`: audio is always deleted once the transcript is final. A longer choice by the user is capped at this, and audio already kept longer is deleted at the next hourly check. Transcripts and notes aren't affected.                                                                                                                       |
+| `RequireConsentReminder` | `REG_DWORD` | `1`: the recording-consent reminder shown before every meeting can't be skipped. Without it, a user can skip the reminder until Kusema restarts (never permanently).                                                                                                                                                                                                                                                 |
 
 Values that aren't set change nothing.
 
@@ -38,11 +41,34 @@ Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'HiddenPro
 Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'SearxngUrl' -Type String -Value 'https://search.yourfirm.example'
 ```
 
+Turn off Meetings:
+
+```powershell
+New-Item -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Force | Out-Null
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'DisableMeetings' -Type DWord -Value 1
+```
+
+Or allow Meetings, with audio kept at most 7 days and the consent reminder always shown:
+
+```powershell
+New-Item -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Force | Out-Null
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'MaxAudioRetentionDays' -Type DWord -Value 7
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'RequireConsentReminder' -Type DWord -Value 1
+```
+
 Remove all of them:
 
 ```powershell
 Remove-Item -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Recurse
 ```
+
+## Meetings (beta)
+
+Meetings records a call on the computer: the user's microphone ("You") and the computer's sound output ("Others"), kept as two separate streams. Transcription runs on the computer with the user's speech model. Meetings sends no audio or text anywhere and uses no AI.
+
+- **Storage.** Each Windows user's meetings are in `%APPDATA%\com.neulinc.kusema\meetings`: an encrypted SQLCipher database (transcripts, notes and the search index) and encrypted audio files (XChaCha20-Poly1305). The key is random, made on first use, and protected with Windows DPAPI for that user account. Copying the folder to another account or computer doesn't make it readable there, and if the user's Windows profile is lost the meetings can't be recovered. Kusema doesn't back meetings up.
+- **Audio.** By default a meeting's audio is deleted as soon as its transcript is final. A user can choose to keep it for 1 to 90 days (compressed and encrypted), up to `MaxAudioRetentionDays`.
+- **Consent.** A reminder that recording laws vary is shown before every recording, and recording starts only after the user confirms. Kusema doesn't check or record anyone's consent: that stays the user's responsibility.
 
 ## How it relates to Privileged mode
 

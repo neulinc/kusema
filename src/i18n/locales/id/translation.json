@@ -12,7 +12,10 @@
     "privilegedOn": "Mode Privileged aktif",
     "correctLast": "Koreksi dikte terakhir…",
     "typeToKusema": "Ketik ke Kusema…",
-    "kusemaKeys": "Tombol Kusema"
+    "kusemaKeys": "Tombol Kusema",
+    "startMeeting": "Mulai rapat…",
+    "stopMeeting": "Hentikan rapat",
+    "meetingRecording": "Rapat sedang direkam"
   },
   "sidebar": {
     "general": "Umum",
@@ -25,7 +28,8 @@
     "about": "Tentang",
     "privacy": "Privasi",
     "vocabulary": "Kosakata",
-    "label": "Bagian pengaturan"
+    "label": "Bagian pengaturan",
+    "meetings": "Rapat"
   },
   "onboarding": {
     "customModelDescription": "Tidak didukung secara resmi",
@@ -1413,6 +1417,10 @@
           "fetch": "Halaman"
         },
         "local": "Teks pencarian dan alamat halaman hanya disimpan di komputer ini. Hapus menghapusnya bersama isi daftar lainnya, dan semuanya dihapus setelah jumlah hari yang sama."
+      },
+      "meetingAudio": {
+        "title": "Audio rapat yang dikirim keluar dari komputer ini: 0 byte",
+        "description": "Rapat direkam, ditranskripsikan, dan disimpan di komputer ini dalam keadaan terenkripsi. Tidak ada apa pun di Rapat yang mengunggah audio atau teks, dan Rapat belum menggunakan AI."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Dikte berkelanjutan",
         "ask": "Tanya Kusema",
         "ask_screen": "Tanya tentang layar saya",
-        "paused": "Dikte berkelanjutan dijeda (jendela berganti)"
+        "paused": "Dikte berkelanjutan dijeda (jendela berganti)",
+        "meeting": "Merekam rapat"
       },
       "preview": "Pratinjau",
       "previewLabel": "Pratinjau cahaya untuk {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "Headset dengan mikrofon boom di dekat mulut",
       "usb": "Mikrofon meja USB yang diletakkan dekat Anda",
       "wired": "Sambungan kabel atau USB, bukan Bluetooth, yang menurunkan kualitas mikrofon saat Anda berbicara"
+    }
+  },
+  "meetings": {
+    "title": "Rapat",
+    "beta": "Beta",
+    "intro": "Rekam panggilan dan dapatkan transkrip pribadi yang dibuat di komputer ini. Ucapan Anda diberi label \"Anda\"; apa yang diputar panggilan di speaker atau headphone Anda diberi label \"Lainnya\". Semuanya disimpan terenkripsi dan tidak ada yang keluar dari komputer ini.",
+    "start": "Mulai rapat",
+    "stop": "Hentikan",
+    "recording": "Merekam",
+    "finishing": "Menyelesaikan transkrip…",
+    "catchingUp": "Mengejar… Transkrip tertinggal, tetapi tidak ada yang hilang.",
+    "you": "Anda",
+    "others": "Lainnya",
+    "defaultTitle": "Rapat, {{date}}",
+    "meter": {
+      "label": "Tingkat suara",
+      "you": "Mikrofon Anda",
+      "others": "Audio komputer (panggilan)"
+    },
+    "notices": {
+      "systemAudioLost": "Audio komputer berhenti. Perekaman berlanjut hanya dengan mikrofon Anda.",
+      "systemAudioUnavailable": "Audio komputer tidak dapat direkam saat ini. Hanya mikrofon Anda yang direkam.",
+      "deviceChanged": "Speaker atau headphone Anda berganti. Perekaman berlanjut dengan perangkat baru.",
+      "headphonesTip": "Mikrofon Anda menangkap panggilan dari speaker, sehingga orang lain juga bisa muncul di bawah \"Anda\". Dengan headphone, keduanya tetap terpisah.",
+      "storageError": "Kusema tidak dapat menyimpan audio rapat. Periksa apakah ada ruang kosong di disk.",
+      "micFailed": "Mikrofon berhenti, jadi rapat diakhiri. Semua yang terekam sampai saat itu tetap disimpan.",
+      "dismiss": "Tutup"
+    },
+    "notes": {
+      "label": "Catatan pribadi",
+      "placeholder": "Catatan untuk Anda, disimpan terenkripsi bersama rapat."
+    },
+    "transcript": {
+      "title": "Transkrip",
+      "empty": "Transkrip muncul di sini selama orang berbicara, sekitar 20 detik kemudian.",
+      "emptyDone": "Tidak ada ucapan yang ditranskripsikan.",
+      "loadMore": "Tampilkan lebih banyak"
+    },
+    "consent": {
+      "title": "Sebelum merekam",
+      "body": "Hukum tentang perekaman berbeda-beda. Pastikan semua orang dalam panggilan sudah setuju untuk direkam.",
+      "scriptLabel": "Sesuatu yang bisa Anda katakan",
+      "script": "Sekadar informasi: saya merekam panggilan ini dan membuat transkripnya di komputer saya untuk catatan saya. Apakah semuanya setuju?",
+      "confirm": "Semua sudah setuju. Mulai merekam",
+      "cancel": "Batal",
+      "skip": "Jangan ingatkan lagi sampai Kusema dimulai ulang"
+    },
+    "list": {
+      "title": "Rapat Anda",
+      "empty": "Belum ada rapat.",
+      "open": "Buka",
+      "delete": "Hapus",
+      "deleteAll": "Hapus semua rapat",
+      "statusInterrupted": "Belum selesai",
+      "statusProcessing": "Menyelesaikan…",
+      "loadMore": "Tampilkan lebih banyak"
+    },
+    "detail": {
+      "back": "Semua rapat",
+      "rename": "Ganti nama",
+      "save": "Simpan",
+      "titleLabel": "Judul",
+      "audioKept": "Audio disimpan sampai {{date}}",
+      "noSystemAudio": "Hanya mikrofon Anda yang direkam selama seluruh atau sebagian rapat ini."
+    },
+    "interrupted": {
+      "title": "Transkrip rapat ini belum selesai",
+      "description": "Kusema berhenti sebelum transkrip selesai. Audio aman dan terenkripsi; selesaikan transkrip sekarang.",
+      "finish": "Selesaikan transkrip",
+      "finishing": "Menyelesaikan…"
+    },
+    "confirmDelete": {
+      "title": "Hapus rapat ini?",
+      "description": "Transkrip, catatan, dan audio yang disimpan akan dihapus dari komputer ini. Tindakan ini tidak dapat dibatalkan.",
+      "confirm": "Hapus"
+    },
+    "confirmDeleteAll": {
+      "title": "Hapus semua rapat?",
+      "description": "Transkrip, catatan, dan audio yang disimpan dari semua rapat akan dihapus dari komputer ini. Tindakan ini tidak dapat dibatalkan.",
+      "confirm": "Hapus semua"
+    },
+    "storage": {
+      "title": "Penyimpanan",
+      "used": "Rapat menggunakan {{size}} di komputer ini.",
+      "retention": {
+        "label": "Simpan audio rapat",
+        "description": "Audio dihapus segera setelah transkrip selesai, kecuali Anda menyimpannya untuk sementara (dikompresi dan dienkripsi).",
+        "never": "Hapus saat transkrip selesai",
+        "days_one": "Simpan selama {{count}} hari",
+        "days_other": "Simpan selama {{count}} hari",
+        "limited": "Administrator Anda mengizinkan paling lama {{count}} hari."
+      }
+    },
+    "encryption": "Rapat dienkripsi dengan kunci yang hanya dapat dibuka oleh akun Windows Anda di komputer ini. Jika profil Windows Anda hilang, rapat tidak dapat dipulihkan.",
+    "duration": {
+      "hm": "{{h}} j {{m}} mnt",
+      "m": "{{m}} mnt",
+      "s": "{{s}} dtk"
+    },
+    "errors": {
+      "start": "Tidak dapat memulai rapat: {{error}}"
     }
   }
 }

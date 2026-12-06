@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged-Modus an",
     "correctLast": "Letztes Diktat korrigieren …",
     "typeToKusema": "An Kusema schreiben …",
-    "kusemaKeys": "Kusema-Tasten"
+    "kusemaKeys": "Kusema-Tasten",
+    "startMeeting": "Besprechung starten…",
+    "stopMeeting": "Besprechung beenden",
+    "meetingRecording": "Besprechung wird aufgezeichnet"
   },
   "sidebar": {
     "general": "Allgemein",
@@ -25,7 +28,8 @@
     "about": "Info",
     "privacy": "Datenschutz",
     "vocabulary": "Wortschatz",
-    "label": "Einstellungsbereiche"
+    "label": "Einstellungsbereiche",
+    "meetings": "Besprechungen"
   },
   "onboarding": {
     "customModelDescription": "Nicht offiziell unterstützt",
@@ -1413,6 +1417,10 @@
           "fetch": "Seite"
         },
         "local": "Suchbegriffe und Seitenadressen werden nur auf diesem Computer gespeichert. Leeren entfernt sie mit dem Rest der Liste, und nach derselben Anzahl Tage werden sie gelöscht."
+      },
+      "meetingAudio": {
+        "title": "Besprechungsaudio, das diesen Computer verlassen hat: 0 Byte",
+        "description": "Besprechungen werden auf diesem Computer aufgezeichnet, transkribiert und verschlüsselt gespeichert. Nichts in Besprechungen lädt Audio oder Text hoch, und Besprechungen nutzen noch keine KI."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Fortlaufendes Diktieren",
         "ask": "Kusema fragen",
         "ask_screen": "Zu meinem Bildschirm fragen",
-        "paused": "Fortlaufendes Diktieren pausiert (Fenster gewechselt)"
+        "paused": "Fortlaufendes Diktieren pausiert (Fenster gewechselt)",
+        "meeting": "Besprechung wird aufgezeichnet"
       },
       "preview": "Vorschau",
       "previewLabel": "Vorschau des Leuchtens für {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "Ein Headset mit Mikrofonarm nah am Mund",
       "usb": "Ein USB-Tischmikrofon, nah bei Ihnen",
       "wired": "Eine Kabel- oder USB-Verbindung statt Bluetooth, das die Mikrofonqualität beim Sprechen senkt"
+    }
+  },
+  "meetings": {
+    "title": "Besprechungen",
+    "beta": "Beta",
+    "intro": "Nimm ein Gespräch auf und erhalte ein privates Transkript, erstellt auf diesem Computer. Was du sagst, steht unter „Du“; was das Gespräch über deine Lautsprecher oder Kopfhörer abspielt, unter „Andere“. Alles wird verschlüsselt gespeichert, und nichts verlässt diesen Computer.",
+    "start": "Besprechung starten",
+    "stop": "Beenden",
+    "recording": "Aufnahme läuft",
+    "finishing": "Transkript wird fertiggestellt…",
+    "catchingUp": "Holt auf… Das Transkript hängt hinterher, aber nichts geht verloren.",
+    "you": "Du",
+    "others": "Andere",
+    "defaultTitle": "Besprechung, {{date}}",
+    "meter": {
+      "label": "Pegel",
+      "you": "Dein Mikrofon",
+      "others": "Computeraudio (das Gespräch)"
+    },
+    "notices": {
+      "systemAudioLost": "Das Computeraudio ist ausgefallen. Die Aufnahme läuft nur mit deinem Mikrofon weiter.",
+      "systemAudioUnavailable": "Computeraudio kann gerade nicht aufgenommen werden. Nur dein Mikrofon wird aufgenommen.",
+      "deviceChanged": "Deine Lautsprecher oder Kopfhörer haben gewechselt. Die Aufnahme läuft mit dem neuen Gerät weiter.",
+      "headphonesTip": "Dein Mikrofon nimmt das Gespräch aus deinen Lautsprechern auf, daher können andere auch unter „Du“ erscheinen. Mit Kopfhörern bleibt beides getrennt.",
+      "storageError": "Kusema konnte das Besprechungsaudio nicht speichern. Prüfe, ob auf dem Datenträger Platz frei ist.",
+      "micFailed": "Das Mikrofon ist ausgefallen, daher wurde die Besprechung beendet. Alles bis dahin Aufgenommene bleibt erhalten.",
+      "dismiss": "Schließen"
+    },
+    "notes": {
+      "label": "Private Notizen",
+      "placeholder": "Notizen für dich, verschlüsselt mit der Besprechung gespeichert."
+    },
+    "transcript": {
+      "title": "Transkript",
+      "empty": "Das Transkript erscheint hier, während gesprochen wird, etwa 20 Sekunden versetzt.",
+      "emptyDone": "Es wurde keine Sprache transkribiert.",
+      "loadMore": "Mehr anzeigen"
+    },
+    "consent": {
+      "title": "Bevor du aufnimmst",
+      "body": "Die Gesetze zur Aufzeichnung sind unterschiedlich. Stelle sicher, dass alle im Gespräch der Aufnahme zugestimmt haben.",
+      "scriptLabel": "Was du sagen kannst",
+      "script": "Nur zur Info: Ich nehme dieses Gespräch auf und erstelle auf meinem Computer ein Transkript für meine Notizen. Sind alle damit einverstanden?",
+      "confirm": "Alle haben zugestimmt. Aufnahme starten",
+      "cancel": "Abbrechen",
+      "skip": "Bis zum Neustart von Kusema nicht mehr erinnern"
+    },
+    "list": {
+      "title": "Deine Besprechungen",
+      "empty": "Noch keine Besprechungen.",
+      "open": "Öffnen",
+      "delete": "Löschen",
+      "deleteAll": "Alle Besprechungen löschen",
+      "statusInterrupted": "Unvollständig",
+      "statusProcessing": "Wird fertiggestellt…",
+      "loadMore": "Mehr anzeigen"
+    },
+    "detail": {
+      "back": "Alle Besprechungen",
+      "rename": "Umbenennen",
+      "save": "Speichern",
+      "titleLabel": "Titel",
+      "audioKept": "Audio aufbewahrt bis {{date}}",
+      "noSystemAudio": "Bei dieser Besprechung wurde ganz oder teilweise nur dein Mikrofon aufgenommen."
+    },
+    "interrupted": {
+      "title": "Das Transkript dieser Besprechung ist nicht fertig",
+      "description": "Kusema wurde beendet, bevor das Transkript fertig war. Das Audio ist sicher und verschlüsselt; stelle das Transkript jetzt fertig.",
+      "finish": "Transkript fertigstellen",
+      "finishing": "Wird fertiggestellt…"
+    },
+    "confirmDelete": {
+      "title": "Diese Besprechung löschen?",
+      "description": "Transkript, Notizen und aufbewahrtes Audio werden von diesem Computer gelöscht. Das lässt sich nicht rückgängig machen.",
+      "confirm": "Löschen"
+    },
+    "confirmDeleteAll": {
+      "title": "Alle Besprechungen löschen?",
+      "description": "Transkripte, Notizen und aufbewahrtes Audio aller Besprechungen werden von diesem Computer gelöscht. Das lässt sich nicht rückgängig machen.",
+      "confirm": "Alle löschen"
+    },
+    "storage": {
+      "title": "Speicher",
+      "used": "Besprechungen belegen {{size}} auf diesem Computer.",
+      "retention": {
+        "label": "Besprechungsaudio aufbewahren",
+        "description": "Das Audio wird gelöscht, sobald das Transkript fertig ist, außer du bewahrst es eine Zeit lang auf (komprimiert und verschlüsselt).",
+        "never": "Löschen, sobald das Transkript fertig ist",
+        "days_one": "{{count}} Tag aufbewahren",
+        "days_other": "{{count}} Tage aufbewahren",
+        "limited": "Deine Administration erlaubt höchstens {{count}} Tage."
+      }
+    },
+    "encryption": "Besprechungen sind mit einem Schlüssel verschlüsselt, den nur dein Windows-Konto auf diesem Computer entsperren kann. Geht dein Windows-Profil verloren, lassen sie sich nicht wiederherstellen.",
+    "duration": {
+      "hm": "{{h}} Std. {{m}} Min.",
+      "m": "{{m}} Min.",
+      "s": "{{s}} Sek."
+    },
+    "errors": {
+      "start": "Die Besprechung konnte nicht gestartet werden: {{error}}"
     }
   }
 }

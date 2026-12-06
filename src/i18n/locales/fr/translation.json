@@ -12,7 +12,10 @@
     "privilegedOn": "Mode Privileged activé",
     "correctLast": "Corriger la dernière dictée…",
     "typeToKusema": "Écrire à Kusema…",
-    "kusemaKeys": "Touches Kusema"
+    "kusemaKeys": "Touches Kusema",
+    "startMeeting": "Démarrer une réunion…",
+    "stopMeeting": "Arrêter la réunion",
+    "meetingRecording": "Réunion en cours d'enregistrement"
   },
   "sidebar": {
     "general": "Général",
@@ -25,7 +28,8 @@
     "about": "À propos",
     "privacy": "Confidentialité",
     "vocabulary": "Vocabulaire",
-    "label": "Sections des réglages"
+    "label": "Sections des réglages",
+    "meetings": "Réunions"
   },
   "onboarding": {
     "customModelDescription": "Non officiellement pris en charge",
@@ -1419,6 +1423,10 @@
           "fetch": "Page"
         },
         "local": "Le texte des recherches et les adresses des pages sont conservés uniquement sur cet ordinateur. Effacer les supprime avec le reste de la liste, et ils sont supprimés après le même nombre de jours."
+      },
+      "meetingAudio": {
+        "title": "Audio de réunion envoyé hors de cet ordinateur : 0 octet",
+        "description": "Les réunions sont enregistrées, transcrites et stockées sur cet ordinateur, chiffrées. Rien dans Réunions n'envoie d'audio ni de texte, et Réunions n'utilise pas encore d'IA."
       }
     },
     "cleanup": {
@@ -1487,7 +1495,8 @@
         "continuous": "Dictée continue",
         "ask": "Demander à Kusema",
         "ask_screen": "Poser une question sur mon écran",
-        "paused": "Dictée continue en pause (fenêtre changée)"
+        "paused": "Dictée continue en pause (fenêtre changée)",
+        "meeting": "Enregistrement d'une réunion"
       },
       "preview": "Aperçu",
       "previewLabel": "Aperçu de la lueur pour {{mode}}",
@@ -1974,6 +1983,108 @@
       "boom": "Un casque avec micro sur perche, près de la bouche",
       "usb": "Un micro USB de bureau, placé près de vous",
       "wired": "Une connexion filaire ou USB plutôt que Bluetooth, qui dégrade le micro pendant que vous parlez"
+    }
+  },
+  "meetings": {
+    "title": "Réunions",
+    "beta": "Bêta",
+    "intro": "Enregistrez un appel et obtenez une transcription privée, réalisée sur cet ordinateur. Ce que vous dites est étiqueté « Vous » ; ce que l'appel diffuse dans vos haut-parleurs ou votre casque, « Autres ». Tout est stocké chiffré et rien ne quitte cet ordinateur.",
+    "start": "Démarrer une réunion",
+    "stop": "Arrêter",
+    "recording": "Enregistrement",
+    "finishing": "Finalisation de la transcription…",
+    "catchingUp": "Rattrapage… La transcription a du retard, mais rien n'est perdu.",
+    "you": "Vous",
+    "others": "Autres",
+    "defaultTitle": "Réunion, {{date}}",
+    "meter": {
+      "label": "Niveaux sonores",
+      "you": "Votre micro",
+      "others": "Audio de l'ordinateur (l'appel)"
+    },
+    "notices": {
+      "systemAudioLost": "L'audio de l'ordinateur s'est arrêté. L'enregistrement continue avec votre micro seulement.",
+      "systemAudioUnavailable": "L'audio de l'ordinateur ne peut pas être enregistré pour le moment. Seul votre micro est enregistré.",
+      "deviceChanged": "Vos haut-parleurs ou votre casque ont changé. L'enregistrement continue avec le nouvel appareil.",
+      "headphonesTip": "Votre micro capte l'appel depuis vos haut-parleurs, donc d'autres personnes peuvent aussi apparaître sous « Vous ». Un casque sépare les deux.",
+      "storageError": "Kusema n'a pas pu enregistrer l'audio de la réunion. Vérifiez qu'il reste de l'espace sur le disque.",
+      "micFailed": "Le micro s'est arrêté, la réunion a donc pris fin. Tout ce qui a été enregistré jusque-là est conservé.",
+      "dismiss": "Fermer"
+    },
+    "notes": {
+      "label": "Notes privées",
+      "placeholder": "Notes pour vous, stockées chiffrées avec la réunion."
+    },
+    "transcript": {
+      "title": "Transcription",
+      "empty": "La transcription apparaît ici au fil de la conversation, avec environ 20 secondes de décalage.",
+      "emptyDone": "Aucune parole n'a été transcrite.",
+      "loadMore": "Afficher plus"
+    },
+    "consent": {
+      "title": "Avant d'enregistrer",
+      "body": "Les lois sur l'enregistrement varient. Assurez-vous que tous les participants ont accepté d'être enregistrés.",
+      "scriptLabel": "Ce que vous pouvez dire",
+      "script": "Pour information, j'enregistre cet appel et j'en fais une transcription sur mon ordinateur pour mes notes. Tout le monde est d'accord ?",
+      "confirm": "Tout le monde a accepté. Démarrer l'enregistrement",
+      "cancel": "Annuler",
+      "skip": "Ne plus me le rappeler jusqu'au redémarrage de Kusema"
+    },
+    "list": {
+      "title": "Vos réunions",
+      "empty": "Aucune réunion pour l'instant.",
+      "open": "Ouvrir",
+      "delete": "Supprimer",
+      "deleteAll": "Supprimer toutes les réunions",
+      "statusInterrupted": "Inachevée",
+      "statusProcessing": "Finalisation…",
+      "loadMore": "Afficher plus"
+    },
+    "detail": {
+      "back": "Toutes les réunions",
+      "rename": "Renommer",
+      "save": "Enregistrer",
+      "titleLabel": "Titre",
+      "audioKept": "Audio conservé jusqu'au {{date}}",
+      "noSystemAudio": "Seul votre micro a été enregistré pendant tout ou partie de cette réunion."
+    },
+    "interrupted": {
+      "title": "La transcription de cette réunion n'est pas terminée",
+      "description": "Kusema s'est arrêté avant la fin de la transcription. L'audio est en sécurité et chiffré ; terminez la transcription maintenant.",
+      "finish": "Terminer la transcription",
+      "finishing": "Finalisation…"
+    },
+    "confirmDelete": {
+      "title": "Supprimer cette réunion ?",
+      "description": "Sa transcription, ses notes et l'audio conservé sont supprimés de cet ordinateur. Cette action est irréversible.",
+      "confirm": "Supprimer"
+    },
+    "confirmDeleteAll": {
+      "title": "Supprimer toutes les réunions ?",
+      "description": "Les transcriptions, notes et audios conservés de toutes les réunions sont supprimés de cet ordinateur. Cette action est irréversible.",
+      "confirm": "Tout supprimer"
+    },
+    "storage": {
+      "title": "Stockage",
+      "used": "Les réunions occupent {{size}} sur cet ordinateur.",
+      "retention": {
+        "label": "Conserver l'audio des réunions",
+        "description": "L'audio est supprimé dès que la transcription est terminée, sauf si vous le conservez un moment (compressé et chiffré).",
+        "never": "Supprimer une fois la transcription terminée",
+        "days_one": "Conserver {{count}} jour",
+        "days_other": "Conserver {{count}} jours",
+        "days_many": "Conserver {{count}} jours",
+        "limited": "Votre administrateur autorise {{count}} jours au maximum."
+      }
+    },
+    "encryption": "Les réunions sont chiffrées avec une clé que seul votre compte Windows sur cet ordinateur peut déverrouiller. Si votre profil Windows est perdu, elles ne peuvent pas être récupérées.",
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Impossible de démarrer la réunion : {{error}}"
     }
   }
 }

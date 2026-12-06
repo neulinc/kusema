@@ -426,6 +426,11 @@ pub struct AppSettings {
     /// Kusema: "Get beta updates". Off by default; see `update_channel`.
     #[serde(default)]
     pub beta_updates: bool,
+    /// Kusema Meetings: days to keep a meeting's audio (compressed and
+    /// encrypted) after its transcript is final. 0, the default, deletes it
+    /// then. An administrator's MaxAudioRetentionDays caps it.
+    #[serde(default)]
+    pub meeting_audio_retention_days: u32,
     /// The app version whose What's New the user has already seen. Fresh installs
     /// default to the current version (nothing is "new" to them). Existing users
     /// upgrading from before this key existed are blanked by the migration so they
@@ -1328,6 +1333,7 @@ pub fn get_default_settings() -> AppSettings {
         update_checks_enabled: default_update_checks_enabled(),
         show_whats_new_on_update: default_show_whats_new_on_update(),
         beta_updates: false,
+        meeting_audio_retention_days: 0,
         whats_new_last_seen_version: default_whats_new_last_seen_version(),
         selected_model: "".to_string(),
         onboarding_completed: false,

@@ -12,7 +12,10 @@
     "privilegedMode": "Privileged Mode",
     "privilegedOn": "Privileged mode on",
     "typeToKusema": "Type to Kusema…",
-    "kusemaKeys": "Kusema Keys"
+    "kusemaKeys": "Kusema Keys",
+    "startMeeting": "Start Meeting…",
+    "stopMeeting": "Stop Meeting",
+    "meetingRecording": "Meeting recording"
   },
   "sidebar": {
     "general": "General",
@@ -25,7 +28,8 @@
     "about": "About",
     "privacy": "Privacy",
     "vocabulary": "Vocabulary",
-    "label": "Settings sections"
+    "label": "Settings sections",
+    "meetings": "Meetings"
   },
   "onboarding": {
     "customModelDescription": "Not officially supported",
@@ -1413,6 +1417,10 @@
           "fetch": "Page"
         },
         "local": "Search text and page addresses are stored only on this computer. Clear removes them with the rest of the list, and they're deleted after the same number of days."
+      },
+      "meetingAudio": {
+        "title": "Meeting audio sent off this computer: 0 bytes",
+        "description": "Meetings are recorded, transcribed and stored on this computer, encrypted. Nothing in Meetings uploads audio or text, and there's no AI in Meetings yet."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Continuous dictation",
         "ask": "Ask Kusema",
         "ask_screen": "Ask about my screen",
-        "paused": "Continuous dictation paused (window changed)"
+        "paused": "Continuous dictation paused (window changed)",
+        "meeting": "Meeting recording"
       },
       "preview": "Preview",
       "previewLabel": "Preview the glow for {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "A headset with a boom mic that sits near your mouth",
       "usb": "A USB desk microphone, placed close to you",
       "wired": "A wired or USB connection rather than Bluetooth, which lowers mic quality while you talk"
+    }
+  },
+  "meetings": {
+    "title": "Meetings",
+    "beta": "Beta",
+    "intro": "Record a call and get a private transcript, made on this computer. What you say is labelled \"You\"; what the call plays through your speakers or headphones is \"Others\". Everything is stored encrypted and nothing leaves this computer.",
+    "start": "Start Meeting",
+    "stop": "Stop",
+    "recording": "Recording",
+    "finishing": "Finishing the transcript…",
+    "catchingUp": "Catching up… The transcript is behind, but nothing is lost.",
+    "you": "You",
+    "others": "Others",
+    "defaultTitle": "Meeting, {{date}}",
+    "meter": {
+      "label": "Sound levels",
+      "you": "Your microphone",
+      "others": "Computer audio (the call)"
+    },
+    "notices": {
+      "systemAudioLost": "Computer audio stopped. Recording continues with your microphone only.",
+      "systemAudioUnavailable": "Computer audio can't be recorded right now. Recording your microphone only.",
+      "deviceChanged": "Your speakers or headphones changed. Recording carries on with the new device.",
+      "headphonesTip": "Your microphone is picking up the call from your speakers, so other people may also appear under \"You\". Headphones keep the two apart.",
+      "storageError": "Kusema couldn't save the meeting audio. Check that the disk has free space.",
+      "micFailed": "The microphone stopped, so the meeting ended. Everything recorded up to then is kept.",
+      "dismiss": "Dismiss"
+    },
+    "notes": {
+      "label": "Private notes",
+      "placeholder": "Notes for yourself, stored encrypted with the meeting."
+    },
+    "transcript": {
+      "title": "Transcript",
+      "empty": "The transcript appears here as people speak, about 20 seconds behind.",
+      "emptyDone": "No speech was transcribed.",
+      "loadMore": "Show more"
+    },
+    "consent": {
+      "title": "Before you record",
+      "body": "Recording laws vary. Make sure everyone on the call has agreed to be recorded.",
+      "scriptLabel": "Something you can say",
+      "script": "Just so you know, I'm recording this call and making a transcript on my computer for my notes. Is everyone OK with that?",
+      "confirm": "Everyone has agreed. Start recording",
+      "cancel": "Cancel",
+      "skip": "Don't remind me again until Kusema restarts"
+    },
+    "list": {
+      "title": "Your Meetings",
+      "empty": "No meetings yet.",
+      "open": "Open",
+      "delete": "Delete",
+      "deleteAll": "Delete All Meetings",
+      "statusInterrupted": "Unfinished",
+      "statusProcessing": "Finishing…",
+      "loadMore": "Show more"
+    },
+    "detail": {
+      "back": "All meetings",
+      "rename": "Rename",
+      "save": "Save",
+      "titleLabel": "Title",
+      "audioKept": "Audio kept until {{date}}",
+      "noSystemAudio": "Only your microphone was recorded for some or all of this meeting."
+    },
+    "interrupted": {
+      "title": "This meeting's transcript isn't finished",
+      "description": "Kusema stopped before the transcript was done. The audio is safe and encrypted; finish the transcript now.",
+      "finish": "Finish Transcript",
+      "finishing": "Finishing…"
+    },
+    "confirmDelete": {
+      "title": "Delete this meeting?",
+      "description": "Its transcript, notes and any kept audio are deleted from this computer. This can't be undone.",
+      "confirm": "Delete"
+    },
+    "confirmDeleteAll": {
+      "title": "Delete all meetings?",
+      "description": "Every meeting's transcript, notes and kept audio are deleted from this computer. This can't be undone.",
+      "confirm": "Delete All"
+    },
+    "storage": {
+      "title": "Storage",
+      "used": "Meetings use {{size}} on this computer.",
+      "retention": {
+        "label": "Keep Meeting Audio",
+        "description": "Audio is deleted as soon as the transcript is final, unless you keep it for a while (compressed and encrypted).",
+        "never": "Delete when the transcript is final",
+        "days_one": "Keep for {{count}} day",
+        "days_other": "Keep for {{count}} days",
+        "limited": "Your administrator allows at most {{count}} days."
+      }
+    },
+    "encryption": "Meetings are encrypted with a key that only your Windows account on this computer can unlock. If your Windows profile is lost, they can't be recovered.",
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Couldn't start the meeting: {{error}}"
     }
   }
 }

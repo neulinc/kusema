@@ -1,6 +1,6 @@
 [package]
 name = "handy"
-version = "0.5.7"
+version = "0.6.0-beta.1"
 description = "Kusema"
 authors = ["Neulinc", "cjpais"]
 edition = "2021"
@@ -95,6 +95,19 @@ chrono = "0.4"
 # OpenSSL needs Perl; on Windows a native one (see BUILD.md).
 rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl"] }
 sha2 = "0.10"
+# Kusema Meetings: audio chunks are sealed with XChaCha20-Poly1305, under keys
+# derived (HKDF-SHA-256) from one secret that Windows DPAPI protects. All
+# RustCrypto, MIT OR Apache-2.0. sha2 0.11 is the digest generation hkdf 0.13
+# takes; the 0.10 above stays for existing code.
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+hkdf = "0.13"
+sha2_011 = { package = "sha2", version = "0.11" }
+getrandom = "0.3"
+zeroize = "1"
+# Kusema Meetings: kept audio is FLAC (lossless) before it is encrypted. Apache-2.0.
+flacenc = { version = "0.5", default-features = false }
+# ...and read back with claxon (Apache-2.0), the decoder flacenc verifies against.
+claxon = "0.4"
 libc = "0.2"
 # Every model runs through transcribe-cpp (GGUF/ggml, native backends).
 # Per-platform backend features are added in the target tables (Cargo unifies
@@ -140,7 +153,13 @@ windows = { version = "0.61.3", features = [
   "Media_Core",
   "Media_SpeechSynthesis",
   "Storage_Streams",
+  "Win32_Media_Audio",
   "Win32_Media_Audio_Endpoints",
+  # Kusema Meetings: the meetings key is protected with DPAPI
+  "Win32_Security",
+  "Win32_Security_Cryptography",
+  "Win32_System_Com",
+  "Win32_UI_Shell_PropertiesSystem",
   "Win32_System_Com_StructuredStorage",
   "Win32_System_DataExchange",
   "Win32_System_LibraryLoader",
@@ -161,6 +180,9 @@ windows = { version = "0.61.3", features = [
   "Win32_UI_Accessibility",
 ] }
 winreg = "0.55"
+# Kusema Meetings: `#[implement]` (the output device watcher) expands to
+# paths in windows-core; the version windows 0.61 uses.
+windows-core = "0.61"
 
 # Whisper backend per Windows arch. x86_64 ships the Vulkan GPU backend and
 # keeps the dynamic-backends posture (loadable per-ISA CPU modules + Vulkan),
@@ -235,6 +257,8 @@ tao-macros = { git = "https://github.com/cjpais/tao", rev = "c3bee28c1d446d95f08
 
 [dev-dependencies]
 tempfile = "3"
+# Kusema Meetings tests: a fake microphone through the real recorder.
+handy-recorder = { version = "0.1", features = ["test-backend"] }
 # Test-only tokio features for the local socket servers exercising the
 # resumable HTTP downloader; normal builds keep the leaner feature set.
 tokio = { version = "1.43.0", features = ["macros", "net", "io-util", "sync", "time", "rt-multi-thread"] }

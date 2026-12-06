@@ -11,6 +11,7 @@ import {
   ShieldCheck as Shield,
   Book as BookOpen,
   Microphone,
+  Group,
 } from "iconoir-react";
 import HandyTextLogo from "./icons/HandyTextLogo";
 import { useSettings } from "../hooks/useSettings";
@@ -24,6 +25,8 @@ import {
   PrivacySettings,
 } from "./settings";
 import { VocabularySettings } from "./settings/vocabulary/VocabularySettings";
+import { MeetingsPage } from "./meetings/MeetingsPage";
+import { useAdminPolicy } from "@/lib/cloudProviders";
 
 export type SidebarSection = keyof typeof SECTIONS_CONFIG;
 
@@ -55,6 +58,13 @@ export const SECTIONS_CONFIG = {
     icon: MessageCircle,
     // Rendered by App, which passes it navigation.
     component: null,
+    enabled: () => true,
+  },
+  // Kusema Meetings (beta). Hidden when an administrator sets DisableMeetings.
+  meetings: {
+    labelKey: "sidebar.meetings",
+    icon: Group,
+    component: MeetingsPage,
     enabled: () => true,
   },
   privacy: {
@@ -124,9 +134,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { t } = useTranslation();
   const { settings } = useSettings();
+  const policy = useAdminPolicy();
 
   const availableSections = Object.entries(SECTIONS_CONFIG)
     .filter(([_, config]) => config.enabled(settings))
+    .filter(([id]) => id !== "meetings" || !policy.disable_meetings)
     .map(([id, config]) => ({ id: id as SidebarSection, ...config }));
 
   return (

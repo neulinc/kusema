@@ -586,6 +586,48 @@ impl AudioRecordingManager {
         microphone_config(device, None, 480)
     }
 
+    /// Kusema Meetings: the microphone chosen in the settings (device and
+    /// channel), at 16 kHz mono in `frames_per_chunk` pieces, for a meeting's
+    /// own recorder. Falls back to averaging the channels when the chosen
+    /// one isn't on this device. Opened separately from dictation's.
+    pub fn open_meeting_microphone<S: handy_recorder::Sink>(
+        &self,
+        frames_per_chunk: usize,
+        on_failure: impl Fn(handy_recorder::Error) + Send + Sync + 'static,
+    ) -> Result<Recorder<S>, handy_recorder::Error> {
+        let settings = get_settings(&self.app_handle);
+        let channel = *self.selected_channel.lock().unwrap();
+        let on_failure = Arc::new(on_failure);
+        let open = |device: Option<String>, channel: Option<u16>| {
+            let on_failure = Arc::clone(&on_failure);
+            Recorder::open_with_failure_handler(
+                microphone_config(device, channel, frames_per_chunk),
+                move |e| on_failure(e),
+            )
+        };
+        let device = self.resolve_microphone_device(&settings).device;
+        let first = match open(device.clone(), channel) {
+            Err(e) if e.kind() == ErrorKind::InvalidChannel => {
+                warn!("{e}; averaging all input channels for the meeting");
+                open(device, None)
+            }
+            other => other,
+        };
+        match first {
+            Ok(recorder) => Ok(recorder),
+            Err(first_err) => {
+                // A cached device ID may be stale (unplugged): resolve again once.
+                warn!("Meeting microphone open failed ({first_err}); re-resolving once");
+                self.invalidate_device_cache();
+                let device = self.resolve_microphone_device(&settings).device;
+                match open(device.clone(), channel) {
+                    Err(e) if e.kind() == ErrorKind::InvalidChannel => open(device, None),
+                    other => other,
+                }
+            }
+        }
+    }
+
     fn resolve_microphone_device(&self, settings: &AppSettings) -> MicrophoneResolution {
         let desired = self.desired_microphone(settings);
         let (device_name, selected_microphone) = match desired {

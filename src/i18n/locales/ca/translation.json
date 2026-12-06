@@ -12,7 +12,10 @@
     "privilegedOn": "Mode Privileged activat",
     "correctLast": "Corregeix l'últim dictat…",
     "typeToKusema": "Escriu al Kusema…",
-    "kusemaKeys": "Tecles del Kusema"
+    "kusemaKeys": "Tecles del Kusema",
+    "startMeeting": "Inicia una reunió…",
+    "stopMeeting": "Atura la reunió",
+    "meetingRecording": "S'està enregistrant una reunió"
   },
   "sidebar": {
     "general": "General",
@@ -25,7 +28,8 @@
     "about": "Quant a",
     "privacy": "Privadesa",
     "vocabulary": "Vocabulari",
-    "label": "Seccions de configuració"
+    "label": "Seccions de configuració",
+    "meetings": "Reunions"
   },
   "onboarding": {
     "customModelDescription": "Sense suport oficial",
@@ -1419,6 +1423,10 @@
           "fetch": "Pàgina"
         },
         "local": "El text de les cerques i les adreces de les pàgines es desen només en aquest ordinador. Esborra els elimina amb la resta de la llista, i se suprimeixen passats els mateixos dies."
+      },
+      "meetingAudio": {
+        "title": "Àudio de reunions enviat fora d'aquest ordinador: 0 bytes",
+        "description": "Les reunions s'enregistren, es transcriuen i es desen en aquest ordinador, xifrades. Res de Reunions no puja àudio ni text, i Reunions encara no fa servir IA."
       }
     },
     "cleanup": {
@@ -1487,7 +1495,8 @@
         "continuous": "Dictat continu",
         "ask": "Pregunta al Kusema",
         "ask_screen": "Pregunta sobre la meva pantalla",
-        "paused": "Dictat continu en pausa (canvi de finestra)"
+        "paused": "Dictat continu en pausa (canvi de finestra)",
+        "meeting": "Enregistrant una reunió"
       },
       "preview": "Previsualització",
       "previewLabel": "Previsualitza la lluïssor per a {{mode}}",
@@ -1974,6 +1983,108 @@
       "boom": "Uns auriculars amb micròfon de braç a prop de la boca",
       "usb": "Un micròfon USB de taula, a prop vostre",
       "wired": "Una connexió amb cable o USB en lloc de Bluetooth, que redueix la qualitat del micròfon mentre parleu"
+    }
+  },
+  "meetings": {
+    "title": "Reunions",
+    "beta": "Beta",
+    "intro": "Enregistreu una trucada i obtingueu una transcripció privada, feta en aquest ordinador. El que dieu vós apareix com a «Vós»; el que la trucada reprodueix pels altaveus o els auriculars, com a «Altres». Tot es desa xifrat i res no surt d'aquest ordinador.",
+    "start": "Inicia la reunió",
+    "stop": "Atura",
+    "recording": "Enregistrant",
+    "finishing": "S'està acabant la transcripció…",
+    "catchingUp": "Posant-se al dia… La transcripció va endarrerida, però no es perd res.",
+    "you": "Vós",
+    "others": "Altres",
+    "defaultTitle": "Reunió, {{date}}",
+    "meter": {
+      "label": "Nivells de so",
+      "you": "El vostre micròfon",
+      "others": "Àudio de l'ordinador (la trucada)"
+    },
+    "notices": {
+      "systemAudioLost": "L'àudio de l'ordinador s'ha aturat. L'enregistrament continua només amb el vostre micròfon.",
+      "systemAudioUnavailable": "Ara mateix no es pot enregistrar l'àudio de l'ordinador. Només s'enregistra el vostre micròfon.",
+      "deviceChanged": "Els altaveus o els auriculars han canviat. L'enregistrament continua amb el dispositiu nou.",
+      "headphonesTip": "El vostre micròfon capta la trucada pels altaveus, de manera que altres persones també poden aparèixer com a «Vós». Amb auriculars es mantenen separats.",
+      "storageError": "El Kusema no ha pogut desar l'àudio de la reunió. Comproveu que hi hagi espai lliure al disc.",
+      "micFailed": "El micròfon s'ha aturat i per això la reunió ha acabat. Es conserva tot el que s'havia enregistrat fins aleshores.",
+      "dismiss": "Tanca"
+    },
+    "notes": {
+      "label": "Notes privades",
+      "placeholder": "Notes per a vós, desades xifrades amb la reunió."
+    },
+    "transcript": {
+      "title": "Transcripció",
+      "empty": "La transcripció apareix aquí mentre es parla, uns 20 segons després.",
+      "emptyDone": "No s'ha transcrit cap parla.",
+      "loadMore": "Mostra'n més"
+    },
+    "consent": {
+      "title": "Abans d'enregistrar",
+      "body": "Les lleis sobre enregistraments varien. Assegureu-vos que tothom a la trucada ha acceptat ser enregistrat.",
+      "scriptLabel": "Una cosa que podeu dir",
+      "script": "Només perquè ho sapigueu: estic enregistrant aquesta trucada i en faig una transcripció al meu ordinador per a les meves notes. Hi esteu tots d'acord?",
+      "confirm": "Tothom hi està d'acord. Comença a enregistrar",
+      "cancel": "Cancel·la",
+      "skip": "No m'ho recordis fins que el Kusema es reiniciï"
+    },
+    "list": {
+      "title": "Les vostres reunions",
+      "empty": "Encara no hi ha cap reunió.",
+      "open": "Obre",
+      "delete": "Suprimeix",
+      "deleteAll": "Suprimeix totes les reunions",
+      "statusInterrupted": "Inacabada",
+      "statusProcessing": "S'està acabant…",
+      "loadMore": "Mostra'n més"
+    },
+    "detail": {
+      "back": "Totes les reunions",
+      "rename": "Canvia el nom",
+      "save": "Desa",
+      "titleLabel": "Títol",
+      "audioKept": "Àudio conservat fins al {{date}}",
+      "noSystemAudio": "En aquesta reunió, o en part, només s'ha enregistrat el vostre micròfon."
+    },
+    "interrupted": {
+      "title": "La transcripció d'aquesta reunió no està acabada",
+      "description": "El Kusema es va aturar abans d'acabar la transcripció. L'àudio és segur i xifrat; acabeu ara la transcripció.",
+      "finish": "Acaba la transcripció",
+      "finishing": "S'està acabant…"
+    },
+    "confirmDelete": {
+      "title": "Voleu suprimir aquesta reunió?",
+      "description": "La transcripció, les notes i l'àudio conservat, si n'hi ha, se suprimeixen d'aquest ordinador. No es pot desfer.",
+      "confirm": "Suprimeix"
+    },
+    "confirmDeleteAll": {
+      "title": "Voleu suprimir totes les reunions?",
+      "description": "Les transcripcions, les notes i l'àudio conservat de totes les reunions se suprimeixen d'aquest ordinador. No es pot desfer.",
+      "confirm": "Suprimeix-ho tot"
+    },
+    "storage": {
+      "title": "Emmagatzematge",
+      "used": "Les reunions ocupen {{size}} en aquest ordinador.",
+      "retention": {
+        "label": "Conserva l'àudio de les reunions",
+        "description": "L'àudio se suprimeix tan aviat com la transcripció està acabada, tret que el conserveu una temporada (comprimit i xifrat).",
+        "never": "Suprimeix quan la transcripció estigui acabada",
+        "days_one": "Conserva'l {{count}} dia",
+        "days_other": "Conserva'l {{count}} dies",
+        "days_many": "Conserva'l {{count}} dies",
+        "limited": "El vostre administrador permet com a màxim {{count}} dies."
+      }
+    },
+    "encryption": "Les reunions es xifren amb una clau que només el vostre compte de Windows en aquest ordinador pot desbloquejar. Si es perd el vostre perfil de Windows, no es poden recuperar.",
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "No s'ha pogut iniciar la reunió: {{error}}"
     }
   }
 }

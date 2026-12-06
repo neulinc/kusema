@@ -9,6 +9,9 @@
 //! | `HiddenProviders`    | REG_SZ    | AI providers to hide, by id, comma-separated          |
 //! | `SearxngUrl`         | REG_SZ    | The firm's SearXNG server, fixed for every user       |
 //! | `DisableBetaUpdates` | REG_DWORD | 1: no "Get beta updates" switch; stable updates only  |
+//! | `DisableMeetings`    | REG_DWORD | 1: no Meetings page; meetings can't be recorded       |
+//! | `MaxAudioRetentionDays` | REG_DWORD | Most days meeting audio may be kept (0: never kept) |
+//! | `RequireConsentReminder` | REG_DWORD | 1: the recording-consent reminder can't be skipped |
 //!
 //! Read once at startup: a change applies the next time Kusema starts.
 //! See docs/it-admin.md.
@@ -32,6 +35,14 @@ pub struct AdminPolicy {
     /// Hides "Get beta updates"; the stable channel is used whatever the
     /// setting says.
     pub disable_beta_updates: bool,
+    /// Kusema Meetings: hidden and refused.
+    pub disable_meetings: bool,
+    /// Kusema Meetings: the most days audio may be kept after a transcript
+    /// is final. None: no limit set; Some(0): never kept.
+    pub max_audio_retention_days: Option<u32>,
+    /// Kusema Meetings: the consent reminder shows before every recording,
+    /// with no "skip for now".
+    pub require_consent_reminder: bool,
 }
 
 impl AdminPolicy {
@@ -79,11 +90,21 @@ fn read_registry() -> AdminPolicy {
     let disable_beta_updates = key
         .get_value::<u32, _>("DisableBetaUpdates")
         .is_ok_and(|v| v != 0);
+    let disable_meetings = key
+        .get_value::<u32, _>("DisableMeetings")
+        .is_ok_and(|v| v != 0);
+    let max_audio_retention_days = key.get_value::<u32, _>("MaxAudioRetentionDays").ok();
+    let require_consent_reminder = key
+        .get_value::<u32, _>("RequireConsentReminder")
+        .is_ok_and(|v| v != 0);
     AdminPolicy {
         disable_web_access,
         hidden_providers,
         searxng_url,
         disable_beta_updates,
+        disable_meetings,
+        max_audio_retention_days,
+        require_consent_reminder,
     }
 }
 

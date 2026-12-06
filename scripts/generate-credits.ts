@@ -94,6 +94,14 @@ const OTHER_COMPONENTS: Component[] = [
     license: "MIT",
     url: "https://onnxruntime.ai",
   },
+  {
+    // Parts of Kusema Meetings are adapted from its source (commit 5a79218e);
+    // its full license is in the notices below.
+    name: "SpeakoFlow",
+    version: "5a79218e",
+    license: "MIT",
+    url: "https://github.com/AbhishekBarali/SpeakoFlow",
+  },
 ];
 
 // C libraries compiled into Kusema from source by a Rust build dependency, so
@@ -327,6 +335,12 @@ const RULE = "=".repeat(78);
 const handyLicense = readFileSync(join(ROOT, "LICENSE"), "utf8")
   .replace(/\r\n/g, "\n")
   .trim();
+const speakoflowLicense = readFileSync(
+  join(ROOT, "src/content/licenses/speakoflow-license.txt"),
+  "utf8",
+)
+  .replace(/\r\n/g, "\n")
+  .trim();
 const nvidiaLicense = readFileSync(
   join(ROOT, "src/content/licenses/nvidia-open-model-license.txt"),
   "utf8",
@@ -343,6 +357,14 @@ const notices = [
   "https://github.com/cjpais/Handy",
   "",
   handyLicense,
+  "",
+  RULE,
+  "SpeakoFlow",
+  RULE,
+  "Parts of Kusema Meetings are adapted from SpeakoFlow by Abhishek Barali, used under the MIT License.",
+  "https://github.com/AbhishekBarali/SpeakoFlow",
+  "",
+  speakoflowLicense,
   "",
   RULE,
   "NVIDIA models",

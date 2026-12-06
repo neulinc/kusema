@@ -44,6 +44,7 @@ import type { SetupPage } from "./bindings";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
 import { commands } from "@/bindings";
+import { requestMeetingStart } from "@/components/meetings/useMeeting";
 import { deleteRetiredModel } from "@/lib/models/retired";
 import { getLanguageDirection, initializeRTL } from "@/lib/utils/rtl";
 
@@ -109,6 +110,18 @@ function App() {
   const [currentSection, setCurrentSection] =
     useState<SidebarSection>("general");
   const showHistory = useCallback(() => setCurrentSection("history"), []);
+
+  // Kusema Meetings: the tray's "Start Meeting…" opens the Meetings page,
+  // which asks for consent before anything records.
+  useEffect(() => {
+    const off = listen("meeting-start-requested", () => {
+      setCurrentSection("meetings");
+      requestMeetingStart();
+    });
+    return () => {
+      void off.then((fn) => fn());
+    };
+  }, []);
 
   // Kusema: "Set up" in the pill, a card or the Ask box.
   useEffect(() => {

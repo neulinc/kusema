@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged-modus aan",
     "correctLast": "Laatste dictaat corrigeren…",
     "typeToKusema": "Typ naar Kusema…",
-    "kusemaKeys": "Kusema-toetsen"
+    "kusemaKeys": "Kusema-toetsen",
+    "startMeeting": "Vergadering starten…",
+    "stopMeeting": "Vergadering stoppen",
+    "meetingRecording": "Vergadering wordt opgenomen"
   },
   "sidebar": {
     "general": "Algemeen",
@@ -25,7 +28,8 @@
     "about": "Over Kusema",
     "privacy": "Privacy",
     "vocabulary": "Woordenschat",
-    "label": "Instellingsonderdelen"
+    "label": "Instellingsonderdelen",
+    "meetings": "Vergaderingen"
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
@@ -1413,6 +1417,10 @@
           "fetch": "Pagina"
         },
         "local": "Zoektekst en paginaadressen worden alleen op deze computer bewaard. Wissen verwijdert ze samen met de rest van de lijst, en ze worden na hetzelfde aantal dagen verwijderd."
+      },
+      "meetingAudio": {
+        "title": "Vergaderaudio die deze computer heeft verlaten: 0 bytes",
+        "description": "Vergaderingen worden op deze computer opgenomen, uitgeschreven en versleuteld opgeslagen. Niets in Vergaderingen uploadt audio of tekst, en Vergaderingen gebruikt nog geen AI."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Doorlopend dicteren",
         "ask": "Vraag het Kusema",
         "ask_screen": "Vraag over mijn scherm",
-        "paused": "Doorlopend dicteren gepauzeerd (venster gewisseld)"
+        "paused": "Doorlopend dicteren gepauzeerd (venster gewisseld)",
+        "meeting": "Vergadering wordt opgenomen"
       },
       "preview": "Voorbeeld",
       "previewLabel": "Voorbeeld van de gloed voor {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "Een headset met een microfoonarm vlak bij je mond",
       "usb": "Een USB-tafelmicrofoon, dicht bij je neergezet",
       "wired": "Een bedrade of USB-verbinding in plaats van Bluetooth, dat de microfoonkwaliteit verlaagt terwijl je praat"
+    }
+  },
+  "meetings": {
+    "title": "Vergaderingen",
+    "beta": "Bèta",
+    "intro": "Neem een gesprek op en krijg een privé-transcript, gemaakt op deze computer. Wat jij zegt staat onder 'Jij'; wat het gesprek via je speakers of koptelefoon afspeelt onder 'Anderen'. Alles wordt versleuteld opgeslagen en niets verlaat deze computer.",
+    "start": "Vergadering starten",
+    "stop": "Stoppen",
+    "recording": "Opname loopt",
+    "finishing": "Transcript wordt afgerond…",
+    "catchingUp": "Bijwerken… Het transcript loopt achter, maar er gaat niets verloren.",
+    "you": "Jij",
+    "others": "Anderen",
+    "defaultTitle": "Vergadering, {{date}}",
+    "meter": {
+      "label": "Geluidsniveaus",
+      "you": "Je microfoon",
+      "others": "Computeraudio (het gesprek)"
+    },
+    "notices": {
+      "systemAudioLost": "De computeraudio is gestopt. De opname gaat verder met alleen je microfoon.",
+      "systemAudioUnavailable": "Computeraudio kan nu niet worden opgenomen. Alleen je microfoon wordt opgenomen.",
+      "deviceChanged": "Je speakers of koptelefoon zijn gewisseld. De opname gaat verder met het nieuwe apparaat.",
+      "headphonesTip": "Je microfoon vangt het gesprek op uit je speakers, dus anderen kunnen ook onder 'Jij' verschijnen. Met een koptelefoon blijven ze gescheiden.",
+      "storageError": "Kusema kon de vergaderaudio niet opslaan. Controleer of er ruimte vrij is op de schijf.",
+      "micFailed": "De microfoon is gestopt, dus de vergadering is beëindigd. Alles wat tot dan is opgenomen, blijft bewaard.",
+      "dismiss": "Sluiten"
+    },
+    "notes": {
+      "label": "Privénotities",
+      "placeholder": "Notities voor jezelf, versleuteld opgeslagen bij de vergadering."
+    },
+    "transcript": {
+      "title": "Transcript",
+      "empty": "Het transcript verschijnt hier terwijl er gesproken wordt, ongeveer 20 seconden later.",
+      "emptyDone": "Er is geen spraak uitgeschreven.",
+      "loadMore": "Meer tonen"
+    },
+    "consent": {
+      "title": "Voordat je opneemt",
+      "body": "Wetten over opnemen verschillen. Zorg dat iedereen in het gesprek ermee heeft ingestemd te worden opgenomen.",
+      "scriptLabel": "Iets wat je kunt zeggen",
+      "script": "Even ter info: ik neem dit gesprek op en maak er op mijn computer een transcript van voor mijn notities. Is iedereen daarmee akkoord?",
+      "confirm": "Iedereen heeft ingestemd. Opname starten",
+      "cancel": "Annuleren",
+      "skip": "Niet meer herinneren tot Kusema opnieuw start"
+    },
+    "list": {
+      "title": "Je vergaderingen",
+      "empty": "Nog geen vergaderingen.",
+      "open": "Openen",
+      "delete": "Verwijderen",
+      "deleteAll": "Alle vergaderingen verwijderen",
+      "statusInterrupted": "Onvoltooid",
+      "statusProcessing": "Wordt afgerond…",
+      "loadMore": "Meer tonen"
+    },
+    "detail": {
+      "back": "Alle vergaderingen",
+      "rename": "Naam wijzigen",
+      "save": "Opslaan",
+      "titleLabel": "Titel",
+      "audioKept": "Audio bewaard tot {{date}}",
+      "noSystemAudio": "Tijdens (een deel van) deze vergadering is alleen je microfoon opgenomen."
+    },
+    "interrupted": {
+      "title": "Het transcript van deze vergadering is niet af",
+      "description": "Kusema stopte voordat het transcript klaar was. De audio is veilig en versleuteld; rond het transcript nu af.",
+      "finish": "Transcript afronden",
+      "finishing": "Wordt afgerond…"
+    },
+    "confirmDelete": {
+      "title": "Deze vergadering verwijderen?",
+      "description": "Het transcript, de notities en eventueel bewaarde audio worden van deze computer verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "confirm": "Verwijderen"
+    },
+    "confirmDeleteAll": {
+      "title": "Alle vergaderingen verwijderen?",
+      "description": "De transcripten, notities en bewaarde audio van alle vergaderingen worden van deze computer verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "confirm": "Alles verwijderen"
+    },
+    "storage": {
+      "title": "Opslag",
+      "used": "Vergaderingen gebruiken {{size}} op deze computer.",
+      "retention": {
+        "label": "Vergaderaudio bewaren",
+        "description": "Audio wordt verwijderd zodra het transcript af is, tenzij je het een tijdje bewaart (gecomprimeerd en versleuteld).",
+        "never": "Verwijderen zodra het transcript af is",
+        "days_one": "{{count}} dag bewaren",
+        "days_other": "{{count}} dagen bewaren",
+        "limited": "Je beheerder staat maximaal {{count}} dagen toe."
+      }
+    },
+    "encryption": "Vergaderingen zijn versleuteld met een sleutel die alleen jouw Windows-account op deze computer kan ontgrendelen. Als je Windows-profiel verloren gaat, kunnen ze niet worden hersteld.",
+    "duration": {
+      "hm": "{{h}} u {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Kan de vergadering niet starten: {{error}}"
     }
   }
 }

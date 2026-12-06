@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged 模式已开启",
     "correctLast": "更正上一次听写…",
     "typeToKusema": "向 Kusema 输入…",
-    "kusemaKeys": "Kusema 按键"
+    "kusemaKeys": "Kusema 按键",
+    "startMeeting": "开始会议…",
+    "stopMeeting": "停止会议",
+    "meetingRecording": "正在录制会议"
   },
   "sidebar": {
     "general": "通用",
@@ -25,7 +28,8 @@
     "about": "关于",
     "privacy": "隐私",
     "vocabulary": "词汇",
-    "label": "设置分区"
+    "label": "设置分区",
+    "meetings": "会议"
   },
   "onboarding": {
     "customModelDescription": "非官方支持",
@@ -1413,6 +1417,10 @@
           "fetch": "页面"
         },
         "local": "搜索内容和页面地址只保存在这台电脑上。“清除”会将它们与列表其余部分一起删除，并在相同天数后自动删除。"
+      },
+      "meetingAudio": {
+        "title": "发送到这台电脑以外的会议音频:0 字节",
+        "description": "会议在这台电脑上录制、转写并加密保存。会议功能不会上传任何音频或文字,目前也不使用 AI。"
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "连续听写",
         "ask": "问 Kusema",
         "ask_screen": "询问我的屏幕",
-        "paused": "连续听写已暂停（窗口已切换）"
+        "paused": "连续听写已暂停（窗口已切换）",
+        "meeting": "正在录制会议"
       },
       "preview": "预览",
       "previewLabel": "预览 {{mode}} 的光晕",
@@ -1966,6 +1975,107 @@
       "boom": "带悬臂麦克风、靠近嘴边的耳机",
       "usb": "放在你附近的 USB 桌面麦克风",
       "wired": "使用有线或 USB 连接，而不是蓝牙（蓝牙在通话时会降低麦克风音质）"
+    }
+  },
+  "meetings": {
+    "title": "会议",
+    "beta": "测试版",
+    "intro": "录制通话,获得在这台电脑上生成的私密文字记录。你说的话标为“你”;通话通过扬声器或耳机播放的内容标为“其他人”。所有内容都加密保存,不会离开这台电脑。",
+    "start": "开始会议",
+    "stop": "停止",
+    "recording": "正在录制",
+    "finishing": "正在完成文字记录…",
+    "catchingUp": "正在追赶… 文字记录有些滞后,但不会丢失任何内容。",
+    "you": "你",
+    "others": "其他人",
+    "defaultTitle": "会议,{{date}}",
+    "meter": {
+      "label": "音量",
+      "you": "你的麦克风",
+      "others": "电脑音频(通话)"
+    },
+    "notices": {
+      "systemAudioLost": "电脑音频已停止。将仅用你的麦克风继续录制。",
+      "systemAudioUnavailable": "目前无法录制电脑音频。仅录制你的麦克风。",
+      "deviceChanged": "扬声器或耳机已更换。将使用新设备继续录制。",
+      "headphonesTip": "你的麦克风正从扬声器收到通话声音,因此其他人的话也可能出现在“你”下面。使用耳机可以让两者保持分开。",
+      "storageError": "Kusema 无法保存会议音频。请检查磁盘是否有可用空间。",
+      "micFailed": "麦克风已停止,因此会议已结束。此前录制的所有内容都已保留。",
+      "dismiss": "关闭"
+    },
+    "notes": {
+      "label": "私人笔记",
+      "placeholder": "给自己的笔记,与会议一起加密保存。"
+    },
+    "transcript": {
+      "title": "文字记录",
+      "empty": "说话时,文字记录会在大约 20 秒后显示在这里。",
+      "emptyDone": "没有转写到任何语音。",
+      "loadMore": "显示更多"
+    },
+    "consent": {
+      "title": "录制之前",
+      "body": "各地关于录音的法律不同。请确保通话中的每个人都已同意被录制。",
+      "scriptLabel": "你可以这样说",
+      "script": "提前说一下:我正在录制这次通话,并在我的电脑上生成文字记录作为笔记。大家都同意吗?",
+      "confirm": "所有人都已同意。开始录制",
+      "cancel": "取消",
+      "skip": "在 Kusema 重启前不再提醒"
+    },
+    "list": {
+      "title": "你的会议",
+      "empty": "还没有会议。",
+      "open": "打开",
+      "delete": "删除",
+      "deleteAll": "删除所有会议",
+      "statusInterrupted": "未完成",
+      "statusProcessing": "正在完成…",
+      "loadMore": "显示更多"
+    },
+    "detail": {
+      "back": "所有会议",
+      "rename": "重命名",
+      "save": "保存",
+      "titleLabel": "标题",
+      "audioKept": "音频保留至 {{date}}",
+      "noSystemAudio": "这次会议的全部或部分时间只录制了你的麦克风。"
+    },
+    "interrupted": {
+      "title": "这次会议的文字记录尚未完成",
+      "description": "Kusema 在文字记录完成前就停止了。音频已加密并安全保存;现在就完成文字记录吧。",
+      "finish": "完成文字记录",
+      "finishing": "正在完成…"
+    },
+    "confirmDelete": {
+      "title": "删除这次会议?",
+      "description": "文字记录、笔记和保留的音频都将从这台电脑上删除。此操作无法撤销。",
+      "confirm": "删除"
+    },
+    "confirmDeleteAll": {
+      "title": "删除所有会议?",
+      "description": "所有会议的文字记录、笔记和保留的音频都将从这台电脑上删除。此操作无法撤销。",
+      "confirm": "全部删除"
+    },
+    "storage": {
+      "title": "存储",
+      "used": "会议在这台电脑上占用 {{size}}。",
+      "retention": {
+        "label": "保留会议音频",
+        "description": "文字记录完成后音频会立即删除,除非你选择保留一段时间(压缩并加密)。",
+        "never": "文字记录完成后删除",
+        "days_one": "保留 {{count}} 天",
+        "days_other": "保留 {{count}} 天",
+        "limited": "你的管理员最多允许 {{count}} 天。"
+      }
+    },
+    "encryption": "会议使用只有你在这台电脑上的 Windows 帐户才能解锁的密钥加密。如果你的 Windows 配置文件丢失,将无法恢复会议。",
+    "duration": {
+      "hm": "{{h}} 小时 {{m}} 分钟",
+      "m": "{{m}} 分钟",
+      "s": "{{s}} 秒"
+    },
+    "errors": {
+      "start": "无法开始会议:{{error}}"
     }
   }
 }

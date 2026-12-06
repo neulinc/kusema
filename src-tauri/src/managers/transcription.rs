@@ -276,6 +276,8 @@ pub struct TranscriptionManager {
     /// so one transcript is never written by two models.
     job_active: Arc<AtomicBool>,
     model_held: Arc<AtomicBool>,
+    /// Kusema Meetings: a meeting is recording or finishing its transcript.
+    meeting_held: Arc<AtomicBool>,
     /// Handy's spoken-language detector, loaded in this process on first
     /// use and unloaded with the model.
     language_detector: Arc<LanguageDetector>,
@@ -300,6 +302,7 @@ impl TranscriptionManager {
             active_stream_worker: Arc::new(AtomicU64::new(0)),
             job_active: Arc::new(AtomicBool::new(false)),
             model_held: Arc::new(AtomicBool::new(false)),
+            meeting_held: Arc::new(AtomicBool::new(false)),
             language_detector: Arc::new(LanguageDetector::default()),
         };
 
@@ -732,7 +735,15 @@ impl TranscriptionManager {
     /// Whether a file job is queued or running, or a continuous dictation is
     /// under way, either of which holds the model.
     pub fn job_active(&self) -> bool {
-        self.job_active.load(Ordering::Acquire) || self.model_held.load(Ordering::Acquire)
+        self.job_active.load(Ordering::Acquire)
+            || self.model_held.load(Ordering::Acquire)
+            || self.meeting_held.load(Ordering::Acquire)
+    }
+
+    /// Kusema Meetings: keeps the model from the start of a meeting until its
+    /// transcript is final, separately from a continuous dictation's hold.
+    pub fn hold_model_for_meeting(&self, held: bool) {
+        self.meeting_held.store(held, Ordering::Release);
     }
 
     /// Kusema: keeps the model through a continuous dictation, so the "unload

@@ -12,7 +12,10 @@
     "privilegedOn": "Privileged-läge på",
     "correctLast": "Rätta senaste dikteringen …",
     "typeToKusema": "Skriv till Kusema…",
-    "kusemaKeys": "Kusema-tangenter"
+    "kusemaKeys": "Kusema-tangenter",
+    "startMeeting": "Starta möte…",
+    "stopMeeting": "Stoppa möte",
+    "meetingRecording": "Möte spelas in"
   },
   "sidebar": {
     "general": "Allmänt",
@@ -25,7 +28,8 @@
     "about": "Om",
     "privacy": "Integritet",
     "vocabulary": "Ordförråd",
-    "label": "Inställningsavsnitt"
+    "label": "Inställningsavsnitt",
+    "meetings": "Möten"
   },
   "onboarding": {
     "customModelDescription": "Stöds inte officiellt",
@@ -1413,6 +1417,10 @@
           "fetch": "Sida"
         },
         "local": "Söktext och sidadresser sparas bara på den här datorn. Rensa tar bort dem tillsammans med resten av listan, och de raderas efter samma antal dagar."
+      },
+      "meetingAudio": {
+        "title": "Mötesljud som skickats från den här datorn: 0 byte",
+        "description": "Möten spelas in, transkriberas och lagras krypterade på den här datorn. Inget i Möten laddar upp ljud eller text, och Möten använder ingen AI ännu."
       }
     },
     "cleanup": {
@@ -1481,7 +1489,8 @@
         "continuous": "Löpande diktat",
         "ask": "Fråga Kusema",
         "ask_screen": "Fråga om min skärm",
-        "paused": "Löpande diktat pausat (fönstret bytt)"
+        "paused": "Löpande diktat pausat (fönstret bytt)",
+        "meeting": "Möte spelas in"
       },
       "preview": "Förhandsvisa",
       "previewLabel": "Förhandsvisa skenet för {{mode}}",
@@ -1966,6 +1975,107 @@
       "boom": "Ett headset med mikrofonarm nära munnen",
       "usb": "En USB-bordsmikrofon placerad nära dig",
       "wired": "En trådbunden eller USB-anslutning i stället för Bluetooth, som sänker mikrofonkvaliteten medan du pratar"
+    }
+  },
+  "meetings": {
+    "title": "Möten",
+    "beta": "Beta",
+    "intro": "Spela in ett samtal och få en privat transkription, gjord på den här datorn. Det du säger märks ”Du”; det samtalet spelar upp i dina högtalare eller hörlurar märks ”Andra”. Allt lagras krypterat och inget lämnar den här datorn.",
+    "start": "Starta möte",
+    "stop": "Stoppa",
+    "recording": "Spelar in",
+    "finishing": "Slutför transkriptionen…",
+    "catchingUp": "Kommer ikapp… Transkriptionen ligger efter, men inget går förlorat.",
+    "you": "Du",
+    "others": "Andra",
+    "defaultTitle": "Möte, {{date}}",
+    "meter": {
+      "label": "Ljudnivåer",
+      "you": "Din mikrofon",
+      "others": "Datorns ljud (samtalet)"
+    },
+    "notices": {
+      "systemAudioLost": "Datorns ljud slutade. Inspelningen fortsätter med bara din mikrofon.",
+      "systemAudioUnavailable": "Datorns ljud kan inte spelas in just nu. Bara din mikrofon spelas in.",
+      "deviceChanged": "Dina högtalare eller hörlurar byttes. Inspelningen fortsätter med den nya enheten.",
+      "headphonesTip": "Din mikrofon fångar upp samtalet från högtalarna, så andra kan också hamna under ”Du”. Med hörlurar hålls de isär.",
+      "storageError": "Kusema kunde inte spara mötesljudet. Kontrollera att det finns ledigt utrymme på disken.",
+      "micFailed": "Mikrofonen slutade, så mötet avslutades. Allt som spelats in fram till dess sparas.",
+      "dismiss": "Stäng"
+    },
+    "notes": {
+      "label": "Privata anteckningar",
+      "placeholder": "Anteckningar för dig, lagrade krypterade med mötet."
+    },
+    "transcript": {
+      "title": "Transkription",
+      "empty": "Transkriptionen visas här medan någon pratar, cirka 20 sekunder efteråt.",
+      "emptyDone": "Inget tal transkriberades.",
+      "loadMore": "Visa fler"
+    },
+    "consent": {
+      "title": "Innan du spelar in",
+      "body": "Lagar om inspelning varierar. Se till att alla i samtalet har gått med på att spelas in.",
+      "scriptLabel": "Något du kan säga",
+      "script": "Bara så ni vet: jag spelar in det här samtalet och gör en transkription på min dator för mina anteckningar. Är det okej för alla?",
+      "confirm": "Alla har gått med på det. Starta inspelningen",
+      "cancel": "Avbryt",
+      "skip": "Påminn mig inte igen förrän Kusema startas om"
+    },
+    "list": {
+      "title": "Dina möten",
+      "empty": "Inga möten ännu.",
+      "open": "Öppna",
+      "delete": "Ta bort",
+      "deleteAll": "Ta bort alla möten",
+      "statusInterrupted": "Ej klar",
+      "statusProcessing": "Slutförs…",
+      "loadMore": "Visa fler"
+    },
+    "detail": {
+      "back": "Alla möten",
+      "rename": "Byt namn",
+      "save": "Spara",
+      "titleLabel": "Titel",
+      "audioKept": "Ljudet sparas till {{date}}",
+      "noSystemAudio": "Bara din mikrofon spelades in under hela eller delar av mötet."
+    },
+    "interrupted": {
+      "title": "Transkriptionen av det här mötet är inte klar",
+      "description": "Kusema stängdes innan transkriptionen var klar. Ljudet är säkert och krypterat; slutför transkriptionen nu.",
+      "finish": "Slutför transkriptionen",
+      "finishing": "Slutförs…"
+    },
+    "confirmDelete": {
+      "title": "Ta bort det här mötet?",
+      "description": "Transkriptionen, anteckningarna och eventuellt sparat ljud tas bort från den här datorn. Det går inte att ångra.",
+      "confirm": "Ta bort"
+    },
+    "confirmDeleteAll": {
+      "title": "Ta bort alla möten?",
+      "description": "Transkriptioner, anteckningar och sparat ljud för alla möten tas bort från den här datorn. Det går inte att ångra.",
+      "confirm": "Ta bort allt"
+    },
+    "storage": {
+      "title": "Lagring",
+      "used": "Möten använder {{size}} på den här datorn.",
+      "retention": {
+        "label": "Spara mötesljud",
+        "description": "Ljudet tas bort så snart transkriptionen är klar, om du inte sparar det ett tag (komprimerat och krypterat).",
+        "never": "Ta bort när transkriptionen är klar",
+        "days_one": "Spara i {{count}} dag",
+        "days_other": "Spara i {{count}} dagar",
+        "limited": "Din administratör tillåter högst {{count}} dagar."
+      }
+    },
+    "encryption": "Möten krypteras med en nyckel som bara ditt Windows-konto på den här datorn kan låsa upp. Om din Windows-profil går förlorad kan de inte återställas.",
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Det gick inte att starta mötet: {{error}}"
     }
   }
 }

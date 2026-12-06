@@ -1814,6 +1814,118 @@ async installUpdate() : Promise<Result<boolean, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+async getMeetingsInfo() : Promise<Result<MeetingsInfo, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meetings_info") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async startMeeting(title: string, consentConfirmed: boolean, skipReminderThisRun: boolean) : Promise<Result<number, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("start_meeting", { title, consentConfirmed, skipReminderThisRun }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async stopMeeting() : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("stop_meeting") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async listMeetings(limit: number, offset: number) : Promise<Result<PagedMeetings, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_meetings", { limit, offset }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeeting(meetingId: number) : Promise<Result<Meeting | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingSegments(meetingId: number, limit: number, offset: number) : Promise<Result<PagedSegments, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_segments", { meetingId, limit, offset }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async searchMeetings(query: string) : Promise<Result<MeetingSegment[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("search_meetings", { query }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMeetingNotes(meetingId: number, notes: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_notes", { meetingId, notes }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async renameMeeting(meetingId: number, title: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("rename_meeting", { meetingId, title }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteMeeting(meetingId: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_meeting", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteAllMeetings() : Promise<Result<number, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_all_meetings") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async finishMeetingTranscript(meetingId: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("finish_meeting_transcript", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingStorage() : Promise<Result<MeetingStorage, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_storage") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeMeetingAudioRetentionSetting(days: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meeting_audio_retention_setting", { days }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * Kusema web search: the searches and links read, newest first.
  */
@@ -1939,7 +2051,21 @@ searxng_url: string | null;
  * Hides "Get beta updates"; the stable channel is used whatever the
  * setting says.
  */
-disable_beta_updates: boolean }
+disable_beta_updates: boolean; 
+/**
+ * Kusema Meetings: hidden and refused.
+ */
+disable_meetings: boolean; 
+/**
+ * Kusema Meetings: the most days audio may be kept after a transcript
+ * is final. None: no limit set; Some(0): never kept.
+ */
+max_audio_retention_days: number | null; 
+/**
+ * Kusema Meetings: the consent reminder shows before every recording,
+ * with no "skip for now".
+ */
+require_consent_reminder: boolean }
 /**
  * What the Cleanup settings say about AI cleanup's provider.
  */
@@ -1997,6 +2123,12 @@ hold_threshold_ms?: number; audio_feedback?: boolean; audio_feedback_volume?: nu
  * Kusema: "Get beta updates". Off by default; see `update_channel`.
  */
 beta_updates?: boolean; 
+/**
+ * Kusema Meetings: days to keep a meeting's audio (compressed and
+ * encrypted) after its transcript is final. 0, the default, deletes it
+ * then. An administrator's MaxAudioRetentionDays caps it.
+ */
+meeting_audio_retention_days?: number; 
 /**
  * The app version whose What's New the user has already seen. Fresh installs
  * default to the current version (nothing is "new" to them). Existing users
@@ -2435,7 +2567,12 @@ export type GlowMode = "dictation" | "continuous" | "ask" | "ask_screen" |
 /**
  * Continuous dictation, with its window no longer in front.
  */
-"paused"
+"paused" | 
+/**
+ * Kusema Meetings: a meeting is recording. Steady and fainter, because
+ * it lasts the whole call; any dictation glow shows over it.
+ */
+"meeting"
 export type GlowPalette = "standard" | "color_blind"
 export type GpuDeviceOption = { id: string; name: string; total_vram_mb: number }
 export type HistoryEntry = { id: number; file_name: string; timestamp: number; saved: boolean; title: string; transcription_text: string; post_processed_text: string | null; post_process_prompt: string | null; post_process_requested: boolean; 
@@ -2613,6 +2750,125 @@ export type LocalAiStatus = { found: boolean;
 models: string[]; base_url: string }
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
 /**
+ * A meeting as listed and opened.
+ */
+export type Meeting = { id: number; title: string; 
+/**
+ * Milliseconds since the epoch.
+ */
+started_at: number; ended_at: number | null; 
+/**
+ * Audio captured, in milliseconds.
+ */
+duration_ms: number; status: MeetingStatus; 
+/**
+ * Whether the computer's audio ("Others") was recorded for all of it.
+ */
+system_audio: boolean; 
+/**
+ * The user's private notes.
+ */
+notes: string; segment_count: number; 
+/**
+ * Stretches of audio still to transcribe.
+ */
+pending_chunks: number; 
+/**
+ * When kept audio is deleted (ms since the epoch); none when no audio
+ * is kept.
+ */
+audio_kept_until: number | null }
+/**
+ * Why a meeting ended, in `meeting-ended`.
+ */
+export type MeetingEndReason = "stopped" | "microphone_failed" | "app_exit"
+/**
+ * Levels for the dual meter, 0..1, sent as `meeting-level`.
+ */
+export type MeetingLevels = { mic: number; system: number }
+/**
+ * One transcribed stretch of one stream.
+ */
+export type MeetingSegment = { id: number; meeting_id: number; source: SpeakerSource; speaker_key: string; 
+/**
+ * From the start of the meeting.
+ */
+start_ms: number; end_ms: number; text: string }
+/**
+ * What the live meeting is doing, sent as `meeting-state`.
+ */
+export type MeetingState = { meeting_id: number | null; status: MeetingStatus | null; elapsed_ms: number; 
+/**
+ * System audio is being captured.
+ */
+system_audio: boolean; 
+/**
+ * Why system audio stopped or never started, for the notice.
+ */
+system_audio_error: string | null; 
+/**
+ * The output device changed and system audio moved to the new one.
+ */
+device_changed: boolean; 
+/**
+ * Transcription is behind: shows "Catching up…".
+ */
+catching_up: boolean; 
+/**
+ * Audio waiting to be transcribed, in milliseconds.
+ */
+backlog_ms: number; 
+/**
+ * Both streams carry the same speech: suggest headphones.
+ */
+headphones_tip: boolean; 
+/**
+ * Audio couldn't be saved (disk full?).
+ */
+storage_error: string | null }
+export type MeetingStatus = 
+/**
+ * Capturing now.
+ */
+"recording" | 
+/**
+ * Stopped; the rest of the transcript is being made from the stored audio.
+ */
+"processing" | "complete" | 
+/**
+ * Kusema stopped (a crash, a power cut) or transcription couldn't finish.
+ * The audio is kept; "Finish transcript" completes it.
+ */
+"interrupted"
+/**
+ * Disk used by meetings, in bytes.
+ */
+export type MeetingStorage = { database_bytes: number; audio_bytes: number }
+/**
+ * What the Meetings page needs to draw itself.
+ */
+export type MeetingsInfo = { 
+/**
+ * False when an administrator turned Meetings off.
+ */
+available: boolean; 
+/**
+ * This platform can capture the other side of the call.
+ */
+system_audio_supported: boolean; 
+/**
+ * The consent reminder must be shown before Start.
+ */
+consent_needed: boolean; 
+/**
+ * It may be skipped until Kusema restarts.
+ */
+consent_skippable: boolean; retention_days: number; max_retention_days: number | null; state: MeetingState; 
+/**
+ * Meetings whose transcript is being finished now.
+ */
+finishing: number[] }
+/**
  * What a microphone measured, kept per microphone for the VAD gate.
  */
 export type MicProfile = { 
@@ -2694,6 +2950,8 @@ export type OverlayPosition = "top" | "bottom"
  */
 export type OverlayStyle = "none" | "minimal" | "live"
 export type Pack = "legal" | "medical"
+export type PagedMeetings = { meetings: Meeting[]; has_more: boolean }
+export type PagedSegments = { segments: MeetingSegment[]; has_more: boolean }
 export type PaginatedHistory = { entries: HistoryEntry[]; has_more: boolean }
 export type PasteMethod = "ctrl_v" | "direct" | "none" | "shift_insert" | "ctrl_shift_v" | "external_script"
 export type PermissionAccess = "allowed" | "denied" | "unknown"
@@ -2864,6 +3122,13 @@ export type ShortcutActivation =
 "hold_or_toggle"
 export type ShortcutBinding = { id: string; name: string; description: string; default_binding: string; current_binding: string }
 export type SoundTheme = "marimba" | "pop" | "custom"
+/**
+ * Which device a stretch of audio came from. The two streams are never
+ * mixed: the microphone is the user ("You"), the computer's output is
+ * everyone else on the call ("Others"). That is a fact of the device, not a
+ * guess, and it is lost the moment the streams are summed.
+ */
+export type SpeakerSource = "mic" | "system"
 /**
  * Phase of the streaming overlay card, emitted to drive its UI state.
  */

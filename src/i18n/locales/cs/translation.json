@@ -12,7 +12,10 @@
     "privilegedOn": "Režim Privileged zapnut",
     "correctLast": "Opravit poslední diktát…",
     "typeToKusema": "Napsat Kusemě…",
-    "kusemaKeys": "Klávesy Kusemy"
+    "kusemaKeys": "Klávesy Kusemy",
+    "startMeeting": "Zahájit schůzku…",
+    "stopMeeting": "Ukončit schůzku",
+    "meetingRecording": "Nahrává se schůzka"
   },
   "sidebar": {
     "general": "Obecné",
@@ -25,7 +28,8 @@
     "about": "O aplikaci",
     "privacy": "Soukromí",
     "vocabulary": "Slovník",
-    "label": "Části nastavení"
+    "label": "Části nastavení",
+    "meetings": "Schůzky"
   },
   "onboarding": {
     "customModelDescription": "Oficiálně nepodporováno",
@@ -1425,6 +1429,10 @@
           "fetch": "Stránka"
         },
         "local": "Hledaný text a adresy stránek se ukládají jen v tomto počítači. „Vymazat“ je odstraní spolu se zbytkem seznamu a po stejném počtu dní se smažou."
+      },
+      "meetingAudio": {
+        "title": "Zvuk schůzek odeslaný mimo tento počítač: 0 bajtů",
+        "description": "Schůzky se nahrávají, přepisují a ukládají v tomto počítači zašifrované. Nic ve Schůzkách neodesílá zvuk ani text a Schůzky zatím nepoužívají AI."
       }
     },
     "cleanup": {
@@ -1493,7 +1501,8 @@
         "continuous": "Souvislé diktování",
         "ask": "Zeptat se Kusemy",
         "ask_screen": "Zeptat se na obrazovku",
-        "paused": "Souvislé diktování pozastaveno (změna okna)"
+        "paused": "Souvislé diktování pozastaveno (změna okna)",
+        "meeting": "Nahrávání schůzky"
       },
       "preview": "Náhled",
       "previewLabel": "Náhled záře pro {{mode}}",
@@ -1982,6 +1991,109 @@
       "boom": "Náhlavní soupravu s mikrofonem na raménku u úst",
       "usb": "Stolní USB mikrofon umístěný blízko vás",
       "wired": "Kabelové nebo USB připojení místo Bluetooth, které při mluvení snižuje kvalitu mikrofonu"
+    }
+  },
+  "meetings": {
+    "title": "Schůzky",
+    "beta": "Beta",
+    "intro": "Nahrajte hovor a získejte soukromý přepis vytvořený v tomto počítači. Co říkáte vy, je označeno „Vy“; co hovor přehrává do reproduktorů nebo sluchátek, „Ostatní“. Vše se ukládá zašifrované a nic neopouští tento počítač.",
+    "start": "Zahájit schůzku",
+    "stop": "Ukončit",
+    "recording": "Nahrávání",
+    "finishing": "Dokončování přepisu…",
+    "catchingUp": "Dohánění… Přepis se zpožďuje, ale nic se neztratí.",
+    "you": "Vy",
+    "others": "Ostatní",
+    "defaultTitle": "Schůzka, {{date}}",
+    "meter": {
+      "label": "Úrovně zvuku",
+      "you": "Váš mikrofon",
+      "others": "Zvuk počítače (hovor)"
+    },
+    "notices": {
+      "systemAudioLost": "Zvuk počítače přestal. Nahrávání pokračuje jen z vašeho mikrofonu.",
+      "systemAudioUnavailable": "Zvuk počítače teď nelze nahrávat. Nahrává se jen váš mikrofon.",
+      "deviceChanged": "Reproduktory nebo sluchátka se změnily. Nahrávání pokračuje z nového zařízení.",
+      "headphonesTip": "Váš mikrofon zachytává hovor z reproduktorů, takže se ostatní mohou objevit i pod „Vy“. Se sluchátky zůstanou oddělení.",
+      "storageError": "Kusema nemohla uložit zvuk schůzky. Zkontrolujte, zda je na disku volné místo.",
+      "micFailed": "Mikrofon přestal fungovat, a proto schůzka skončila. Vše, co se do té doby nahrálo, zůstává uloženo.",
+      "dismiss": "Zavřít"
+    },
+    "notes": {
+      "label": "Soukromé poznámky",
+      "placeholder": "Poznámky pro vás, uložené zašifrované se schůzkou."
+    },
+    "transcript": {
+      "title": "Přepis",
+      "empty": "Přepis se zde objevuje během mluvení, asi o 20 sekund později.",
+      "emptyDone": "Nebyla přepsána žádná řeč.",
+      "loadMore": "Zobrazit další"
+    },
+    "consent": {
+      "title": "Než začnete nahrávat",
+      "body": "Zákony o nahrávání se liší. Ujistěte se, že všichni účastníci hovoru souhlasili s nahráváním.",
+      "scriptLabel": "Co můžete říct",
+      "script": "Jen abyste věděli: nahrávám tento hovor a dělám si z něj přepis na svém počítači do poznámek. Souhlasíte všichni?",
+      "confirm": "Všichni souhlasili. Začít nahrávat",
+      "cancel": "Zrušit",
+      "skip": "Nepřipomínat do restartu Kusema"
+    },
+    "list": {
+      "title": "Vaše schůzky",
+      "empty": "Zatím žádné schůzky.",
+      "open": "Otevřít",
+      "delete": "Smazat",
+      "deleteAll": "Smazat všechny schůzky",
+      "statusInterrupted": "Nedokončená",
+      "statusProcessing": "Dokončuje se…",
+      "loadMore": "Zobrazit další"
+    },
+    "detail": {
+      "back": "Všechny schůzky",
+      "rename": "Přejmenovat",
+      "save": "Uložit",
+      "titleLabel": "Název",
+      "audioKept": "Zvuk uchován do {{date}}",
+      "noSystemAudio": "Během celé schůzky nebo její části se nahrával jen váš mikrofon."
+    },
+    "interrupted": {
+      "title": "Přepis této schůzky není dokončen",
+      "description": "Kusema se ukončila dřív, než byl přepis hotový. Zvuk je v bezpečí a zašifrovaný; dokončete přepis teď.",
+      "finish": "Dokončit přepis",
+      "finishing": "Dokončuje se…"
+    },
+    "confirmDelete": {
+      "title": "Smazat tuto schůzku?",
+      "description": "Přepis, poznámky a případný uchovaný zvuk budou z tohoto počítače smazány. Tuto akci nelze vrátit.",
+      "confirm": "Smazat"
+    },
+    "confirmDeleteAll": {
+      "title": "Smazat všechny schůzky?",
+      "description": "Přepisy, poznámky a uchovaný zvuk všech schůzek budou z tohoto počítače smazány. Tuto akci nelze vrátit.",
+      "confirm": "Smazat vše"
+    },
+    "storage": {
+      "title": "Úložiště",
+      "used": "Schůzky zabírají v tomto počítači {{size}}.",
+      "retention": {
+        "label": "Uchovávat zvuk schůzek",
+        "description": "Zvuk se smaže, jakmile je přepis hotový, pokud si ho nenecháte na nějakou dobu (komprimovaný a zašifrovaný).",
+        "never": "Smazat po dokončení přepisu",
+        "days_one": "Uchovat {{count}} den",
+        "days_few": "Uchovat {{count}} dny",
+        "days_many": "Uchovat {{count}} dne",
+        "days_other": "Uchovat {{count}} dní",
+        "limited": "Váš správce povoluje nejvýše {{count}} dní."
+      }
+    },
+    "encryption": "Schůzky jsou zašifrované klíčem, který dokáže odemknout jen váš účet Windows v tomto počítači. Pokud o profil Windows přijdete, nelze je obnovit.",
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min",
+      "s": "{{s}} s"
+    },
+    "errors": {
+      "start": "Schůzku nelze zahájit: {{error}}"
     }
   }
 }

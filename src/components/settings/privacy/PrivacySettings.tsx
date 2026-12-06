@@ -186,6 +186,12 @@ export const PrivacySettings: React.FC = () => {
         <p className="text-sm text-ink-2 mt-1">
           {t("settings.privacy.audio.description")}
         </p>
+        <p className="text-base font-semibold mt-4">
+          {t("settings.privacy.meetingAudio.title")}
+        </p>
+        <p className="text-sm text-ink-2 mt-1">
+          {t("settings.privacy.meetingAudio.description")}
+        </p>
       </div>
 
       <SettingsGroup

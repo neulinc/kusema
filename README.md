@@ -153,6 +153,8 @@ Release process: [docs/releasing.md](docs/releasing.md).
 
 Kusema is built on **[Handy](https://github.com/cjpais/Handy)** by CJ Pais, a free, open-source, offline speech-to-text app, used under the MIT License. Handy provides Kusema's dictation engine, audio pipeline and much of its interface. Thank you to CJ and Handy's contributors.
 
+Parts of Kusema Meetings are adapted from [SpeakoFlow](https://github.com/AbhishekBarali/SpeakoFlow) by Abhishek Barali, used under the MIT License.
+
 Kusema is an independent project and is not affiliated with or endorsed by Handy.
 
 Also built with: [Tauri](https://tauri.app), [Parakeet](https://huggingface.co/nvidia) and [Whisper](https://github.com/openai/whisper) speech models, [Silero VAD](https://github.com/snakers4/silero-vad), [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text-to-speech, [misaki](https://github.com/hexgrad/misaki) pronunciation data, [ONNX Runtime](https://onnxruntime.ai), and [Iconoir](https://iconoir.com) icons (MIT).

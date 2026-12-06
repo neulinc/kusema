@@ -69,6 +69,9 @@ struct MenuInputs {
     locale: String,
     update_checks_enabled: bool,
     privileged: bool,
+    /// Kusema Meetings: None when turned off by policy; otherwise whether
+    /// a meeting is recording.
+    meeting: Option<bool>,
 }
 
 /// Complete description of what the tray should look like.
@@ -371,6 +374,10 @@ fn compute_desired(app: &AppHandle, icon_state: TrayIconState) -> TrayDesired {
             locale: settings.app_language,
             update_checks_enabled: settings.update_checks_enabled,
             privileged: settings.privileged_mode,
+            meeting: (!crate::web::admin::policy().disable_meetings).then(|| {
+                app.try_state::<Arc<crate::meetings::MeetingsManager>>()
+                    .is_some_and(|m| m.is_recording())
+            }),
         },
     }
 }
@@ -656,6 +663,18 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
     )?;
     menu.insert(&privileged_i, 2)?;
     menu.insert(&separator()?, 3)?;
+    if let Some(recording) = inputs.meeting {
+        let label = if recording {
+            &strings.stop_meeting
+        } else {
+            &strings.start_meeting
+        };
+        let meeting_i = MenuItem::with_id(app, "meeting", label, true, None::<&str>)?;
+        menu.insert(&meeting_i, 2)?;
+        if recording {
+            tooltip = format!("{} — {}", tooltip, strings.meeting_recording);
+        }
+    }
     if inputs.privileged {
         tooltip = format!("{} — {}", tooltip, strings.privileged_on);
     }
@@ -777,6 +796,7 @@ mod tests {
             locale: "en".to_string(),
             update_checks_enabled: true,
             privileged: false,
+            meeting: Some(false),
         }
     }
 
