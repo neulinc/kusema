@@ -379,6 +379,34 @@ fn speech_in_finds_the_speech_and_where_it_is() {
 }
 
 #[test]
+fn stop_keeps_the_last_moment_of_speech() {
+    let h = harness();
+    // Keep the audio, to measure it afterwards.
+    h.retention.store(1, Ordering::SeqCst);
+    // Real time, still talking when Stop is pressed.
+    let session = MeetingSession::start(
+        h.ctx.clone(),
+        Box::new(InjectedSource::new(InjectedScript {
+            mic: you(5.0),
+            system: others(5.0),
+            speed: 1.0,
+            hold_open: true,
+            ..Default::default()
+        })),
+        "Test meeting",
+    )
+    .unwrap();
+    let id = session.meeting_id;
+    std::thread::sleep(Duration::from_millis(1000));
+    session.stop();
+    session.join();
+    // About 1 s before Stop, plus the tail after it.
+    let kept = h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap() as f32 / RATE as f32;
+    assert!(kept >= 1.5, "{kept} s");
+    assert!(kept < 2.5, "{kept} s");
+}
+
+#[test]
 fn silence_never_reaches_the_model() {
     let h = harness_with(ToneTranscriber {
         speech_only: true,
@@ -421,7 +449,8 @@ fn silence_never_reaches_the_model() {
 #[test]
 fn a_backlog_shows_catching_up_and_loses_no_text() {
     let h = harness_with(ToneTranscriber {
-        delay: Duration::from_millis(150),
+        // Far slower than the audio arrives, even counting Stop's tail.
+        delay: Duration::from_millis(300),
         ..Default::default()
     });
     let id = record(&h, script(240.0));
@@ -432,7 +461,14 @@ fn a_backlog_shows_catching_up_and_loses_no_text() {
             .unwrap()
             .iter()
             .any(|s| s.catching_up),
-        "never reported catching up"
+        "never reported catching up: {:?}",
+        h.events
+            .states
+            .lock()
+            .unwrap()
+            .iter()
+            .map(|s| (s.status, s.elapsed_ms, s.backlog_ms))
+            .collect::<Vec<_>>()
     );
     let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
     assert_eq!(m.status, MeetingStatus::Complete);

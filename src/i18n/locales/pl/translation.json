@@ -2086,7 +2086,7 @@
         "limited": "Twój administrator pozwala na maksymalnie {{count}} dni."
       }
     },
-    "encryption": "Spotkania są szyfrowane kluczem, który może odblokować tylko Twoje konto Windows na tym komputerze. Jeśli Twój profil Windows zostanie utracony, nie będzie można ich odzyskać.",
+    "encryption": "Spotkania są szyfrowane kluczem powiązanym z Twoim kontem Windows. Jeśli administrator zresetuje Twoje hasło do Windows albo przejdziesz na nowy komputer lub przywrócisz kopię zapasową, stare spotkania mogą stać się nieczytelne, więc skopiuj notatki, które chcesz zachować.",
     "duration": {
       "hm": "{{h}} godz. {{m}} min",
       "m": "{{m}} min",

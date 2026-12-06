@@ -2068,7 +2068,7 @@
         "limited": "Deine Administration erlaubt höchstens {{count}} Tage."
       }
     },
-    "encryption": "Besprechungen sind mit einem Schlüssel verschlüsselt, den nur dein Windows-Konto auf diesem Computer entsperren kann. Geht dein Windows-Profil verloren, lassen sie sich nicht wiederherstellen.",
+    "encryption": "Besprechungen sind mit einem Schlüssel verschlüsselt, der an dein Windows-Konto gebunden ist. Wenn ein Administrator dein Windows-Passwort zurücksetzt, du auf einen neuen PC wechselst oder ein Backup wiederherstellst, können alte Besprechungen unlesbar werden. Kopiere also Notizen, die du behalten möchtest.",
     "duration": {
       "hm": "{{h}} Std. {{m}} Min.",
       "m": "{{m}} Min.",

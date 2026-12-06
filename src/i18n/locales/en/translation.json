@@ -2068,7 +2068,7 @@
         "limited": "Your administrator allows at most {{count}} days."
       }
     },
-    "encryption": "Meetings are encrypted with a key that only your Windows account on this computer can unlock. If your Windows profile is lost, they can't be recovered.",
+    "encryption": "Meetings are encrypted with a key tied to your Windows account. If an administrator resets your Windows password, or you move to a new PC or restore a backup, old meetings may become unreadable, so copy any notes you need to keep.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

@@ -2077,7 +2077,7 @@
         "limited": "Tu administrador permite como máximo {{count}} días."
       }
     },
-    "encryption": "Las reuniones se cifran con una clave que solo tu cuenta de Windows en este equipo puede desbloquear. Si se pierde tu perfil de Windows, no se pueden recuperar.",
+    "encryption": "Las reuniones se cifran con una clave vinculada a tu cuenta de Windows. Si un administrador restablece tu contraseña de Windows, o si cambias a un equipo nuevo o restauras una copia de seguridad, las reuniones antiguas pueden quedar ilegibles, así que copia las notas que quieras conservar.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

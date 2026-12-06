@@ -241,6 +241,15 @@ impl Drop for StreamWorkerGuard {
     }
 }
 
+/// Whether a transcription's text may appear in the log.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum TextInLog {
+    /// Development builds only (dictation).
+    Debug,
+    /// Never, in any build (meetings).
+    Never,
+}
+
 #[derive(Clone)]
 pub struct TranscriptionManager {
     /// The transcribe-cpp engine: owns the worker process, its model, and
@@ -951,7 +960,18 @@ impl TranscriptionManager {
     /// Transcribe a whole clip in batch: a re-transcribed history entry, or
     /// a file from the CLI.
     pub fn transcribe(&self, audio: Vec<f32>) -> Result<String> {
-        Ok(self.complete(Instant::now(), audio, None)?.text)
+        Ok(self
+            .complete(Instant::now(), audio, None, TextInLog::Debug)?
+            .text)
+    }
+
+    /// Kusema Meetings: like `transcribe`, but the text never reaches the
+    /// log in any build. Meeting transcripts are stored encrypted, and a
+    /// plain-text log would undo that.
+    pub fn transcribe_private(&self, audio: Vec<f32>) -> Result<String> {
+        Ok(self
+            .complete(Instant::now(), audio, None, TextInLog::Never)?
+            .text)
     }
 
     /// Transcribe a finished recording: what its live decode produced, or a
@@ -959,7 +979,7 @@ impl TranscriptionManager {
     pub fn transcribe_recording(&self, samples: Vec<f32>) -> Result<Transcription> {
         let started = Instant::now();
         let live = self.finalize_live(samples.len())?;
-        self.complete(started, samples, live)
+        self.complete(started, samples, live, TextInLog::Debug)
     }
 
     /// The final text of one transcription, from its live result or else a
@@ -969,6 +989,7 @@ impl TranscriptionManager {
         started: Instant,
         audio: Vec<f32>,
         live: Option<RunOutcome>,
+        text_in_log: TextInLog,
     ) -> Result<Transcription> {
         #[cfg(debug_assertions)]
         if std::env::var("HANDY_FORCE_TRANSCRIPTION_FAILURE").is_ok() {
@@ -1017,10 +1038,11 @@ impl TranscriptionManager {
         if final_result.is_empty() {
             info!("Transcription result is empty");
         } else {
-            info!(
-                "Transcription result: {}",
-                crate::utils::redact_text(&final_result)
-            );
+            let shown = match text_in_log {
+                TextInLog::Debug => crate::utils::redact_text(&final_result),
+                TextInLog::Never => "[REDACTED]",
+            };
+            info!("Transcription result: {shown}");
         }
 
         self.maybe_unload_immediately("transcription");

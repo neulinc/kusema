@@ -2068,7 +2068,7 @@
         "limited": "Je beheerder staat maximaal {{count}} dagen toe."
       }
     },
-    "encryption": "Vergaderingen zijn versleuteld met een sleutel die alleen jouw Windows-account op deze computer kan ontgrendelen. Als je Windows-profiel verloren gaat, kunnen ze niet worden hersteld.",
+    "encryption": "Vergaderingen zijn versleuteld met een sleutel die aan je Windows-account is gekoppeld. Als een beheerder je Windows-wachtwoord opnieuw instelt, of als je overstapt op een nieuwe pc of een back-up terugzet, kunnen oude vergaderingen onleesbaar worden. Kopieer dus notities die je wilt bewaren.",
     "duration": {
       "hm": "{{h}} u {{m}} min",
       "m": "{{m}} min",

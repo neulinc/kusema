@@ -2068,7 +2068,7 @@
         "limited": "Din administrator tillader højst {{count}} dage."
       }
     },
-    "encryption": "Møder krypteres med en nøgle, som kun din Windows-konto på denne computer kan låse op. Hvis din Windows-profil går tabt, kan de ikke gendannes.",
+    "encryption": "Møder krypteres med en nøgle, der er knyttet til din Windows-konto. Hvis en administrator nulstiller din Windows-adgangskode, eller du skifter til en ny pc eller gendanner en sikkerhedskopi, kan gamle møder blive ulæselige. Kopiér derfor de noter, du vil beholde.",
     "duration": {
       "hm": "{{h}} t {{m}} min",
       "m": "{{m}} min",

@@ -2077,7 +2077,7 @@
         "limited": "Il tuo amministratore consente al massimo {{count}} giorni."
       }
     },
-    "encryption": "Le riunioni sono cifrate con una chiave che solo il tuo account Windows su questo computer può sbloccare. Se il tuo profilo Windows va perso, non possono essere recuperate.",
+    "encryption": "Le riunioni sono cifrate con una chiave legata al tuo account Windows. Se un amministratore reimposta la tua password di Windows, o se passi a un nuovo PC o ripristini un backup, le vecchie riunioni potrebbero diventare illeggibili: copia le note che vuoi conservare.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

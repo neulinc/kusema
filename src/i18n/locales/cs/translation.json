@@ -2086,7 +2086,7 @@
         "limited": "Váš správce povoluje nejvýše {{count}} dní."
       }
     },
-    "encryption": "Schůzky jsou zašifrované klíčem, který dokáže odemknout jen váš účet Windows v tomto počítači. Pokud o profil Windows přijdete, nelze je obnovit.",
+    "encryption": "Schůzky jsou zašifrované klíčem vázaným na váš účet Windows. Pokud správce resetuje vaše heslo k Windows, nebo přejdete na nový počítač či obnovíte zálohu, staré schůzky mohou být nečitelné, proto si zkopírujte poznámky, které chcete zachovat.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

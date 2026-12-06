@@ -45,6 +45,9 @@ const STATE_INTERVAL: Duration = Duration::from_millis(500);
 const DURATION_SAVE_INTERVAL: Duration = Duration::from_secs(5);
 /// Waiting audio, beyond the chunk being transcribed, that counts as behind.
 const CATCHING_UP_MS: i64 = 20_000;
+/// After Stop, audio still taken in, so the last word isn't cut off: people
+/// often press Stop while finishing a sentence.
+const STOP_TAIL: Duration = Duration::from_millis(700);
 /// Tries per job in one run before it is left for "Finish transcript".
 const MAX_ATTEMPTS_PER_RUN: u32 = 3;
 const HEADPHONES_TIP_KEY: &str = "headphones_tip_shown";
@@ -474,9 +477,15 @@ impl Ingest {
         let mut last_state = Instant::now();
         let mut last_duration = Instant::now();
         let mut reason = MeetingEndReason::Stopped;
+        let mut stop_at: Option<Instant> = None;
         loop {
+            if stop_at.is_some_and(|at| Instant::now() >= at) {
+                break;
+            }
             match rx.recv_timeout(Duration::from_millis(33)) {
-                Ok(StreamEvent::Failed { error, .. }) if error == STOP_MARK => break,
+                Ok(StreamEvent::Failed { error, .. }) if error == STOP_MARK => {
+                    stop_at.get_or_insert_with(|| Instant::now() + STOP_TAIL);
+                }
                 Ok(StreamEvent::Failed {
                     source: SpeakerSource::Mic,
                     error,

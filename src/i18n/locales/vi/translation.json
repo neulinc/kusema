@@ -2068,7 +2068,7 @@
         "limited": "Quản trị viên của bạn cho phép tối đa {{count}} ngày."
       }
     },
-    "encryption": "Cuộc họp được mã hóa bằng một khóa mà chỉ tài khoản Windows của bạn trên máy tính này mới mở được. Nếu hồ sơ Windows của bạn bị mất, không thể khôi phục chúng.",
+    "encryption": "Cuộc họp được mã hóa bằng một khóa gắn với tài khoản Windows của bạn. Nếu quản trị viên đặt lại mật khẩu Windows của bạn, hoặc bạn chuyển sang máy tính mới hay khôi phục bản sao lưu, các cuộc họp cũ có thể không đọc được nữa, vì vậy hãy sao chép những ghi chú bạn cần giữ.",
     "duration": {
       "hm": "{{h}} giờ {{m}} phút",
       "m": "{{m}} phút",

@@ -2068,7 +2068,7 @@
         "limited": "Yöneticiniz en fazla {{count}} güne izin veriyor."
       }
     },
-    "encryption": "Toplantılar, yalnızca bu bilgisayardaki Windows hesabınızın açabildiği bir anahtarla şifrelenir. Windows profiliniz kaybolursa kurtarılamazlar.",
+    "encryption": "Toplantılar, Windows hesabınıza bağlı bir anahtarla şifrelenir. Bir yönetici Windows parolanızı sıfırlarsa ya da yeni bir bilgisayara geçerseniz veya bir yedeği geri yüklerseniz eski toplantılar okunamaz hâle gelebilir; saklamak istediğiniz notları kopyalayın.",
     "duration": {
       "hm": "{{h}} sa {{m}} dk",
       "m": "{{m}} dk",

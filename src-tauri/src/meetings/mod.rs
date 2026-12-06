@@ -487,7 +487,7 @@ impl Transcriber for AppTranscriber {
         if !tm.is_model_loaded() {
             tm.initiate_model_load();
         }
-        tm.transcribe(audio)
+        tm.transcribe_private(audio)
     }
 }
 

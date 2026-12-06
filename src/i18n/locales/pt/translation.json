@@ -2077,7 +2077,7 @@
         "limited": "Seu administrador permite no máximo {{count}} dias."
       }
     },
-    "encryption": "As reuniões são criptografadas com uma chave que só a sua conta do Windows neste computador consegue desbloquear. Se o seu perfil do Windows for perdido, elas não poderão ser recuperadas.",
+    "encryption": "As reuniões são criptografadas com uma chave vinculada à sua conta do Windows. Se um administrador redefinir sua senha do Windows, ou se você mudar para um novo PC ou restaurar um backup, as reuniões antigas podem ficar ilegíveis, então copie as notas que quiser guardar.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

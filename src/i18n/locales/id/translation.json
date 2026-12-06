@@ -2068,7 +2068,7 @@
         "limited": "Administrator Anda mengizinkan paling lama {{count}} hari."
       }
     },
-    "encryption": "Rapat dienkripsi dengan kunci yang hanya dapat dibuka oleh akun Windows Anda di komputer ini. Jika profil Windows Anda hilang, rapat tidak dapat dipulihkan.",
+    "encryption": "Rapat dienkripsi dengan kunci yang terikat pada akun Windows Anda. Jika administrator mengatur ulang kata sandi Windows Anda, atau Anda pindah ke PC baru atau memulihkan cadangan, rapat lama mungkin tidak bisa dibaca lagi, jadi salin catatan yang ingin Anda simpan.",
     "duration": {
       "hm": "{{h}} j {{m}} mnt",
       "m": "{{m}} mnt",

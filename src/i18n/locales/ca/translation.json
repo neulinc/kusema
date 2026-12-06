@@ -2077,7 +2077,7 @@
         "limited": "El vostre administrador permet com a màxim {{count}} dies."
       }
     },
-    "encryption": "Les reunions es xifren amb una clau que només el vostre compte de Windows en aquest ordinador pot desbloquejar. Si es perd el vostre perfil de Windows, no es poden recuperar.",
+    "encryption": "Les reunions es xifren amb una clau vinculada al vostre compte de Windows. Si un administrador restableix la vostra contrasenya de Windows, o si canvieu a un ordinador nou o restaureu una còpia de seguretat, les reunions antigues poden quedar il·legibles; copieu les notes que vulgueu conservar.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

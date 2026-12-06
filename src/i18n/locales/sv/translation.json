@@ -2068,7 +2068,7 @@
         "limited": "Din administratör tillåter högst {{count}} dagar."
       }
     },
-    "encryption": "Möten krypteras med en nyckel som bara ditt Windows-konto på den här datorn kan låsa upp. Om din Windows-profil går förlorad kan de inte återställas.",
+    "encryption": "Möten krypteras med en nyckel som är knuten till ditt Windows-konto. Om en administratör återställer ditt Windows-lösenord, eller om du byter till en ny dator eller återställer en säkerhetskopia, kan gamla möten bli oläsliga. Kopiera därför anteckningar du vill behålla.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",

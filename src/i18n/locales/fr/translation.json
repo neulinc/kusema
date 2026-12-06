@@ -2077,7 +2077,7 @@
         "limited": "Votre administrateur autorise {{count}} jours au maximum."
       }
     },
-    "encryption": "Les réunions sont chiffrées avec une clé que seul votre compte Windows sur cet ordinateur peut déverrouiller. Si votre profil Windows est perdu, elles ne peuvent pas être récupérées.",
+    "encryption": "Les réunions sont chiffrées avec une clé liée à votre compte Windows. Si un administrateur réinitialise votre mot de passe Windows, si vous passez à un nouvel ordinateur ou restaurez une sauvegarde, les anciennes réunions peuvent devenir illisibles : copiez les notes que vous souhaitez conserver.",
     "duration": {
       "hm": "{{h}} h {{m}} min",
       "m": "{{m}} min",
