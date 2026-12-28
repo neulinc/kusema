@@ -2176,7 +2176,13 @@
       "transcribing": "Membuat transkrip yang lebih akurat ({{done}} dari {{total}})…",
       "done": "Transkrip diperiksa dengan model akurasi.",
       "failed": "Pemeriksaan akurasi tidak dapat berjalan; ini transkrip langsung.",
-      "retry": "Coba lagi"
+      "retry": "Coba lagi",
+      "ask": {
+        "title": "Unduh model akurasi ({{size}} GB)?",
+        "body": "Kusema dapat mentranskripsikan rapat ini lagi dengan model suara yang lebih besar agar transkripnya lebih akurat. Model diunduh sekali dan diperiksa dengan sidik jari yang dikenal. Sampai Anda memilih, transkrip langsung tetap ada dan audio disimpan paling lama satu hari.",
+        "notNow": "Jangan sekarang",
+        "download": "Unduh"
+      }
     },
     "settings": {
       "title": "Pengaturan Rapat",
@@ -2185,6 +2191,10 @@
         "description": "Model yang menulis transkrip langsung. Bisa berbeda dari model dikte Anda.",
         "sameAsDictation": "Sama seperti dikte ({{model}})",
         "sameAsDictationNoModel": "Sama seperti dikte"
+      },
+      "translate": {
+        "label": "Terjemahkan rapat ke bahasa Inggris",
+        "description": "Mentranskripsikan rapat dalam bahasa Inggris, apa pun bahasa yang diucapkan. Terpisah dari pengaturan dikte."
       },
       "accuracy": {
         "label": "Pemeriksaan Akurasi Setelah Rapat",
@@ -2196,7 +2206,7 @@
         "hardware": "Komputer ini: memori {{memory}} GB, {{cores}} thread prosesor, {{gpu}}.",
         "gpu": "grafis dengan {{memory}} GB",
         "noGpu": "memori grafis tidak dilaporkan",
-        "download": "Diunduh saat pertama dipakai ({{size}} MB) dan diperiksa dengan sidik jari yang diketahui."
+        "askFirst": "Kusema bertanya sebelum mengunduhnya ({{size}} MB) dan memeriksanya dengan sidik jari yang dikenal."
       },
       "ai": {
         "label": "AI untuk Rapat",

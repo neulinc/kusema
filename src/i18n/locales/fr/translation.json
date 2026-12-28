@@ -2185,7 +2185,13 @@
       "transcribing": "Création d’une transcription plus précise ({{done}} sur {{total}})…",
       "done": "Transcription vérifiée avec le modèle de précision.",
       "failed": "La passe de précision n’a pas pu s’exécuter ; voici la transcription en direct.",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "ask": {
+        "title": "Télécharger le modèle de précision ({{size}} Go) ?",
+        "body": "Kusema peut retranscrire cette réunion avec un modèle vocal plus grand pour une transcription plus précise. Le modèle est téléchargé une seule fois et vérifié avec une empreinte connue. Tant que vous n'avez pas choisi, la transcription en direct reste et l'audio est conservé jusqu'à un jour.",
+        "notNow": "Pas maintenant",
+        "download": "Télécharger"
+      }
     },
     "settings": {
       "title": "Réglages des réunions",
@@ -2194,6 +2200,10 @@
         "description": "Le modèle qui rédige la transcription en direct. Il peut différer de celui de la dictée.",
         "sameAsDictation": "Comme la dictée ({{model}})",
         "sameAsDictationNoModel": "Comme la dictée"
+      },
+      "translate": {
+        "label": "Traduire les réunions en anglais",
+        "description": "Transcrit les réunions en anglais, quelle que soit la langue parlée. Indépendant du réglage de la dictée."
       },
       "accuracy": {
         "label": "Passe de précision après la réunion",
@@ -2205,7 +2215,7 @@
         "hardware": "Cet ordinateur : {{memory}} Go de mémoire, {{cores}} threads de processeur, {{gpu}}.",
         "gpu": "carte graphique avec {{memory}} Go",
         "noGpu": "aucune mémoire graphique signalée",
-        "download": "Téléchargé à la première utilisation ({{size}} Mo) et vérifié par une empreinte connue."
+        "askFirst": "Kusema demande avant de le télécharger ({{size}} Mo) et le vérifie avec une empreinte connue."
       },
       "ai": {
         "label": "IA pour les réunions",

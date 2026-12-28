@@ -140,6 +140,10 @@ pub enum AccuracyStatus {
     /// It couldn't run (the model couldn't be downloaded, or failed); the
     /// live transcript stays.
     Failed,
+    /// Waiting for the user to allow the model's download (it is never
+    /// downloaded without asking). The audio is kept for a day meanwhile.
+    #[serde(rename = "needs_download")]
+    NeedsDownload,
 }
 
 impl AccuracyStatus {
@@ -149,6 +153,7 @@ impl AccuracyStatus {
             Self::Pending => "pending",
             Self::Done => "done",
             Self::Failed => "failed",
+            Self::NeedsDownload => "needs_download",
         }
     }
 
@@ -157,6 +162,7 @@ impl AccuracyStatus {
             "pending" => Self::Pending,
             "done" => Self::Done,
             "failed" => Self::Failed,
+            "needs_download" => Self::NeedsDownload,
             _ => Self::None,
         }
     }

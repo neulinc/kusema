@@ -2176,7 +2176,13 @@
       "transcribing": "Genaueres Transkript wird erstellt ({{done}} von {{total}}) …",
       "done": "Transkript mit dem Genauigkeitsmodell geprüft.",
       "failed": "Der Genauigkeitsdurchlauf konnte nicht laufen; dies ist das Live-Transkript.",
-      "retry": "Erneut versuchen"
+      "retry": "Erneut versuchen",
+      "ask": {
+        "title": "Genauigkeitsmodell herunterladen ({{size}} GB)?",
+        "body": "Kusema kann dieses Meeting mit einem größeren Sprachmodell erneut transkribieren, für ein genaueres Transkript. Das Modell wird einmal heruntergeladen und anhand eines bekannten Fingerabdrucks geprüft. Bis Sie sich entscheiden, bleibt das Live-Transkript, und die Aufnahme wird bis zu einen Tag aufbewahrt.",
+        "notNow": "Nicht jetzt",
+        "download": "Herunterladen"
+      }
     },
     "settings": {
       "title": "Besprechungseinstellungen",
@@ -2185,6 +2191,10 @@
         "description": "Das Modell für das Live-Transkript. Es kann ein anderes sein als beim Diktieren.",
         "sameAsDictation": "Wie beim Diktieren ({{model}})",
         "sameAsDictationNoModel": "Wie beim Diktieren"
+      },
+      "translate": {
+        "label": "Meetings ins Englische übersetzen",
+        "description": "Transkribiert Meetings auf Englisch, egal welche Sprache gesprochen wird. Unabhängig von der Einstellung fürs Diktieren."
       },
       "accuracy": {
         "label": "Genauigkeitsdurchlauf nach der Besprechung",
@@ -2196,7 +2206,7 @@
         "hardware": "Dieser Computer: {{memory}} GB Arbeitsspeicher, {{cores}} Prozessor-Threads, {{gpu}}.",
         "gpu": "Grafik mit {{memory}} GB",
         "noGpu": "kein Grafikspeicher gemeldet",
-        "download": "Wird beim ersten Mal heruntergeladen ({{size}} MB) und gegen einen bekannten Fingerabdruck geprüft."
+        "askFirst": "Kusema fragt vor dem Herunterladen ({{size}} MB) und prüft es anhand eines bekannten Fingerabdrucks."
       },
       "ai": {
         "label": "KI für Besprechungen",

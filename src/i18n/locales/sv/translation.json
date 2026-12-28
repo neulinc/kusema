@@ -2176,7 +2176,13 @@
       "transcribing": "Skapar en noggrannare transkription ({{done}} av {{total}})…",
       "done": "Transkriptionen kontrollerad med noggrannhetsmodellen.",
       "failed": "Noggrannhetskörningen kunde inte genomföras; det här är livetranskriptionen.",
-      "retry": "Försök igen"
+      "retry": "Försök igen",
+      "ask": {
+        "title": "Vill du hämta noggrannhetsmodellen ({{size}} GB)?",
+        "body": "Kusema kan transkribera mötet igen med en större talmodell för en noggrannare transkription. Modellen hämtas en gång och kontrolleras mot ett känt fingeravtryck. Tills du väljer finns livetranskriptionen kvar och ljudet sparas i högst en dag.",
+        "notNow": "Inte nu",
+        "download": "Hämta"
+      }
     },
     "settings": {
       "title": "Mötesinställningar",
@@ -2185,6 +2191,10 @@
         "description": "Modellen som skriver livetranskriptionen. Den kan skilja sig från den du dikterar med.",
         "sameAsDictation": "Samma som diktering ({{model}})",
         "sameAsDictationNoModel": "Samma som diktering"
+      },
+      "translate": {
+        "label": "Översätt möten till engelska",
+        "description": "Transkriberar möten på engelska oavsett vilket språk som talas. Separat från inställningen för diktering."
       },
       "accuracy": {
         "label": "Noggrannhetskörning efter mötet",
@@ -2196,7 +2206,7 @@
         "hardware": "Den här datorn: {{memory}} GB minne, {{cores}} processortrådar, {{gpu}}.",
         "gpu": "grafikkort med {{memory}} GB",
         "noGpu": "inget grafikminne rapporterat",
-        "download": "Laddas ner första gången ({{size}} MB) och kontrolleras mot ett känt fingeravtryck."
+        "askFirst": "Kusema frågar innan den hämtas ({{size}} MB) och kontrollerar den mot ett känt fingeravtryck."
       },
       "ai": {
         "label": "AI för möten",

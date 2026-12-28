@@ -6,6 +6,11 @@
 //!
 //! If the pass fails, the live transcript stays, and the audio is kept for
 //! a day (or the retention time, if longer) so it can be tried again.
+//!
+//! The pass never makes a stretch worse than the live transcript: where its
+//! text shares almost no words with the live text for the same stretch (a
+//! larger model can derail, for instance on a long vocabulary prompt), or
+//! where it hears nothing the live transcript heard, the live text stays.
 
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
@@ -19,6 +24,11 @@ use super::types::*;
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "snake_case", tag = "stage")]
 pub enum AccuracyProgress {
+    /// The model isn't downloaded and the user hasn't allowed it yet:
+    /// ask "Download the accuracy model?" (size in MB).
+    NeedsDownload {
+        size_mb: u64,
+    },
     /// The model is downloading (percent).
     Downloading {
         percent: u32,
@@ -33,6 +43,11 @@ pub enum AccuracyProgress {
         error: String,
     },
 }
+
+/// Below this share of the live words found again, a chunk's new text is
+/// taken for a derailed model and the live text stays. A real correction
+/// keeps most words (about 0.8 in tests); derailed output keeps almost none.
+const MIN_SHARED_WORDS: f32 = 0.3;
 
 /// Hours audio is kept after a failed pass when retention would delete it
 /// at once, so "Try again" has something to work from.
@@ -115,29 +130,87 @@ fn transcribe_again(
         }
     }
     let total = chunks.len() as u32;
+    let live = ctx.store.all_segments(meeting_id)?;
     let mut segments = Vec::new();
+    let mut kept_live = 0usize;
     for (done, (source, start, end)) in chunks.into_iter().enumerate() {
         progress(AccuracyProgress::Transcribing {
             done: done as u32,
             total,
         });
+        // The live segments of this stretch: those whose middle falls in it
+        // (chunks cover the stream end to end, so each has exactly one).
+        let (from_ms, to_ms) = (samples_to_ms(start), samples_to_ms(end));
+        let live_here: Vec<&MeetingSegment> = live
+            .iter()
+            .filter(|s| {
+                s.source == source && (from_ms..to_ms).contains(&((s.start_ms + s.end_ms) / 2))
+            })
+            .collect();
         let audio = ctx.vault.read_range(meeting_id, source, start, end)?;
-        let Some(speech) = transcriber.speech(audio)? else {
-            continue;
+        let new = match transcriber.speech(audio)? {
+            Some(speech) => {
+                let text = transcriber.transcribe(speech.audio)?;
+                let from = start + speech.start as u64;
+                let to = (start + speech.end as u64).min(end);
+                Some(NewSegment {
+                    source,
+                    start_ms: samples_to_ms(from),
+                    end_ms: samples_to_ms(to),
+                    text,
+                })
+            }
+            None => None,
         };
-        let text = transcriber.transcribe(speech.audio)?;
-        if text.trim().is_empty() {
-            continue;
+        let live_text: Vec<&str> = live_here.iter().map(|s| s.text.as_str()).collect();
+        match new {
+            Some(seg) if better_or_same(&seg.text, &live_text.join(" ")) => {
+                if !seg.text.trim().is_empty() {
+                    segments.push(seg);
+                }
+            }
+            _ => {
+                if !live_here.is_empty() {
+                    kept_live += 1;
+                }
+                segments.extend(live_here.iter().map(|s| NewSegment {
+                    source: s.source,
+                    start_ms: s.start_ms,
+                    end_ms: s.end_ms,
+                    text: s.text.clone(),
+                }));
+            }
         }
-        let from = start + speech.start as u64;
-        let to = (start + speech.end as u64).min(end);
-        segments.push(NewSegment {
-            source,
-            start_ms: samples_to_ms(from),
-            end_ms: samples_to_ms(to),
-            text,
-        });
+    }
+    if kept_live > 0 {
+        log::warn!(
+            "Meeting {meeting_id}: accuracy pass kept the live text for {kept_live} of {total} stretches"
+        );
     }
     segments.sort_by_key(|s| (s.start_ms, s.source.index()));
     Ok(segments)
+}
+
+/// Whether the pass's `new` text may replace `live` for the same stretch:
+/// always when there was no live text, otherwise only when it finds enough
+/// of the live words again (an empty `new` never replaces live text).
+pub fn better_or_same(new: &str, live: &str) -> bool {
+    let live_words = words(live);
+    if live_words.is_empty() {
+        return true;
+    }
+    let new_words: std::collections::HashSet<String> = words(new).into_iter().collect();
+    if new_words.is_empty() {
+        return false;
+    }
+    let found = live_words.iter().filter(|w| new_words.contains(*w)).count();
+    found as f32 / live_words.len() as f32 >= MIN_SHARED_WORDS
+}
+
+/// Lowercase words, punctuation dropped.
+fn words(text: &str) -> Vec<String> {
+    text.split(|c: char| !c.is_alphanumeric() && c != '\'')
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect()
 }

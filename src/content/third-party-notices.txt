@@ -793,6 +793,7 @@ Creator: Person: Daniel Thompson-Yvetot
 windows 0.58.0
 windows 0.61.3
 windows 0.62.2
+windows_x86_64_msvc 0.48.5
 windows_x86_64_msvc 0.52.6
 windows_x86_64_msvc 0.53.1
 windows-collections 0.2.0
@@ -817,9 +818,12 @@ windows-result 0.4.1
 windows-strings 0.1.0
 windows-strings 0.4.2
 windows-strings 0.5.1
+windows-sys 0.48.0
+windows-sys 0.52.0
 windows-sys 0.59.0
 windows-sys 0.60.2
 windows-sys 0.61.2
+windows-targets 0.48.5
 windows-targets 0.52.6
 windows-targets 0.53.5
 windows-threading 0.1.0
@@ -19752,6 +19756,7 @@ SOFTWARE.
 windows 0.58.0
 windows 0.61.3
 windows 0.62.2
+windows_x86_64_msvc 0.48.5
 windows_x86_64_msvc 0.52.6
 windows_x86_64_msvc 0.53.1
 windows-collections 0.2.0
@@ -19776,9 +19781,12 @@ windows-result 0.4.1
 windows-strings 0.1.0
 windows-strings 0.4.2
 windows-strings 0.5.1
+windows-sys 0.48.0
+windows-sys 0.52.0
 windows-sys 0.59.0
 windows-sys 0.60.2
 windows-sys 0.61.2
+windows-targets 0.48.5
 windows-targets 0.52.6
 windows-targets 0.53.5
 windows-threading 0.1.0

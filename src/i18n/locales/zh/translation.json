@@ -2176,7 +2176,13 @@
       "transcribing": "正在生成更准确的转录（{{done}}/{{total}}）…",
       "done": "转录已用精确模型检查。",
       "failed": "精确转录未能运行，这是实时转录。",
-      "retry": "重试"
+      "retry": "重试",
+      "ask": {
+        "title": "下载准确度模型（{{size}} GB）？",
+        "body": "Kusema 可以用更大的语音模型重新转写这次会议，使转写更准确。模型只下载一次，并用已知指纹进行校验。在你选择之前，实时转写保持不变，音频最多保留一天。",
+        "notNow": "暂不",
+        "download": "下载"
+      }
     },
     "settings": {
       "title": "会议设置",
@@ -2185,6 +2191,10 @@
         "description": "生成实时转录的模型。可以与听写所用的模型不同。",
         "sameAsDictation": "与听写相同（{{model}}）",
         "sameAsDictationNoModel": "与听写相同"
+      },
+      "translate": {
+        "label": "将会议翻译成英语",
+        "description": "无论说的是哪种语言，都用英语转写会议。与听写设置相互独立。"
       },
       "accuracy": {
         "label": "会后精确转录",
@@ -2196,7 +2206,7 @@
         "hardware": "这台电脑：{{memory}} GB 内存，{{cores}} 个处理器线程，{{gpu}}。",
         "gpu": "显卡 {{memory}} GB",
         "noGpu": "未报告显存",
-        "download": "首次使用时下载（{{size}} MB），并用已知指纹校验。"
+        "askFirst": "Kusema 会在下载（{{size}} MB）前询问，并用已知指纹进行校验。"
       },
       "ai": {
         "label": "会议 AI",

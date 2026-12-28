@@ -2185,7 +2185,13 @@
       "transcribing": "Creazione di una trascrizione più accurata ({{done}} di {{total}})…",
       "done": "Trascrizione verificata con il modello di accuratezza.",
       "failed": "Il passaggio di accuratezza non è riuscito; questa è la trascrizione dal vivo.",
-      "retry": "Riprova"
+      "retry": "Riprova",
+      "ask": {
+        "title": "Scaricare il modello di precisione ({{size}} GB)?",
+        "body": "Kusema può trascrivere di nuovo questa riunione con un modello vocale più grande per una trascrizione più precisa. Il modello viene scaricato una sola volta e verificato con un'impronta nota. Finché non scegli, resta la trascrizione in diretta e l'audio viene conservato fino a un giorno.",
+        "notNow": "Non ora",
+        "download": "Scarica"
+      }
     },
     "settings": {
       "title": "Impostazioni riunioni",
@@ -2194,6 +2200,10 @@
         "description": "Il modello che scrive la trascrizione dal vivo. Può essere diverso da quello della dettatura.",
         "sameAsDictation": "Come la dettatura ({{model}})",
         "sameAsDictationNoModel": "Come la dettatura"
+      },
+      "translate": {
+        "label": "Traduci le riunioni in inglese",
+        "description": "Trascrive le riunioni in inglese, qualunque sia la lingua parlata. Indipendente dall'impostazione della dettatura."
       },
       "accuracy": {
         "label": "Passaggio di accuratezza dopo la riunione",
@@ -2205,7 +2215,7 @@
         "hardware": "Questo computer: {{memory}} GB di memoria, {{cores}} thread del processore, {{gpu}}.",
         "gpu": "scheda grafica con {{memory}} GB",
         "noGpu": "nessuna memoria grafica rilevata",
-        "download": "Scaricato al primo uso ({{size}} MB) e verificato con un’impronta nota."
+        "askFirst": "Kusema chiede prima di scaricarlo ({{size}} MB) e lo verifica con un'impronta nota."
       },
       "ai": {
         "label": "IA per le riunioni",

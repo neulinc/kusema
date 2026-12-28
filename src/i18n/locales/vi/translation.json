@@ -2176,7 +2176,13 @@
       "transcribing": "Đang tạo bản chép lời chính xác hơn ({{done}}/{{total}})…",
       "done": "Bản chép lời đã được kiểm tra bằng mô hình độ chính xác.",
       "failed": "Lượt kiểm tra độ chính xác không chạy được; đây là bản chép lời trực tiếp.",
-      "retry": "Thử lại"
+      "retry": "Thử lại",
+      "ask": {
+        "title": "Tải mô hình độ chính xác ({{size}} GB)?",
+        "body": "Kusema có thể chép lại cuộc họp này bằng một mô hình giọng nói lớn hơn để bản ghi chính xác hơn. Mô hình được tải một lần và được kiểm tra bằng dấu vân tay đã biết. Cho đến khi bạn chọn, bản ghi trực tiếp vẫn giữ nguyên và âm thanh được lưu tối đa một ngày.",
+        "notNow": "Để sau",
+        "download": "Tải xuống"
+      }
     },
     "settings": {
       "title": "Cài đặt cuộc họp",
@@ -2185,6 +2191,10 @@
         "description": "Mô hình viết bản chép lời trực tiếp. Có thể khác mô hình bạn dùng để đọc chính tả.",
         "sameAsDictation": "Giống đọc chính tả ({{model}})",
         "sameAsDictationNoModel": "Giống đọc chính tả"
+      },
+      "translate": {
+        "label": "Dịch cuộc họp sang tiếng Anh",
+        "description": "Chép cuộc họp bằng tiếng Anh, dù nói bằng ngôn ngữ nào. Tách biệt với cài đặt đọc chính tả."
       },
       "accuracy": {
         "label": "Kiểm tra độ chính xác sau cuộc họp",
@@ -2196,7 +2206,7 @@
         "hardware": "Máy tính này: {{memory}} GB bộ nhớ, {{cores}} luồng xử lý, {{gpu}}.",
         "gpu": "card đồ họa {{memory}} GB",
         "noGpu": "không báo cáo bộ nhớ đồ họa",
-        "download": "Tải về khi dùng lần đầu ({{size}} MB) và kiểm tra bằng dấu vân tay đã biết."
+        "askFirst": "Kusema hỏi trước khi tải ({{size}} MB) và kiểm tra bằng dấu vân tay đã biết."
       },
       "ai": {
         "label": "AI cho cuộc họp",

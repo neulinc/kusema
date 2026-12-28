@@ -938,6 +938,58 @@ fn a_failed_accuracy_pass_keeps_the_live_transcript_and_the_audio_a_day() {
     assert!(h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap() > 0);
 }
 
+/// A larger model that derails: words unrelated to what was said.
+struct DerailedTranscriber;
+
+impl Transcriber for DerailedTranscriber {
+    fn speech(&self, audio: Vec<f32>) -> anyhow::Result<Option<Speech>> {
+        speech_in(&mut EnergyVad, &audio)
+    }
+    fn transcribe(&self, _audio: Vec<f32>) -> anyhow::Result<String> {
+        Ok("Glossary Kundenst norte ugru".into())
+    }
+}
+
+#[test]
+fn a_derailed_accuracy_pass_never_replaces_the_live_text() {
+    let h = harness();
+    h.accuracy.store(true, Ordering::SeqCst);
+    let id = record(&h, script(30.0));
+    let live = segments(&h, id);
+    assert!(!live.is_empty());
+    super::super::accuracy::run_pass(&h.ctx, id, &DerailedTranscriber, &mut |_| {}).unwrap();
+    let after = segments(&h, id);
+    // Every stretch kept its live words, with their times and speakers.
+    let key = |s: &MeetingSegment| (s.source, s.start_ms, s.end_ms, s.text.clone());
+    assert_eq!(
+        after.iter().map(key).collect::<Vec<_>>(),
+        live.iter().map(key).collect::<Vec<_>>()
+    );
+    assert!(after.iter().all(|s| !s.text.contains("Glossary")));
+    let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
+    assert_eq!(m.accuracy, AccuracyStatus::Done);
+}
+
+#[test]
+fn the_pass_text_replaces_live_text_only_when_it_shares_enough_words() {
+    use super::super::accuracy::better_or_same;
+    let live = "I will order 42 lab bulbs this week The budget is three hundred dollars";
+    // A correction keeps most words.
+    assert!(better_or_same(
+        "Sure. I will order 40 tulip bulbs this week. The budget is $300.",
+        live
+    ));
+    // Derailed output keeps almost none.
+    assert!(!better_or_same(
+        "Glossary Podritu autobl Kundenst norte ugru i dit meneer qui lui",
+        live
+    ));
+    // Nothing heard where the live transcript heard words: keep them.
+    assert!(!better_or_same("", live));
+    // Nothing to compare with: the new text is taken.
+    assert!(better_or_same("Hello there.", ""));
+}
+
 #[test]
 fn without_the_accuracy_pass_nothing_waits() {
     let h = harness();

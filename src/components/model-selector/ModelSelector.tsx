@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { commands } from "@/bindings";
 import { getTranslatedModelName } from "../../lib/utils/modelTranslation";
-import { useModelStore } from "../../stores/modelStore";
+import { takeRequestedDownload, useModelStore } from "../../stores/modelStore";
 import { LANGUAGE_DETECTOR_ID } from "../../hooks/useLanguageDetector";
 import {
   areModelsLocked,
@@ -107,6 +107,9 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onError }) => {
         const modelId = event.payload;
         // The language detector downloads like a model but isn't one.
         if (modelId === LANGUAGE_DETECTOR_ID) return;
+        // Only a download the user asked for; never one made in the
+        // background, like the meetings accuracy model.
+        if (!takeRequestedDownload(modelId)) return;
         setTimeout(async () => {
           try {
             const isRecording = await commands.isRecording();

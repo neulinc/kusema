@@ -2185,7 +2185,13 @@
       "transcribing": "Criando uma transcrição mais precisa ({{done}} de {{total}})…",
       "done": "Transcrição verificada com o modelo de precisão.",
       "failed": "A passada de precisão não pôde ser executada; esta é a transcrição ao vivo.",
-      "retry": "Tentar de novo"
+      "retry": "Tentar de novo",
+      "ask": {
+        "title": "Transferir o modelo de precisão ({{size}} GB)?",
+        "body": "O Kusema pode transcrever esta reunião novamente com um modelo de voz maior para uma transcrição mais precisa. O modelo é transferido uma vez e verificado com uma impressão digital conhecida. Até escolher, a transcrição ao vivo mantém-se e o áudio é guardado até um dia.",
+        "notNow": "Agora não",
+        "download": "Transferir"
+      }
     },
     "settings": {
       "title": "Configurações de reuniões",
@@ -2194,6 +2200,10 @@
         "description": "O modelo que escreve a transcrição ao vivo. Pode ser diferente do usado para ditar.",
         "sameAsDictation": "O mesmo do ditado ({{model}})",
         "sameAsDictationNoModel": "O mesmo do ditado"
+      },
+      "translate": {
+        "label": "Traduzir reuniões para inglês",
+        "description": "Transcreve as reuniões em inglês, seja qual for a língua falada. Separado da definição do ditado."
       },
       "accuracy": {
         "label": "Passada de precisão após a reunião",
@@ -2205,7 +2215,7 @@
         "hardware": "Este computador: {{memory}} GB de memória, {{cores}} threads de processador, {{gpu}}.",
         "gpu": "placa de vídeo com {{memory}} GB",
         "noGpu": "nenhuma memória de vídeo informada",
-        "download": "Baixado no primeiro uso ({{size}} MB) e verificado com uma impressão digital conhecida."
+        "askFirst": "O Kusema pergunta antes de o transferir ({{size}} MB) e verifica-o com uma impressão digital conhecida."
       },
       "ai": {
         "label": "IA para reuniões",

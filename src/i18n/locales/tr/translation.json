@@ -2176,7 +2176,13 @@
       "transcribing": "Daha doğru bir döküm hazırlanıyor ({{done}} / {{total}})…",
       "done": "Döküm doğruluk modeliyle kontrol edildi.",
       "failed": "Doğruluk geçişi çalışamadı; bu canlı döküm.",
-      "retry": "Tekrar dene"
+      "retry": "Tekrar dene",
+      "ask": {
+        "title": "Doğruluk modeli indirilsin mi ({{size}} GB)?",
+        "body": "Kusema, daha doğru bir döküm için bu toplantıyı daha büyük bir konuşma modeliyle yeniden yazıya dökebilir. Model bir kez indirilir ve bilinen bir parmak iziyle doğrulanır. Siz seçene kadar canlı döküm kalır ve ses en fazla bir gün saklanır.",
+        "notNow": "Şimdi değil",
+        "download": "İndir"
+      }
     },
     "settings": {
       "title": "Toplantı Ayarları",
@@ -2185,6 +2191,10 @@
         "description": "Canlı dökümü yazan model. Dikte modelinden farklı olabilir.",
         "sameAsDictation": "Dikteyle aynı ({{model}})",
         "sameAsDictationNoModel": "Dikteyle aynı"
+      },
+      "translate": {
+        "label": "Toplantıları İngilizceye çevir",
+        "description": "Hangi dil konuşulursa konuşulsun toplantıları İngilizce yazıya döker. Dikte ayarından ayrıdır."
       },
       "accuracy": {
         "label": "Toplantıdan Sonra Doğruluk Geçişi",
@@ -2196,7 +2206,7 @@
         "hardware": "Bu bilgisayar: {{memory}} GB bellek, {{cores}} işlemci iş parçacığı, {{gpu}}.",
         "gpu": "{{memory}} GB ekran kartı",
         "noGpu": "ekran belleği bildirilmedi",
-        "download": "İlk kullanımda indirilir ({{size}} MB) ve bilinen bir parmak iziyle doğrulanır."
+        "askFirst": "Kusema indirmeden ({{size}} MB) önce sorar ve modeli bilinen bir parmak iziyle doğrular."
       },
       "ai": {
         "label": "Toplantılar için Yapay Zekâ",

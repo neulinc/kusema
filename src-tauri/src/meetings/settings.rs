@@ -20,6 +20,12 @@ pub struct MeetingSettings {
     /// None: on when this computer can handle it.
     pub accuracy_pass: Option<bool>,
     pub accuracy_model: String,
+    /// The user said yes to downloading the accuracy model. Until then the
+    /// pass asks first; it never downloads on its own.
+    pub accuracy_download_approved: bool,
+    /// Translate meeting speech to English. Dictation's own setting never
+    /// applies to meetings.
+    pub translate_to_english: bool,
     /// AI for notes and questions. None: automatic (AI on this computer
     /// first).
     pub ai_provider_id: Option<String>,
@@ -41,6 +47,8 @@ impl Default for MeetingSettings {
             model: None,
             accuracy_pass: None,
             accuracy_model: ACCURACY_MODEL.to_string(),
+            accuracy_download_approved: false,
+            translate_to_english: false,
             ai_provider_id: None,
             ai_model: None,
             local_context_tokens: 4096,

@@ -2185,7 +2185,13 @@
       "transcribing": "Creando una transcripción más precisa ({{done}} de {{total}})…",
       "done": "Transcripción revisada con el modelo de precisión.",
       "failed": "La pasada de precisión no pudo ejecutarse; esta es la transcripción en directo.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "ask": {
+        "title": "¿Descargar el modelo de precisión ({{size}} GB)?",
+        "body": "Kusema puede volver a transcribir esta reunión con un modelo de voz más grande para obtener una transcripción más precisa. El modelo se descarga una vez y se comprueba con una huella conocida. Hasta que elijas, se mantiene la transcripción en directo y el audio se conserva hasta un día.",
+        "notNow": "Ahora no",
+        "download": "Descargar"
+      }
     },
     "settings": {
       "title": "Ajustes de reuniones",
@@ -2194,6 +2200,10 @@
         "description": "El modelo que escribe la transcripción en directo. Puede ser distinto del que usas para dictar.",
         "sameAsDictation": "El mismo que para dictar ({{model}})",
         "sameAsDictationNoModel": "El mismo que para dictar"
+      },
+      "translate": {
+        "label": "Traducir las reuniones al inglés",
+        "description": "Transcribe las reuniones en inglés, sea cual sea el idioma hablado. Independiente del ajuste del dictado."
       },
       "accuracy": {
         "label": "Pasada de precisión tras la reunión",
@@ -2205,7 +2215,7 @@
         "hardware": "Este equipo: {{memory}} GB de memoria, {{cores}} hilos de procesador, {{gpu}}.",
         "gpu": "gráfica con {{memory}} GB",
         "noGpu": "sin memoria gráfica informada",
-        "download": "Se descarga la primera vez ({{size}} MB) y se comprueba con una huella conocida."
+        "askFirst": "Kusema pregunta antes de descargarlo ({{size}} MB) y lo comprueba con una huella conocida."
       },
       "ai": {
         "label": "IA para reuniones",

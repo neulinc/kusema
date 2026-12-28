@@ -993,6 +993,7 @@ pub fn run(cli_args: CliArgs) {
             meetings::assist::get_meeting_speakers,
             meetings::assist::rename_meeting_speaker,
             meetings::assist::retry_meeting_accuracy_pass,
+            meetings::assist::answer_meeting_accuracy_download,
             meetings::assist::get_meeting_jobs,
             meetings::assist::get_meeting_options,
             meetings::assist::change_meeting_settings,

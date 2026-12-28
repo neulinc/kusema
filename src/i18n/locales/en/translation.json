@@ -2176,7 +2176,13 @@
       "transcribing": "Making a more accurate transcript ({{done}} of {{total}})…",
       "done": "Transcript checked with the accuracy model.",
       "failed": "The accuracy pass couldn't run, so this is the live transcript.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "ask": {
+        "title": "Download the accuracy model ({{size}} GB)?",
+        "body": "Kusema can transcribe this meeting again with a larger speech model for a more accurate transcript. The model is downloaded once and checked against a known fingerprint. Until you choose, the live transcript stays and the audio is kept for up to a day.",
+        "notNow": "Not now",
+        "download": "Download"
+      }
     },
     "settings": {
       "title": "Meeting Settings",
@@ -2185,6 +2191,10 @@
         "description": "The model that writes the live transcript. It can differ from the one you dictate with.",
         "sameAsDictation": "Same as dictation ({{model}})",
         "sameAsDictationNoModel": "Same as dictation"
+      },
+      "translate": {
+        "label": "Translate Meetings to English",
+        "description": "Transcribe meetings in English, whatever language is spoken. Separate from the dictation setting."
       },
       "accuracy": {
         "label": "Accuracy Pass After the Meeting",
@@ -2196,7 +2206,7 @@
         "hardware": "This computer: {{memory}} GB memory, {{cores}} processor threads, {{gpu}}.",
         "gpu": "graphics with {{memory}} GB",
         "noGpu": "no graphics memory reported",
-        "download": "Downloaded on first use ({{size}} MB), checked against a known fingerprint."
+        "askFirst": "Kusema asks before downloading it ({{size}} MB) and checks it against a known fingerprint."
       },
       "ai": {
         "label": "AI for Meetings",

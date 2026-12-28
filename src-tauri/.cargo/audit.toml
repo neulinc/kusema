@@ -9,4 +9,10 @@ ignore = [
   # (via tauri-plugin-log's byte-unit), whose `rkyv` feature is off, so it's
   # never compiled. Check with: cargo tree -i rkyv --target all
   "RUSTSEC-2026-0235",
+  # zbus D-Bus denial of service (Linux only; not compiled for Windows).
+  # Fixed: Cargo.lock has zbus 5.19.1, whose release notes name this
+  # advisory (a backport of the 6.9.0 fix). The RustSec entry lists only
+  # ">= 6.9.0" as patched until advisory-db PR #3841 (adds 5.19.1) merges.
+  # Remove this ignore once it has; check with `cargo audit` without it.
+  "RUSTSEC-2026-0724",
 ]

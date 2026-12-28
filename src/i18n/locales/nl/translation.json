@@ -2176,7 +2176,13 @@
       "transcribing": "Nauwkeuriger transcript maken ({{done}} van {{total}})…",
       "done": "Transcript gecontroleerd met het nauwkeurigheidsmodel.",
       "failed": "De nauwkeurigheidsronde kon niet draaien; dit is het live transcript.",
-      "retry": "Opnieuw proberen"
+      "retry": "Opnieuw proberen",
+      "ask": {
+        "title": "Het nauwkeurigheidsmodel downloaden ({{size}} GB)?",
+        "body": "Kusema kan deze vergadering opnieuw uitschrijven met een groter spraakmodel voor een nauwkeuriger transcript. Het model wordt één keer gedownload en gecontroleerd met een bekende vingerafdruk. Tot je kiest, blijft het live transcript staan en wordt de audio maximaal een dag bewaard.",
+        "notNow": "Niet nu",
+        "download": "Downloaden"
+      }
     },
     "settings": {
       "title": "Vergaderinstellingen",
@@ -2185,6 +2191,10 @@
         "description": "Het model dat het live transcript schrijft. Het mag anders zijn dan het model voor dicteren.",
         "sameAsDictation": "Zelfde als dicteren ({{model}})",
         "sameAsDictationNoModel": "Zelfde als dicteren"
+      },
+      "translate": {
+        "label": "Vergaderingen naar het Engels vertalen",
+        "description": "Schrijft vergaderingen uit in het Engels, welke taal er ook gesproken wordt. Los van de instelling voor dicteren."
       },
       "accuracy": {
         "label": "Nauwkeurigheidsronde na de vergadering",
@@ -2196,7 +2206,7 @@
         "hardware": "Deze computer: {{memory}} GB geheugen, {{cores}} processorthreads, {{gpu}}.",
         "gpu": "videokaart met {{memory}} GB",
         "noGpu": "geen videogeheugen gemeld",
-        "download": "Bij eerste gebruik gedownload ({{size}} MB) en gecontroleerd met een bekende vingerafdruk."
+        "askFirst": "Kusema vraagt het voordat het wordt gedownload ({{size}} MB) en controleert het met een bekende vingerafdruk."
       },
       "ai": {
         "label": "AI voor vergaderingen",

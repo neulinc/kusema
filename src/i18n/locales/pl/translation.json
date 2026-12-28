@@ -2194,7 +2194,13 @@
       "transcribing": "Tworzenie dokładniejszej transkrypcji ({{done}} z {{total}})…",
       "done": "Transkrypcja sprawdzona modelem dokładności.",
       "failed": "Nie udało się wykonać przebiegu dokładności; to jest transkrypcja na żywo.",
-      "retry": "Spróbuj ponownie"
+      "retry": "Spróbuj ponownie",
+      "ask": {
+        "title": "Pobrać model dokładności ({{size}} GB)?",
+        "body": "Kusema może ponownie przepisać to spotkanie większym modelem mowy, aby transkrypcja była dokładniejsza. Model jest pobierany raz i sprawdzany ze znanym odciskiem. Dopóki nie wybierzesz, zostaje transkrypcja na żywo, a nagranie jest przechowywane maksymalnie przez dzień.",
+        "notNow": "Nie teraz",
+        "download": "Pobierz"
+      }
     },
     "settings": {
       "title": "Ustawienia spotkań",
@@ -2203,6 +2209,10 @@
         "description": "Model, który pisze transkrypcję na żywo. Może być inny niż model do dyktowania.",
         "sameAsDictation": "Jak przy dyktowaniu ({{model}})",
         "sameAsDictationNoModel": "Jak przy dyktowaniu"
+      },
+      "translate": {
+        "label": "Tłumacz spotkania na angielski",
+        "description": "Przepisuje spotkania po angielsku bez względu na język wypowiedzi. Niezależne od ustawienia dyktowania."
       },
       "accuracy": {
         "label": "Przebieg dokładności po spotkaniu",
@@ -2214,7 +2224,7 @@
         "hardware": "Ten komputer: {{memory}} GB pamięci, {{cores}} wątków procesora, {{gpu}}.",
         "gpu": "karta graficzna z {{memory}} GB",
         "noGpu": "brak informacji o pamięci graficznej",
-        "download": "Pobierany przy pierwszym użyciu ({{size}} MB) i sprawdzany ze znanym odciskiem."
+        "askFirst": "Kusema pyta przed pobraniem ({{size}} MB) i sprawdza go ze znanym odciskiem."
       },
       "ai": {
         "label": "AI dla spotkań",

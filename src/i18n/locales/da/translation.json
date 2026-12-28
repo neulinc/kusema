@@ -2176,7 +2176,13 @@
       "transcribing": "Laver en mere præcis transskription ({{done}} af {{total}})…",
       "done": "Transskriptionen er tjekket med præcisionsmodellen.",
       "failed": "Præcisionskørslen kunne ikke køre; dette er live-transskriptionen.",
-      "retry": "Prøv igen"
+      "retry": "Prøv igen",
+      "ask": {
+        "title": "Vil du hente nøjagtighedsmodellen ({{size}} GB)?",
+        "body": "Kusema kan transskribere dette møde igen med en større talemodel for en mere nøjagtig udskrift. Modellen hentes én gang og kontrolleres mod et kendt fingeraftryk. Indtil du vælger, bevares liveudskriften, og lyden gemmes i op til en dag.",
+        "notNow": "Ikke nu",
+        "download": "Hent"
+      }
     },
     "settings": {
       "title": "Mødeindstillinger",
@@ -2185,6 +2191,10 @@
         "description": "Modellen, der skriver live-transskriptionen. Den kan være en anden end den, du dikterer med.",
         "sameAsDictation": "Samme som diktering ({{model}})",
         "sameAsDictationNoModel": "Samme som diktering"
+      },
+      "translate": {
+        "label": "Oversæt møder til engelsk",
+        "description": "Transskriberer møder på engelsk, uanset hvilket sprog der tales. Adskilt fra dikteringsindstillingen."
       },
       "accuracy": {
         "label": "Præcisionskørsel efter mødet",
@@ -2196,7 +2206,7 @@
         "hardware": "Denne computer: {{memory}} GB hukommelse, {{cores}} processortråde, {{gpu}}.",
         "gpu": "grafikkort med {{memory}} GB",
         "noGpu": "ingen grafikhukommelse rapporteret",
-        "download": "Hentes første gang ({{size}} MB) og tjekkes mod et kendt fingeraftryk."
+        "askFirst": "Kusema spørger, før den hentes ({{size}} MB), og kontrollerer den mod et kendt fingeraftryk."
       },
       "ai": {
         "label": "AI til møder",

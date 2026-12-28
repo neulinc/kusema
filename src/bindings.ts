@@ -2105,6 +2105,18 @@ async retryMeetingAccuracyPass(meetingId: number) : Promise<Result<null, string>
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * The answer to "Download the accuracy model (1.5 GB)?" for a meeting
+ * whose pass is waiting for it.
+ */
+async answerMeetingAccuracyDownload(meetingId: number, download: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("answer_meeting_accuracy_download", { meetingId, download }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async getMeetingJobs() : Promise<Result<MeetingJobs, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("get_meeting_jobs") };
@@ -2256,6 +2268,11 @@ export type AccuracyEvent = { meeting_id: number; progress: AccuracyProgress }
  */
 export type AccuracyProgress = 
 /**
+ * The model isn't downloaded and the user hasn't allowed it yet:
+ * ask "Download the accuracy model?" (size in MB).
+ */
+{ stage: "needs_download"; size_mb: number } | 
+/**
  * The model is downloading (percent).
  */
 { stage: "downloading"; percent: number } | 
@@ -2284,7 +2301,12 @@ export type AccuracyStatus =
  * It couldn't run (the model couldn't be downloaded, or failed); the
  * live transcript stays.
  */
-"failed"
+"failed" | 
+/**
+ * Waiting for the user to allow the model's download (it is never
+ * downloaded without asking). The audio is kept for a day meanwhile.
+ */
+"needs_download"
 /**
  * A style that applies to some text, and what the overlay shows for it.
  */
@@ -3186,6 +3208,16 @@ model: string | null;
  * None: on when this computer can handle it.
  */
 accuracy_pass: boolean | null; accuracy_model: string; 
+/**
+ * The user said yes to downloading the accuracy model. Until then the
+ * pass asks first; it never downloads on its own.
+ */
+accuracy_download_approved: boolean; 
+/**
+ * Translate meeting speech to English. Dictation's own setting never
+ * applies to meetings.
+ */
+translate_to_english: boolean; 
 /**
  * AI for notes and questions. None: automatic (AI on this computer
  * first).

@@ -16,6 +16,7 @@ import { Input } from "../ui/Input";
 import { SettingContainer } from "../ui/SettingContainer";
 import { SettingsGroup } from "../ui/SettingsGroup";
 import { Textarea } from "../ui/Textarea";
+import { ToggleSwitch } from "../ui/ToggleSwitch";
 import { templateOptions } from "./MeetingAssist";
 
 const SAME_AS_DICTATION = "__dictation__";
@@ -223,6 +224,14 @@ export const MeetingSettingsPanel: React.FC<{ onChanged?: () => void }> = ({
           }
         />
       </SettingContainer>
+      <ToggleSwitch
+        label={t("meetings.settings.translate.label")}
+        description={t("meetings.settings.translate.description")}
+        descriptionMode="inline"
+        grouped
+        checked={s.translate_to_english}
+        onChange={(on) => void change({ translate_to_english: on })}
+      />
       <SettingContainer
         title={t("meetings.settings.accuracy.label")}
         description={t("meetings.settings.accuracy.description", {
@@ -252,7 +261,7 @@ export const MeetingSettingsPanel: React.FC<{ onChanged?: () => void }> = ({
           <p className="text-xs text-ink-3">{hardware}</p>
           {accuracyModel && !accuracyModel.downloaded && (
             <p className="text-xs text-ink-3">
-              {t("meetings.settings.accuracy.download", {
+              {t("meetings.settings.accuracy.askFirst", {
                 size: accuracyModel.size_mb,
               })}
             </p>

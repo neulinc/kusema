@@ -859,10 +859,24 @@ export const SpeakerNames: React.FC<{
 export const AccuracyStatusLine: React.FC<{
   meeting: Meeting;
   modelId: string;
+  /** The accuracy model's download size, for the question before it. */
+  sizeMb: number;
   onChanged: () => void;
-}> = ({ meeting, modelId, onChanged }) => {
-  const { t } = useTranslation();
+}> = ({ meeting, modelId, sizeMb, onChanged }) => {
+  const { t, i18n } = useTranslation();
   const [text, setText] = useState<string | null>(null);
+  const [answering, setAnswering] = useState(false);
+
+  const answer = async (download: boolean) => {
+    setAnswering(true);
+    const r = await commands.answerMeetingAccuracyDownload(
+      meeting.id,
+      download,
+    );
+    setAnswering(false);
+    if (r.status === "error") toast.error(r.error);
+    onChanged();
+  };
 
   useEffect(() => {
     const offPass = listen<AccuracyEvent>("meeting-accuracy", (e) => {
@@ -906,6 +920,42 @@ export const AccuracyStatusLine: React.FC<{
     };
   }, [meeting.id, modelId, onChanged, t]);
 
+  if (meeting.accuracy === "needs_download") {
+    // Never downloaded without asking.
+    const size = new Intl.NumberFormat(i18n.language, {
+      maximumFractionDigits: 1,
+    }).format(sizeMb / 1024);
+    return (
+      <div
+        className="space-y-2 rounded-lg border border-line px-3 py-2"
+        role="group"
+        aria-label={t("meetings.accuracy.ask.title", { size })}
+      >
+        <p className="text-sm font-medium">
+          {t("meetings.accuracy.ask.title", { size })}
+        </p>
+        <p className="text-xs text-ink-3">{t("meetings.accuracy.ask.body")}</p>
+        <div className="flex gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={answering}
+            onClick={() => void answer(false)}
+          >
+            {t("meetings.accuracy.ask.notNow")}
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            disabled={answering}
+            onClick={() => void answer(true)}
+          >
+            {t("meetings.accuracy.ask.download")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
   if (meeting.accuracy === "pending") {
     return (
       <p className="flex items-center gap-2 text-xs text-ink-2" role="status">

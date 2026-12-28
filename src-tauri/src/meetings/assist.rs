@@ -150,6 +150,12 @@ fn live_model_id(s: &settings::AppSettings) -> String {
         .unwrap_or_else(|| s.selected_model.clone())
 }
 
+/// Whether the accuracy pass must ask before it can run: its model isn't
+/// downloaded and the user hasn't allowed the download.
+fn needs_download_approval(is_downloaded: bool, meetings: &MeetingSettings) -> bool {
+    !is_downloaded && !meetings.accuracy_download_approved
+}
+
 impl MeetingsManager {
     fn model_manager(&self) -> Option<Arc<ModelManager>> {
         self.app
@@ -283,6 +289,22 @@ impl MeetingsManager {
         let Some(info) = mm.get_model_info(&model) else {
             return fail(self, format!("The model {model} isn't available."));
         };
+        if needs_download_approval(info.is_downloaded, &s.meetings) {
+            // Never downloaded without asking: the meeting waits for the
+            // user's answer, with its audio kept for a day.
+            log::info!("Meeting {meeting_id}: accuracy pass waits for the download to be allowed");
+            ctx.store
+                .set_accuracy(meeting_id, super::AccuracyStatus::NeedsDownload)
+                .map_err(|e| format!("{e:#}"))?;
+            accuracy::keep_after_failure(&ctx, meeting_id).map_err(|e| format!("{e:#}"))?;
+            self.emit_accuracy(
+                meeting_id,
+                AccuracyProgress::NeedsDownload {
+                    size_mb: info.size_mb,
+                },
+            );
+            return Ok(());
+        }
         if !info.is_downloaded {
             log::info!("Meeting {meeting_id}: downloading {model} for the accuracy pass");
             self.emit_accuracy(meeting_id, AccuracyProgress::Downloading { percent: 0 });
@@ -344,6 +366,28 @@ impl MeetingsManager {
                 self.start_pass(meeting_id);
             }
         }
+    }
+
+    /// The answer to "Download the accuracy model?". Download: remembered,
+    /// and the pass runs. Not now: the live transcript stands (asked again
+    /// after the next meeting).
+    fn answer_download(self: &Arc<Self>, meeting_id: i64, download: bool) -> Result<(), String> {
+        if download {
+            let mut s = settings::get_settings(&self.app);
+            s.meetings.accuracy_download_approved = true;
+            settings::write_settings(&self.app, s);
+            return self.retry_pass(meeting_id);
+        }
+        let (ctx, m) = self.meeting(meeting_id)?;
+        if m.accuracy != super::AccuracyStatus::NeedsDownload {
+            return Ok(());
+        }
+        ctx.store
+            .set_accuracy(meeting_id, super::AccuracyStatus::None)
+            .map_err(|e| format!("{e:#}"))?;
+        session::apply_retention(&ctx, meeting_id).map_err(|e| format!("{e:#}"))?;
+        self.emit_accuracy(meeting_id, AccuracyProgress::Done);
+        Ok(())
     }
 
     fn retry_pass(self: &Arc<Self>, meeting_id: i64) -> Result<(), String> {
@@ -875,7 +919,9 @@ pub async fn stop_meeting_voice_question(app: AppHandle, cancel: bool) -> Cmd<St
         if audio.is_empty() {
             return Ok(String::new());
         }
-        tm.transcribe(audio)
+        // A question about a private meeting: never logged, and translated
+        // only as meetings are.
+        tm.transcribe_private(audio)
             .map(|t| t.trim().to_string())
             .map_err(|e| format!("{e:#}"))
     })
@@ -1050,6 +1096,19 @@ pub fn retry_meeting_accuracy_pass(app: AppHandle, meeting_id: i64) -> Cmd<()> {
     m.retry_pass(meeting_id)
 }
 
+/// The answer to "Download the accuracy model (1.5 GB)?" for a meeting
+/// whose pass is waiting for it.
+#[tauri::command]
+#[specta::specta]
+pub fn answer_meeting_accuracy_download(
+    app: AppHandle,
+    meeting_id: i64,
+    download: bool,
+) -> Cmd<()> {
+    let m: Arc<MeetingsManager> = Arc::clone(&*manager(&app)?);
+    m.answer_download(meeting_id, download)
+}
+
 #[tauri::command]
 #[specta::specta]
 pub fn get_meeting_jobs(app: AppHandle) -> Cmd<MeetingJobs> {
@@ -1078,6 +1137,9 @@ pub fn change_meeting_settings(app: AppHandle, meetings: MeetingSettings) -> Cmd
         }
     }
     let mut s = settings::get_settings(&app);
+    // Given only by answering the download question, never taken back by a
+    // settings page that loaded before it.
+    meetings.accuracy_download_approved |= s.meetings.accuracy_download_approved;
     let model_changed = s.meetings.model != meetings.model;
     s.meetings = meetings;
     settings::write_settings(&app, s);
@@ -1117,4 +1179,28 @@ pub fn delete_note_template(app: AppHandle, id: i64) -> Cmd<()> {
         settings::write_settings(&app, s);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_accuracy_model_is_never_downloaded_without_asking() {
+        let mut meetings = MeetingSettings::default();
+        assert!(!meetings.accuracy_download_approved, "asks by default");
+        assert!(needs_download_approval(false, &meetings));
+        // Already on this computer: nothing to ask.
+        assert!(!needs_download_approval(true, &meetings));
+        meetings.accuracy_download_approved = true;
+        assert!(!needs_download_approval(false, &meetings));
+    }
+
+    #[test]
+    fn waiting_for_the_download_answer_is_stored_and_read_back() {
+        use super::super::AccuracyStatus;
+        let s = AccuracyStatus::NeedsDownload;
+        assert_eq!(AccuracyStatus::from_db_str(s.as_db_str()), s);
+        assert_eq!(serde_json::to_string(&s).unwrap(), "\"needs_download\"");
+    }
 }

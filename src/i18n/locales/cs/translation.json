@@ -2194,7 +2194,13 @@
       "transcribing": "Vytváří se přesnější přepis ({{done}} z {{total}})…",
       "done": "Přepis zkontrolován modelem přesnosti.",
       "failed": "Průchod přesnosti se nepodařilo spustit; toto je živý přepis.",
-      "retry": "Zkusit znovu"
+      "retry": "Zkusit znovu",
+      "ask": {
+        "title": "Stáhnout model pro přesnost ({{size}} GB)?",
+        "body": "Kusema může tuto schůzku přepsat znovu větším řečovým modelem pro přesnější přepis. Model se stáhne jednou a ověří se podle známého otisku. Dokud se nerozhodnete, zůstává živý přepis a zvuk se uchová nejvýše jeden den.",
+        "notNow": "Teď ne",
+        "download": "Stáhnout"
+      }
     },
     "settings": {
       "title": "Nastavení schůzek",
@@ -2203,6 +2209,10 @@
         "description": "Model, který píše živý přepis. Může se lišit od modelu pro diktování.",
         "sameAsDictation": "Stejný jako diktování ({{model}})",
         "sameAsDictationNoModel": "Stejný jako diktování"
+      },
+      "translate": {
+        "label": "Překládat schůzky do angličtiny",
+        "description": "Přepisuje schůzky anglicky bez ohledu na mluvený jazyk. Nezávislé na nastavení diktování."
       },
       "accuracy": {
         "label": "Průchod přesnosti po schůzce",
@@ -2214,7 +2224,7 @@
         "hardware": "Tento počítač: {{memory}} GB paměti, {{cores}} vláken procesoru, {{gpu}}.",
         "gpu": "grafika s {{memory}} GB",
         "noGpu": "grafická paměť nebyla hlášena",
-        "download": "Stáhne se při prvním použití ({{size}} MB) a ověří se známým otiskem."
+        "askFirst": "Kusema se zeptá, než ho stáhne ({{size}} MB), a ověří ho podle známého otisku."
       },
       "ai": {
         "label": "AI pro schůzky",

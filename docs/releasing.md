@@ -268,6 +268,18 @@ account or VM for the first item.
       under Startup apps (or `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`)
       points at the installed app, in `AppData\Local\Kusema`, not a dev build.
 
+### Before the first Linux release (blockers)
+
+Kusema ships for Windows only today; a Linux beta is planned right after
+v0.6.0. Before any Linux build ships:
+
+- [ ] **zbus, RUSTSEC-2026-0724** (D-Bus denial of service; zbus comes in
+      through keyring, opener and single-instance). Cargo.lock has the fixed
+      5.19.1. Remove the temporary ignore in `src-tauri/.cargo/audit.toml`
+      once RustSec lists 5.19.1 as patched, and make sure `cargo audit` passes
+      without it and that zbus in Cargo.lock is still 5.19.1 or later (or
+      6.9.0 or later).
+
 ## Testers on 0.1.0
 
 0.1.0 shipped with the updater turned off, so testers on it must install 0.2.0

@@ -299,6 +299,7 @@ const MeetingDetail: React.FC<{
         <AccuracyStatusLine
           meeting={meeting}
           modelId={options?.settings.accuracy_model ?? "turbo"}
+          sizeMb={options?.accuracy_model?.size_mb ?? 1549}
           onChanged={() => void load()}
         />
         <div className="pt-1">

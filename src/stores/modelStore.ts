@@ -14,6 +14,17 @@ export interface DownloadProgress {
   bytes_per_sec: number | null;
 }
 
+/**
+ * Downloads the user started from a model picker. Only these become the
+ * dictation model when they finish: a model downloaded in the background
+ * (the meetings accuracy pass) must not replace the user's choice.
+ */
+const requestedDownloads = new Set<string>();
+
+/** Whether `modelId` was downloaded at the user's request (asked once). */
+export const takeRequestedDownload = (modelId: string): boolean =>
+  requestedDownloads.delete(modelId);
+
 // Using Record instead of Set/Map for Immer compatibility
 interface ModelsStore {
   models: ModelInfo[];
@@ -150,6 +161,7 @@ export const useModelStore = create<ModelsStore>()(
     },
 
     downloadModel: async (modelId: string) => {
+      requestedDownloads.add(modelId);
       try {
         set({ error: null });
         set(

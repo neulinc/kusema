@@ -246,8 +246,17 @@ impl Drop for StreamWorkerGuard {
 enum TextInLog {
     /// Development builds only (dictation).
     Debug,
-    /// Never, in any build (meetings).
+    /// Never, in any build (meetings). Meetings also take their own
+    /// translation setting: see `meeting_settings`.
     Never,
+}
+
+/// The settings a meeting's speech is transcribed with: dictation's, but
+/// translated to English only if the user turned that on for meetings
+/// (dictation's own "translate to English" never applies to meetings).
+pub fn meeting_settings(mut settings: AppSettings) -> AppSettings {
+    settings.translate_to_english = settings.meetings.translate_to_english;
+    settings
 }
 
 #[derive(Clone)]
@@ -977,7 +986,8 @@ impl TranscriptionManager {
     /// Kusema Meetings: transcribe one chunk (at most ~20 s) on `engine`, a
     /// worker of the meetings' own, with `model_id` loaded in it first if
     /// it isn't. Same settings, vocabulary and clean-up as dictation, but
-    /// never translated, and the text never reaches the log. Used for a
+    /// translated only if meetings' own setting says so, and the text never
+    /// reaches the log. Used for a
     /// meetings model chosen apart from dictation's, and the accuracy pass.
     pub fn transcribe_private_on(
         &self,
@@ -989,8 +999,7 @@ impl TranscriptionManager {
         if audio.is_empty() {
             return Ok(String::new());
         }
-        let mut settings = get_settings(&self.app_handle);
-        settings.translate_to_english = false;
+        let settings = meeting_settings(get_settings(&self.app_handle));
         let info = {
             let mut loaded = loaded_model.lock().unwrap();
             match engine.loaded() {
@@ -1080,6 +1089,16 @@ impl TranscriptionManager {
 
     /// The final text of one transcription, from its live result or else a
     /// batch run of `audio`. Every transcription finishes here.
+    /// The settings a transcription runs with: meetings' own translation
+    /// setting for meetings, dictation's for everything else.
+    fn settings_for(&self, caller: TextInLog) -> AppSettings {
+        let settings = get_settings(&self.app_handle);
+        match caller {
+            TextInLog::Debug => settings,
+            TextInLog::Never => meeting_settings(settings),
+        }
+    }
+
     fn complete(
         &self,
         started: Instant,
@@ -1107,9 +1126,9 @@ impl TranscriptionManager {
 
         let outcome = match live {
             Some(outcome) => outcome,
-            None => self.decode_batch(audio)?,
+            None => self.decode_batch(audio, text_in_log)?,
         };
-        let settings = get_settings(&self.app_handle);
+        let settings = self.settings_for(text_in_log);
         let language = outcome
             .setup
             .spoken_language(outcome.model_detected_language.as_deref());
@@ -1151,19 +1170,19 @@ impl TranscriptionManager {
 
     /// Decode a whole clip with the loaded model, loading it first if a load
     /// is under way.
-    fn decode_batch(&self, audio: Vec<f32>) -> Result<RunOutcome> {
+    fn decode_batch(&self, audio: Vec<f32>, caller: TextInLog) -> Result<RunOutcome> {
         // A cancel from here on (during the model-load wait or chunk planning
         // included) stops every run of this transcription.
         let mark = self.engine.cancel_mark();
         self.touch_activity();
-        let batch = self.batch_context(&audio)?;
+        let batch = self.batch_context(&audio, caller)?;
         self.transcribe_cpp(mark, batch, audio)
     }
 
     /// Waits out any model load, then reads what a batch transcription of
     /// `audio` runs with: the loaded model, the settings, and the language
     /// resolved for it.
-    fn batch_context(&self, audio: &[f32]) -> Result<BatchContext> {
+    fn batch_context(&self, audio: &[f32], caller: TextInLog) -> Result<BatchContext> {
         {
             let mut is_loading = self.is_loading.lock().unwrap();
             while *is_loading {
@@ -1174,7 +1193,7 @@ impl TranscriptionManager {
             return Err(anyhow::anyhow!("Model is not loaded for transcription."));
         };
 
-        let settings = get_settings(&self.app_handle);
+        let settings = self.settings_for(caller);
         // Validate against the model that's actually loaded (which can differ
         // from settings.selected_model when a caller loaded a specific model —
         // e.g. the --transcribe-file path's --model), not the persisted
@@ -2425,6 +2444,33 @@ mod tests {
         );
 
         assert_eq!(evidence, OutputLanguageEvidence::TranslatedToEnglish);
+    }
+
+    #[test]
+    fn dictations_translate_setting_never_reaches_meetings() {
+        let mut settings = crate::settings::get_default_settings();
+        settings.translate_to_english = true;
+        assert!(!settings.meetings.translate_to_english, "off by default");
+        let meeting = meeting_settings(settings.clone());
+        assert!(!meeting.translate_to_english);
+        // So Spanish speech in a meeting stays Spanish, while dictation
+        // translates it.
+        let es = languages(&["en", "es"]);
+        let plan = transcribe_cpp_run_plan(meeting.translate_to_english, "es", &es, true);
+        assert!(matches!(plan.task, Task::Transcribe));
+        assert_eq!(plan.target_language, None);
+        let plan = transcribe_cpp_run_plan(settings.translate_to_english, "es", &es, true);
+        assert_eq!(plan.target_language.as_deref(), Some("en"));
+        // Everything else is dictation's.
+        assert_eq!(meeting.selected_model, settings.selected_model);
+    }
+
+    #[test]
+    fn meetings_translate_only_when_turned_on_for_meetings() {
+        let mut settings = crate::settings::get_default_settings();
+        settings.translate_to_english = false;
+        settings.meetings.translate_to_english = true;
+        assert!(meeting_settings(settings).translate_to_english);
     }
 
     #[test]

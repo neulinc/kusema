@@ -2176,7 +2176,13 @@
       "transcribing": "正在產生更準確的逐字稿（{{done}}/{{total}}）…",
       "done": "逐字稿已用精準模型檢查。",
       "failed": "精準轉寫無法執行，這是即時逐字稿。",
-      "retry": "重試"
+      "retry": "重試",
+      "ask": {
+        "title": "要下載準確度模型（{{size}} GB）嗎？",
+        "body": "Kusema 可以用更大的語音模型重新轉錄這場會議，讓逐字稿更準確。模型只會下載一次，並以已知指紋驗證。在你選擇之前，即時逐字稿會保留，音訊最多保留一天。",
+        "notNow": "暫時不要",
+        "download": "下載"
+      }
     },
     "settings": {
       "title": "會議設定",
@@ -2185,6 +2191,10 @@
         "description": "產生即時逐字稿的模型。可以和聽寫使用的模型不同。",
         "sameAsDictation": "與聽寫相同（{{model}}）",
         "sameAsDictationNoModel": "與聽寫相同"
+      },
+      "translate": {
+        "label": "將會議翻譯成英文",
+        "description": "無論說的是哪種語言，都以英文轉錄會議。與聽寫設定分開。"
       },
       "accuracy": {
         "label": "會後精準轉寫",
@@ -2196,7 +2206,7 @@
         "hardware": "這台電腦：{{memory}} GB 記憶體、{{cores}} 個處理器執行緒、{{gpu}}。",
         "gpu": "顯示卡 {{memory}} GB",
         "noGpu": "未回報顯示記憶體",
-        "download": "首次使用時下載（{{size}} MB），並以已知指紋驗證。"
+        "askFirst": "Kusema 會在下載（{{size}} MB）前先詢問，並以已知指紋驗證。"
       },
       "ai": {
         "label": "會議 AI",

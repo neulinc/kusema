@@ -2185,7 +2185,13 @@
       "transcribing": "S’està creant una transcripció més precisa ({{done}} de {{total}})…",
       "done": "Transcripció revisada amb el model de precisió.",
       "failed": "La passada de precisió no s’ha pogut fer; aquesta és la transcripció en directe.",
-      "retry": "Torna-ho a provar"
+      "retry": "Torna-ho a provar",
+      "ask": {
+        "title": "Vols baixar el model de precisió ({{size}} GB)?",
+        "body": "Kusema pot tornar a transcriure aquesta reunió amb un model de veu més gran per obtenir una transcripció més precisa. El model es baixa una vegada i es comprova amb una empremta coneguda. Fins que triïs, es manté la transcripció en directe i l'àudio es conserva fins a un dia.",
+        "notNow": "Ara no",
+        "download": "Baixa"
+      }
     },
     "settings": {
       "title": "Configuració de reunions",
@@ -2194,6 +2200,10 @@
         "description": "El model que escriu la transcripció en directe. Pot ser diferent del que feu servir per dictar.",
         "sameAsDictation": "El mateix que el dictat ({{model}})",
         "sameAsDictationNoModel": "El mateix que el dictat"
+      },
+      "translate": {
+        "label": "Tradueix les reunions a l'anglès",
+        "description": "Transcriu les reunions en anglès, sigui quina sigui la llengua parlada. Independent del paràmetre del dictat."
       },
       "accuracy": {
         "label": "Passada de precisió després de la reunió",
@@ -2205,7 +2215,7 @@
         "hardware": "Aquest ordinador: {{memory}} GB de memòria, {{cores}} fils de processador, {{gpu}}.",
         "gpu": "targeta gràfica amb {{memory}} GB",
         "noGpu": "no s’ha informat de memòria gràfica",
-        "download": "Es baixa el primer cop ({{size}} MB) i es comprova amb una empremta coneguda."
+        "askFirst": "Kusema pregunta abans de baixar-lo ({{size}} MB) i el comprova amb una empremta coneguda."
       },
       "ai": {
         "label": "IA per a reunions",
