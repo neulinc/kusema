@@ -4,8 +4,20 @@ name: "dependency advisories"
 # including the OpenSSL and SQLCipher compiled into the app. Runs when the
 # dependencies change, and weekly, since new advisories appear for code that
 # hasn't changed. Accepted exceptions live in src-tauri/.cargo/audit.toml.
+#
+# A failed scheduled run opens a GitHub issue (or comments on the open one),
+# so it isn't missed: GitHub itself only emails whoever last edited the
+# cron line. Set the repository variable ADVISORY_ASSIGNEE to a GitHub login
+# to have the issue assigned to (and notify) that person. A run that can't
+# start at all (startup_failure) never reaches the issue step; GitHub's own
+# email covers that.
 on:
   workflow_dispatch:
+    inputs:
+      test_failure_issue:
+        description: "Fail on purpose to test the failure issue"
+        type: boolean
+        default: false
   schedule:
     - cron: "17 6 * * 1"
   push:
@@ -22,6 +34,10 @@ on:
       - "src-tauri/.cargo/audit.toml"
       - ".github/workflows/security.yml"
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   cargo-audit:
     runs-on: ubuntu-latest
@@ -35,3 +51,29 @@ jobs:
       - name: Check Rust dependencies for advisories
         working-directory: src-tauri
         run: cargo audit
+
+      - name: Fail on purpose (testing the failure issue)
+        if: inputs.test_failure_issue
+        run: exit 1
+
+      - name: Open an issue when the weekly check fails
+        if: failure() && (github.event_name == 'schedule' || inputs.test_failure_issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSIGNEE: ${{ vars.ADVISORY_ASSIGNEE }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEST_RUN: ${{ inputs.test_failure_issue }}
+        run: |
+          title="Dependency advisories: the weekly check failed"
+          body="The weekly \`cargo audit\` run on \`main\` failed: $RUN_URL
+
+          See the run's log for the advisories. Fix them by updating the dependency, or, if one doesn't apply, add an ignore with the reason to \`src-tauri/.cargo/audit.toml\` (see docs/releasing.md)."
+          if [ "$TEST_RUN" = "true" ]; then
+            body="Test of the failure issue (started by hand); nothing is wrong. $RUN_URL"
+          fi
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body" ${ASSIGNEE:+--assignee "$ASSIGNEE"}
+          fi
