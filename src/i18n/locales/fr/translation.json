@@ -1373,7 +1373,9 @@
         "update_check": "Vérification de mise à jour",
         "voice_edit": "Modification vocale",
         "web_search": "Recherche web",
-        "link_fetch": "Lecture de lien"
+        "link_fetch": "Lecture de lien",
+        "meeting_notes": "Notes de réunion",
+        "meeting_question": "Question sur une réunion"
       },
       "data": {
         "text": "Texte",
@@ -1988,7 +1990,6 @@
   "meetings": {
     "title": "Réunions",
     "beta": "Bêta",
-    "intro": "Enregistrez un appel et obtenez une transcription privée, réalisée sur cet ordinateur. Ce que vous dites est étiqueté « Vous » ; ce que l'appel diffuse dans vos haut-parleurs ou votre casque, « Autres ». Tout est stocké chiffré et rien ne quitte cet ordinateur.",
     "start": "Démarrer une réunion",
     "stop": "Arrêter",
     "recording": "Enregistrement",
@@ -2085,6 +2086,199 @@
     },
     "errors": {
       "start": "Impossible de démarrer la réunion : {{error}}"
+    },
+    "introAi": "Enregistrez un appel et obtenez une transcription privée, faite sur cet ordinateur. Ce que vous dites est étiqueté « Vous » ; ce que l’appel diffuse dans vos haut-parleurs ou votre casque est « Autres ». Tout est stocké chiffré. Les notes et les questions utilisent l’IA de cet ordinateur, sauf si vous choisissez une IA cloud : Kusema vous montre alors d’abord ce qui serait envoyé.",
+    "ai": {
+      "title": "Notes IA",
+      "template": "Modèle",
+      "generate": "Rédiger les notes",
+      "regenerate": "Rédiger à nouveau",
+      "edit": "Modifier",
+      "empty": "Kusema peut rédiger des notes à partir de la transcription, en se servant de vos notes privées comme ordre du jour.",
+      "review": "Rédigé par l’IA à partir de la transcription. Vérifiez-le avant de vous y fier ou de le partager.",
+      "failed": "Impossible de terminer : {{error}}",
+      "matter": "Client / dossier",
+      "matterPlaceholder": "Pour la saisie de temps",
+      "notSetUp": "Aucune IA n’est encore configurée pour les notes de réunion.",
+      "noLocal": {
+        "administrator": "Votre administrateur n’autorise que l’IA de cet ordinateur pour les réunions, et aucune n’est configurée.",
+        "privileged": "Le mode Privileged n’autorise que l’IA de cet ordinateur, et aucune n’est configurée.",
+        "meeting": "Cette réunion n’utilise que l’IA de cet ordinateur, et aucune n’est configurée."
+      },
+      "setUp": "Configurer l’IA",
+      "progress": {
+        "starting": "Démarrage…",
+        "reading": "Lecture de la transcription, partie {{done}} sur {{total}}…",
+        "merging": "Assemblage des parties…",
+        "writing": "Rédaction des notes…"
+      },
+      "cloud": {
+        "title": "Envoyer à une IA cloud ?",
+        "description": "Ceci utilise {{provider}} : le texte de la réunion quitte cet ordinateur et part vers {{host}}.",
+        "meeting": "Réunion",
+        "size": "Volume",
+        "characters": "Environ {{chars}} caractères de transcription et de notes",
+        "destination": "Envoyé à",
+        "ledger": "La demande est inscrite dans le journal de confidentialité. L’audio n’est jamais envoyé.",
+        "send": "Envoyer"
+      },
+      "localOnly": {
+        "label": "IA locale uniquement",
+        "description": "Les notes, questions et e-mails de cette réunion utilisent l’IA de cet ordinateur, jamais une IA cloud.",
+        "forced": "Votre administrateur n’autorise que l’IA de cet ordinateur pour les réunions."
+      }
+    },
+    "questions": {
+      "title": "Poser une question sur cette réunion",
+      "placeholder": "Posez une question sur cette réunion",
+      "listening": "Écoute… appuyez à nouveau sur le micro pour terminer",
+      "ask": "Demander",
+      "voice": "Demander à voix haute",
+      "stopVoice": "Terminer",
+      "voiceFailed": "Question non comprise : {{error}}",
+      "transcribing": "Transcription de votre question…",
+      "thinking": "Lecture de la réunion…",
+      "fromExcerpts": "Réponse tirée d’extraits d’une longue transcription ; ce qui n’a pas été trouvé a pu être dit quand même.",
+      "clear": "Effacer les questions"
+    },
+    "share": {
+      "title": "Exporter et partager",
+      "includeTranscript": "Inclure la transcription",
+      "exportWord": "Exporter vers Word",
+      "exportMarkdown": "Exporter en Markdown",
+      "copy": "Copier",
+      "copied": "Copié.",
+      "copyFailed": "Copie impossible.",
+      "exported": "Exporté.",
+      "word": "Document Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notes",
+        "myNotes": "Mes notes",
+        "transcript": "Transcription"
+      }
+    },
+    "email": {
+      "draft": "Rédiger un e-mail de suivi",
+      "drafting": "Rédaction de l’e-mail…",
+      "needsNotes": "Rédigez d’abord les notes ; l’e-mail est préparé à partir d’elles.",
+      "title": "E-mail de suivi",
+      "subject": "Objet",
+      "body": "Message",
+      "open": "Ouvrir dans la messagerie",
+      "close": "Fermer",
+      "neverSent": "Kusema n’envoie jamais d’e-mail. Vérifiez le brouillon, puis copiez-le ou ouvrez-le dans votre messagerie.",
+      "shortened": "Le message était trop long pour un lien e-mail et a été raccourci. Utilisez Copier pour le texte complet."
+    },
+    "tags": {
+      "add": "Ajouter une étiquette",
+      "remove": "Retirer l’étiquette {{tag}}",
+      "filter": "Étiquettes",
+      "all": "Toutes"
+    },
+    "speakers": {
+      "placeholder": "Nom (facultatif)"
+    },
+    "accuracy": {
+      "pending": "Création d’une transcription plus précise…",
+      "downloading": "Téléchargement du modèle de précision ({{percent}} %)…",
+      "transcribing": "Création d’une transcription plus précise ({{done}} sur {{total}})…",
+      "done": "Transcription vérifiée avec le modèle de précision.",
+      "failed": "La passe de précision n’a pas pu s’exécuter ; voici la transcription en direct.",
+      "retry": "Réessayer"
+    },
+    "settings": {
+      "title": "Réglages des réunions",
+      "model": {
+        "label": "Modèle vocal pour les réunions",
+        "description": "Le modèle qui rédige la transcription en direct. Il peut différer de celui de la dictée.",
+        "sameAsDictation": "Comme la dictée ({{model}})",
+        "sameAsDictationNoModel": "Comme la dictée"
+      },
+      "accuracy": {
+        "label": "Passe de précision après la réunion",
+        "description": "Après l’arrêt, Kusema retranscrit les deux côtés avec {{model}} ({{size}} Mo) et remplace la transcription en direct. L’audio est conservé jusqu’à la fin.",
+        "autoOn": "Automatique (activé pour cet ordinateur)",
+        "autoOff": "Automatique (désactivé pour cet ordinateur)",
+        "on": "Activé",
+        "off": "Désactivé",
+        "hardware": "Cet ordinateur : {{memory}} Go de mémoire, {{cores}} threads de processeur, {{gpu}}.",
+        "gpu": "carte graphique avec {{memory}} Go",
+        "noGpu": "aucune mémoire graphique signalée",
+        "download": "Téléchargé à la première utilisation ({{size}} Mo) et vérifié par une empreinte connue."
+      },
+      "ai": {
+        "label": "IA pour les réunions",
+        "description": "Rédige les notes, répond aux questions et prépare les e-mails. Automatique utilise d’abord l’IA de cet ordinateur.",
+        "policy": "Votre administrateur n’autorise que l’IA de cet ordinateur pour les réunions.",
+        "automatic": "Automatique (cet ordinateur d’abord)",
+        "model": "Modèle (facultatif)"
+      },
+      "context": {
+        "label": "Taille de contexte de l’IA locale",
+        "description": "La quantité de texte que l’IA de cet ordinateur peut lire d’un coup. Les longues réunions sont lues par parties.",
+        "tokens": "{{formatted}} jetons"
+      },
+      "template": {
+        "label": "Modèle par défaut",
+        "description": "Pour les nouvelles réunions. Vous pouvez le changer pour chaque réunion."
+      },
+      "billing": {
+        "label": "Arrondi du temps facturable",
+        "description": "Pour le modèle Saisie de temps facturable : la durée de la réunion est arrondie au supérieur.",
+        "choice0": "Ne pas arrondir",
+        "choice6": "0,1 heure (6 minutes)",
+        "choice15": "0,25 heure (15 minutes)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Général",
+          "description": "Résumé, décisions, actions"
+        },
+        "action_items": {
+          "name": "Actions",
+          "description": "Qui fait quoi, et pour quand"
+        },
+        "client_intake": {
+          "name": "Accueil client (juridique)",
+          "description": "Parties, faits, dates, objectifs ; un brouillon pour l’avocat"
+        },
+        "billable_time": {
+          "name": "Saisie de temps facturable",
+          "description": "Date, client ou dossier, temps arrondi, description"
+        },
+        "soap": {
+          "name": "Note SOAP",
+          "description": "Subjectif, objectif, évaluation, plan ; un brouillon pour le clinicien"
+        },
+        "dap": {
+          "name": "Note DAP",
+          "description": "Données, évaluation, plan ; un brouillon pour le clinicien"
+        },
+        "lecture": {
+          "name": "Notes de cours",
+          "description": "Idées clés, termes, exemples, questions"
+        }
+      },
+      "custom": {
+        "title": "Vos modèles",
+        "empty": "Aucun pour l’instant. Créez-en un avec vos propres sections et instructions.",
+        "new": "Nouveau modèle",
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      },
+      "editor": {
+        "newTitle": "Nouveau modèle",
+        "editTitle": "Modifier le modèle",
+        "name": "Nom",
+        "sections": "Sections, une par ligne",
+        "sectionsPlaceholder": "Résumé\nRisques\nProchaines étapes",
+        "instructions": "Instructions",
+        "instructionsPlaceholder": "Ce que chaque section doit contenir, avec vos mots.",
+        "stored": "Stocké chiffré avec vos réunions."
+      }
     }
   }
 }

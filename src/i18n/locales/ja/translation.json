@@ -1370,7 +1370,9 @@
         "update_check": "更新の確認",
         "voice_edit": "音声編集",
         "web_search": "Web 検索",
-        "link_fetch": "リンクの読み取り"
+        "link_fetch": "リンクの読み取り",
+        "meeting_notes": "会議メモ",
+        "meeting_question": "会議についての質問"
       },
       "data": {
         "text": "テキスト",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "会議",
     "beta": "ベータ",
-    "intro": "通話を録音して、このコンピューター上で作成されるプライベートな文字起こしを入手できます。あなたの発言は「あなた」、通話がスピーカーやヘッドホンで再生する音声は「他の参加者」と表示されます。すべて暗号化して保存され、このコンピューターの外には出ません。",
     "start": "会議を開始",
     "stop": "停止",
     "recording": "録音中",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "会議を開始できませんでした: {{error}}"
+    },
+    "introAi": "通話を録音して、このコンピューター上で作成されるプライベートな文字起こしを得られます。あなたの発言は「あなた」、通話がスピーカーやヘッドホンで再生する音声は「他の参加者」と表示されます。すべて暗号化して保存されます。メモと質問はこのコンピューターの AI を使います。クラウド AI を選んだ場合は、送信する内容を Kusema が先に表示します。",
+    "ai": {
+      "title": "AI メモ",
+      "template": "テンプレート",
+      "generate": "メモを作成",
+      "regenerate": "作り直す",
+      "edit": "編集",
+      "empty": "Kusema は、あなたのプライベートメモを議題として使い、文字起こしからメモを作成できます。",
+      "review": "文字起こしから AI が作成しました。頼ったり共有したりする前に確認してください。",
+      "failed": "完了できませんでした: {{error}}",
+      "matter": "依頼者 / 案件",
+      "matterPlaceholder": "時間記録用",
+      "notSetUp": "会議メモ用の AI はまだ設定されていません。",
+      "noLocal": {
+        "administrator": "管理者は会議でこのコンピューターの AI のみを許可していますが、設定されていません。",
+        "privileged": "Privileged モードではこのコンピューターの AI のみ使えますが、設定されていません。",
+        "meeting": "この会議はこのコンピューターの AI のみを使う設定ですが、設定されていません。"
+      },
+      "setUp": "AI を設定",
+      "progress": {
+        "starting": "開始しています…",
+        "reading": "文字起こしを読んでいます（{{done}} / {{total}}）…",
+        "merging": "部分をまとめています…",
+        "writing": "メモを書いています…"
+      },
+      "cloud": {
+        "title": "クラウド AI に送信しますか？",
+        "description": "{{provider}} を使うため、会議のテキストはこのコンピューターを離れ {{host}} に送られます。",
+        "meeting": "会議",
+        "size": "量",
+        "characters": "文字起こしとメモ 約 {{chars}} 文字",
+        "destination": "送信先",
+        "ledger": "このリクエストはプライバシー記録に残ります。音声は送信されません。",
+        "send": "送信"
+      },
+      "localOnly": {
+        "label": "ローカル AI のみ",
+        "description": "この会議のメモ・質問・メールはこのコンピューターの AI を使い、クラウド AI は使いません。",
+        "forced": "管理者は会議でこのコンピューターの AI のみを許可しています。"
+      }
+    },
+    "questions": {
+      "title": "この会議について質問",
+      "placeholder": "この会議について質問する",
+      "listening": "聞いています… 終えるにはもう一度マイクを押してください",
+      "ask": "質問",
+      "voice": "音声で質問",
+      "stopVoice": "話し終える",
+      "voiceFailed": "質問を聞き取れませんでした: {{error}}",
+      "transcribing": "質問を文字起こししています…",
+      "thinking": "会議を読んでいます…",
+      "fromExcerpts": "長い文字起こしの一部から回答しました。見つからなかった内容も話されていた可能性があります。",
+      "clear": "質問を消去"
+    },
+    "share": {
+      "title": "書き出しと共有",
+      "includeTranscript": "文字起こしを含める",
+      "exportWord": "Word に書き出す",
+      "exportMarkdown": "Markdown に書き出す",
+      "copy": "コピー",
+      "copied": "コピーしました。",
+      "copyFailed": "コピーできませんでした。",
+      "exported": "書き出しました。",
+      "word": "Word 文書",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "メモ",
+        "myNotes": "自分のメモ",
+        "transcript": "文字起こし"
+      }
+    },
+    "email": {
+      "draft": "フォローアップメールの下書き",
+      "drafting": "メールを下書きしています…",
+      "needsNotes": "先にメモを作成してください。メールはメモから下書きされます。",
+      "title": "フォローアップメール",
+      "subject": "件名",
+      "body": "本文",
+      "open": "メールアプリで開く",
+      "close": "閉じる",
+      "neverSent": "Kusema がメールを送信することはありません。下書きを確認してから、コピーするかメールアプリで開いてください。",
+      "shortened": "メールリンクには長すぎたため短くしました。全文はコピーを使ってください。"
+    },
+    "tags": {
+      "add": "タグを追加",
+      "remove": "タグ {{tag}} を削除",
+      "filter": "タグ",
+      "all": "すべて"
+    },
+    "speakers": {
+      "placeholder": "名前（任意）"
+    },
+    "accuracy": {
+      "pending": "より正確な文字起こしを作成しています…",
+      "downloading": "精度モデルをダウンロードしています（{{percent}}%）…",
+      "transcribing": "より正確な文字起こしを作成しています（{{done}} / {{total}}）…",
+      "done": "精度モデルで文字起こしを確認しました。",
+      "failed": "精度パスを実行できなかったため、これはライブの文字起こしです。",
+      "retry": "再試行"
+    },
+    "settings": {
+      "title": "会議の設定",
+      "model": {
+        "label": "会議用の音声モデル",
+        "description": "ライブ文字起こしを行うモデルです。音声入力用のモデルと別にできます。",
+        "sameAsDictation": "音声入力と同じ（{{model}}）",
+        "sameAsDictationNoModel": "音声入力と同じ"
+      },
+      "accuracy": {
+        "label": "会議後の精度パス",
+        "description": "停止後、Kusema は {{model}}（{{size}} MB）で両側をもう一度文字起こしし、ライブの文字起こしを置き換えます。終わるまで音声は保持されます。",
+        "autoOn": "自動（このコンピューターではオン）",
+        "autoOff": "自動（このコンピューターではオフ）",
+        "on": "オン",
+        "off": "オフ",
+        "hardware": "このコンピューター: メモリ {{memory}} GB、プロセッサスレッド {{cores}}、{{gpu}}。",
+        "gpu": "グラフィックス {{memory}} GB",
+        "noGpu": "グラフィックスメモリの報告なし",
+        "download": "初回使用時にダウンロードされ（{{size}} MB）、既知のフィンガープリントで確認されます。"
+      },
+      "ai": {
+        "label": "会議用の AI",
+        "description": "メモの作成、質問への回答、メールの下書きを行います。自動ではこのコンピューターの AI を優先します。",
+        "policy": "管理者は会議でこのコンピューターの AI のみを許可しています。",
+        "automatic": "自動（このコンピューターを優先）",
+        "model": "モデル（任意）"
+      },
+      "context": {
+        "label": "ローカル AI のコンテキストサイズ",
+        "description": "このコンピューターの AI が一度に読めるテキスト量です。長い会議は分けて読みます。",
+        "tokens": "{{formatted}} トークン"
+      },
+      "template": {
+        "label": "既定のテンプレート",
+        "description": "新しい会議で使います。会議ごとに変更できます。"
+      },
+      "billing": {
+        "label": "請求時間の端数処理",
+        "description": "請求時間の記録テンプレート用: 会議の長さをこの単位に切り上げます。",
+        "choice0": "切り上げない",
+        "choice6": "0.1 時間（6 分）",
+        "choice15": "0.25 時間（15 分）"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "一般",
+          "description": "要約、決定事項、アクション項目"
+        },
+        "action_items": {
+          "name": "アクション項目",
+          "description": "誰が何をいつまでに"
+        },
+        "client_intake": {
+          "name": "初回相談（法務）",
+          "description": "当事者、事実、日付、目的。弁護士向けの下書き"
+        },
+        "billable_time": {
+          "name": "請求時間の記録",
+          "description": "日付、依頼者または案件、端数処理した時間、業務内容"
+        },
+        "soap": {
+          "name": "SOAP ノート",
+          "description": "主観的情報、客観的情報、評価、計画。臨床担当者向けの下書き"
+        },
+        "dap": {
+          "name": "DAP ノート",
+          "description": "データ、評価、計画。臨床担当者向けの下書き"
+        },
+        "lecture": {
+          "name": "講義ノート",
+          "description": "要点、用語、例、質問"
+        }
+      },
+      "custom": {
+        "title": "自分のテンプレート",
+        "empty": "まだありません。独自のセクションと指示で作成できます。",
+        "new": "新しいテンプレート",
+        "edit": "編集",
+        "delete": "削除"
+      },
+      "editor": {
+        "newTitle": "新しいテンプレート",
+        "editTitle": "テンプレートを編集",
+        "name": "名前",
+        "sections": "セクション（1 行に 1 つ）",
+        "sectionsPlaceholder": "要約\nリスク\n次のステップ",
+        "instructions": "指示",
+        "instructionsPlaceholder": "各セクションに書く内容を、自分の言葉で。",
+        "stored": "会議と一緒に暗号化して保存されます。"
+      }
     }
   }
 }

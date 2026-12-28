@@ -30,6 +30,12 @@ pub enum Purpose {
     WebSearch,
     /// Kusema: reading a link the user named: the address, nothing else.
     LinkFetch,
+    /// Kusema Meetings: notes, a title or a follow-up email drafted from a
+    /// meeting's transcript and the user's notes.
+    MeetingNotes,
+    /// Kusema Meetings: a question about one meeting, with its transcript
+    /// (or excerpts of it).
+    MeetingQuestion,
 }
 
 impl Purpose {
@@ -45,6 +51,8 @@ impl Purpose {
             Purpose::UpdateCheck => "update_check",
             Purpose::WebSearch => "web_search",
             Purpose::LinkFetch => "link_fetch",
+            Purpose::MeetingNotes => "meeting_notes",
+            Purpose::MeetingQuestion => "meeting_question",
         }
     }
 
@@ -60,6 +68,8 @@ impl Purpose {
             "update_check" => Purpose::UpdateCheck,
             "web_search" => Purpose::WebSearch,
             "link_fetch" => Purpose::LinkFetch,
+            "meeting_notes" => Purpose::MeetingNotes,
+            "meeting_question" => Purpose::MeetingQuestion,
             _ => return None,
         })
     }

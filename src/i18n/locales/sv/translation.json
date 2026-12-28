@@ -1370,7 +1370,9 @@
         "update_check": "Uppdateringskontroll",
         "voice_edit": "Röstredigering",
         "web_search": "Webbsökning",
-        "link_fetch": "Läsa länk"
+        "link_fetch": "Läsa länk",
+        "meeting_notes": "Mötesanteckningar",
+        "meeting_question": "Fråga om ett möte"
       },
       "data": {
         "text": "Text",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Möten",
     "beta": "Beta",
-    "intro": "Spela in ett samtal och få en privat transkription, gjord på den här datorn. Det du säger märks ”Du”; det samtalet spelar upp i dina högtalare eller hörlurar märks ”Andra”. Allt lagras krypterat och inget lämnar den här datorn.",
     "start": "Starta möte",
     "stop": "Stoppa",
     "recording": "Spelar in",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Det gick inte att starta mötet: {{error}}"
+    },
+    "introAi": "Spela in ett samtal och få en privat transkription, gjord på den här datorn. Det du säger märks ”Du”; det samtalet spelar i högtalare eller hörlurar märks ”Andra”. Allt lagras krypterat. Anteckningar och frågor använder AI på den här datorn, om du inte väljer en moln-AI – då visar Kusema först vad som skulle skickas.",
+    "ai": {
+      "title": "AI-anteckningar",
+      "template": "Mall",
+      "generate": "Skriv anteckningar",
+      "regenerate": "Skriv igen",
+      "edit": "Redigera",
+      "empty": "Kusema kan skriva anteckningar från transkriptionen och använder dina privata anteckningar som dagordning.",
+      "review": "Skrivet av AI från transkriptionen. Kontrollera innan du litar på det eller delar det.",
+      "failed": "Kunde inte slutföras: {{error}}",
+      "matter": "Klient / ärende",
+      "matterPlaceholder": "För tidsposten",
+      "notSetUp": "Ingen AI är inställd för mötesanteckningar ännu.",
+      "noLocal": {
+        "administrator": "Din administratör tillåter bara AI på den här datorn för möten, och ingen är inställd.",
+        "privileged": "Privileged-läget tillåter bara AI på den här datorn, och ingen är inställd.",
+        "meeting": "Det här mötet använder bara AI på den här datorn, och ingen är inställd."
+      },
+      "setUp": "Ställ in AI",
+      "progress": {
+        "starting": "Startar…",
+        "reading": "Läser transkriptionen, del {{done}} av {{total}}…",
+        "merging": "Sätter ihop delarna…",
+        "writing": "Skriver anteckningarna…"
+      },
+      "cloud": {
+        "title": "Skicka till en moln-AI?",
+        "description": "Det här använder {{provider}}, så mötestext lämnar datorn och skickas till {{host}}.",
+        "meeting": "Möte",
+        "size": "Mängd",
+        "characters": "Cirka {{chars}} tecken transkription och anteckningar",
+        "destination": "Skickas till",
+        "ledger": "Begäran registreras i integritetsloggen. Ljud skickas aldrig.",
+        "send": "Skicka"
+      },
+      "localOnly": {
+        "label": "Endast lokal AI",
+        "description": "Anteckningar, frågor och mejl för det här mötet använder AI på den här datorn, aldrig en moln-AI.",
+        "forced": "Din administratör tillåter bara AI på den här datorn för möten."
+      }
+    },
+    "questions": {
+      "title": "Fråga om mötet",
+      "placeholder": "Ställ en fråga om mötet",
+      "listening": "Lyssnar… tryck på mikrofonen igen för att avsluta",
+      "ask": "Fråga",
+      "voice": "Fråga med rösten",
+      "stopVoice": "Sluta prata",
+      "voiceFailed": "Frågan gick inte att höra: {{error}}",
+      "transcribing": "Transkriberar din fråga…",
+      "thinking": "Läser mötet…",
+      "fromExcerpts": "Besvarat utifrån delar av en lång transkription; något som inte hittades kan ändå ha sagts.",
+      "clear": "Rensa frågor"
+    },
+    "share": {
+      "title": "Exportera och dela",
+      "includeTranscript": "Ta med transkriptionen",
+      "exportWord": "Exportera till Word",
+      "exportMarkdown": "Exportera till Markdown",
+      "copy": "Kopiera",
+      "copied": "Kopierat.",
+      "copyFailed": "Kunde inte kopiera.",
+      "exported": "Exporterat.",
+      "word": "Word-dokument",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Anteckningar",
+        "myNotes": "Mina anteckningar",
+        "transcript": "Transkription"
+      }
+    },
+    "email": {
+      "draft": "Skriv uppföljningsmejl",
+      "drafting": "Skriver mejlet…",
+      "needsNotes": "Skriv anteckningar först; mejlet skrivs utifrån dem.",
+      "title": "Uppföljningsmejl",
+      "subject": "Ämne",
+      "body": "Meddelande",
+      "open": "Öppna i e-postappen",
+      "close": "Stäng",
+      "neverSent": "Kusema skickar aldrig mejl. Kontrollera utkastet och kopiera det eller öppna det i din e-postapp.",
+      "shortened": "Meddelandet var för långt för en e-postlänk och kortades. Använd Kopiera för hela texten."
+    },
+    "tags": {
+      "add": "Lägg till tagg",
+      "remove": "Ta bort taggen {{tag}}",
+      "filter": "Taggar",
+      "all": "Alla"
+    },
+    "speakers": {
+      "placeholder": "Namn (valfritt)"
+    },
+    "accuracy": {
+      "pending": "Skapar en noggrannare transkription…",
+      "downloading": "Laddar ner noggrannhetsmodellen ({{percent}} %)…",
+      "transcribing": "Skapar en noggrannare transkription ({{done}} av {{total}})…",
+      "done": "Transkriptionen kontrollerad med noggrannhetsmodellen.",
+      "failed": "Noggrannhetskörningen kunde inte genomföras; det här är livetranskriptionen.",
+      "retry": "Försök igen"
+    },
+    "settings": {
+      "title": "Mötesinställningar",
+      "model": {
+        "label": "Talmodell för möten",
+        "description": "Modellen som skriver livetranskriptionen. Den kan skilja sig från den du dikterar med.",
+        "sameAsDictation": "Samma som diktering ({{model}})",
+        "sameAsDictationNoModel": "Samma som diktering"
+      },
+      "accuracy": {
+        "label": "Noggrannhetskörning efter mötet",
+        "description": "När du stoppar transkriberar Kusema båda sidor igen med {{model}} ({{size}} MB) och ersätter livetranskriptionen. Ljudet sparas tills den är klar.",
+        "autoOn": "Automatiskt (på för den här datorn)",
+        "autoOff": "Automatiskt (av för den här datorn)",
+        "on": "På",
+        "off": "Av",
+        "hardware": "Den här datorn: {{memory}} GB minne, {{cores}} processortrådar, {{gpu}}.",
+        "gpu": "grafikkort med {{memory}} GB",
+        "noGpu": "inget grafikminne rapporterat",
+        "download": "Laddas ner första gången ({{size}} MB) och kontrolleras mot ett känt fingeravtryck."
+      },
+      "ai": {
+        "label": "AI för möten",
+        "description": "Skriver anteckningar, svarar på frågor och skriver mejl. Automatiskt använder AI på den här datorn först.",
+        "policy": "Din administratör tillåter bara AI på den här datorn för möten.",
+        "automatic": "Automatiskt (den här datorn först)",
+        "model": "Modell (valfritt)"
+      },
+      "context": {
+        "label": "Kontextstorlek för lokal AI",
+        "description": "Hur mycket text AI:n på den här datorn kan läsa på en gång. Långa möten läses i delar.",
+        "tokens": "{{formatted}} token"
+      },
+      "template": {
+        "label": "Standardmall",
+        "description": "För nya möten. Du kan ändra den för varje möte."
+      },
+      "billing": {
+        "label": "Avrundning av debiterbar tid",
+        "description": "För mallen Debiterbar tidspost: mötets längd avrundas uppåt till detta.",
+        "choice0": "Avrunda inte",
+        "choice6": "0,1 timme (6 minuter)",
+        "choice15": "0,25 timme (15 minuter)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Allmänt",
+          "description": "Sammanfattning, beslut, åtgärder"
+        },
+        "action_items": {
+          "name": "Åtgärder",
+          "description": "Vem gör vad, och när"
+        },
+        "client_intake": {
+          "name": "Klientintag (juridik)",
+          "description": "Parter, fakta, datum, mål; ett utkast för juristen"
+        },
+        "billable_time": {
+          "name": "Debiterbar tidspost",
+          "description": "Datum, klient eller ärende, avrundad tid, beskrivning"
+        },
+        "soap": {
+          "name": "SOAP-anteckning",
+          "description": "Subjektivt, objektivt, bedömning, plan; ett utkast för behandlaren"
+        },
+        "dap": {
+          "name": "DAP-anteckning",
+          "description": "Data, bedömning, plan; ett utkast för behandlaren"
+        },
+        "lecture": {
+          "name": "Föreläsningsanteckningar",
+          "description": "Nyckelidéer, begrepp, exempel, frågor"
+        }
+      },
+      "custom": {
+        "title": "Dina mallar",
+        "empty": "Inga ännu. Skapa en med egna avsnitt och instruktioner.",
+        "new": "Ny mall",
+        "edit": "Redigera",
+        "delete": "Ta bort"
+      },
+      "editor": {
+        "newTitle": "Ny mall",
+        "editTitle": "Redigera mall",
+        "name": "Namn",
+        "sections": "Avsnitt, ett per rad",
+        "sectionsPlaceholder": "Sammanfattning\nRisker\nNästa steg",
+        "instructions": "Instruktioner",
+        "instructionsPlaceholder": "Vad varje avsnitt ska innehålla, med dina ord.",
+        "stored": "Lagras krypterad med dina möten."
+      }
     }
   }
 }

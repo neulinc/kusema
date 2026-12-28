@@ -8,18 +8,34 @@
 //! - `audio_store`: encrypted audio blocks; retention.
 //! - `crypto`: the DPAPI-protected secret and the keys derived from it.
 //! - `level`: the dual level meter and the headphones tip.
+//! - Stage 2: `notes` (map-reduce notes), `templates`, `ask` (questions),
+//!   `export` (Markdown, Word, the email link), `ai` (which AI, and the
+//!   local-only rules), `accuracy` (the pass with a larger model),
+//!   `settings`, and `assist`, which wires them to the app.
 //!
-//! Nothing here sends audio or text anywhere: there is no network code in
-//! Meetings, and no AI in this stage.
+//! Audio never leaves this computer. Text leaves only when the user asks
+//! for notes, an answer or an email draft, only to the AI the rules in `ai`
+//! allow (after confirming, for a cloud AI), and always through the network
+//! gate, which records it in the privacy ledger.
 
+pub mod accuracy;
+pub mod ai;
+pub mod ask;
+pub mod assist;
 pub mod audio_store;
 pub mod crypto;
+#[cfg(test)]
+mod demo_seed;
+pub mod export;
 pub mod level;
 #[cfg(windows)]
 pub mod loopback_windows;
+pub mod notes;
 pub mod session;
+pub mod settings;
 pub mod source;
 pub mod store;
+pub mod templates;
 pub mod types;
 
 use anyhow::{anyhow, Result};
@@ -33,7 +49,7 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use crate::audio_toolkit::chunking::ChunkLimits;
 use crate::managers::transcription::TranscriptionManager;
-use crate::settings::{self, VadBackend};
+use crate::settings::VadBackend;
 use crate::web::admin;
 use audio_store::AudioVault;
 use crypto::MeetingKeys;
@@ -69,6 +85,8 @@ pub struct MeetingsManager {
     consent_skipped: AtomicBool,
     /// Meetings whose transcript is being finished now.
     finishing: Arc<Mutex<Vec<i64>>>,
+    /// Notes, questions, the meetings model and the accuracy pass.
+    extra: assist::Extra,
 }
 
 /* ─────────────────────────── consent ─────────────────────────── */
@@ -114,6 +132,7 @@ impl MeetingsManager {
             state: Arc::new(Mutex::new(MeetingState::default())),
             consent_skipped: AtomicBool::new(false),
             finishing: Arc::new(Mutex::new(Vec::new())),
+            extra: assist::Extra::default(),
         })
     }
 
@@ -150,13 +169,20 @@ impl MeetingsManager {
                 let app = self.app.clone();
                 Arc::new(move || {
                     effective_retention_days(
-                        settings::get_settings(&app).meeting_audio_retention_days,
+                        crate::settings::get_settings(&app).meeting_audio_retention_days,
                         admin::policy().max_audio_retention_days,
                     )
                 })
             },
             chunk_limits: ChunkLimits::MEETING,
             now_ms: Arc::new(|| chrono::Utc::now().timestamp_millis()),
+            accuracy_pass: {
+                let app = self.app.clone();
+                Arc::new(move || {
+                    app.try_state::<Arc<MeetingsManager>>()
+                        .is_some_and(|m| m.accuracy_wanted())
+                })
+            },
         };
         let opened = Arc::new(Open { ctx });
         *open = Some(Arc::clone(&opened));
@@ -188,6 +214,7 @@ impl MeetingsManager {
                     return;
                 }
             }
+            this.resume_passes();
             loop {
                 this.sweep_audio();
                 std::thread::sleep(SWEEP_INTERVAL);
@@ -214,7 +241,7 @@ impl MeetingsManager {
             consent_needed: !(skippable && self.consent_skipped.load(Ordering::Acquire)),
             consent_skippable: skippable,
             retention_days: effective_retention_days(
-                settings::get_settings(&self.app).meeting_audio_retention_days,
+                crate::settings::get_settings(&self.app).meeting_audio_retention_days,
                 policy.max_audio_retention_days,
             ),
             max_retention_days: policy.max_audio_retention_days,
@@ -340,6 +367,10 @@ impl MeetingsManager {
         if self.finishing.lock().unwrap().contains(&meeting_id) {
             return Err("Wait for the transcript to finish first.".into());
         }
+        let jobs = self.jobs();
+        if jobs.notes.contains(&meeting_id) || jobs.accuracy.contains(&meeting_id) {
+            return Err("Wait for the notes or the accuracy pass to finish first.".into());
+        }
         let ctx = self.ctx()?;
         // The database first: if the files can't go, the meeting is still
         // gone from the list, and the sweep removes orphaned audio later.
@@ -434,7 +465,12 @@ fn sweep(ctx: &MeetingContext) -> Result<()> {
     for (id, meeting) in known {
         let orphan = match meeting {
             None => true,
-            Some(m) => m.status == MeetingStatus::Complete && m.audio_kept_until.is_none(),
+            // Audio waiting for the accuracy pass isn't orphaned.
+            Some(m) => {
+                m.status == MeetingStatus::Complete
+                    && m.audio_kept_until.is_none()
+                    && m.accuracy != AccuracyStatus::Pending
+            }
         };
         if orphan {
             ctx.vault.delete_meeting(id)?;
@@ -469,6 +505,11 @@ impl Transcriber for AppTranscriber {
                 tm.maybe_unload_immediately("meeting");
             }
         }
+        if *holds == 0 {
+            if let Some(m) = self.0.try_state::<Arc<MeetingsManager>>() {
+                m.release_live_engine();
+            }
+        }
     }
 
     fn speech(&self, audio: Vec<f32>) -> Result<Option<session::Speech>> {
@@ -480,6 +521,12 @@ impl Transcriber for AppTranscriber {
     }
 
     fn transcribe(&self, audio: Vec<f32>) -> Result<String> {
+        // A meetings model of their own, on their own worker.
+        if let Some(m) = self.0.try_state::<Arc<MeetingsManager>>() {
+            if let Some(result) = m.transcribe_live(audio.clone()) {
+                return result;
+            }
+        }
         let tm = self
             .0
             .try_state::<Arc<TranscriptionManager>>()
@@ -543,6 +590,11 @@ impl MeetingEvents for AppEvents {
             FINISHED_EVENT,
             serde_json::json!({ "meeting_id": meeting_id, "complete": complete }),
         );
+        // Its accuracy pass, if one waits.
+        if let Some(m) = self.app.try_state::<Arc<MeetingsManager>>() {
+            let m: Arc<MeetingsManager> = Arc::clone(&m);
+            m.on_finished(meeting_id, complete);
+        }
     }
 }
 
@@ -600,11 +652,16 @@ pub fn stop_meeting(app: AppHandle) -> Cmd<()> {
 
 #[tauri::command]
 #[specta::specta]
-pub fn list_meetings(app: AppHandle, limit: u32, offset: u32) -> Cmd<PagedMeetings> {
+pub fn list_meetings(
+    app: AppHandle,
+    limit: u32,
+    offset: u32,
+    tag: Option<String>,
+) -> Cmd<PagedMeetings> {
     manager(&app)?
         .ctx()?
         .store
-        .list_meetings(limit.min(200), offset)
+        .list_meetings_tagged(limit.min(200), offset, tag.as_deref())
         .map_err(err)
 }
 
@@ -691,9 +748,9 @@ pub fn get_meeting_storage(app: AppHandle) -> Cmd<MeetingStorage> {
 #[specta::specta]
 pub fn change_meeting_audio_retention_setting(app: AppHandle, days: u32) -> Cmd<()> {
     let days = effective_retention_days(days.min(365), admin::policy().max_audio_retention_days);
-    let mut s = settings::get_settings(&app);
+    let mut s = crate::settings::get_settings(&app);
     s.meeting_audio_retention_days = days;
-    settings::write_settings(&app, s);
+    crate::settings::write_settings(&app, s);
     let _ = app.emit(
         "settings-changed",
         serde_json::json!({ "setting": "meeting_audio_retention_days", "value": days }),

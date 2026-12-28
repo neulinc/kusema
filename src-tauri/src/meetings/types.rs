@@ -109,6 +109,75 @@ pub struct Meeting {
     /// When kept audio is deleted (ms since the epoch); none when no audio
     /// is kept.
     pub audio_kept_until: Option<i64>,
+    /// Notes the AI wrote (and the user may have edited), as markdown.
+    pub ai_notes: String,
+    /// The template they were written with.
+    pub ai_notes_template: String,
+    pub ai_notes_at: Option<i64>,
+    /// Template for this meeting's notes; empty: the user's default.
+    pub template_id: String,
+    /// The title is Kusema's (notes may replace it) until the user edits it.
+    pub title_auto: bool,
+    /// Notes and questions about this meeting use AI on this computer only.
+    pub local_ai_only: bool,
+    /// Client or matter, for a billable time entry.
+    pub matter: String,
+    pub accuracy: AccuracyStatus,
+    pub tags: Vec<String>,
+}
+
+/// The higher-accuracy pass after a meeting.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "lowercase")]
+pub enum AccuracyStatus {
+    /// Not run (off, or a meeting from before it existed).
+    None,
+    /// Waiting or running; the live transcript shows until it's done, and
+    /// the audio is kept until then.
+    Pending,
+    /// The transcript is the higher-accuracy one.
+    Done,
+    /// It couldn't run (the model couldn't be downloaded, or failed); the
+    /// live transcript stays.
+    Failed,
+}
+
+impl AccuracyStatus {
+    pub fn as_db_str(self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::Pending => "pending",
+            Self::Done => "done",
+            Self::Failed => "failed",
+        }
+    }
+
+    pub fn from_db_str(s: &str) -> Self {
+        match s {
+            "pending" => Self::Pending,
+            "done" => Self::Done,
+            "failed" => Self::Failed,
+            _ => Self::None,
+        }
+    }
+}
+
+/// A meeting's speaker, with the name the user gave it (empty: You or
+/// Others).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]
+pub struct MeetingSpeaker {
+    pub speaker_key: String,
+    pub source: SpeakerSource,
+    pub display_name: String,
+}
+
+/// A segment for [`crate::meetings::store::MeetingStore::replace_segments`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct NewSegment {
+    pub source: SpeakerSource,
+    pub start_ms: i64,
+    pub end_ms: i64,
+    pub text: String,
 }
 
 /// One transcribed stretch of one stream.

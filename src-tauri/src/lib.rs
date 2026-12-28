@@ -973,6 +973,31 @@ pub fn run(cli_args: CliArgs) {
             meetings::finish_meeting_transcript,
             meetings::get_meeting_storage,
             meetings::change_meeting_audio_retention_setting,
+            meetings::assist::get_meeting_ai_plan,
+            meetings::assist::generate_meeting_notes,
+            meetings::assist::ask_about_meeting,
+            meetings::assist::list_meeting_questions,
+            meetings::assist::clear_meeting_questions,
+            meetings::assist::start_meeting_voice_question,
+            meetings::assist::stop_meeting_voice_question,
+            meetings::assist::draft_meeting_email,
+            meetings::assist::open_meeting_email,
+            meetings::assist::export_meeting,
+            meetings::assist::meeting_as_markdown,
+            meetings::assist::edit_meeting_ai_notes,
+            meetings::assist::set_meeting_template,
+            meetings::assist::set_meeting_local_ai_only,
+            meetings::assist::set_meeting_matter,
+            meetings::assist::set_meeting_tags,
+            meetings::assist::list_meeting_tags,
+            meetings::assist::get_meeting_speakers,
+            meetings::assist::rename_meeting_speaker,
+            meetings::assist::retry_meeting_accuracy_pass,
+            meetings::assist::get_meeting_jobs,
+            meetings::assist::get_meeting_options,
+            meetings::assist::change_meeting_settings,
+            meetings::assist::save_note_template,
+            meetings::assist::delete_note_template,
             network::get_web_ledger,
             tts::get_tts_voices,
             tts::preview_tts_voice,
@@ -991,6 +1016,8 @@ pub fn run(cli_args: CliArgs) {
         .typ::<meetings::MeetingLevels>()
         .typ::<meetings::MeetingSegment>()
         .typ::<meetings::MeetingEndReason>()
+        .typ::<meetings::assist::NotesEvent>()
+        .typ::<meetings::assist::AccuracyEvent>()
         .events(collect_events![
             managers::history::HistoryUpdatePayload,
             managers::transcription_jobs::TranscriptionJob,

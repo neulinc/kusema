@@ -33,6 +33,8 @@ const PURPOSES: Purpose[] = [
   "update_check",
   "web_search",
   "link_fetch",
+  "meeting_notes",
+  "meeting_question",
 ];
 const RESULTS: RequestResult[] = ["sent", "blocked", "failed"];
 const RETENTION_DAYS = [7, 30, 90, 365];

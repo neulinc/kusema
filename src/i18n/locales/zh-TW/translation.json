@@ -1370,7 +1370,9 @@
         "update_check": "檢查更新",
         "voice_edit": "語音編輯",
         "web_search": "網頁搜尋",
-        "link_fetch": "讀取連結"
+        "link_fetch": "讀取連結",
+        "meeting_notes": "會議筆記",
+        "meeting_question": "關於會議的問題"
       },
       "data": {
         "text": "文字",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "會議",
     "beta": "Beta 版",
-    "intro": "錄製通話,取得在這台電腦上產生的私密逐字稿。你說的話標示為「你」;通話透過喇叭或耳機播放的內容標示為「其他人」。所有內容都加密儲存,不會離開這台電腦。",
     "start": "開始會議",
     "stop": "停止",
     "recording": "錄製中",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "無法開始會議:{{error}}"
+    },
+    "introAi": "錄製通話，取得在這台電腦上產生的私密逐字稿。你說的話標示為「你」；通話透過喇叭或耳機播放的內容標示為「其他人」。所有內容都加密儲存。筆記和提問使用這台電腦上的 AI，除非你選擇雲端 AI；這時 Kusema 會先讓你看要傳送的內容。",
+    "ai": {
+      "title": "AI 筆記",
+      "template": "範本",
+      "generate": "撰寫筆記",
+      "regenerate": "重新撰寫",
+      "edit": "編輯",
+      "empty": "Kusema 可以根據逐字稿撰寫筆記，並以你的私人筆記作為議程。",
+      "review": "由 AI 根據逐字稿撰寫。依賴或分享前請先檢查。",
+      "failed": "無法完成：{{error}}",
+      "matter": "客戶 / 案件",
+      "matterPlaceholder": "用於工時紀錄",
+      "notSetUp": "尚未為會議筆記設定 AI。",
+      "noLocal": {
+        "administrator": "管理員只允許會議使用這台電腦上的 AI，但尚未設定。",
+        "privileged": "Privileged 模式只允許使用這台電腦上的 AI，但尚未設定。",
+        "meeting": "這場會議只使用這台電腦上的 AI，但尚未設定。"
+      },
+      "setUp": "設定 AI",
+      "progress": {
+        "starting": "正在開始…",
+        "reading": "正在閱讀逐字稿，第 {{done}} 部分，共 {{total}} 部分…",
+        "merging": "正在合併各部分…",
+        "writing": "正在撰寫筆記…"
+      },
+      "cloud": {
+        "title": "要傳送到雲端 AI 嗎？",
+        "description": "這會使用 {{provider}}，會議文字將離開這台電腦並傳送到 {{host}}。",
+        "meeting": "會議",
+        "size": "數量",
+        "characters": "約 {{chars}} 個字元的逐字稿和筆記",
+        "destination": "傳送到",
+        "ledger": "這項請求會記錄在隱私紀錄中。音訊永遠不會傳送。",
+        "send": "傳送"
+      },
+      "localOnly": {
+        "label": "僅限本機 AI",
+        "description": "這場會議的筆記、提問和郵件使用這台電腦上的 AI，絕不使用雲端 AI。",
+        "forced": "管理員只允許會議使用這台電腦上的 AI。"
+      }
+    },
+    "questions": {
+      "title": "詢問這場會議",
+      "placeholder": "針對這場會議提出問題",
+      "listening": "正在聆聽… 再按一次麥克風即可結束",
+      "ask": "提問",
+      "voice": "用語音提問",
+      "stopVoice": "說完了",
+      "voiceFailed": "沒聽清楚問題：{{error}}",
+      "transcribing": "正在轉寫你的問題…",
+      "thinking": "正在閱讀會議…",
+      "fromExcerpts": "根據長篇逐字稿的片段回答；沒找到的內容仍可能曾被提到。",
+      "clear": "清除問題"
+    },
+    "share": {
+      "title": "匯出與分享",
+      "includeTranscript": "包含逐字稿",
+      "exportWord": "匯出為 Word",
+      "exportMarkdown": "匯出為 Markdown",
+      "copy": "複製",
+      "copied": "已複製。",
+      "copyFailed": "無法複製。",
+      "exported": "已匯出。",
+      "word": "Word 文件",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "筆記",
+        "myNotes": "我的筆記",
+        "transcript": "逐字稿"
+      }
+    },
+    "email": {
+      "draft": "草擬後續郵件",
+      "drafting": "正在草擬郵件…",
+      "needsNotes": "請先撰寫筆記；郵件會根據筆記草擬。",
+      "title": "後續郵件",
+      "subject": "主旨",
+      "body": "內文",
+      "open": "在郵件 App 中開啟",
+      "close": "關閉",
+      "neverSent": "Kusema 絕不會寄出郵件。請檢查草稿，再複製或在你的郵件 App 中開啟。",
+      "shortened": "內容太長，無法放進郵件連結，因此已縮短。請使用「複製」取得完整文字。"
+    },
+    "tags": {
+      "add": "新增標籤",
+      "remove": "移除標籤 {{tag}}",
+      "filter": "標籤",
+      "all": "全部"
+    },
+    "speakers": {
+      "placeholder": "名稱（選填）"
+    },
+    "accuracy": {
+      "pending": "正在產生更準確的逐字稿…",
+      "downloading": "正在下載精準模型（{{percent}}%）…",
+      "transcribing": "正在產生更準確的逐字稿（{{done}}/{{total}}）…",
+      "done": "逐字稿已用精準模型檢查。",
+      "failed": "精準轉寫無法執行，這是即時逐字稿。",
+      "retry": "重試"
+    },
+    "settings": {
+      "title": "會議設定",
+      "model": {
+        "label": "會議語音模型",
+        "description": "產生即時逐字稿的模型。可以和聽寫使用的模型不同。",
+        "sameAsDictation": "與聽寫相同（{{model}}）",
+        "sameAsDictationNoModel": "與聽寫相同"
+      },
+      "accuracy": {
+        "label": "會後精準轉寫",
+        "description": "停止後，Kusema 會用 {{model}}（{{size}} MB）重新轉寫雙方，並取代即時逐字稿。完成前會保留音訊。",
+        "autoOn": "自動（這台電腦上開啟）",
+        "autoOff": "自動（這台電腦上關閉）",
+        "on": "開啟",
+        "off": "關閉",
+        "hardware": "這台電腦：{{memory}} GB 記憶體、{{cores}} 個處理器執行緒、{{gpu}}。",
+        "gpu": "顯示卡 {{memory}} GB",
+        "noGpu": "未回報顯示記憶體",
+        "download": "首次使用時下載（{{size}} MB），並以已知指紋驗證。"
+      },
+      "ai": {
+        "label": "會議 AI",
+        "description": "撰寫筆記、回答問題並草擬郵件。「自動」會優先使用這台電腦上的 AI。",
+        "policy": "管理員只允許會議使用這台電腦上的 AI。",
+        "automatic": "自動（這台電腦優先）",
+        "model": "模型（選填）"
+      },
+      "context": {
+        "label": "本機 AI 內容長度",
+        "description": "這台電腦上的 AI 一次能讀取的文字量。長會議會分段讀取。",
+        "tokens": "{{formatted}} 個 token"
+      },
+      "template": {
+        "label": "預設範本",
+        "description": "用於新會議。每場會議都可以更改。"
+      },
+      "billing": {
+        "label": "計費時間進位",
+        "description": "用於「計費工時紀錄」範本：會議長度會無條件進位到此單位。",
+        "choice0": "不進位",
+        "choice6": "0.1 小時（6 分鐘）",
+        "choice15": "0.25 小時（15 分鐘）"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "一般",
+          "description": "摘要、決議、待辦事項"
+        },
+        "action_items": {
+          "name": "待辦事項",
+          "description": "誰在何時之前做什麼"
+        },
+        "client_intake": {
+          "name": "客戶初談（法律）",
+          "description": "當事人、事實、日期、目標；供律師審閱的草稿"
+        },
+        "billable_time": {
+          "name": "計費工時紀錄",
+          "description": "日期、客戶或案件、進位後時間、工作說明"
+        },
+        "soap": {
+          "name": "SOAP 紀錄",
+          "description": "主觀、客觀、評估、計畫；供臨床人員審閱的草稿"
+        },
+        "dap": {
+          "name": "DAP 紀錄",
+          "description": "資料、評估、計畫；供臨床人員審閱的草稿"
+        },
+        "lecture": {
+          "name": "課堂筆記",
+          "description": "重點、術語、例子、問題"
+        }
+      },
+      "custom": {
+        "title": "你的範本",
+        "empty": "還沒有。用你自己的段落和說明建立一個吧。",
+        "new": "新增範本",
+        "edit": "編輯",
+        "delete": "刪除"
+      },
+      "editor": {
+        "newTitle": "新增範本",
+        "editTitle": "編輯範本",
+        "name": "名稱",
+        "sections": "段落，每行一個",
+        "sectionsPlaceholder": "摘要\n風險\n下一步",
+        "instructions": "說明",
+        "instructionsPlaceholder": "用你自己的話說明每個段落應包含什麼。",
+        "stored": "與你的會議一起加密儲存。"
+      }
     }
   }
 }

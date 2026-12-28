@@ -10,6 +10,7 @@ import {
 import {
   commands,
   type Meeting,
+  type MeetingOptions,
   type MeetingSegment,
   type MeetingStorage,
 } from "@/bindings";
@@ -24,6 +25,16 @@ import { SettingsGroup } from "../ui/SettingsGroup";
 import { Textarea } from "../ui/Textarea";
 import { ConsentDialog } from "./ConsentDialog";
 import { DualMeter } from "./DualMeter";
+import {
+  AccuracyStatusLine,
+  AiNotesPanel,
+  LocalOnlySwitch,
+  QuestionsPanel,
+  SharePanel,
+  SpeakerNames,
+  TagsEditor,
+} from "./MeetingAssist";
+import { MeetingSettingsPanel } from "./MeetingSettingsPanel";
 import {
   consumeStartRequest,
   formatBytes,
@@ -41,10 +52,11 @@ const RETENTION_CHOICES = [0, 1, 7, 30, 90];
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
 /** One line of transcript: who, when, what. */
-const SegmentRow: React.FC<{ segment: MeetingSegment; t: Translate }> = ({
-  segment,
-  t,
-}) => {
+const SegmentRow: React.FC<{
+  segment: MeetingSegment;
+  t: Translate;
+  name?: string;
+}> = ({ segment, t, name }) => {
   const mine = segment.source === "mic";
   return (
     <li className="flex gap-3 py-1.5">
@@ -52,7 +64,7 @@ const SegmentRow: React.FC<{ segment: MeetingSegment; t: Translate }> = ({
         <div
           className={`text-xs font-semibold ${mine ? "text-text" : "text-ink-2"}`}
         >
-          {mine ? t("meetings.you") : t("meetings.others")}
+          {name || (mine ? t("meetings.you") : t("meetings.others"))}
         </div>
         <div className="text-[11px] text-ink-3 tabular-nums">
           {formatOffset(segment.start_ms)}
@@ -156,6 +168,9 @@ const MeetingDetail: React.FC<{
   const [hasMore, setHasMore] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [title, setTitle] = useState("");
+  const [options, setOptions] = useState<MeetingOptions | null>(null);
+  const [notesRunning, setNotesRunning] = useState(false);
+  const [names, setNames] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     const m = await commands.getMeeting(meetingId);
@@ -165,6 +180,23 @@ const MeetingDetail: React.FC<{
       setSegments(page.data.segments);
       setHasMore(page.data.has_more);
     }
+    const speakers = await commands.getMeetingSpeakers(meetingId);
+    if (speakers.status === "ok") {
+      setNames(
+        Object.fromEntries(
+          speakers.data.map((s) => [s.speaker_key, s.display_name]),
+        ),
+      );
+    }
+  }, [meetingId]);
+
+  useEffect(() => {
+    void commands.getMeetingOptions().then((r) => {
+      if (r.status === "ok") setOptions(r.data);
+    });
+    void commands.getMeetingJobs().then((r) => {
+      if (r.status === "ok") setNotesRunning(r.data.notes.includes(meetingId));
+    });
   }, [meetingId]);
 
   useEffect(() => {
@@ -264,6 +296,14 @@ const MeetingDetail: React.FC<{
             })}
           </p>
         )}
+        <AccuracyStatusLine
+          meeting={meeting}
+          modelId={options?.settings.accuracy_model ?? "turbo"}
+          onChanged={() => void load()}
+        />
+        <div className="pt-1">
+          <TagsEditor meeting={meeting} onChanged={() => void load()} />
+        </div>
       </div>
 
       {(meeting.status === "interrupted" || finishing) && (
@@ -287,7 +327,31 @@ const MeetingDetail: React.FC<{
 
       <NotesBox meetingId={meeting.id} initial={meeting.notes} />
 
+      {options && meeting.status === "complete" && (
+        <>
+          <div className="px-1">
+            <LocalOnlySwitch
+              meeting={meeting}
+              forced={options.local_ai_only_policy}
+              onChanged={() => void load()}
+            />
+          </div>
+          <AiNotesPanel
+            meeting={meeting}
+            templates={options.templates}
+            defaultTemplate={options.settings.default_template}
+            running={notesRunning}
+            onChanged={() => void load()}
+          />
+          <QuestionsPanel meeting={meeting} />
+          <SharePanel meeting={meeting} />
+        </>
+      )}
+
       <SettingsGroup title={t("meetings.transcript.title")}>
+        <div className="px-4 py-2">
+          <SpeakerNames meetingId={meeting.id} onChanged={() => void load()} />
+        </div>
         <div className="rounded-xl border border-line bg-surface px-4 py-3">
           {segments.length === 0 ? (
             <p className="text-sm text-ink-3">
@@ -296,7 +360,12 @@ const MeetingDetail: React.FC<{
           ) : (
             <ul className="divide-y divide-line">
               {segments.map((s) => (
-                <SegmentRow key={s.id} segment={s} t={t} />
+                <SegmentRow
+                  key={s.id}
+                  segment={s}
+                  t={t}
+                  name={names[s.speaker_key]}
+                />
               ))}
             </ul>
           )}
@@ -339,17 +408,24 @@ export const MeetingsPage: React.FC = () => {
   const [tipDismissed, setTipDismissed] = useState(false);
   const [deviceNotice, setDeviceNotice] = useState(false);
   const [micFailed, setMicFailed] = useState(false);
+  const [tag, setTag] = useState<string | null>(null);
+  const [allTags, setAllTags] = useState<string[]>([]);
   const sawSystemAudio = useRef<number | null>(null);
 
   const loadList = useCallback(async () => {
-    const page = await commands.listMeetings(PAGE, 0);
+    const page = await commands.listMeetings(PAGE, 0, tag);
     if (page.status === "ok") {
       setMeetings(page.data.meetings);
       setHasMore(page.data.has_more);
     }
     const s = await commands.getMeetingStorage();
     if (s.status === "ok") setStorage(s.data);
-  }, []);
+    const tags = await commands.listMeetingTags();
+    if (tags.status === "ok") {
+      setAllTags(tags.data);
+      if (tag && !tags.data.includes(tag)) setTag(null);
+    }
+  }, [tag]);
 
   useEffect(() => {
     void loadList();
@@ -434,7 +510,7 @@ export const MeetingsPage: React.FC = () => {
   };
 
   const loadMore = async () => {
-    const page = await commands.listMeetings(PAGE, meetings.length);
+    const page = await commands.listMeetings(PAGE, meetings.length, tag);
     if (page.status === "ok") {
       setMeetings((m) => [...m, ...page.data.meetings]);
       setHasMore(page.data.has_more);
@@ -538,7 +614,7 @@ export const MeetingsPage: React.FC = () => {
             {t("meetings.beta")}
           </span>
         </div>
-        <p className="text-sm text-ink-2">{t("meetings.intro")}</p>
+        <p className="text-sm text-ink-2">{t("meetings.introAi")}</p>
 
         {live ? (
           <div className="space-y-4 pt-1">
@@ -636,6 +712,32 @@ export const MeetingsPage: React.FC = () => {
       </div>
 
       <SettingsGroup title={t("meetings.list.title")}>
+        {allTags.length > 0 && (
+          <div
+            className="flex flex-wrap items-center gap-1.5 px-4 py-2"
+            role="group"
+            aria-label={t("meetings.tags.filter")}
+          >
+            <span className="text-xs text-ink-3">
+              {t("meetings.tags.filter")}
+            </span>
+            {[null, ...allTags].map((x) => (
+              <button
+                key={x ?? ""}
+                type="button"
+                aria-pressed={tag === x}
+                className={`rounded-full border px-2 py-0.5 text-xs cursor-pointer ${
+                  tag === x
+                    ? "border-text text-text"
+                    : "border-line text-ink-2 hover:text-text"
+                }`}
+                onClick={() => setTag(x)}
+              >
+                {x ?? t("meetings.tags.all")}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="rounded-xl border border-line bg-surface">
           {meetings.length === 0 ? (
             <p className="px-4 py-3 text-sm text-ink-3">
@@ -674,6 +776,7 @@ export const MeetingsPage: React.FC = () => {
                         }).format(new Date(m.started_at))}
                         {" · "}
                         {formatDuration(m.duration_ms, t)}
+                        {m.tags.length > 0 && ` · ${m.tags.join(", ")}`}
                       </div>
                     </button>
                     {status && (
@@ -762,6 +865,8 @@ export const MeetingsPage: React.FC = () => {
           </div>
         )}
       </SettingsGroup>
+
+      <MeetingSettingsPanel />
 
       {deleteDialogs}
       {consent}

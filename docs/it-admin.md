@@ -19,6 +19,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Neulinc\Kusema
 | `DisableMeetings`        | `REG_DWORD` | `1`: no Meetings. The Meetings page and the tray's **Start Meeting** are hidden, and no meeting can be recorded. Meetings already on the computer stay there, encrypted, until the policy is removed and the user deletes them.                                                                                                                                                                                      |
 | `MaxAudioRetentionDays`  | `REG_DWORD` | The most days a meeting's audio may be kept after its transcript is final. `0`: audio is always deleted once the transcript is final. A longer choice by the user is capped at this, and audio already kept longer is deleted at the next hourly check. Transcripts and notes aren't affected.                                                                                                                       |
 | `RequireConsentReminder` | `REG_DWORD` | `1`: the recording-consent reminder shown before every meeting can't be skipped. Without it, a user can skip the reminder until Kusema restarts (never permanently).                                                                                                                                                                                                                                                 |
+| `MeetingsLocalAIOnly`    | `REG_DWORD` | `1`: notes, questions and follow-up email drafts about a meeting may only use AI on the computer (Ollama, LM Studio or another local server; or a server on the office network where Privileged mode's office-network option allows it). Cloud AI providers are refused for meetings, and each meeting's **Local AI only** switch shows as on and locked. Dictation and the Assistant aren't affected.               |
 
 Values that aren't set change nothing.
 
@@ -56,6 +57,13 @@ Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'MaxAudioR
 Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'RequireConsentReminder' -Type DWord -Value 1
 ```
 
+Keep everything about meetings on the computer, including AI notes:
+
+```powershell
+New-Item -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Force | Out-Null
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Name 'MeetingsLocalAIOnly' -Type DWord -Value 1
+```
+
 Remove all of them:
 
 ```powershell
@@ -64,11 +72,15 @@ Remove-Item -Path 'HKLM:\SOFTWARE\Policies\Neulinc\Kusema' -Recurse
 
 ## Meetings (beta)
 
-Meetings records a call on the computer: the user's microphone ("You") and the computer's sound output ("Others"), kept as two separate streams. Transcription runs on the computer with the user's speech model. Meetings sends no audio or text anywhere and uses no AI.
+Meetings records a call on the computer: the user's microphone ("You") and the computer's sound output ("Others"), kept as two separate streams. Transcription runs on the computer with a speech model the user picks for meetings (the dictation model by default). Audio is never sent anywhere.
+
+- **AI notes, questions and email drafts.** Optional, and only when the user asks. They use AI on the computer by default (Ollama, LM Studio or another local server). If the user has chosen a cloud AI provider for meetings, Kusema first shows the provider, its address, the meeting and roughly how many characters would be sent, and sends nothing until the user confirms. Every request, local or cloud, is listed on the Privacy page (purpose "Meeting notes" or "Question about a meeting"). Privileged mode refuses cloud AI for meetings as it does everywhere, each meeting has a **Local AI only** switch, and `MeetingsLocalAIOnly` forces it for everyone. Clinical and legal templates (SOAP, DAP, client intake, billable time) produce drafts marked for review by the responsible professional; Kusema makes no compliance claim about them.
+- **Accuracy pass.** After a meeting, Kusema can transcribe both streams again with a larger Whisper model (large-v3-turbo, 1.5 GB, downloaded once from Kusema's Hugging Face mirror and checked against a pinned SHA-256). It's on by default only on computers with enough memory and graphics memory, and users can turn it off. The meeting's audio is kept until the pass finishes, then the retention setting below applies; if the pass fails, the audio is kept at most one more day unless retention keeps it longer.
+- **Export.** Notes, and optionally the transcript, can be exported to Word (.docx) or Markdown, copied, or turned into a follow-up email draft that opens in the user's email program. Kusema never sends email itself.
 
 - **Storage.** Each Windows user's meetings are in `%APPDATA%\com.neulinc.kusema\meetings`: an encrypted SQLCipher database (transcripts, notes and the search index) and encrypted audio files (XChaCha20-Poly1305). The key is random, made on first use, and protected with Windows DPAPI for that user account. Copying the folder to another account or computer doesn't make it readable there, and if the user's Windows profile is lost the meetings can't be recovered. Kusema doesn't back meetings up.
-- **When old meetings become unreadable.** Because the key is tied to the user's Windows account, these can leave existing meetings unreadable: an administrator resetting the user's Windows password (as opposed to the user changing it), moving to a new PC, or restoring the folder from a backup onto another computer or account. Users should copy any notes they need to keep before such a change; the Meetings page says so. Export arrives in Stage 2.
-- **Audio.** By default a meeting's audio is deleted as soon as its transcript is final. A user can choose to keep it for 1 to 90 days (compressed and encrypted), up to `MaxAudioRetentionDays`.
+- **When old meetings become unreadable.** Because the key is tied to the user's Windows account, these can leave existing meetings unreadable: an administrator resetting the user's Windows password (as opposed to the user changing it), moving to a new PC, or restoring the folder from a backup onto another computer or account. Users should export or copy any notes they need to keep before such a change; the Meetings page says so.
+- **Audio.** By default a meeting's audio is deleted as soon as its transcript is final (after the accuracy pass, when it runs). A user can choose to keep it for 1 to 90 days (compressed and encrypted), up to `MaxAudioRetentionDays`.
 - **Consent.** A reminder that recording laws vary is shown before every recording, and recording starts only after the user confirms. Kusema doesn't check or record anyone's consent: that stays the user's responsibility.
 
 ## How it relates to Privileged mode

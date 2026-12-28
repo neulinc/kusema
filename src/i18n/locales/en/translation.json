@@ -1370,7 +1370,9 @@
         "update_check": "Update check",
         "voice_edit": "Voice edit",
         "web_search": "Web search",
-        "link_fetch": "Link reading"
+        "link_fetch": "Link reading",
+        "meeting_notes": "Meeting notes",
+        "meeting_question": "Question about a meeting"
       },
       "data": {
         "text": "Text",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Meetings",
     "beta": "Beta",
-    "intro": "Record a call and get a private transcript, made on this computer. What you say is labelled \"You\"; what the call plays through your speakers or headphones is \"Others\". Everything is stored encrypted and nothing leaves this computer.",
     "start": "Start Meeting",
     "stop": "Stop",
     "recording": "Recording",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Couldn't start the meeting: {{error}}"
+    },
+    "introAi": "Record a call and get a private transcript, made on this computer. What you say is labelled \"You\"; what the call plays through your speakers or headphones is \"Others\". Everything is stored encrypted. Notes and questions use AI on this computer unless you choose a cloud AI, and Kusema shows you what would be sent first.",
+    "ai": {
+      "title": "AI Notes",
+      "template": "Template",
+      "generate": "Write Notes",
+      "regenerate": "Write Again",
+      "edit": "Edit",
+      "empty": "Kusema can write notes from the transcript, using your private notes as the agenda.",
+      "review": "Written by AI from the transcript. Check it before you rely on it or share it.",
+      "failed": "Couldn't finish: {{error}}",
+      "matter": "Client / matter",
+      "matterPlaceholder": "For the time entry",
+      "notSetUp": "No AI is set up for meeting notes yet.",
+      "noLocal": {
+        "administrator": "Your administrator allows only AI on this computer for meetings, and none is set up.",
+        "privileged": "Privileged mode allows only AI on this computer, and none is set up.",
+        "meeting": "This meeting is set to use AI on this computer only, and none is set up."
+      },
+      "setUp": "Set Up AI",
+      "progress": {
+        "starting": "Starting…",
+        "reading": "Reading the transcript, part {{done}} of {{total}}…",
+        "merging": "Putting the parts together…",
+        "writing": "Writing the notes…"
+      },
+      "cloud": {
+        "title": "Send to a Cloud AI?",
+        "description": "This uses {{provider}}, so meeting text leaves this computer and goes to {{host}}.",
+        "meeting": "Meeting",
+        "size": "Amount",
+        "characters": "About {{chars}} characters of transcript and notes",
+        "destination": "Sent to",
+        "ledger": "The request is recorded in the Privacy ledger. Audio is never sent.",
+        "send": "Send"
+      },
+      "localOnly": {
+        "label": "Local AI only",
+        "description": "Notes, questions and emails for this meeting use AI on this computer, never a cloud AI.",
+        "forced": "Your administrator allows only AI on this computer for meetings."
+      }
+    },
+    "questions": {
+      "title": "Ask About This Meeting",
+      "placeholder": "Ask a question about this meeting",
+      "listening": "Listening… press the microphone again to finish",
+      "ask": "Ask",
+      "voice": "Ask by voice",
+      "stopVoice": "Finish speaking",
+      "voiceFailed": "Couldn't hear the question: {{error}}",
+      "transcribing": "Transcribing your question…",
+      "thinking": "Reading the meeting…",
+      "fromExcerpts": "Answered from parts of a long transcript; something not found may still have been said.",
+      "clear": "Clear Questions"
+    },
+    "share": {
+      "title": "Export and Share",
+      "includeTranscript": "Include the transcript",
+      "exportWord": "Export to Word",
+      "exportMarkdown": "Export to Markdown",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "copyFailed": "Couldn't copy.",
+      "exported": "Exported.",
+      "word": "Word document",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notes",
+        "myNotes": "My notes",
+        "transcript": "Transcript"
+      }
+    },
+    "email": {
+      "draft": "Draft Follow-Up Email",
+      "drafting": "Drafting the email…",
+      "needsNotes": "Write notes first; the email is drafted from them.",
+      "title": "Follow-Up Email",
+      "subject": "Subject",
+      "body": "Message",
+      "open": "Open in Email App",
+      "close": "Close",
+      "neverSent": "Kusema never sends email. Check the draft, then copy it or open it in your email app.",
+      "shortened": "The message was too long for an email link, so it was shortened. Use Copy for the full text."
+    },
+    "tags": {
+      "add": "Add tag",
+      "remove": "Remove tag {{tag}}",
+      "filter": "Tags",
+      "all": "All"
+    },
+    "speakers": {
+      "placeholder": "Name (optional)"
+    },
+    "accuracy": {
+      "pending": "Making a more accurate transcript…",
+      "downloading": "Downloading the accuracy model ({{percent}}%)…",
+      "transcribing": "Making a more accurate transcript ({{done}} of {{total}})…",
+      "done": "Transcript checked with the accuracy model.",
+      "failed": "The accuracy pass couldn't run, so this is the live transcript.",
+      "retry": "Try again"
+    },
+    "settings": {
+      "title": "Meeting Settings",
+      "model": {
+        "label": "Speech Model for Meetings",
+        "description": "The model that writes the live transcript. It can differ from the one you dictate with.",
+        "sameAsDictation": "Same as dictation ({{model}})",
+        "sameAsDictationNoModel": "Same as dictation"
+      },
+      "accuracy": {
+        "label": "Accuracy Pass After the Meeting",
+        "description": "After you stop, Kusema transcribes both sides again with {{model}} ({{size}} MB) and replaces the live transcript. Audio is kept until it finishes.",
+        "autoOn": "Automatic (on for this computer)",
+        "autoOff": "Automatic (off for this computer)",
+        "on": "On",
+        "off": "Off",
+        "hardware": "This computer: {{memory}} GB memory, {{cores}} processor threads, {{gpu}}.",
+        "gpu": "graphics with {{memory}} GB",
+        "noGpu": "no graphics memory reported",
+        "download": "Downloaded on first use ({{size}} MB), checked against a known fingerprint."
+      },
+      "ai": {
+        "label": "AI for Meetings",
+        "description": "Writes notes, answers questions and drafts emails. Automatic uses AI on this computer first.",
+        "policy": "Your administrator allows only AI on this computer for meetings.",
+        "automatic": "Automatic (this computer first)",
+        "model": "Model (optional)"
+      },
+      "context": {
+        "label": "Local AI Context Size",
+        "description": "How much text the AI on this computer can read at once. Long meetings are read in parts to fit.",
+        "tokens": "{{formatted}} tokens"
+      },
+      "template": {
+        "label": "Default Template",
+        "description": "Used for new meetings. You can change it for each meeting."
+      },
+      "billing": {
+        "label": "Billable Time Rounding",
+        "description": "For the Billable time entry template: the meeting length is rounded up to this.",
+        "choice0": "Don't round",
+        "choice6": "0.1 hour (6 minutes)",
+        "choice15": "0.25 hour (15 minutes)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "General",
+          "description": "Summary, decisions, action items"
+        },
+        "action_items": {
+          "name": "Action items",
+          "description": "Who does what, and by when"
+        },
+        "client_intake": {
+          "name": "Client intake (legal)",
+          "description": "Parties, facts, dates, goals; a draft for the lawyer"
+        },
+        "billable_time": {
+          "name": "Billable time entry",
+          "description": "Date, client or matter, rounded time, narrative"
+        },
+        "soap": {
+          "name": "SOAP note",
+          "description": "Subjective, objective, assessment, plan; a draft for the clinician"
+        },
+        "dap": {
+          "name": "DAP note",
+          "description": "Data, assessment, plan; a draft for the clinician"
+        },
+        "lecture": {
+          "name": "Lecture notes",
+          "description": "Key ideas, terms, examples, questions"
+        }
+      },
+      "custom": {
+        "title": "Your Templates",
+        "empty": "None yet. Make one with your own sections and instructions.",
+        "new": "New Template",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "editor": {
+        "newTitle": "New Template",
+        "editTitle": "Edit Template",
+        "name": "Name",
+        "sections": "Sections, one per line",
+        "sectionsPlaceholder": "Summary\nRisks\nNext steps",
+        "instructions": "Instructions",
+        "instructionsPlaceholder": "What each section should contain, in your words.",
+        "stored": "Stored encrypted with your meetings."
+      }
     }
   }
 }

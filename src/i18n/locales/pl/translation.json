@@ -1376,7 +1376,9 @@
         "update_check": "Sprawdzenie aktualizacji",
         "voice_edit": "Edycja głosowa",
         "web_search": "Wyszukiwanie w sieci",
-        "link_fetch": "Czytanie linku"
+        "link_fetch": "Czytanie linku",
+        "meeting_notes": "Notatki ze spotkania",
+        "meeting_question": "Pytanie o spotkanie"
       },
       "data": {
         "text": "Tekst",
@@ -1996,7 +1998,6 @@
   "meetings": {
     "title": "Spotkania",
     "beta": "Beta",
-    "intro": "Nagraj rozmowę i otrzymaj prywatną transkrypcję, utworzoną na tym komputerze. To, co mówisz, jest oznaczone jako „Ty”, a to, co rozmowa odtwarza przez głośniki lub słuchawki, jako „Inni”. Wszystko jest przechowywane w postaci zaszyfrowanej i nic nie opuszcza tego komputera.",
     "start": "Rozpocznij spotkanie",
     "stop": "Zatrzymaj",
     "recording": "Nagrywanie",
@@ -2094,6 +2095,199 @@
     },
     "errors": {
       "start": "Nie można rozpocząć spotkania: {{error}}"
+    },
+    "introAi": "Nagraj rozmowę i otrzymaj prywatną transkrypcję, wykonaną na tym komputerze. To, co mówisz, jest oznaczone jako „Ty”; to, co rozmowa odtwarza w głośnikach lub słuchawkach, jako „Inni”. Wszystko jest przechowywane w postaci zaszyfrowanej. Notatki i pytania korzystają z AI na tym komputerze, chyba że wybierzesz AI w chmurze – wtedy Kusema najpierw pokaże, co zostałoby wysłane.",
+    "ai": {
+      "title": "Notatki AI",
+      "template": "Szablon",
+      "generate": "Napisz notatki",
+      "regenerate": "Napisz ponownie",
+      "edit": "Edytuj",
+      "empty": "Kusema może napisać notatki z transkrypcji, traktując Twoje prywatne notatki jako porządek spotkania.",
+      "review": "Napisane przez AI na podstawie transkrypcji. Sprawdź, zanim na tym polegasz lub to udostępnisz.",
+      "failed": "Nie udało się dokończyć: {{error}}",
+      "matter": "Klient / sprawa",
+      "matterPlaceholder": "Do wpisu czasu",
+      "notSetUp": "Nie skonfigurowano jeszcze AI do notatek ze spotkań.",
+      "noLocal": {
+        "administrator": "Administrator zezwala na spotkaniach tylko na AI na tym komputerze, a żadna nie jest skonfigurowana.",
+        "privileged": "Tryb Privileged zezwala tylko na AI na tym komputerze, a żadna nie jest skonfigurowana.",
+        "meeting": "To spotkanie korzysta tylko z AI na tym komputerze, a żadna nie jest skonfigurowana."
+      },
+      "setUp": "Skonfiguruj AI",
+      "progress": {
+        "starting": "Uruchamianie…",
+        "reading": "Czytanie transkrypcji, część {{done}} z {{total}}…",
+        "merging": "Łączenie części…",
+        "writing": "Pisanie notatek…"
+      },
+      "cloud": {
+        "title": "Wysłać do AI w chmurze?",
+        "description": "To korzysta z {{provider}}, więc tekst spotkania opuszcza ten komputer i trafia do {{host}}.",
+        "meeting": "Spotkanie",
+        "size": "Ilość",
+        "characters": "Około {{chars}} znaków transkrypcji i notatek",
+        "destination": "Wysyłane do",
+        "ledger": "Żądanie zostanie zapisane w dzienniku prywatności. Dźwięk nigdy nie jest wysyłany.",
+        "send": "Wyślij"
+      },
+      "localOnly": {
+        "label": "Tylko lokalna AI",
+        "description": "Notatki, pytania i e-maile do tego spotkania korzystają z AI na tym komputerze, nigdy z AI w chmurze.",
+        "forced": "Administrator zezwala na spotkaniach tylko na AI na tym komputerze."
+      }
+    },
+    "questions": {
+      "title": "Zapytaj o to spotkanie",
+      "placeholder": "Zadaj pytanie o to spotkanie",
+      "listening": "Słucham… naciśnij mikrofon ponownie, aby zakończyć",
+      "ask": "Zapytaj",
+      "voice": "Zapytaj głosem",
+      "stopVoice": "Zakończ mówienie",
+      "voiceFailed": "Nie udało się usłyszeć pytania: {{error}}",
+      "transcribing": "Transkrypcja pytania…",
+      "thinking": "Czytanie spotkania…",
+      "fromExcerpts": "Odpowiedź na podstawie fragmentów długiej transkrypcji; coś, czego nie znaleziono, mogło jednak zostać powiedziane.",
+      "clear": "Wyczyść pytania"
+    },
+    "share": {
+      "title": "Eksport i udostępnianie",
+      "includeTranscript": "Dołącz transkrypcję",
+      "exportWord": "Eksportuj do Worda",
+      "exportMarkdown": "Eksportuj do Markdown",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano.",
+      "copyFailed": "Nie udało się skopiować.",
+      "exported": "Wyeksportowano.",
+      "word": "Dokument Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notatki",
+        "myNotes": "Moje notatki",
+        "transcript": "Transkrypcja"
+      }
+    },
+    "email": {
+      "draft": "Szkic e-maila podsumowującego",
+      "drafting": "Pisanie e-maila…",
+      "needsNotes": "Najpierw napisz notatki; e-mail powstaje na ich podstawie.",
+      "title": "E-mail podsumowujący",
+      "subject": "Temat",
+      "body": "Wiadomość",
+      "open": "Otwórz w programie pocztowym",
+      "close": "Zamknij",
+      "neverSent": "Kusema nigdy nie wysyła e-maili. Sprawdź szkic, a potem go skopiuj lub otwórz w programie pocztowym.",
+      "shortened": "Wiadomość była za długa na link e-mail i została skrócona. Użyj Kopiuj, aby mieć pełny tekst."
+    },
+    "tags": {
+      "add": "Dodaj tag",
+      "remove": "Usuń tag {{tag}}",
+      "filter": "Tagi",
+      "all": "Wszystkie"
+    },
+    "speakers": {
+      "placeholder": "Imię (opcjonalnie)"
+    },
+    "accuracy": {
+      "pending": "Tworzenie dokładniejszej transkrypcji…",
+      "downloading": "Pobieranie modelu dokładności ({{percent}}%)…",
+      "transcribing": "Tworzenie dokładniejszej transkrypcji ({{done}} z {{total}})…",
+      "done": "Transkrypcja sprawdzona modelem dokładności.",
+      "failed": "Nie udało się wykonać przebiegu dokładności; to jest transkrypcja na żywo.",
+      "retry": "Spróbuj ponownie"
+    },
+    "settings": {
+      "title": "Ustawienia spotkań",
+      "model": {
+        "label": "Model mowy dla spotkań",
+        "description": "Model, który pisze transkrypcję na żywo. Może być inny niż model do dyktowania.",
+        "sameAsDictation": "Jak przy dyktowaniu ({{model}})",
+        "sameAsDictationNoModel": "Jak przy dyktowaniu"
+      },
+      "accuracy": {
+        "label": "Przebieg dokładności po spotkaniu",
+        "description": "Po zatrzymaniu Kusema ponownie transkrybuje obie strony modelem {{model}} ({{size}} MB) i zastępuje transkrypcję na żywo. Dźwięk jest przechowywany do zakończenia.",
+        "autoOn": "Automatycznie (włączone na tym komputerze)",
+        "autoOff": "Automatycznie (wyłączone na tym komputerze)",
+        "on": "Włączone",
+        "off": "Wyłączone",
+        "hardware": "Ten komputer: {{memory}} GB pamięci, {{cores}} wątków procesora, {{gpu}}.",
+        "gpu": "karta graficzna z {{memory}} GB",
+        "noGpu": "brak informacji o pamięci graficznej",
+        "download": "Pobierany przy pierwszym użyciu ({{size}} MB) i sprawdzany ze znanym odciskiem."
+      },
+      "ai": {
+        "label": "AI dla spotkań",
+        "description": "Pisze notatki, odpowiada na pytania i przygotowuje e-maile. Automatycznie najpierw korzysta z AI na tym komputerze.",
+        "policy": "Administrator zezwala na spotkaniach tylko na AI na tym komputerze.",
+        "automatic": "Automatycznie (najpierw ten komputer)",
+        "model": "Model (opcjonalnie)"
+      },
+      "context": {
+        "label": "Rozmiar kontekstu lokalnej AI",
+        "description": "Ile tekstu AI na tym komputerze może przeczytać naraz. Długie spotkania są czytane w częściach.",
+        "tokens": "Tokeny: {{formatted}}"
+      },
+      "template": {
+        "label": "Szablon domyślny",
+        "description": "Dla nowych spotkań. Możesz go zmienić dla każdego spotkania."
+      },
+      "billing": {
+        "label": "Zaokrąglanie czasu rozliczeniowego",
+        "description": "Dla szablonu Wpis czasu rozliczeniowego: czas spotkania jest zaokrąglany w górę do tej wartości.",
+        "choice0": "Nie zaokrąglaj",
+        "choice6": "0,1 godziny (6 minut)",
+        "choice15": "0,25 godziny (15 minut)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Ogólny",
+          "description": "Podsumowanie, decyzje, zadania"
+        },
+        "action_items": {
+          "name": "Zadania",
+          "description": "Kto robi co i do kiedy"
+        },
+        "client_intake": {
+          "name": "Przyjęcie klienta (prawo)",
+          "description": "Strony, fakty, daty, cele; szkic dla prawnika"
+        },
+        "billable_time": {
+          "name": "Wpis czasu rozliczeniowego",
+          "description": "Data, klient lub sprawa, zaokrąglony czas, opis"
+        },
+        "soap": {
+          "name": "Notatka SOAP",
+          "description": "Subiektywne, obiektywne, ocena, plan; szkic dla klinicysty"
+        },
+        "dap": {
+          "name": "Notatka DAP",
+          "description": "Dane, ocena, plan; szkic dla klinicysty"
+        },
+        "lecture": {
+          "name": "Notatki z wykładu",
+          "description": "Główne idee, pojęcia, przykłady, pytania"
+        }
+      },
+      "custom": {
+        "title": "Twoje szablony",
+        "empty": "Jeszcze żadnych. Utwórz szablon z własnymi sekcjami i instrukcjami.",
+        "new": "Nowy szablon",
+        "edit": "Edytuj",
+        "delete": "Usuń"
+      },
+      "editor": {
+        "newTitle": "Nowy szablon",
+        "editTitle": "Edytuj szablon",
+        "name": "Nazwa",
+        "sections": "Sekcje, po jednej w wierszu",
+        "sectionsPlaceholder": "Podsumowanie\nRyzyka\nNastępne kroki",
+        "instructions": "Instrukcje",
+        "instructionsPlaceholder": "Co ma zawierać każda sekcja, własnymi słowami.",
+        "stored": "Przechowywany w postaci zaszyfrowanej razem ze spotkaniami."
+      }
     }
   }
 }

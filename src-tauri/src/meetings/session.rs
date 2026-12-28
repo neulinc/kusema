@@ -18,9 +18,10 @@
 //! meeting is marked complete. After a crash, recovery re-cuts whatever audio
 //! had not been queued and finishes the same way.
 //!
-//! Stop order: stop the streams (every sample delivered), store the last
-//! audio, flush the chunkers into jobs, mark capture finished, then let the
-//! worker drain and join it.
+//! Stop order: capture ends at the instant of Stop (nothing that arrives
+//! after it is kept) and the UI is told at once; then the audio captured
+//! before Stop is stored, the chunkers flush their buffered tail into jobs
+//! (so the last word is transcribed), and the worker drains and is joined.
 
 use anyhow::{anyhow, Result};
 use std::collections::VecDeque;
@@ -45,9 +46,6 @@ const STATE_INTERVAL: Duration = Duration::from_millis(500);
 const DURATION_SAVE_INTERVAL: Duration = Duration::from_secs(5);
 /// Waiting audio, beyond the chunk being transcribed, that counts as behind.
 const CATCHING_UP_MS: i64 = 20_000;
-/// After Stop, audio still taken in, so the last word isn't cut off: people
-/// often press Stop while finishing a sentence.
-const STOP_TAIL: Duration = Duration::from_millis(700);
 /// Tries per job in one run before it is left for "Finish transcript".
 const MAX_ATTEMPTS_PER_RUN: u32 = 3;
 const HEADPHONES_TIP_KEY: &str = "headphones_tip_shown";
@@ -110,10 +108,13 @@ pub struct MeetingContext {
     pub retention_days: Arc<dyn Fn() -> u32 + Send + Sync>,
     pub chunk_limits: ChunkLimits,
     pub now_ms: Arc<dyn Fn() -> i64 + Send + Sync>,
+    /// Whether a complete meeting gets the accuracy pass: then its audio is
+    /// kept (and retention waits) until the pass is done.
+    pub accuracy_pass: Arc<dyn Fn() -> bool + Send + Sync>,
 }
 
 impl MeetingContext {
-    fn chunker(&self) -> Chunker {
+    pub(crate) fn chunker(&self) -> Chunker {
         let make = Arc::clone(&self.make_scorer);
         Chunker::with_limits(Box::new(move || make()), self.chunk_limits)
     }
@@ -128,9 +129,18 @@ pub fn speech_in(vad: &mut dyn VoiceActivityDetector, audio: &[f32]) -> Result<O
     let frame = vad.frame_samples();
     let mut kept = Vec::new();
     let mut span: Option<(usize, usize)> = None;
-    for (i, chunk) in audio.chunks_exact(frame).enumerate() {
+    // The partial last frame too, zero padded: at Stop it holds the very
+    // end of the last word.
+    let mut padded = vec![0.0; frame];
+    for (i, chunk) in audio.chunks(frame).enumerate() {
+        let chunk = if chunk.len() == frame {
+            chunk
+        } else {
+            padded[..chunk.len()].copy_from_slice(chunk);
+            padded.as_slice()
+        };
         if let VadFrame::Speech(speech) = vad.push_frame(chunk)? {
-            let end = (i + 1) * frame;
+            let end = ((i + 1) * frame).min(audio.len());
             // A detector with pre-roll hands back earlier frames too.
             let start = end.saturating_sub(speech.len());
             span = Some(match span {
@@ -264,6 +274,12 @@ fn finalize(ctx: &MeetingContext, meeting_id: i64) -> Result<bool> {
         ctx.store
             .set_status(meeting_id, MeetingStatus::Interrupted)?;
         return Ok(false);
+    }
+    if (ctx.accuracy_pass)() {
+        // The audio stays for the pass; retention applies after it.
+        ctx.store
+            .set_accuracy(meeting_id, AccuracyStatus::Pending)?;
+        return Ok(true);
     }
     apply_retention(ctx, meeting_id)?;
     Ok(true)
@@ -477,14 +493,12 @@ impl Ingest {
         let mut last_state = Instant::now();
         let mut last_duration = Instant::now();
         let mut reason = MeetingEndReason::Stopped;
-        let mut stop_at: Option<Instant> = None;
+        let mut stopped_by_user = false;
         loop {
-            if stop_at.is_some_and(|at| Instant::now() >= at) {
-                break;
-            }
             match rx.recv_timeout(Duration::from_millis(33)) {
                 Ok(StreamEvent::Failed { error, .. }) if error == STOP_MARK => {
-                    stop_at.get_or_insert_with(|| Instant::now() + STOP_TAIL);
+                    stopped_by_user = true;
+                    break;
                 }
                 Ok(StreamEvent::Failed {
                     source: SpeakerSource::Mic,
@@ -521,13 +535,30 @@ impl Ingest {
 
         // Stop the streams; everything they sent is already in the channel.
         source.stop();
+        let mut after_stop = 0usize;
         while let Ok(event) = rx.try_recv() {
             match event {
                 StreamEvent::Failed { .. } => {}
+                // Sent after Stop was pressed: not part of the meeting.
+                StreamEvent::Audio { samples, .. } if stopped_by_user => {
+                    after_stop += samples.len();
+                }
                 event => self.handle(event),
             }
         }
-        self.finish_capture(reason);
+        if after_stop > 0 {
+            log::debug!(
+                "Meeting {}: {} ms of audio after Stop not kept",
+                self.meeting_id,
+                samples_to_ms(after_stop as u64)
+            );
+        }
+        self.end_capture(reason);
+        // The audio captured before Stop: its buffered tail goes through the
+        // chunkers (and so the detector and the model) like the rest.
+        for source in SpeakerSource::BOTH {
+            self.flush_stream(source);
+        }
         mark_captured(captured);
 
         // The rest of the transcript, from the stored audio.
@@ -687,10 +718,9 @@ impl Ingest {
         }
     }
 
-    fn finish_capture(&mut self, reason: MeetingEndReason) {
-        for source in SpeakerSource::BOTH {
-            self.flush_stream(source);
-        }
+    /// Capture is over: records it and tells the UI (the recording
+    /// indicator goes off) before any of the remaining work.
+    fn end_capture(&mut self, reason: MeetingEndReason) {
         let duration = self.duration_ms();
         if let Err(e) =
             self.ctx

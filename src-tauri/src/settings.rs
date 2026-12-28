@@ -431,6 +431,9 @@ pub struct AppSettings {
     /// then. An administrator's MaxAudioRetentionDays caps it.
     #[serde(default)]
     pub meeting_audio_retention_days: u32,
+    /// Kusema Meetings: models, AI and templates.
+    #[serde(default)]
+    pub meetings: crate::meetings::settings::MeetingSettings,
     /// The app version whose What's New the user has already seen. Fresh installs
     /// default to the current version (nothing is "new" to them). Existing users
     /// upgrading from before this key existed are blanked by the migration so they
@@ -1334,6 +1337,7 @@ pub fn get_default_settings() -> AppSettings {
         show_whats_new_on_update: default_show_whats_new_on_update(),
         beta_updates: false,
         meeting_audio_retention_days: 0,
+        meetings: Default::default(),
         whats_new_last_seen_version: default_whats_new_last_seen_version(),
         selected_model: "".to_string(),
         onboarding_completed: false,

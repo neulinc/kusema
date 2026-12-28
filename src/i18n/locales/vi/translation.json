@@ -1370,7 +1370,9 @@
         "update_check": "Kiểm tra cập nhật",
         "voice_edit": "Sửa bằng giọng nói",
         "web_search": "Tìm kiếm web",
-        "link_fetch": "Đọc liên kết"
+        "link_fetch": "Đọc liên kết",
+        "meeting_notes": "Ghi chú cuộc họp",
+        "meeting_question": "Câu hỏi về một cuộc họp"
       },
       "data": {
         "text": "Văn bản",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Cuộc họp",
     "beta": "Beta",
-    "intro": "Ghi một cuộc gọi và nhận bản chép lời riêng tư được tạo trên máy tính này. Những gì bạn nói được gắn nhãn \"Bạn\"; những gì cuộc gọi phát qua loa hoặc tai nghe được gắn nhãn \"Người khác\". Mọi thứ được lưu ở dạng mã hóa và không có gì rời khỏi máy tính này.",
     "start": "Bắt đầu cuộc họp",
     "stop": "Dừng",
     "recording": "Đang ghi",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Không thể bắt đầu cuộc họp: {{error}}"
+    },
+    "introAi": "Ghi âm cuộc gọi và nhận bản chép lời riêng tư, tạo trên máy tính này. Lời bạn nói được gắn nhãn \"Bạn\"; những gì cuộc gọi phát qua loa hoặc tai nghe là \"Người khác\". Mọi thứ được lưu mã hóa. Ghi chú và câu hỏi dùng AI trên máy tính này, trừ khi bạn chọn AI đám mây; khi đó Kusema cho bạn xem trước những gì sẽ được gửi.",
+    "ai": {
+      "title": "Ghi chú AI",
+      "template": "Mẫu",
+      "generate": "Viết ghi chú",
+      "regenerate": "Viết lại",
+      "edit": "Sửa",
+      "empty": "Kusema có thể viết ghi chú từ bản chép lời, dùng ghi chú riêng của bạn làm chương trình họp.",
+      "review": "Do AI viết từ bản chép lời. Hãy kiểm tra trước khi dựa vào hoặc chia sẻ.",
+      "failed": "Không thể hoàn tất: {{error}}",
+      "matter": "Khách hàng / vụ việc",
+      "matterPlaceholder": "Cho mục ghi thời gian",
+      "notSetUp": "Chưa thiết lập AI nào cho ghi chú cuộc họp.",
+      "noLocal": {
+        "administrator": "Quản trị viên chỉ cho phép AI trên máy tính này cho cuộc họp, và chưa có AI nào được thiết lập.",
+        "privileged": "Chế độ Privileged chỉ cho phép AI trên máy tính này, và chưa có AI nào được thiết lập.",
+        "meeting": "Cuộc họp này chỉ dùng AI trên máy tính này, và chưa có AI nào được thiết lập."
+      },
+      "setUp": "Thiết lập AI",
+      "progress": {
+        "starting": "Đang bắt đầu…",
+        "reading": "Đang đọc bản chép lời, phần {{done}}/{{total}}…",
+        "merging": "Đang ghép các phần…",
+        "writing": "Đang viết ghi chú…"
+      },
+      "cloud": {
+        "title": "Gửi đến AI đám mây?",
+        "description": "Việc này dùng {{provider}}, nên văn bản cuộc họp rời khỏi máy tính này và đến {{host}}.",
+        "meeting": "Cuộc họp",
+        "size": "Lượng",
+        "characters": "Khoảng {{chars}} ký tự chép lời và ghi chú",
+        "destination": "Gửi đến",
+        "ledger": "Yêu cầu được ghi vào nhật ký quyền riêng tư. Âm thanh không bao giờ được gửi.",
+        "send": "Gửi"
+      },
+      "localOnly": {
+        "label": "Chỉ AI cục bộ",
+        "description": "Ghi chú, câu hỏi và email của cuộc họp này dùng AI trên máy tính này, không bao giờ dùng AI đám mây.",
+        "forced": "Quản trị viên chỉ cho phép AI trên máy tính này cho cuộc họp."
+      }
+    },
+    "questions": {
+      "title": "Hỏi về cuộc họp này",
+      "placeholder": "Đặt câu hỏi về cuộc họp này",
+      "listening": "Đang nghe… nhấn micrô lần nữa để kết thúc",
+      "ask": "Hỏi",
+      "voice": "Hỏi bằng giọng nói",
+      "stopVoice": "Nói xong",
+      "voiceFailed": "Không nghe được câu hỏi: {{error}}",
+      "transcribing": "Đang chép lời câu hỏi…",
+      "thinking": "Đang đọc cuộc họp…",
+      "fromExcerpts": "Trả lời từ các đoạn của bản chép lời dài; điều không tìm thấy vẫn có thể đã được nói.",
+      "clear": "Xóa câu hỏi"
+    },
+    "share": {
+      "title": "Xuất và chia sẻ",
+      "includeTranscript": "Kèm bản chép lời",
+      "exportWord": "Xuất sang Word",
+      "exportMarkdown": "Xuất sang Markdown",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép.",
+      "copyFailed": "Không thể sao chép.",
+      "exported": "Đã xuất.",
+      "word": "Tài liệu Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Ghi chú",
+        "myNotes": "Ghi chú của tôi",
+        "transcript": "Bản chép lời"
+      }
+    },
+    "email": {
+      "draft": "Soạn email theo dõi",
+      "drafting": "Đang soạn email…",
+      "needsNotes": "Hãy viết ghi chú trước; email được soạn từ đó.",
+      "title": "Email theo dõi",
+      "subject": "Tiêu đề",
+      "body": "Nội dung",
+      "open": "Mở trong ứng dụng email",
+      "close": "Đóng",
+      "neverSent": "Kusema không bao giờ gửi email. Hãy kiểm tra bản nháp, rồi sao chép hoặc mở trong ứng dụng email.",
+      "shortened": "Nội dung quá dài cho một liên kết email nên đã được rút gọn. Dùng Sao chép để lấy toàn văn."
+    },
+    "tags": {
+      "add": "Thêm thẻ",
+      "remove": "Xóa thẻ {{tag}}",
+      "filter": "Thẻ",
+      "all": "Tất cả"
+    },
+    "speakers": {
+      "placeholder": "Tên (tùy chọn)"
+    },
+    "accuracy": {
+      "pending": "Đang tạo bản chép lời chính xác hơn…",
+      "downloading": "Đang tải mô hình độ chính xác ({{percent}}%)…",
+      "transcribing": "Đang tạo bản chép lời chính xác hơn ({{done}}/{{total}})…",
+      "done": "Bản chép lời đã được kiểm tra bằng mô hình độ chính xác.",
+      "failed": "Lượt kiểm tra độ chính xác không chạy được; đây là bản chép lời trực tiếp.",
+      "retry": "Thử lại"
+    },
+    "settings": {
+      "title": "Cài đặt cuộc họp",
+      "model": {
+        "label": "Mô hình giọng nói cho cuộc họp",
+        "description": "Mô hình viết bản chép lời trực tiếp. Có thể khác mô hình bạn dùng để đọc chính tả.",
+        "sameAsDictation": "Giống đọc chính tả ({{model}})",
+        "sameAsDictationNoModel": "Giống đọc chính tả"
+      },
+      "accuracy": {
+        "label": "Kiểm tra độ chính xác sau cuộc họp",
+        "description": "Sau khi dừng, Kusema chép lời lại cả hai phía bằng {{model}} ({{size}} MB) và thay bản chép lời trực tiếp. Âm thanh được giữ đến khi xong.",
+        "autoOn": "Tự động (bật cho máy tính này)",
+        "autoOff": "Tự động (tắt cho máy tính này)",
+        "on": "Bật",
+        "off": "Tắt",
+        "hardware": "Máy tính này: {{memory}} GB bộ nhớ, {{cores}} luồng xử lý, {{gpu}}.",
+        "gpu": "card đồ họa {{memory}} GB",
+        "noGpu": "không báo cáo bộ nhớ đồ họa",
+        "download": "Tải về khi dùng lần đầu ({{size}} MB) và kiểm tra bằng dấu vân tay đã biết."
+      },
+      "ai": {
+        "label": "AI cho cuộc họp",
+        "description": "Viết ghi chú, trả lời câu hỏi và soạn email. Tự động sẽ dùng AI trên máy tính này trước.",
+        "policy": "Quản trị viên chỉ cho phép AI trên máy tính này cho cuộc họp.",
+        "automatic": "Tự động (máy tính này trước)",
+        "model": "Mô hình (tùy chọn)"
+      },
+      "context": {
+        "label": "Kích thước ngữ cảnh AI cục bộ",
+        "description": "Lượng văn bản AI trên máy tính này đọc được một lần. Cuộc họp dài được đọc theo từng phần.",
+        "tokens": "{{formatted}} token"
+      },
+      "template": {
+        "label": "Mẫu mặc định",
+        "description": "Cho cuộc họp mới. Bạn có thể đổi cho từng cuộc họp."
+      },
+      "billing": {
+        "label": "Làm tròn thời gian tính phí",
+        "description": "Cho mẫu Mục ghi thời gian tính phí: thời lượng được làm tròn lên đến mức này.",
+        "choice0": "Không làm tròn",
+        "choice6": "0,1 giờ (6 phút)",
+        "choice15": "0,25 giờ (15 phút)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Chung",
+          "description": "Tóm tắt, quyết định, việc cần làm"
+        },
+        "action_items": {
+          "name": "Việc cần làm",
+          "description": "Ai làm gì, và khi nào"
+        },
+        "client_intake": {
+          "name": "Tiếp nhận khách hàng (pháp lý)",
+          "description": "Các bên, sự kiện, ngày tháng, mục tiêu; bản nháp cho luật sư"
+        },
+        "billable_time": {
+          "name": "Mục ghi thời gian tính phí",
+          "description": "Ngày, khách hàng hoặc vụ việc, thời gian làm tròn, mô tả"
+        },
+        "soap": {
+          "name": "Ghi chú SOAP",
+          "description": "Chủ quan, khách quan, đánh giá, kế hoạch; bản nháp cho nhân viên lâm sàng"
+        },
+        "dap": {
+          "name": "Ghi chú DAP",
+          "description": "Dữ liệu, đánh giá, kế hoạch; bản nháp cho nhân viên lâm sàng"
+        },
+        "lecture": {
+          "name": "Ghi chú bài giảng",
+          "description": "Ý chính, thuật ngữ, ví dụ, câu hỏi"
+        }
+      },
+      "custom": {
+        "title": "Mẫu của bạn",
+        "empty": "Chưa có. Hãy tạo một mẫu với các mục và hướng dẫn của riêng bạn.",
+        "new": "Mẫu mới",
+        "edit": "Sửa",
+        "delete": "Xóa"
+      },
+      "editor": {
+        "newTitle": "Mẫu mới",
+        "editTitle": "Sửa mẫu",
+        "name": "Tên",
+        "sections": "Các mục, mỗi dòng một mục",
+        "sectionsPlaceholder": "Tóm tắt\nRủi ro\nBước tiếp theo",
+        "instructions": "Hướng dẫn",
+        "instructionsPlaceholder": "Mỗi mục cần có gì, theo lời của bạn.",
+        "stored": "Được lưu mã hóa cùng các cuộc họp của bạn."
+      }
     }
   }
 }

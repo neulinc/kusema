@@ -46,6 +46,8 @@ impl Purpose {
             | Purpose::ScreenQuestion
             | Purpose::PostProcessing
             | Purpose::VoiceEdit
+            | Purpose::MeetingNotes
+            | Purpose::MeetingQuestion
             | Purpose::ProviderModels => Category::Ai,
             Purpose::ModelDownload | Purpose::VoiceDownload | Purpose::UpdateCheck => {
                 Category::Download
@@ -522,6 +524,12 @@ pub fn would_block(purpose: Purpose, url: &str) -> bool {
 /// Whether `url` points at this computer, not a server elsewhere.
 pub fn is_on_this_computer(url: &str) -> bool {
     classify(&host_of(url)) == Reach::Loopback
+}
+
+/// Kusema: whether `url` points at a private address on the local network
+/// (an office AI server).
+pub fn is_on_local_network(url: &str) -> bool {
+    classify(&host_of(url)) == Reach::Lan
 }
 
 fn ledger() -> Result<Ledger, String> {

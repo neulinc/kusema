@@ -1376,7 +1376,9 @@
         "update_check": "Kontrola aktualizací",
         "voice_edit": "Hlasové úpravy",
         "web_search": "Vyhledávání na webu",
-        "link_fetch": "Čtení odkazu"
+        "link_fetch": "Čtení odkazu",
+        "meeting_notes": "Poznámky ze schůzky",
+        "meeting_question": "Otázka ke schůzce"
       },
       "data": {
         "text": "Text",
@@ -1996,7 +1998,6 @@
   "meetings": {
     "title": "Schůzky",
     "beta": "Beta",
-    "intro": "Nahrajte hovor a získejte soukromý přepis vytvořený v tomto počítači. Co říkáte vy, je označeno „Vy“; co hovor přehrává do reproduktorů nebo sluchátek, „Ostatní“. Vše se ukládá zašifrované a nic neopouští tento počítač.",
     "start": "Zahájit schůzku",
     "stop": "Ukončit",
     "recording": "Nahrávání",
@@ -2094,6 +2095,199 @@
     },
     "errors": {
       "start": "Schůzku nelze zahájit: {{error}}"
+    },
+    "introAi": "Nahrajte hovor a získejte soukromý přepis vytvořený na tomto počítači. Co říkáte vy, je označeno „Vy“; co hovor přehrává do reproduktorů nebo sluchátek, je „Ostatní“. Vše se ukládá šifrovaně. Poznámky a otázky používají AI na tomto počítači, pokud nezvolíte cloudovou AI – pak vám Kusema nejprve ukáže, co by se odeslalo.",
+    "ai": {
+      "title": "Poznámky AI",
+      "template": "Šablona",
+      "generate": "Napsat poznámky",
+      "regenerate": "Napsat znovu",
+      "edit": "Upravit",
+      "empty": "Kusema může z přepisu napsat poznámky a vaše soukromé poznámky použije jako program schůzky.",
+      "review": "Napsala AI z přepisu. Zkontrolujte to, než se na to spolehnete nebo to sdílíte.",
+      "failed": "Nepodařilo se dokončit: {{error}}",
+      "matter": "Klient / věc",
+      "matterPlaceholder": "Pro záznam času",
+      "notSetUp": "Pro poznámky ze schůzek zatím není nastavena žádná AI.",
+      "noLocal": {
+        "administrator": "Správce pro schůzky povoluje jen AI na tomto počítači a žádná není nastavena.",
+        "privileged": "Režim Privileged povoluje jen AI na tomto počítači a žádná není nastavena.",
+        "meeting": "Tato schůzka používá jen AI na tomto počítači a žádná není nastavena."
+      },
+      "setUp": "Nastavit AI",
+      "progress": {
+        "starting": "Spouštění…",
+        "reading": "Čtení přepisu, část {{done}} z {{total}}…",
+        "merging": "Spojování částí…",
+        "writing": "Psaní poznámek…"
+      },
+      "cloud": {
+        "title": "Odeslat cloudové AI?",
+        "description": "Používá se {{provider}}, takže text schůzky opustí tento počítač a půjde na {{host}}.",
+        "meeting": "Schůzka",
+        "size": "Množství",
+        "characters": "Přibližně {{chars}} znaků přepisu a poznámek",
+        "destination": "Odesláno na",
+        "ledger": "Požadavek se zapíše do záznamu soukromí. Zvuk se nikdy neodesílá.",
+        "send": "Odeslat"
+      },
+      "localOnly": {
+        "label": "Jen místní AI",
+        "description": "Poznámky, otázky a e-maily k této schůzce používají AI na tomto počítači, nikdy cloudovou AI.",
+        "forced": "Správce pro schůzky povoluje jen AI na tomto počítači."
+      }
+    },
+    "questions": {
+      "title": "Zeptejte se na tuto schůzku",
+      "placeholder": "Položte otázku k této schůzce",
+      "listening": "Poslouchám… pro dokončení znovu stiskněte mikrofon",
+      "ask": "Zeptat se",
+      "voice": "Zeptat se hlasem",
+      "stopVoice": "Dokončit mluvení",
+      "voiceFailed": "Otázku se nepodařilo zachytit: {{error}}",
+      "transcribing": "Přepisuji vaši otázku…",
+      "thinking": "Čtu schůzku…",
+      "fromExcerpts": "Odpověď z částí dlouhého přepisu; co nebylo nalezeno, mohlo i tak zaznít.",
+      "clear": "Vymazat otázky"
+    },
+    "share": {
+      "title": "Export a sdílení",
+      "includeTranscript": "Zahrnout přepis",
+      "exportWord": "Exportovat do Wordu",
+      "exportMarkdown": "Exportovat do Markdownu",
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno.",
+      "copyFailed": "Kopírování se nezdařilo.",
+      "exported": "Exportováno.",
+      "word": "Dokument Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Poznámky",
+        "myNotes": "Moje poznámky",
+        "transcript": "Přepis"
+      }
+    },
+    "email": {
+      "draft": "Koncept navazujícího e-mailu",
+      "drafting": "Píšu e-mail…",
+      "needsNotes": "Nejprve napište poznámky; e-mail vychází z nich.",
+      "title": "Navazující e-mail",
+      "subject": "Předmět",
+      "body": "Zpráva",
+      "open": "Otevřít v poštovní aplikaci",
+      "close": "Zavřít",
+      "neverSent": "Kusema nikdy neodesílá e-maily. Zkontrolujte koncept a pak ho zkopírujte nebo otevřete v poštovní aplikaci.",
+      "shortened": "Zpráva byla pro e-mailový odkaz příliš dlouhá, a tak byla zkrácena. Celý text získáte přes Kopírovat."
+    },
+    "tags": {
+      "add": "Přidat štítek",
+      "remove": "Odebrat štítek {{tag}}",
+      "filter": "Štítky",
+      "all": "Vše"
+    },
+    "speakers": {
+      "placeholder": "Jméno (volitelné)"
+    },
+    "accuracy": {
+      "pending": "Vytváří se přesnější přepis…",
+      "downloading": "Stahuje se model přesnosti ({{percent}} %)…",
+      "transcribing": "Vytváří se přesnější přepis ({{done}} z {{total}})…",
+      "done": "Přepis zkontrolován modelem přesnosti.",
+      "failed": "Průchod přesnosti se nepodařilo spustit; toto je živý přepis.",
+      "retry": "Zkusit znovu"
+    },
+    "settings": {
+      "title": "Nastavení schůzek",
+      "model": {
+        "label": "Řečový model pro schůzky",
+        "description": "Model, který píše živý přepis. Může se lišit od modelu pro diktování.",
+        "sameAsDictation": "Stejný jako diktování ({{model}})",
+        "sameAsDictationNoModel": "Stejný jako diktování"
+      },
+      "accuracy": {
+        "label": "Průchod přesnosti po schůzce",
+        "description": "Po zastavení Kusema znovu přepíše obě strany modelem {{model}} ({{size}} MB) a nahradí živý přepis. Zvuk se uchová do dokončení.",
+        "autoOn": "Automaticky (zapnuto pro tento počítač)",
+        "autoOff": "Automaticky (vypnuto pro tento počítač)",
+        "on": "Zapnuto",
+        "off": "Vypnuto",
+        "hardware": "Tento počítač: {{memory}} GB paměti, {{cores}} vláken procesoru, {{gpu}}.",
+        "gpu": "grafika s {{memory}} GB",
+        "noGpu": "grafická paměť nebyla hlášena",
+        "download": "Stáhne se při prvním použití ({{size}} MB) a ověří se známým otiskem."
+      },
+      "ai": {
+        "label": "AI pro schůzky",
+        "description": "Píše poznámky, odpovídá na otázky a připravuje e-maily. Automaticky nejprve použije AI na tomto počítači.",
+        "policy": "Správce pro schůzky povoluje jen AI na tomto počítači.",
+        "automatic": "Automaticky (nejprve tento počítač)",
+        "model": "Model (volitelné)"
+      },
+      "context": {
+        "label": "Velikost kontextu místní AI",
+        "description": "Kolik textu dokáže AI na tomto počítači přečíst najednou. Dlouhé schůzky se čtou po částech.",
+        "tokens": "Tokeny: {{formatted}}"
+      },
+      "template": {
+        "label": "Výchozí šablona",
+        "description": "Pro nové schůzky. U každé schůzky ji můžete změnit."
+      },
+      "billing": {
+        "label": "Zaokrouhlení účtovaného času",
+        "description": "Pro šablonu Záznam účtovaného času: délka schůzky se zaokrouhlí nahoru na tuto hodnotu.",
+        "choice0": "Nezaokrouhlovat",
+        "choice6": "0,1 hodiny (6 minut)",
+        "choice15": "0,25 hodiny (15 minut)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Obecné",
+          "description": "Shrnutí, rozhodnutí, úkoly"
+        },
+        "action_items": {
+          "name": "Úkoly",
+          "description": "Kdo co udělá a do kdy"
+        },
+        "client_intake": {
+          "name": "Příjem klienta (právo)",
+          "description": "Strany, fakta, data, cíle; koncept pro advokáta"
+        },
+        "billable_time": {
+          "name": "Záznam účtovaného času",
+          "description": "Datum, klient nebo věc, zaokrouhlený čas, popis"
+        },
+        "soap": {
+          "name": "Záznam SOAP",
+          "description": "Subjektivní, objektivní, hodnocení, plán; koncept pro klinika"
+        },
+        "dap": {
+          "name": "Záznam DAP",
+          "description": "Data, hodnocení, plán; koncept pro klinika"
+        },
+        "lecture": {
+          "name": "Poznámky z přednášky",
+          "description": "Hlavní myšlenky, pojmy, příklady, otázky"
+        }
+      },
+      "custom": {
+        "title": "Vaše šablony",
+        "empty": "Zatím žádné. Vytvořte si šablonu s vlastními oddíly a pokyny.",
+        "new": "Nová šablona",
+        "edit": "Upravit",
+        "delete": "Smazat"
+      },
+      "editor": {
+        "newTitle": "Nová šablona",
+        "editTitle": "Upravit šablonu",
+        "name": "Název",
+        "sections": "Oddíly, jeden na řádek",
+        "sectionsPlaceholder": "Shrnutí\nRizika\nDalší kroky",
+        "instructions": "Pokyny",
+        "instructionsPlaceholder": "Co má každý oddíl obsahovat, vlastními slovy.",
+        "stored": "Ukládá se šifrovaně spolu se schůzkami."
+      }
     }
   }
 }

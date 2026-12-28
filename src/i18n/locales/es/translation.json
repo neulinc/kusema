@@ -1373,7 +1373,9 @@
         "update_check": "Comprobación de actualizaciones",
         "voice_edit": "Edición por voz",
         "web_search": "Búsqueda web",
-        "link_fetch": "Lectura de enlaces"
+        "link_fetch": "Lectura de enlaces",
+        "meeting_notes": "Notas de reunión",
+        "meeting_question": "Pregunta sobre una reunión"
       },
       "data": {
         "text": "Texto",
@@ -1988,7 +1990,6 @@
   "meetings": {
     "title": "Reuniones",
     "beta": "Beta",
-    "intro": "Graba una llamada y obtén una transcripción privada, hecha en este equipo. Lo que dices aparece como «Tú»; lo que la llamada reproduce por tus altavoces o auriculares, como «Otros». Todo se guarda cifrado y nada sale de este equipo.",
     "start": "Iniciar reunión",
     "stop": "Detener",
     "recording": "Grabando",
@@ -2085,6 +2086,199 @@
     },
     "errors": {
       "start": "No se pudo iniciar la reunión: {{error}}"
+    },
+    "introAi": "Graba una llamada y obtén una transcripción privada, hecha en este equipo. Lo que dices se etiqueta como «Tú»; lo que la llamada reproduce por tus altavoces o auriculares es «Otros». Todo se guarda cifrado. Las notas y preguntas usan la IA de este equipo, salvo que elijas una IA en la nube: entonces Kusema te muestra antes lo que se enviaría.",
+    "ai": {
+      "title": "Notas con IA",
+      "template": "Plantilla",
+      "generate": "Escribir notas",
+      "regenerate": "Volver a escribir",
+      "edit": "Editar",
+      "empty": "Kusema puede escribir notas a partir de la transcripción, usando tus notas privadas como orden del día.",
+      "review": "Escrito por IA a partir de la transcripción. Revísalo antes de fiarte de él o compartirlo.",
+      "failed": "No se pudo terminar: {{error}}",
+      "matter": "Cliente / asunto",
+      "matterPlaceholder": "Para el registro de tiempo",
+      "notSetUp": "Aún no hay ninguna IA configurada para las notas de reuniones.",
+      "noLocal": {
+        "administrator": "Tu administrador solo permite IA en este equipo para las reuniones, y no hay ninguna configurada.",
+        "privileged": "El modo Privileged solo permite IA en este equipo, y no hay ninguna configurada.",
+        "meeting": "Esta reunión usa solo IA en este equipo, y no hay ninguna configurada."
+      },
+      "setUp": "Configurar IA",
+      "progress": {
+        "starting": "Iniciando…",
+        "reading": "Leyendo la transcripción, parte {{done}} de {{total}}…",
+        "merging": "Uniendo las partes…",
+        "writing": "Escribiendo las notas…"
+      },
+      "cloud": {
+        "title": "¿Enviar a una IA en la nube?",
+        "description": "Esto usa {{provider}}, así que el texto de la reunión sale de este equipo y va a {{host}}.",
+        "meeting": "Reunión",
+        "size": "Cantidad",
+        "characters": "Unos {{chars}} caracteres de transcripción y notas",
+        "destination": "Se envía a",
+        "ledger": "La solicitud queda registrada en el registro de privacidad. El audio nunca se envía.",
+        "send": "Enviar"
+      },
+      "localOnly": {
+        "label": "Solo IA local",
+        "description": "Las notas, preguntas y correos de esta reunión usan IA en este equipo, nunca una IA en la nube.",
+        "forced": "Tu administrador solo permite IA en este equipo para las reuniones."
+      }
+    },
+    "questions": {
+      "title": "Preguntar sobre esta reunión",
+      "placeholder": "Haz una pregunta sobre esta reunión",
+      "listening": "Escuchando… pulsa el micrófono otra vez para terminar",
+      "ask": "Preguntar",
+      "voice": "Preguntar por voz",
+      "stopVoice": "Terminar de hablar",
+      "voiceFailed": "No se entendió la pregunta: {{error}}",
+      "transcribing": "Transcribiendo tu pregunta…",
+      "thinking": "Leyendo la reunión…",
+      "fromExcerpts": "Respondido a partir de fragmentos de una transcripción larga; algo no encontrado podría haberse dicho igualmente.",
+      "clear": "Borrar preguntas"
+    },
+    "share": {
+      "title": "Exportar y compartir",
+      "includeTranscript": "Incluir la transcripción",
+      "exportWord": "Exportar a Word",
+      "exportMarkdown": "Exportar a Markdown",
+      "copy": "Copiar",
+      "copied": "Copiado.",
+      "copyFailed": "No se pudo copiar.",
+      "exported": "Exportado.",
+      "word": "Documento de Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notas",
+        "myNotes": "Mis notas",
+        "transcript": "Transcripción"
+      }
+    },
+    "email": {
+      "draft": "Redactar correo de seguimiento",
+      "drafting": "Redactando el correo…",
+      "needsNotes": "Escribe primero las notas; el correo se redacta a partir de ellas.",
+      "title": "Correo de seguimiento",
+      "subject": "Asunto",
+      "body": "Mensaje",
+      "open": "Abrir en la app de correo",
+      "close": "Cerrar",
+      "neverSent": "Kusema nunca envía correos. Revisa el borrador y luego cópialo o ábrelo en tu app de correo.",
+      "shortened": "El mensaje era demasiado largo para un enlace de correo y se acortó. Usa Copiar para el texto completo."
+    },
+    "tags": {
+      "add": "Añadir etiqueta",
+      "remove": "Quitar la etiqueta {{tag}}",
+      "filter": "Etiquetas",
+      "all": "Todas"
+    },
+    "speakers": {
+      "placeholder": "Nombre (opcional)"
+    },
+    "accuracy": {
+      "pending": "Creando una transcripción más precisa…",
+      "downloading": "Descargando el modelo de precisión ({{percent}} %)…",
+      "transcribing": "Creando una transcripción más precisa ({{done}} de {{total}})…",
+      "done": "Transcripción revisada con el modelo de precisión.",
+      "failed": "La pasada de precisión no pudo ejecutarse; esta es la transcripción en directo.",
+      "retry": "Reintentar"
+    },
+    "settings": {
+      "title": "Ajustes de reuniones",
+      "model": {
+        "label": "Modelo de voz para reuniones",
+        "description": "El modelo que escribe la transcripción en directo. Puede ser distinto del que usas para dictar.",
+        "sameAsDictation": "El mismo que para dictar ({{model}})",
+        "sameAsDictationNoModel": "El mismo que para dictar"
+      },
+      "accuracy": {
+        "label": "Pasada de precisión tras la reunión",
+        "description": "Al detener, Kusema vuelve a transcribir ambos lados con {{model}} ({{size}} MB) y sustituye la transcripción en directo. El audio se guarda hasta que termina.",
+        "autoOn": "Automático (activado en este equipo)",
+        "autoOff": "Automático (desactivado en este equipo)",
+        "on": "Activado",
+        "off": "Desactivado",
+        "hardware": "Este equipo: {{memory}} GB de memoria, {{cores}} hilos de procesador, {{gpu}}.",
+        "gpu": "gráfica con {{memory}} GB",
+        "noGpu": "sin memoria gráfica informada",
+        "download": "Se descarga la primera vez ({{size}} MB) y se comprueba con una huella conocida."
+      },
+      "ai": {
+        "label": "IA para reuniones",
+        "description": "Escribe notas, responde preguntas y redacta correos. Automático usa primero la IA de este equipo.",
+        "policy": "Tu administrador solo permite IA en este equipo para las reuniones.",
+        "automatic": "Automático (primero este equipo)",
+        "model": "Modelo (opcional)"
+      },
+      "context": {
+        "label": "Tamaño de contexto de la IA local",
+        "description": "Cuánto texto puede leer de una vez la IA de este equipo. Las reuniones largas se leen por partes.",
+        "tokens": "{{formatted}} tokens"
+      },
+      "template": {
+        "label": "Plantilla predeterminada",
+        "description": "Para reuniones nuevas. Puedes cambiarla en cada reunión."
+      },
+      "billing": {
+        "label": "Redondeo del tiempo facturable",
+        "description": "Para la plantilla Registro de tiempo facturable: la duración se redondea hacia arriba a esto.",
+        "choice0": "No redondear",
+        "choice6": "0,1 horas (6 minutos)",
+        "choice15": "0,25 horas (15 minutos)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "General",
+          "description": "Resumen, decisiones, tareas"
+        },
+        "action_items": {
+          "name": "Tareas",
+          "description": "Quién hace qué y para cuándo"
+        },
+        "client_intake": {
+          "name": "Entrevista inicial (legal)",
+          "description": "Partes, hechos, fechas, objetivos; un borrador para el abogado"
+        },
+        "billable_time": {
+          "name": "Registro de tiempo facturable",
+          "description": "Fecha, cliente o asunto, tiempo redondeado, descripción"
+        },
+        "soap": {
+          "name": "Nota SOAP",
+          "description": "Subjetivo, objetivo, evaluación, plan; un borrador para el profesional clínico"
+        },
+        "dap": {
+          "name": "Nota DAP",
+          "description": "Datos, evaluación, plan; un borrador para el profesional clínico"
+        },
+        "lecture": {
+          "name": "Apuntes de clase",
+          "description": "Ideas clave, términos, ejemplos, preguntas"
+        }
+      },
+      "custom": {
+        "title": "Tus plantillas",
+        "empty": "Aún ninguna. Crea una con tus propias secciones e instrucciones.",
+        "new": "Nueva plantilla",
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "editor": {
+        "newTitle": "Nueva plantilla",
+        "editTitle": "Editar plantilla",
+        "name": "Nombre",
+        "sections": "Secciones, una por línea",
+        "sectionsPlaceholder": "Resumen\nRiesgos\nPróximos pasos",
+        "instructions": "Instrucciones",
+        "instructionsPlaceholder": "Qué debe contener cada sección, con tus palabras.",
+        "stored": "Se guarda cifrada con tus reuniones."
+      }
     }
   }
 }

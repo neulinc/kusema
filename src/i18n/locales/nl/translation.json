@@ -1370,7 +1370,9 @@
         "update_check": "Updatecontrole",
         "voice_edit": "Spraakbewerking",
         "web_search": "Zoeken op het web",
-        "link_fetch": "Link lezen"
+        "link_fetch": "Link lezen",
+        "meeting_notes": "Vergadernotities",
+        "meeting_question": "Vraag over een vergadering"
       },
       "data": {
         "text": "Tekst",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Vergaderingen",
     "beta": "Bèta",
-    "intro": "Neem een gesprek op en krijg een privé-transcript, gemaakt op deze computer. Wat jij zegt staat onder 'Jij'; wat het gesprek via je speakers of koptelefoon afspeelt onder 'Anderen'. Alles wordt versleuteld opgeslagen en niets verlaat deze computer.",
     "start": "Vergadering starten",
     "stop": "Stoppen",
     "recording": "Opname loopt",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Kan de vergadering niet starten: {{error}}"
+    },
+    "introAi": "Neem een gesprek op en krijg een privétranscript, gemaakt op deze computer. Wat jij zegt heet ‘Jij’; wat het gesprek via je luidsprekers of koptelefoon afspeelt heet ‘Anderen’. Alles wordt versleuteld opgeslagen. Notities en vragen gebruiken de AI op deze computer, tenzij je een cloud-AI kiest; dan laat Kusema eerst zien wat er verstuurd zou worden.",
+    "ai": {
+      "title": "AI-notities",
+      "template": "Sjabloon",
+      "generate": "Notities schrijven",
+      "regenerate": "Opnieuw schrijven",
+      "edit": "Bewerken",
+      "empty": "Kusema kan notities schrijven uit het transcript, met je privénotities als agenda.",
+      "review": "Door AI geschreven uit het transcript. Controleer het voordat je erop vertrouwt of het deelt.",
+      "failed": "Kon niet worden afgerond: {{error}}",
+      "matter": "Cliënt / dossier",
+      "matterPlaceholder": "Voor de tijdregistratie",
+      "notSetUp": "Er is nog geen AI ingesteld voor vergadernotities.",
+      "noLocal": {
+        "administrator": "Je beheerder staat voor vergaderingen alleen AI op deze computer toe, en er is er geen ingesteld.",
+        "privileged": "Privileged-modus staat alleen AI op deze computer toe, en er is er geen ingesteld.",
+        "meeting": "Deze vergadering gebruikt alleen AI op deze computer, en er is er geen ingesteld."
+      },
+      "setUp": "AI instellen",
+      "progress": {
+        "starting": "Starten…",
+        "reading": "Transcript lezen, deel {{done}} van {{total}}…",
+        "merging": "Delen samenvoegen…",
+        "writing": "Notities schrijven…"
+      },
+      "cloud": {
+        "title": "Naar een cloud-AI sturen?",
+        "description": "Dit gebruikt {{provider}}, dus vergadertekst verlaat deze computer en gaat naar {{host}}.",
+        "meeting": "Vergadering",
+        "size": "Hoeveelheid",
+        "characters": "Ongeveer {{chars}} tekens transcript en notities",
+        "destination": "Verstuurd naar",
+        "ledger": "Het verzoek wordt vastgelegd in het privacylogboek. Audio wordt nooit verstuurd.",
+        "send": "Versturen"
+      },
+      "localOnly": {
+        "label": "Alleen lokale AI",
+        "description": "Notities, vragen en e-mails voor deze vergadering gebruiken AI op deze computer, nooit een cloud-AI.",
+        "forced": "Je beheerder staat voor vergaderingen alleen AI op deze computer toe."
+      }
+    },
+    "questions": {
+      "title": "Vragen over deze vergadering",
+      "placeholder": "Stel een vraag over deze vergadering",
+      "listening": "Luistert… druk nogmaals op de microfoon om af te ronden",
+      "ask": "Vragen",
+      "voice": "Met je stem vragen",
+      "stopVoice": "Klaar met spreken",
+      "voiceFailed": "De vraag was niet te verstaan: {{error}}",
+      "transcribing": "Je vraag wordt getranscribeerd…",
+      "thinking": "Vergadering lezen…",
+      "fromExcerpts": "Beantwoord uit delen van een lang transcript; wat niet gevonden is, kan toch gezegd zijn.",
+      "clear": "Vragen wissen"
+    },
+    "share": {
+      "title": "Exporteren en delen",
+      "includeTranscript": "Transcript toevoegen",
+      "exportWord": "Exporteren naar Word",
+      "exportMarkdown": "Exporteren naar Markdown",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd.",
+      "copyFailed": "Kopiëren mislukt.",
+      "exported": "Geëxporteerd.",
+      "word": "Word-document",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notities",
+        "myNotes": "Mijn notities",
+        "transcript": "Transcript"
+      }
+    },
+    "email": {
+      "draft": "Opvolgmail opstellen",
+      "drafting": "E-mail opstellen…",
+      "needsNotes": "Schrijf eerst notities; de e-mail wordt daaruit opgesteld.",
+      "title": "Opvolgmail",
+      "subject": "Onderwerp",
+      "body": "Bericht",
+      "open": "Openen in e-mailapp",
+      "close": "Sluiten",
+      "neverSent": "Kusema verstuurt nooit e-mail. Controleer het concept en kopieer het of open het in je e-mailapp.",
+      "shortened": "Het bericht was te lang voor een e-maillink en is ingekort. Gebruik Kopiëren voor de volledige tekst."
+    },
+    "tags": {
+      "add": "Label toevoegen",
+      "remove": "Label {{tag}} verwijderen",
+      "filter": "Labels",
+      "all": "Alle"
+    },
+    "speakers": {
+      "placeholder": "Naam (optioneel)"
+    },
+    "accuracy": {
+      "pending": "Nauwkeuriger transcript maken…",
+      "downloading": "Nauwkeurigheidsmodel downloaden ({{percent}}%)…",
+      "transcribing": "Nauwkeuriger transcript maken ({{done}} van {{total}})…",
+      "done": "Transcript gecontroleerd met het nauwkeurigheidsmodel.",
+      "failed": "De nauwkeurigheidsronde kon niet draaien; dit is het live transcript.",
+      "retry": "Opnieuw proberen"
+    },
+    "settings": {
+      "title": "Vergaderinstellingen",
+      "model": {
+        "label": "Spraakmodel voor vergaderingen",
+        "description": "Het model dat het live transcript schrijft. Het mag anders zijn dan het model voor dicteren.",
+        "sameAsDictation": "Zelfde als dicteren ({{model}})",
+        "sameAsDictationNoModel": "Zelfde als dicteren"
+      },
+      "accuracy": {
+        "label": "Nauwkeurigheidsronde na de vergadering",
+        "description": "Na het stoppen transcribeert Kusema beide kanten opnieuw met {{model}} ({{size}} MB) en vervangt het live transcript. De audio blijft bewaard tot dat klaar is.",
+        "autoOn": "Automatisch (aan voor deze computer)",
+        "autoOff": "Automatisch (uit voor deze computer)",
+        "on": "Aan",
+        "off": "Uit",
+        "hardware": "Deze computer: {{memory}} GB geheugen, {{cores}} processorthreads, {{gpu}}.",
+        "gpu": "videokaart met {{memory}} GB",
+        "noGpu": "geen videogeheugen gemeld",
+        "download": "Bij eerste gebruik gedownload ({{size}} MB) en gecontroleerd met een bekende vingerafdruk."
+      },
+      "ai": {
+        "label": "AI voor vergaderingen",
+        "description": "Schrijft notities, beantwoordt vragen en stelt e-mails op. Automatisch gebruikt eerst AI op deze computer.",
+        "policy": "Je beheerder staat voor vergaderingen alleen AI op deze computer toe.",
+        "automatic": "Automatisch (eerst deze computer)",
+        "model": "Model (optioneel)"
+      },
+      "context": {
+        "label": "Contextgrootte van lokale AI",
+        "description": "Hoeveel tekst de AI op deze computer in één keer kan lezen. Lange vergaderingen worden in delen gelezen.",
+        "tokens": "{{formatted}} tokens"
+      },
+      "template": {
+        "label": "Standaardsjabloon",
+        "description": "Voor nieuwe vergaderingen. Je kunt het per vergadering wijzigen."
+      },
+      "billing": {
+        "label": "Afronding declarabele tijd",
+        "description": "Voor het sjabloon Declarabele tijdregistratie: de duur wordt hierop naar boven afgerond.",
+        "choice0": "Niet afronden",
+        "choice6": "0,1 uur (6 minuten)",
+        "choice15": "0,25 uur (15 minuten)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Algemeen",
+          "description": "Samenvatting, besluiten, actiepunten"
+        },
+        "action_items": {
+          "name": "Actiepunten",
+          "description": "Wie doet wat, en wanneer"
+        },
+        "client_intake": {
+          "name": "Intake cliënt (juridisch)",
+          "description": "Partijen, feiten, data, doelen; een concept voor de advocaat"
+        },
+        "billable_time": {
+          "name": "Declarabele tijdregistratie",
+          "description": "Datum, cliënt of dossier, afgeronde tijd, omschrijving"
+        },
+        "soap": {
+          "name": "SOAP-notitie",
+          "description": "Subjectief, objectief, evaluatie, plan; een concept voor de behandelaar"
+        },
+        "dap": {
+          "name": "DAP-notitie",
+          "description": "Gegevens, evaluatie, plan; een concept voor de behandelaar"
+        },
+        "lecture": {
+          "name": "Collegeaantekeningen",
+          "description": "Kernideeën, begrippen, voorbeelden, vragen"
+        }
+      },
+      "custom": {
+        "title": "Jouw sjablonen",
+        "empty": "Nog geen. Maak er een met je eigen secties en instructies.",
+        "new": "Nieuw sjabloon",
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
+      },
+      "editor": {
+        "newTitle": "Nieuw sjabloon",
+        "editTitle": "Sjabloon bewerken",
+        "name": "Naam",
+        "sections": "Secties, één per regel",
+        "sectionsPlaceholder": "Samenvatting\nRisico's\nVolgende stappen",
+        "instructions": "Instructies",
+        "instructionsPlaceholder": "Wat elke sectie moet bevatten, in je eigen woorden.",
+        "stored": "Versleuteld opgeslagen bij je vergaderingen."
+      }
     }
   }
 }

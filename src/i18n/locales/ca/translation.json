@@ -1373,7 +1373,9 @@
         "update_check": "Comprovació d'actualitzacions",
         "voice_edit": "Edició per veu",
         "web_search": "Cerca web",
-        "link_fetch": "Lectura d'enllaços"
+        "link_fetch": "Lectura d'enllaços",
+        "meeting_notes": "Notes de reunió",
+        "meeting_question": "Pregunta sobre una reunió"
       },
       "data": {
         "text": "Text",
@@ -1988,7 +1990,6 @@
   "meetings": {
     "title": "Reunions",
     "beta": "Beta",
-    "intro": "Enregistreu una trucada i obtingueu una transcripció privada, feta en aquest ordinador. El que dieu vós apareix com a «Vós»; el que la trucada reprodueix pels altaveus o els auriculars, com a «Altres». Tot es desa xifrat i res no surt d'aquest ordinador.",
     "start": "Inicia la reunió",
     "stop": "Atura",
     "recording": "Enregistrant",
@@ -2085,6 +2086,199 @@
     },
     "errors": {
       "start": "No s'ha pogut iniciar la reunió: {{error}}"
+    },
+    "introAi": "Enregistreu una trucada i obteniu una transcripció privada, feta en aquest ordinador. El que dieu s’etiqueta com a «Vós»; el que la trucada reprodueix pels altaveus o auriculars és «Altres». Tot es desa xifrat. Les notes i preguntes fan servir la IA d’aquest ordinador, tret que trieu una IA al núvol: aleshores Kusema us mostra abans què s’enviaria.",
+    "ai": {
+      "title": "Notes amb IA",
+      "template": "Plantilla",
+      "generate": "Escriu notes",
+      "regenerate": "Torna a escriure",
+      "edit": "Edita",
+      "empty": "Kusema pot escriure notes a partir de la transcripció, fent servir les vostres notes privades com a ordre del dia.",
+      "review": "Escrit per IA a partir de la transcripció. Reviseu-ho abans de confiar-hi o compartir-ho.",
+      "failed": "No s’ha pogut acabar: {{error}}",
+      "matter": "Client / assumpte",
+      "matterPlaceholder": "Per al registre de temps",
+      "notSetUp": "Encara no hi ha cap IA configurada per a les notes de reunions.",
+      "noLocal": {
+        "administrator": "L’administrador només permet IA en aquest ordinador per a les reunions, i no n’hi ha cap de configurada.",
+        "privileged": "El mode Privileged només permet IA en aquest ordinador, i no n’hi ha cap de configurada.",
+        "meeting": "Aquesta reunió només fa servir IA en aquest ordinador, i no n’hi ha cap de configurada."
+      },
+      "setUp": "Configura la IA",
+      "progress": {
+        "starting": "S’està iniciant…",
+        "reading": "S’està llegint la transcripció, part {{done}} de {{total}}…",
+        "merging": "S’estan unint les parts…",
+        "writing": "S’estan escrivint les notes…"
+      },
+      "cloud": {
+        "title": "Voleu enviar-ho a una IA al núvol?",
+        "description": "Això fa servir {{provider}}, de manera que el text de la reunió surt d’aquest ordinador i va a {{host}}.",
+        "meeting": "Reunió",
+        "size": "Quantitat",
+        "characters": "Uns {{chars}} caràcters de transcripció i notes",
+        "destination": "S’envia a",
+        "ledger": "La sol·licitud queda anotada al registre de privadesa. L’àudio no s’envia mai.",
+        "send": "Envia"
+      },
+      "localOnly": {
+        "label": "Només IA local",
+        "description": "Les notes, preguntes i correus d’aquesta reunió fan servir IA en aquest ordinador, mai una IA al núvol.",
+        "forced": "L’administrador només permet IA en aquest ordinador per a les reunions."
+      }
+    },
+    "questions": {
+      "title": "Pregunteu sobre aquesta reunió",
+      "placeholder": "Feu una pregunta sobre aquesta reunió",
+      "listening": "Escoltant… premeu el micròfon de nou per acabar",
+      "ask": "Pregunta",
+      "voice": "Pregunta amb la veu",
+      "stopVoice": "Acaba de parlar",
+      "voiceFailed": "No s’ha entès la pregunta: {{error}}",
+      "transcribing": "S’està transcrivint la pregunta…",
+      "thinking": "S’està llegint la reunió…",
+      "fromExcerpts": "Resposta a partir de fragments d’una transcripció llarga; una cosa no trobada es podria haver dit igualment.",
+      "clear": "Esborra les preguntes"
+    },
+    "share": {
+      "title": "Exporta i comparteix",
+      "includeTranscript": "Inclou la transcripció",
+      "exportWord": "Exporta a Word",
+      "exportMarkdown": "Exporta a Markdown",
+      "copy": "Copia",
+      "copied": "Copiat.",
+      "copyFailed": "No s’ha pogut copiar.",
+      "exported": "Exportat.",
+      "word": "Document de Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notes",
+        "myNotes": "Les meves notes",
+        "transcript": "Transcripció"
+      }
+    },
+    "email": {
+      "draft": "Redacta un correu de seguiment",
+      "drafting": "S’està redactant el correu…",
+      "needsNotes": "Escriviu primer les notes; el correu es redacta a partir d’elles.",
+      "title": "Correu de seguiment",
+      "subject": "Assumpte",
+      "body": "Missatge",
+      "open": "Obre a l’app de correu",
+      "close": "Tanca",
+      "neverSent": "Kusema no envia mai correus. Reviseu l’esborrany i després copieu-lo o obriu-lo a la vostra app de correu.",
+      "shortened": "El missatge era massa llarg per a un enllaç de correu i s’ha escurçat. Feu servir Copia per al text complet."
+    },
+    "tags": {
+      "add": "Afegeix una etiqueta",
+      "remove": "Treu l’etiqueta {{tag}}",
+      "filter": "Etiquetes",
+      "all": "Totes"
+    },
+    "speakers": {
+      "placeholder": "Nom (opcional)"
+    },
+    "accuracy": {
+      "pending": "S’està creant una transcripció més precisa…",
+      "downloading": "S’està baixant el model de precisió ({{percent}} %)…",
+      "transcribing": "S’està creant una transcripció més precisa ({{done}} de {{total}})…",
+      "done": "Transcripció revisada amb el model de precisió.",
+      "failed": "La passada de precisió no s’ha pogut fer; aquesta és la transcripció en directe.",
+      "retry": "Torna-ho a provar"
+    },
+    "settings": {
+      "title": "Configuració de reunions",
+      "model": {
+        "label": "Model de veu per a reunions",
+        "description": "El model que escriu la transcripció en directe. Pot ser diferent del que feu servir per dictar.",
+        "sameAsDictation": "El mateix que el dictat ({{model}})",
+        "sameAsDictationNoModel": "El mateix que el dictat"
+      },
+      "accuracy": {
+        "label": "Passada de precisió després de la reunió",
+        "description": "En aturar, Kusema torna a transcriure els dos costats amb {{model}} ({{size}} MB) i substitueix la transcripció en directe. L’àudio es conserva fins que acaba.",
+        "autoOn": "Automàtic (activat en aquest ordinador)",
+        "autoOff": "Automàtic (desactivat en aquest ordinador)",
+        "on": "Activat",
+        "off": "Desactivat",
+        "hardware": "Aquest ordinador: {{memory}} GB de memòria, {{cores}} fils de processador, {{gpu}}.",
+        "gpu": "targeta gràfica amb {{memory}} GB",
+        "noGpu": "no s’ha informat de memòria gràfica",
+        "download": "Es baixa el primer cop ({{size}} MB) i es comprova amb una empremta coneguda."
+      },
+      "ai": {
+        "label": "IA per a reunions",
+        "description": "Escriu notes, respon preguntes i redacta correus. Automàtic fa servir primer la IA d’aquest ordinador.",
+        "policy": "L’administrador només permet IA en aquest ordinador per a les reunions.",
+        "automatic": "Automàtic (primer aquest ordinador)",
+        "model": "Model (opcional)"
+      },
+      "context": {
+        "label": "Mida de context de la IA local",
+        "description": "Quant de text pot llegir de cop la IA d’aquest ordinador. Les reunions llargues es llegeixen per parts.",
+        "tokens": "{{formatted}} tokens"
+      },
+      "template": {
+        "label": "Plantilla per defecte",
+        "description": "Per a reunions noves. La podeu canviar a cada reunió."
+      },
+      "billing": {
+        "label": "Arrodoniment del temps facturable",
+        "description": "Per a la plantilla Registre de temps facturable: la durada s’arrodoneix cap amunt a aquest valor.",
+        "choice0": "No arrodonir",
+        "choice6": "0,1 hores (6 minuts)",
+        "choice15": "0,25 hores (15 minuts)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "General",
+          "description": "Resum, decisions, tasques"
+        },
+        "action_items": {
+          "name": "Tasques",
+          "description": "Qui fa què, i per a quan"
+        },
+        "client_intake": {
+          "name": "Entrevista inicial (legal)",
+          "description": "Parts, fets, dates, objectius; un esborrany per a l’advocat"
+        },
+        "billable_time": {
+          "name": "Registre de temps facturable",
+          "description": "Data, client o assumpte, temps arrodonit, descripció"
+        },
+        "soap": {
+          "name": "Nota SOAP",
+          "description": "Subjectiu, objectiu, valoració, pla; un esborrany per al clínic"
+        },
+        "dap": {
+          "name": "Nota DAP",
+          "description": "Dades, valoració, pla; un esborrany per al clínic"
+        },
+        "lecture": {
+          "name": "Apunts de classe",
+          "description": "Idees clau, termes, exemples, preguntes"
+        }
+      },
+      "custom": {
+        "title": "Les vostres plantilles",
+        "empty": "Encara cap. Creeu-ne una amb les vostres seccions i instruccions.",
+        "new": "Plantilla nova",
+        "edit": "Edita",
+        "delete": "Suprimeix"
+      },
+      "editor": {
+        "newTitle": "Plantilla nova",
+        "editTitle": "Edita la plantilla",
+        "name": "Nom",
+        "sections": "Seccions, una per línia",
+        "sectionsPlaceholder": "Resum\nRiscos\nPassos següents",
+        "instructions": "Instruccions",
+        "instructionsPlaceholder": "Què ha de contenir cada secció, amb les vostres paraules.",
+        "stored": "Es desa xifrada amb les vostres reunions."
+      }
     }
   }
 }

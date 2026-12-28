@@ -70,6 +70,7 @@ const NO_POLICY: AdminPolicy = {
   disable_meetings: false,
   max_audio_retention_days: null,
   require_consent_reminder: false,
+  meetings_local_ai_only: false,
   hidden_providers: [],
   searxng_url: null,
 };

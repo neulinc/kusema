@@ -228,7 +228,7 @@ fn resolve_screen_target(settings: &AppSettings) -> Result<Target, Failure> {
 }
 
 /// `model` overrides the provider's Post Process model.
-fn resolve_provider(
+pub(crate) fn resolve_provider(
     settings: &AppSettings,
     provider: PostProcessProvider,
     model: Option<&str>,

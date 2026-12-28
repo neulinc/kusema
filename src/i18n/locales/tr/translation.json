@@ -1370,7 +1370,9 @@
         "update_check": "Güncelleme denetimi",
         "voice_edit": "Sesle düzenleme",
         "web_search": "Web araması",
-        "link_fetch": "Bağlantı okuma"
+        "link_fetch": "Bağlantı okuma",
+        "meeting_notes": "Toplantı notları",
+        "meeting_question": "Bir toplantı hakkında soru"
       },
       "data": {
         "text": "Metin",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Toplantılar",
     "beta": "Beta",
-    "intro": "Bir görüşmeyi kaydedin ve bu bilgisayarda oluşturulan özel bir döküm alın. Sizin söyledikleriniz \"Siz\", görüşmenin hoparlörlerinizden veya kulaklığınızdan çaldıkları \"Diğerleri\" olarak etiketlenir. Her şey şifrelenmiş olarak saklanır ve hiçbir şey bu bilgisayardan çıkmaz.",
     "start": "Toplantı başlat",
     "stop": "Durdur",
     "recording": "Kaydediliyor",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Toplantı başlatılamadı: {{error}}"
+    },
+    "introAi": "Bir görüşmeyi kaydedin ve bu bilgisayarda yapılan özel bir döküm alın. Söyledikleriniz \"Siz\", görüşmenin hoparlör veya kulaklıktan çaldıkları \"Diğerleri\" olarak etiketlenir. Her şey şifreli saklanır. Notlar ve sorular bu bilgisayardaki yapay zekâyı kullanır; bulut yapay zekâ seçerseniz Kusema önce neyin gönderileceğini gösterir.",
+    "ai": {
+      "title": "Yapay Zekâ Notları",
+      "template": "Şablon",
+      "generate": "Not Yaz",
+      "regenerate": "Yeniden Yaz",
+      "edit": "Düzenle",
+      "empty": "Kusema, özel notlarınızı gündem olarak kullanıp dökümden notlar yazabilir.",
+      "review": "Dökümden yapay zekâ tarafından yazıldı. Güvenmeden veya paylaşmadan önce kontrol edin.",
+      "failed": "Tamamlanamadı: {{error}}",
+      "matter": "Müvekkil / dosya",
+      "matterPlaceholder": "Zaman kaydı için",
+      "notSetUp": "Toplantı notları için henüz bir yapay zekâ ayarlanmadı.",
+      "noLocal": {
+        "administrator": "Yöneticiniz toplantılar için yalnızca bu bilgisayardaki yapay zekâya izin veriyor ve hiçbiri ayarlı değil.",
+        "privileged": "Privileged Modu yalnızca bu bilgisayardaki yapay zekâya izin veriyor ve hiçbiri ayarlı değil.",
+        "meeting": "Bu toplantı yalnızca bu bilgisayardaki yapay zekâyı kullanıyor ve hiçbiri ayarlı değil."
+      },
+      "setUp": "Yapay Zekâyı Ayarla",
+      "progress": {
+        "starting": "Başlatılıyor…",
+        "reading": "Döküm okunuyor, bölüm {{done}} / {{total}}…",
+        "merging": "Bölümler birleştiriliyor…",
+        "writing": "Notlar yazılıyor…"
+      },
+      "cloud": {
+        "title": "Bulut yapay zekâya gönderilsin mi?",
+        "description": "Bu, {{provider}} kullanır; toplantı metni bu bilgisayardan çıkar ve {{host}} adresine gider.",
+        "meeting": "Toplantı",
+        "size": "Miktar",
+        "characters": "Yaklaşık {{chars}} karakter döküm ve not",
+        "destination": "Gönderildiği yer",
+        "ledger": "İstek gizlilik kaydına yazılır. Ses asla gönderilmez.",
+        "send": "Gönder"
+      },
+      "localOnly": {
+        "label": "Yalnızca yerel yapay zekâ",
+        "description": "Bu toplantının notları, soruları ve e-postaları bu bilgisayardaki yapay zekâyı kullanır, asla bulut yapay zekâyı değil.",
+        "forced": "Yöneticiniz toplantılar için yalnızca bu bilgisayardaki yapay zekâya izin veriyor."
+      }
+    },
+    "questions": {
+      "title": "Bu Toplantı Hakkında Sor",
+      "placeholder": "Bu toplantı hakkında bir soru sorun",
+      "listening": "Dinleniyor… bitirmek için mikrofona tekrar basın",
+      "ask": "Sor",
+      "voice": "Sesle sor",
+      "stopVoice": "Konuşmayı bitir",
+      "voiceFailed": "Soru duyulamadı: {{error}}",
+      "transcribing": "Sorunuz yazıya dökülüyor…",
+      "thinking": "Toplantı okunuyor…",
+      "fromExcerpts": "Uzun bir dökümün parçalarından yanıtlandı; bulunamayan bir şey yine de söylenmiş olabilir.",
+      "clear": "Soruları Temizle"
+    },
+    "share": {
+      "title": "Dışa Aktar ve Paylaş",
+      "includeTranscript": "Dökümü ekle",
+      "exportWord": "Word'e Aktar",
+      "exportMarkdown": "Markdown'a Aktar",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı.",
+      "copyFailed": "Kopyalanamadı.",
+      "exported": "Dışa aktarıldı.",
+      "word": "Word belgesi",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notlar",
+        "myNotes": "Notlarım",
+        "transcript": "Döküm"
+      }
+    },
+    "email": {
+      "draft": "Takip E-postası Taslağı",
+      "drafting": "E-posta hazırlanıyor…",
+      "needsNotes": "Önce notları yazın; e-posta onlardan hazırlanır.",
+      "title": "Takip E-postası",
+      "subject": "Konu",
+      "body": "İleti",
+      "open": "E-posta Uygulamasında Aç",
+      "close": "Kapat",
+      "neverSent": "Kusema asla e-posta göndermez. Taslağı kontrol edin, sonra kopyalayın veya e-posta uygulamanızda açın.",
+      "shortened": "İleti bir e-posta bağlantısı için çok uzundu ve kısaltıldı. Tam metin için Kopyala'yı kullanın."
+    },
+    "tags": {
+      "add": "Etiket ekle",
+      "remove": "{{tag}} etiketini kaldır",
+      "filter": "Etiketler",
+      "all": "Tümü"
+    },
+    "speakers": {
+      "placeholder": "Ad (isteğe bağlı)"
+    },
+    "accuracy": {
+      "pending": "Daha doğru bir döküm hazırlanıyor…",
+      "downloading": "Doğruluk modeli indiriliyor (%{{percent}})…",
+      "transcribing": "Daha doğru bir döküm hazırlanıyor ({{done}} / {{total}})…",
+      "done": "Döküm doğruluk modeliyle kontrol edildi.",
+      "failed": "Doğruluk geçişi çalışamadı; bu canlı döküm.",
+      "retry": "Tekrar dene"
+    },
+    "settings": {
+      "title": "Toplantı Ayarları",
+      "model": {
+        "label": "Toplantılar için Konuşma Modeli",
+        "description": "Canlı dökümü yazan model. Dikte modelinden farklı olabilir.",
+        "sameAsDictation": "Dikteyle aynı ({{model}})",
+        "sameAsDictationNoModel": "Dikteyle aynı"
+      },
+      "accuracy": {
+        "label": "Toplantıdan Sonra Doğruluk Geçişi",
+        "description": "Durdurduğunuzda Kusema iki tarafı {{model}} ({{size}} MB) ile yeniden yazıya döker ve canlı dökümün yerine koyar. Ses bitene kadar saklanır.",
+        "autoOn": "Otomatik (bu bilgisayarda açık)",
+        "autoOff": "Otomatik (bu bilgisayarda kapalı)",
+        "on": "Açık",
+        "off": "Kapalı",
+        "hardware": "Bu bilgisayar: {{memory}} GB bellek, {{cores}} işlemci iş parçacığı, {{gpu}}.",
+        "gpu": "{{memory}} GB ekran kartı",
+        "noGpu": "ekran belleği bildirilmedi",
+        "download": "İlk kullanımda indirilir ({{size}} MB) ve bilinen bir parmak iziyle doğrulanır."
+      },
+      "ai": {
+        "label": "Toplantılar için Yapay Zekâ",
+        "description": "Not yazar, soruları yanıtlar ve e-posta hazırlar. Otomatik önce bu bilgisayardaki yapay zekâyı kullanır.",
+        "policy": "Yöneticiniz toplantılar için yalnızca bu bilgisayardaki yapay zekâya izin veriyor.",
+        "automatic": "Otomatik (önce bu bilgisayar)",
+        "model": "Model (isteğe bağlı)"
+      },
+      "context": {
+        "label": "Yerel Yapay Zekâ Bağlam Boyutu",
+        "description": "Bu bilgisayardaki yapay zekânın bir seferde okuyabileceği metin miktarı. Uzun toplantılar parçalar hâlinde okunur.",
+        "tokens": "{{formatted}} token"
+      },
+      "template": {
+        "label": "Varsayılan Şablon",
+        "description": "Yeni toplantılar için. Her toplantıda değiştirebilirsiniz."
+      },
+      "billing": {
+        "label": "Faturalanabilir Süre Yuvarlama",
+        "description": "Faturalanabilir zaman kaydı şablonu için: toplantı süresi bu değere yukarı yuvarlanır.",
+        "choice0": "Yuvarlama",
+        "choice6": "0,1 saat (6 dakika)",
+        "choice15": "0,25 saat (15 dakika)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Genel",
+          "description": "Özet, kararlar, yapılacaklar"
+        },
+        "action_items": {
+          "name": "Yapılacaklar",
+          "description": "Kim neyi ne zamana kadar yapacak"
+        },
+        "client_intake": {
+          "name": "Müvekkil ön görüşmesi (hukuk)",
+          "description": "Taraflar, olgular, tarihler, hedefler; avukat için taslak"
+        },
+        "billable_time": {
+          "name": "Faturalanabilir zaman kaydı",
+          "description": "Tarih, müvekkil veya dosya, yuvarlanmış süre, açıklama"
+        },
+        "soap": {
+          "name": "SOAP notu",
+          "description": "Subjektif, objektif, değerlendirme, plan; klinisyen için taslak"
+        },
+        "dap": {
+          "name": "DAP notu",
+          "description": "Veri, değerlendirme, plan; klinisyen için taslak"
+        },
+        "lecture": {
+          "name": "Ders notları",
+          "description": "Ana fikirler, terimler, örnekler, sorular"
+        }
+      },
+      "custom": {
+        "title": "Şablonlarınız",
+        "empty": "Henüz yok. Kendi bölüm ve talimatlarınızla bir tane oluşturun.",
+        "new": "Yeni Şablon",
+        "edit": "Düzenle",
+        "delete": "Sil"
+      },
+      "editor": {
+        "newTitle": "Yeni Şablon",
+        "editTitle": "Şablonu Düzenle",
+        "name": "Ad",
+        "sections": "Bölümler, her satıra bir tane",
+        "sectionsPlaceholder": "Özet\nRiskler\nSonraki adımlar",
+        "instructions": "Talimatlar",
+        "instructionsPlaceholder": "Her bölümün ne içermesi gerektiği, kendi sözlerinizle.",
+        "stored": "Toplantılarınızla birlikte şifreli saklanır."
+      }
     }
   }
 }

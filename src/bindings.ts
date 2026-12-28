@@ -1838,9 +1838,9 @@ async stopMeeting() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
-async listMeetings(limit: number, offset: number) : Promise<Result<PagedMeetings, string>> {
+async listMeetings(limit: number, offset: number, tag: string | null) : Promise<Result<PagedMeetings, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("list_meetings", { limit, offset }) };
+    return { status: "ok", data: await TAURI_INVOKE("list_meetings", { limit, offset, tag }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1921,6 +1921,225 @@ async getMeetingStorage() : Promise<Result<MeetingStorage, string>> {
 async changeMeetingAudioRetentionSetting(days: number) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("change_meeting_audio_retention_setting", { days }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingAiPlan(meetingId: number, task: AiTask) : Promise<Result<AiPlan, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_ai_plan", { meetingId, task }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Starts writing notes; progress and the result come as `meeting-notes`
+ * events. A cloud AI needs `confirmed_cloud`.
+ */
+async generateMeetingNotes(meetingId: number, templateId: string | null, confirmedCloud: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("generate_meeting_notes", { meetingId, templateId, confirmedCloud }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async askAboutMeeting(meetingId: number, question: string, confirmedCloud: boolean) : Promise<Result<MeetingQuestion, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ask_about_meeting", { meetingId, question, confirmedCloud }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async listMeetingQuestions(meetingId: number) : Promise<Result<MeetingQuestion[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_meeting_questions", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async clearMeetingQuestions(meetingId: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("clear_meeting_questions", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Starts recording a spoken question from the microphone. Refused while
+ * anything else is recording (dictation, a question already being asked).
+ */
+async startMeetingVoiceQuestion() : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("start_meeting_voice_question") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Stops the spoken question and returns its text, transcribed on this
+ * computer. `cancel`: discard it instead.
+ */
+async stopMeetingVoiceQuestion(cancel: boolean) : Promise<Result<string, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("stop_meeting_voice_question", { cancel }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async draftMeetingEmail(meetingId: number, confirmedCloud: boolean) : Promise<Result<EmailDraft, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("draft_meeting_email", { meetingId, confirmedCloud }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Opens the user's email program with a draft (never sends). Returns
+ * whether the body had to be shortened to fit the link.
+ */
+async openMeetingEmail(subject: string, body: string) : Promise<Result<boolean, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_meeting_email", { subject, body }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async exportMeeting(meetingId: number, format: MeetingExportFormat, includeTranscript: boolean, labels: ExportLabels, path: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("export_meeting", { meetingId, format, includeTranscript, labels, path }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * The export as Markdown text, for Copy.
+ */
+async meetingAsMarkdown(meetingId: number, includeTranscript: boolean, labels: ExportLabels) : Promise<Result<string, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("meeting_as_markdown", { meetingId, includeTranscript, labels }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async editMeetingAiNotes(meetingId: number, notes: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("edit_meeting_ai_notes", { meetingId, notes }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMeetingTemplate(meetingId: number, templateId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_template", { meetingId, templateId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMeetingLocalAiOnly(meetingId: number, on: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_local_ai_only", { meetingId, on }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMeetingMatter(meetingId: number, matter: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_matter", { meetingId, matter }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMeetingTags(meetingId: number, tags: string[]) : Promise<Result<string[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_tags", { meetingId, tags }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async listMeetingTags() : Promise<Result<string[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_meeting_tags") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingSpeakers(meetingId: number) : Promise<Result<MeetingSpeaker[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_speakers", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async renameMeetingSpeaker(meetingId: number, speakerKey: string, name: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("rename_meeting_speaker", { meetingId, speakerKey, name }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async retryMeetingAccuracyPass(meetingId: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("retry_meeting_accuracy_pass", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingJobs() : Promise<Result<MeetingJobs, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_jobs") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingOptions() : Promise<Result<MeetingOptions, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_options") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeMeetingSettings(meetings: MeetingSettings) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meeting_settings", { meetings }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async saveNoteTemplate(template: CustomTemplate) : Promise<Result<CustomTemplate, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("save_note_template", { template }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteNoteTemplate(id: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_note_template", { id }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -2031,6 +2250,41 @@ transcriptionJob: "transcription-job"
 
 /** user-defined types **/
 
+export type AccuracyEvent = { meeting_id: number; progress: AccuracyProgress }
+/**
+ * How a pass is going.
+ */
+export type AccuracyProgress = 
+/**
+ * The model is downloading (percent).
+ */
+{ stage: "downloading"; percent: number } | 
+/**
+ * Transcribing chunk `done + 1` of `total`.
+ */
+{ stage: "transcribing"; done: number; total: number } | { stage: "done" } | { stage: "failed"; error: string }
+/**
+ * The higher-accuracy pass after a meeting.
+ */
+export type AccuracyStatus = 
+/**
+ * Not run (off, or a meeting from before it existed).
+ */
+"none" | 
+/**
+ * Waiting or running; the live transcript shows until it's done, and
+ * the audio is kept until then.
+ */
+"pending" | 
+/**
+ * The transcript is the higher-accuracy one.
+ */
+"done" | 
+/**
+ * It couldn't run (the model couldn't be downloaded, or failed); the
+ * live transcript stays.
+ */
+"failed"
 /**
  * A style that applies to some text, and what the overlay shows for it.
  */
@@ -2065,7 +2319,13 @@ max_audio_retention_days: number | null;
  * Kusema Meetings: the consent reminder shows before every recording,
  * with no "skip for now".
  */
-require_consent_reminder: boolean }
+require_consent_reminder: boolean; 
+/**
+ * Kusema Meetings: notes, questions and drafts about a meeting may
+ * only use AI on this computer (or the office network, where
+ * Privileged mode allows it); never a cloud provider.
+ */
+meetings_local_ai_only: boolean }
 /**
  * What the Cleanup settings say about AI cleanup's provider.
  */
@@ -2078,6 +2338,35 @@ is_local: boolean; has_key: boolean;
  * Privileged mode would refuse it.
  */
 blocked: boolean }
+export type AiPlan = { status: AiPlanStatus; provider: string | null; model: string | null; 
+/**
+ * Where it goes, e.g. "api.openai.com".
+ */
+host: string | null; local_reason: LocalReason | null; 
+/**
+ * Why nothing is set up.
+ */
+detail: string | null; meeting_title: string; 
+/**
+ * Characters of meeting text that would be sent, about.
+ */
+chars: number }
+/**
+ * What the UI shows before a request, and whether it must ask first.
+ */
+export type AiPlanStatus = 
+/**
+ * Local AI: goes ahead (still recorded in the ledger).
+ */
+"ready" | 
+/**
+ * Cloud AI: show what will be sent and ask.
+ */
+"needs_confirmation" | "no_local_ai" | "not_set_up"
+/**
+ * What an AI request is for, to plan it.
+ */
+export type AiTask = "notes" | "question" | "email"
 /**
  * Where an answer goes (the "Answer goes to" setting).
  */
@@ -2129,6 +2418,10 @@ beta_updates?: boolean;
  * then. An administrator's MaxAudioRetentionDays caps it.
  */
 meeting_audio_retention_days?: number; 
+/**
+ * Kusema Meetings: models, AI and templates.
+ */
+meetings?: MeetingSettings; 
 /**
  * The app version whose What's New the user has already seen. Fresh installs
  * default to the current version (nothing is "new" to them). Existing users
@@ -2439,6 +2732,7 @@ export type BetaAvailability = "available" |
  */
 "msi_install"
 export type BindingResponse = { success: boolean; binding: ShortcutBinding | null; error: string | null }
+export type BuiltInTemplate = "general" | "action_items" | "client_intake" | "billable_time" | "soap" | "dap" | "lecture"
 /**
  * Why the built-in search needs the user's go-ahead.
  */
@@ -2505,6 +2799,18 @@ export type CommandInfo = { id: string; group: CommandGroup; phrases: string[];
 in_dictation: boolean }
 export type CustomSounds = { start: boolean; stop: boolean }
 /**
+ * A template the user wrote.
+ */
+export type CustomTemplate = { id: number; name: string; 
+/**
+ * Section headings, in order.
+ */
+sections: string[]; 
+/**
+ * What to put in them, in the user's words.
+ */
+instructions: string }
+/**
  * What kind of data a request carries. Audio isn't one: no code path can send
  * it, and the Privacy page's "0 bytes" rests on that.
  */
@@ -2546,10 +2852,19 @@ export type DictationStatusEvent = { phase: DictationPhase; notice: DictationNot
  * When the session started, in milliseconds since the epoch.
  */
 started_at_ms: number }
+export type EmailDraft = { subject: string; body: string }
 /**
  * The file formats Kusema writes.
  */
 export type ExportFormat = "json" | "csv"
+/**
+ * Headings and labels, translated by the UI.
+ */
+export type ExportLabels = { 
+/**
+ * "27 December 2026, 10:00 · 34 min", formatted by the UI.
+ */
+subtitle: string; notes: string; my_notes: string; transcript: string }
 export type FirstWins = { 
 /**
  * Setup finished, so wins count. Practice in setup doesn't.
@@ -2575,6 +2890,15 @@ export type GlowMode = "dictation" | "continuous" | "ask" | "ask_screen" |
 "meeting"
 export type GlowPalette = "standard" | "color_blind"
 export type GpuDeviceOption = { id: string; name: string; total_vram_mb: number }
+/**
+ * What the accuracy pass needs from the computer.
+ */
+export type Hardware = { memory_gb: number; logical_cores: number; 
+/**
+ * The largest GPU's memory, if transcription can use a GPU (0 when
+ * the GPU doesn't report it).
+ */
+gpu_memory_mb: number | null }
 export type HistoryEntry = { id: number; file_name: string; timestamp: number; saved: boolean; title: string; transcription_text: string; post_processed_text: string | null; post_process_prompt: string | null; post_process_requested: boolean; 
 /**
  * The name of the file this entry was transcribed from; `None` for a
@@ -2748,6 +3072,10 @@ export type LocalAiStatus = { found: boolean;
  * Installed models. Empty when it's running but none are installed yet.
  */
 models: string[]; base_url: string }
+/**
+ * Why only local AI may be used.
+ */
+export type LocalReason = "administrator" | "privileged" | "meeting"
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
 /**
  * A meeting as listed and opened.
@@ -2777,15 +3105,68 @@ pending_chunks: number;
  * When kept audio is deleted (ms since the epoch); none when no audio
  * is kept.
  */
-audio_kept_until: number | null }
+audio_kept_until: number | null; 
+/**
+ * Notes the AI wrote (and the user may have edited), as markdown.
+ */
+ai_notes: string; 
+/**
+ * The template they were written with.
+ */
+ai_notes_template: string; ai_notes_at: number | null; 
+/**
+ * Template for this meeting's notes; empty: the user's default.
+ */
+template_id: string; 
+/**
+ * The title is Kusema's (notes may replace it) until the user edits it.
+ */
+title_auto: boolean; 
+/**
+ * Notes and questions about this meeting use AI on this computer only.
+ */
+local_ai_only: boolean; 
+/**
+ * Client or matter, for a billable time entry.
+ */
+matter: string; accuracy: AccuracyStatus; tags: string[] }
 /**
  * Why a meeting ended, in `meeting-ended`.
  */
 export type MeetingEndReason = "stopped" | "microphone_failed" | "app_exit"
+export type MeetingExportFormat = "markdown" | "docx"
+/**
+ * Which jobs are running, for a page opened mid-way.
+ */
+export type MeetingJobs = { notes: number[]; accuracy: number[] }
 /**
  * Levels for the dual meter, 0..1, sent as `meeting-level`.
  */
 export type MeetingLevels = { mic: number; system: number }
+/**
+ * What the meetings settings need to draw themselves.
+ */
+export type MeetingOptions = { settings: MeetingSettings; hardware: Hardware; 
+/**
+ * The accuracy pass's automatic choice on this computer.
+ */
+accuracy_default: boolean; accuracy_model: ModelChoice | null; 
+/**
+ * Downloaded speech models, for the meetings model.
+ */
+models: ModelChoice[]; dictation_model: string; 
+/**
+ * The administrator allows only local AI for meetings.
+ */
+local_ai_only_policy: boolean; templates: NoteTemplates }
+/**
+ * A question and its answer, kept with the meeting.
+ */
+export type MeetingQuestion = { id: number; meeting_id: number; question: string; answer: string; asked_at: number; 
+/**
+ * Answered from the whole transcript (false: from excerpts).
+ */
+complete: boolean }
 /**
  * One transcribed stretch of one stream.
  */
@@ -2794,6 +3175,45 @@ export type MeetingSegment = { id: number; meeting_id: number; source: SpeakerSo
  * From the start of the meeting.
  */
 start_ms: number; end_ms: number; text: string }
+export type MeetingSettings = { 
+/**
+ * Speech model for live meeting transcripts. None: the dictation
+ * model.
+ */
+model: string | null; 
+/**
+ * Re-transcribe both streams with a larger model after the meeting.
+ * None: on when this computer can handle it.
+ */
+accuracy_pass: boolean | null; accuracy_model: string; 
+/**
+ * AI for notes and questions. None: automatic (AI on this computer
+ * first).
+ */
+ai_provider_id: string | null; 
+/**
+ * Overrides the provider's model for meetings.
+ */
+ai_model: string | null; 
+/**
+ * The context window of the local AI's model, in tokens: notes and
+ * questions are cut to fit it.
+ */
+local_context_tokens: number; 
+/**
+ * Template for new meetings' notes: a built-in id, or `custom:<id>`.
+ */
+default_template: string; 
+/**
+ * Billable time is rounded up to this many minutes (6 = 0.1 hour);
+ * 0: not rounded.
+ */
+billing_increment_minutes: number }
+/**
+ * A meeting's speaker, with the name the user gave it (empty: You or
+ * Others).
+ */
+export type MeetingSpeaker = { speaker_key: string; source: SpeakerSource; display_name: string }
 /**
  * What the live meeting is doing, sent as `meeting-state`.
  */
@@ -2914,6 +3334,7 @@ export type MicTip =
  * Nothing to change.
  */
 "good"
+export type ModelChoice = { id: string; name: string; downloaded: boolean; size_mb: number }
 export type ModelInfo = { id: string; name: string; description: string; filename: string; source: ModelSource; size_mb: number; is_downloaded: boolean; is_downloading: boolean; partial_size: number; accuracy_score: number; speed_score: number; supports_translation: boolean; is_recommended: boolean; supported_languages: string[]; supports_language_selection: boolean; is_custom: boolean; supports_streaming: boolean; supports_language_detection: boolean }
 export type ModelLoadStatus = { is_loaded: boolean; current_model: string | null }
 /**
@@ -2941,6 +3362,19 @@ sha256: string | null } } |
  */
 "Local"
 export type ModelUnloadTimeout = "never" | "immediately" | "min_2" | "min_5" | "min_10" | "min_15" | "hour_1" | "sec_15"
+export type NoteTemplates = { built_in: BuiltInTemplate[]; custom: CustomTemplate[] }
+/**
+ * A notes job's progress, end or failure.
+ */
+export type NotesEvent = { meeting_id: number; progress: NotesProgress | null; done: boolean; error: string | null }
+/**
+ * Where a notes job is.
+ */
+export type NotesProgress = 
+/**
+ * Reading part `done + 1` of `total`.
+ */
+{ stage: "reading"; done: number; total: number } | { stage: "merging" } | { stage: "writing" }
 export type OverlayPosition = "top" | "bottom"
 /**
  * Which recording overlay to display. `Minimal` and `Live` share one base
@@ -3004,7 +3438,17 @@ export type Purpose = "assistant_question" | "screen_question" | "post_processin
 /**
  * Kusema: reading a link the user named: the address, nothing else.
  */
-"link_fetch"
+"link_fetch" | 
+/**
+ * Kusema Meetings: notes, a title or a follow-up email drafted from a
+ * meeting's transcript and the user's notes.
+ */
+"meeting_notes" | 
+/**
+ * Kusema Meetings: a question about one meeting, with its transcript
+ * (or excerpts of it).
+ */
+"meeting_question"
 /**
  * Recording phase events for windows that follow along (onboarding's Try it).
  */

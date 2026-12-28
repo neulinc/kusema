@@ -974,6 +974,102 @@ impl TranscriptionManager {
             .text)
     }
 
+    /// Kusema Meetings: transcribe one chunk (at most ~20 s) on `engine`, a
+    /// worker of the meetings' own, with `model_id` loaded in it first if
+    /// it isn't. Same settings, vocabulary and clean-up as dictation, but
+    /// never translated, and the text never reaches the log. Used for a
+    /// meetings model chosen apart from dictation's, and the accuracy pass.
+    pub fn transcribe_private_on(
+        &self,
+        engine: &EngineSupervisor,
+        loaded_model: &Mutex<Option<String>>,
+        model_id: &str,
+        audio: Vec<f32>,
+    ) -> Result<String> {
+        if audio.is_empty() {
+            return Ok(String::new());
+        }
+        let mut settings = get_settings(&self.app_handle);
+        settings.translate_to_english = false;
+        let info = {
+            let mut loaded = loaded_model.lock().unwrap();
+            match engine.loaded() {
+                Some(info) if loaded.as_deref() == Some(model_id) => info,
+                _ => {
+                    *loaded = None;
+                    let spec = self.load_spec(model_id, &settings)?;
+                    let info = engine
+                        .load(spec)
+                        .map_err(|e| anyhow::anyhow!("Failed to load model {model_id}: {e}"))?;
+                    info!(
+                        "Meetings: loaded '{}' on its own worker (backend '{}', device '{}')",
+                        model_id, info.backend, info.device
+                    );
+                    *loaded = Some(model_id.to_string());
+                    info
+                }
+            }
+        };
+        let plan = self.language_plan(&settings, model_id, &info);
+        let setup = self.setup_for(&info, &settings, &plan, &audio);
+        let transcript = engine
+            .transcribe(audio, setup.run_options.clone())
+            .map_err(|e| {
+                // A crashed worker reloads next time.
+                *loaded_model.lock().unwrap() = None;
+                anyhow::anyhow!("{e}")
+            })?;
+        let (text, model_detected_language) = join_chunks(vec![transcript]);
+        Ok(finish_text(
+            RunOutcome {
+                setup,
+                text,
+                model_detected_language,
+            },
+            &settings,
+        ))
+    }
+
+    /// What loading `model_id` takes: its file, and the accelerator the
+    /// settings choose.
+    fn load_spec(&self, model_id: &str, settings: &AppSettings) -> Result<LoadSpec> {
+        let info = self
+            .model_manager
+            .get_model_info(model_id)
+            .ok_or_else(|| anyhow::anyhow!("Model not found: {model_id}"))?;
+        if !info.is_downloaded {
+            return Err(anyhow::anyhow!("Model not downloaded: {model_id}"));
+        }
+        let path = self.model_manager.get_model_path(model_id)?;
+        let (backend, device) = match resolve_gpu_device(
+            settings.transcribe_accelerator,
+            settings.transcribe_gpu_device.as_deref(),
+        ) {
+            Some(key) => (Backend::Auto, DeviceSelector::Key(key)),
+            None => (
+                select_transcribe_backend(settings.transcribe_accelerator),
+                DeviceSelector::Auto,
+            ),
+        };
+        Ok(LoadSpec {
+            path,
+            backend,
+            device,
+        })
+    }
+
+    /// The GPUs transcription can use, with their memory in MB (0 when not
+    /// reported). The accuracy pass's default depends on them.
+    pub fn gpu_memory_mb(&self) -> Vec<usize> {
+        if transcribe_gpu_disabled_for_host() {
+            return Vec::new();
+        }
+        gpu_device_options(&self.engine)
+            .into_iter()
+            .map(|d| d.total_vram_mb)
+            .collect()
+    }
+
     /// Transcribe a finished recording: what its live decode produced, or a
     /// batch run of the whole recording when there is no live result.
     pub fn transcribe_recording(&self, samples: Vec<f32>) -> Result<Transcription> {

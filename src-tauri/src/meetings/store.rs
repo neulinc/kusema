@@ -16,13 +16,16 @@ use std::sync::Arc;
 use std::time::Duration;
 use zeroize::Zeroizing;
 
+use super::ask::MeetingQuestion;
 use super::crypto::MeetingKeys;
+use super::templates::CustomTemplate;
 use super::types::*;
 
 /// The speaker columns are here from the first version: diarization (a later
 /// stage) relabels "Others" into people without a migration of old rows.
-static MIGRATIONS: &[M] = &[M::up(
-    "CREATE TABLE meetings (
+static MIGRATIONS: &[M] = &[
+    M::up(
+        "CREATE TABLE meetings (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         started_at INTEGER NOT NULL,
@@ -101,12 +104,87 @@ static MIGRATIONS: &[M] = &[M::up(
             VALUES ('delete', old.id, old.text);
         INSERT INTO meeting_segments_fts (rowid, text) VALUES (new.id, new.text);
     END;",
-)];
+    ),
+    // Stage 2: notes, templates, questions, tags, the accuracy pass. Titles
+    // of meetings from before stay as they are (not replaced by notes).
+    M::up(
+        "ALTER TABLE meetings ADD COLUMN ai_notes TEXT NOT NULL DEFAULT '';
+    ALTER TABLE meetings ADD COLUMN ai_notes_template TEXT NOT NULL DEFAULT '';
+    ALTER TABLE meetings ADD COLUMN ai_notes_at INTEGER;
+    ALTER TABLE meetings ADD COLUMN template_id TEXT NOT NULL DEFAULT '';
+    ALTER TABLE meetings ADD COLUMN title_auto INTEGER NOT NULL DEFAULT 1;
+    ALTER TABLE meetings ADD COLUMN local_ai_only INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE meetings ADD COLUMN matter TEXT NOT NULL DEFAULT '';
+    ALTER TABLE meetings ADD COLUMN accuracy TEXT NOT NULL DEFAULT 'none';
+    UPDATE meetings SET title_auto = 0;
+
+    CREATE TABLE meeting_tags (
+        meeting_id INTEGER NOT NULL,
+        tag TEXT NOT NULL,
+        PRIMARY KEY (meeting_id, tag),
+        FOREIGN KEY (meeting_id) REFERENCES meetings(id) ON DELETE CASCADE
+    );
+    CREATE INDEX idx_meeting_tags_tag ON meeting_tags (tag);
+
+    -- Custom note templates: meeting content, so in this encrypted file.
+    CREATE TABLE note_templates (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        sections TEXT NOT NULL DEFAULT '[]',
+        instructions TEXT NOT NULL DEFAULT '',
+        created_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE meeting_questions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        meeting_id INTEGER NOT NULL,
+        question TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        asked_at INTEGER NOT NULL,
+        complete INTEGER NOT NULL DEFAULT 1,
+        FOREIGN KEY (meeting_id) REFERENCES meetings(id) ON DELETE CASCADE
+    );
+    CREATE INDEX idx_meeting_questions ON meeting_questions (meeting_id, asked_at);",
+    ),
+];
 
 const MEETING_COLUMNS: &str = "m.id, m.title, m.started_at, m.ended_at, m.duration_ms, m.status,
     m.system_audio, m.notes, m.audio_kept_until,
     (SELECT COUNT(*) FROM meeting_segments s WHERE s.meeting_id = m.id),
-    (SELECT COUNT(*) FROM meeting_jobs j WHERE j.meeting_id = m.id)";
+    (SELECT COUNT(*) FROM meeting_jobs j WHERE j.meeting_id = m.id),
+    m.ai_notes, m.ai_notes_template, m.ai_notes_at, m.template_id, m.title_auto,
+    m.local_ai_only, m.matter, m.accuracy,
+    (SELECT group_concat(t.tag, char(31)) FROM
+        (SELECT tag FROM meeting_tags WHERE meeting_id = m.id ORDER BY tag) t)";
+
+/// Longest tag, and most tags on one meeting.
+const MAX_TAG_CHARS: usize = 40;
+const MAX_TAGS: usize = 20;
+
+/// Tags as stored: trimmed, without separators, case kept, duplicates
+/// (ignoring case) dropped.
+pub fn clean_tags(tags: &[String]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for tag in tags {
+        let tag: String = tag
+            .chars()
+            .filter(|c| !c.is_control())
+            .collect::<String>()
+            .trim()
+            .trim_start_matches('#')
+            .trim()
+            .chars()
+            .take(MAX_TAG_CHARS)
+            .collect();
+        if !tag.is_empty() && !out.iter().any(|t| t.to_lowercase() == tag.to_lowercase()) {
+            out.push(tag);
+        }
+        if out.len() == MAX_TAGS {
+            break;
+        }
+    }
+    out
+}
 
 /// A new segment's text, for [`MeetingStore::commit_job`].
 pub struct NewText<'a>(pub &'a str);
@@ -382,14 +460,28 @@ impl MeetingStore {
 
     /* ─────────────────────────── reads ─────────────────────────── */
 
+    #[cfg(test)]
     pub fn list_meetings(&self, limit: u32, offset: u32) -> Result<PagedMeetings> {
+        self.list_meetings_tagged(limit, offset, None)
+    }
+
+    /// Meetings newest first; with `tag`, only those carrying it (any case).
+    pub fn list_meetings_tagged(
+        &self,
+        limit: u32,
+        offset: u32,
+        tag: Option<&str>,
+    ) -> Result<PagedMeetings> {
         let conn = self.connection()?;
         let mut stmt = conn.prepare(&format!(
             "SELECT {MEETING_COLUMNS} FROM meetings m
+              WHERE ?3 IS NULL OR EXISTS (SELECT 1 FROM meeting_tags t
+                    WHERE t.meeting_id = m.id AND t.tag = ?3 COLLATE NOCASE)
               ORDER BY m.started_at DESC, m.id DESC LIMIT ?1 OFFSET ?2"
         ))?;
+        let tag = tag.map(str::trim).filter(|t| !t.is_empty());
         let mut meetings = stmt
-            .query_map(params![limit + 1, offset], row_to_meeting)?
+            .query_map(params![limit + 1, offset, tag], row_to_meeting)?
             .collect::<rusqlite::Result<Vec<_>>>()?;
         let has_more = meetings.len() > limit as usize;
         meetings.truncate(limit as usize);
@@ -470,7 +562,7 @@ impl MeetingStore {
 
     pub fn rename(&self, meeting_id: i64, title: &str) -> Result<()> {
         self.connection()?.execute(
-            "UPDATE meetings SET title = ?2 WHERE id = ?1",
+            "UPDATE meetings SET title = ?2, title_auto = 0 WHERE id = ?1",
             params![meeting_id, title],
         )?;
         Ok(())
@@ -536,6 +628,299 @@ impl MeetingStore {
         Ok(ids)
     }
 
+    /* ─────────────────────────── stage 2 ─────────────────────────── */
+
+    /// Every segment of a meeting, in time order (notes and questions).
+    pub fn all_segments(&self, meeting_id: i64) -> Result<Vec<MeetingSegment>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT id, meeting_id, source, speaker_key, start_ms, end_ms, text
+               FROM meeting_segments WHERE meeting_id = ?1
+              ORDER BY start_ms, source, id",
+        )?;
+        let rows = stmt.query_map(params![meeting_id], row_to_segment)?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    /// Segment ids of one meeting matching an FTS5 expression, best first.
+    pub fn search_in_meeting(&self, meeting_id: i64, fts: &str, limit: u32) -> Result<Vec<i64>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT s.id FROM meeting_segments_fts f JOIN meeting_segments s ON s.id = f.rowid
+              WHERE meeting_segments_fts MATCH ?1 AND s.meeting_id = ?2
+              ORDER BY rank LIMIT ?3",
+        )?;
+        let rows = stmt.query_map(params![fts, meeting_id, limit], |row| row.get(0))?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    /// Replaces a meeting's whole transcript in one transaction (the
+    /// accuracy pass): the old text stays until the new is all in.
+    pub fn replace_segments(&self, meeting_id: i64, segments: &[NewSegment]) -> Result<()> {
+        let mut conn = self.connection()?;
+        let tx = conn.transaction()?;
+        tx.execute(
+            "DELETE FROM meeting_segments WHERE meeting_id = ?1",
+            params![meeting_id],
+        )?;
+        for seg in segments.iter().filter(|s| !s.text.trim().is_empty()) {
+            tx.execute(
+                "INSERT INTO meeting_segments (meeting_id, source, speaker_key, start_ms, end_ms, text)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                params![
+                    meeting_id,
+                    seg.source.as_db_str(),
+                    seg.source.default_speaker_key(),
+                    seg.start_ms,
+                    seg.end_ms,
+                    seg.text.trim()
+                ],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn speakers(&self, meeting_id: i64) -> Result<Vec<MeetingSpeaker>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT speaker_key, source, display_name FROM meeting_speakers
+              WHERE meeting_id = ?1 ORDER BY id",
+        )?;
+        let rows = stmt.query_map(params![meeting_id], |row| {
+            Ok(MeetingSpeaker {
+                speaker_key: row.get(0)?,
+                source: SpeakerSource::from_db_str(&row.get::<_, String>(1)?),
+                display_name: row.get(2)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    /// (speaker key, name), for labelling transcripts.
+    pub fn speaker_names(&self, meeting_id: i64) -> Result<Vec<(String, String)>> {
+        Ok(self
+            .speakers(meeting_id)?
+            .into_iter()
+            .map(|s| (s.speaker_key, s.display_name))
+            .collect())
+    }
+
+    pub fn rename_speaker(&self, meeting_id: i64, speaker_key: &str, name: &str) -> Result<()> {
+        self.connection()?.execute(
+            "UPDATE meeting_speakers SET display_name = ?3 WHERE meeting_id = ?1 AND speaker_key = ?2",
+            params![meeting_id, speaker_key, name.trim()],
+        )?;
+        Ok(())
+    }
+
+    /// Stores generated notes; with `title`, also the title, unless the
+    /// user has given the meeting one.
+    pub fn set_ai_notes(
+        &self,
+        meeting_id: i64,
+        notes: &str,
+        template_id: &str,
+        at: i64,
+        title: Option<&str>,
+    ) -> Result<()> {
+        let mut conn = self.connection()?;
+        let tx = conn.transaction()?;
+        tx.execute(
+            "UPDATE meetings SET ai_notes = ?2, ai_notes_template = ?3, ai_notes_at = ?4 WHERE id = ?1",
+            params![meeting_id, notes, template_id, at],
+        )?;
+        if let Some(title) = title.map(str::trim).filter(|t| !t.is_empty()) {
+            tx.execute(
+                "UPDATE meetings SET title = ?2 WHERE id = ?1 AND title_auto = 1",
+                params![meeting_id, title],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// The user's edits to the generated notes.
+    pub fn edit_ai_notes(&self, meeting_id: i64, notes: &str) -> Result<()> {
+        self.connection()?.execute(
+            "UPDATE meetings SET ai_notes = ?2 WHERE id = ?1",
+            params![meeting_id, notes],
+        )?;
+        Ok(())
+    }
+
+    pub fn set_template(&self, meeting_id: i64, template_id: &str) -> Result<()> {
+        self.connection()?.execute(
+            "UPDATE meetings SET template_id = ?2 WHERE id = ?1",
+            params![meeting_id, template_id],
+        )?;
+        Ok(())
+    }
+
+    pub fn set_local_ai_only(&self, meeting_id: i64, on: bool) -> Result<()> {
+        self.connection()?.execute(
+            "UPDATE meetings SET local_ai_only = ?2 WHERE id = ?1",
+            params![meeting_id, on],
+        )?;
+        Ok(())
+    }
+
+    pub fn set_matter(&self, meeting_id: i64, matter: &str) -> Result<()> {
+        self.connection()?.execute(
+            "UPDATE meetings SET matter = ?2 WHERE id = ?1",
+            params![meeting_id, matter.trim()],
+        )?;
+        Ok(())
+    }
+
+    pub fn set_accuracy(&self, meeting_id: i64, status: AccuracyStatus) -> Result<()> {
+        self.connection()?.execute(
+            "UPDATE meetings SET accuracy = ?2 WHERE id = ?1",
+            params![meeting_id, status.as_db_str()],
+        )?;
+        Ok(())
+    }
+
+    /// Complete meetings whose accuracy pass hasn't run yet (it resumes at
+    /// startup).
+    pub fn accuracy_pending(&self) -> Result<Vec<i64>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT id FROM meetings WHERE accuracy = 'pending' AND status = ?1 ORDER BY id",
+        )?;
+        let rows = stmt.query_map(params![MeetingStatus::Complete.as_db_str()], |row| {
+            row.get(0)
+        })?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    /// Replaces a meeting's tags; returns them as stored.
+    pub fn set_tags(&self, meeting_id: i64, tags: &[String]) -> Result<Vec<String>> {
+        let tags = clean_tags(tags);
+        let mut conn = self.connection()?;
+        let tx = conn.transaction()?;
+        tx.execute(
+            "DELETE FROM meeting_tags WHERE meeting_id = ?1",
+            params![meeting_id],
+        )?;
+        for tag in &tags {
+            tx.execute(
+                "INSERT INTO meeting_tags (meeting_id, tag) VALUES (?1, ?2)",
+                params![meeting_id, tag],
+            )?;
+        }
+        tx.commit()?;
+        Ok(tags)
+    }
+
+    /// Every tag in use, for the filter.
+    pub fn all_tags(&self) -> Result<Vec<String>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT tag FROM meeting_tags GROUP BY tag COLLATE NOCASE ORDER BY tag COLLATE NOCASE",
+        )?;
+        let rows = stmt.query_map([], |row| row.get(0))?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    pub fn templates(&self) -> Result<Vec<CustomTemplate>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT id, name, sections, instructions FROM note_templates ORDER BY name COLLATE NOCASE, id",
+        )?;
+        let rows = stmt.query_map([], row_to_template)?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    pub fn template(&self, id: i64) -> Result<Option<CustomTemplate>> {
+        Ok(self
+            .connection()?
+            .query_row(
+                "SELECT id, name, sections, instructions FROM note_templates WHERE id = ?1",
+                params![id],
+                row_to_template,
+            )
+            .optional()?)
+    }
+
+    /// Saves a template (new when its id is 0); returns its id.
+    pub fn save_template(&self, template: &CustomTemplate, now: i64) -> Result<i64> {
+        let conn = self.connection()?;
+        let sections = serde_json::to_string(&template.sections)?;
+        if template.id > 0 {
+            let changed = conn.execute(
+                "UPDATE note_templates SET name = ?2, sections = ?3, instructions = ?4 WHERE id = ?1",
+                params![template.id, template.name, sections, template.instructions],
+            )?;
+            if changed > 0 {
+                return Ok(template.id);
+            }
+        }
+        conn.execute(
+            "INSERT INTO note_templates (name, sections, instructions, created_at) VALUES (?1, ?2, ?3, ?4)",
+            params![template.name, sections, template.instructions, now],
+        )?;
+        Ok(conn.last_insert_rowid())
+    }
+
+    pub fn delete_template(&self, id: i64) -> Result<()> {
+        self.connection()?
+            .execute("DELETE FROM note_templates WHERE id = ?1", params![id])?;
+        Ok(())
+    }
+
+    pub fn add_question(
+        &self,
+        meeting_id: i64,
+        question: &str,
+        answer: &str,
+        asked_at: i64,
+        complete: bool,
+    ) -> Result<MeetingQuestion> {
+        let conn = self.connection()?;
+        conn.execute(
+            "INSERT INTO meeting_questions (meeting_id, question, answer, asked_at, complete)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![meeting_id, question, answer, asked_at, complete],
+        )?;
+        Ok(MeetingQuestion {
+            id: conn.last_insert_rowid(),
+            meeting_id,
+            question: question.to_string(),
+            answer: answer.to_string(),
+            asked_at,
+            complete,
+        })
+    }
+
+    /// A meeting's questions, oldest first.
+    pub fn questions(&self, meeting_id: i64) -> Result<Vec<MeetingQuestion>> {
+        let conn = self.connection()?;
+        let mut stmt = conn.prepare(
+            "SELECT id, meeting_id, question, answer, asked_at, complete FROM meeting_questions
+              WHERE meeting_id = ?1 ORDER BY asked_at, id",
+        )?;
+        let rows = stmt.query_map(params![meeting_id], |row| {
+            Ok(MeetingQuestion {
+                id: row.get(0)?,
+                meeting_id: row.get(1)?,
+                question: row.get(2)?,
+                answer: row.get(3)?,
+                asked_at: row.get(4)?,
+                complete: row.get(5)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+
+    pub fn clear_questions(&self, meeting_id: i64) -> Result<()> {
+        self.connection()?.execute(
+            "DELETE FROM meeting_questions WHERE meeting_id = ?1",
+            params![meeting_id],
+        )?;
+        Ok(())
+    }
+
     pub fn meta(&self, key: &str) -> Result<Option<String>> {
         Ok(self
             .connection()?
@@ -583,6 +968,27 @@ fn row_to_meeting(row: &rusqlite::Row<'_>) -> rusqlite::Result<Meeting> {
         audio_kept_until: row.get(8)?,
         segment_count: row.get(9)?,
         pending_chunks: row.get(10)?,
+        ai_notes: row.get(11)?,
+        ai_notes_template: row.get(12)?,
+        ai_notes_at: row.get(13)?,
+        template_id: row.get(14)?,
+        title_auto: row.get(15)?,
+        local_ai_only: row.get(16)?,
+        matter: row.get(17)?,
+        accuracy: AccuracyStatus::from_db_str(&row.get::<_, String>(18)?),
+        tags: row
+            .get::<_, Option<String>>(19)?
+            .map(|t| t.split('\u{1f}').map(str::to_string).collect())
+            .unwrap_or_default(),
+    })
+}
+
+fn row_to_template(row: &rusqlite::Row<'_>) -> rusqlite::Result<CustomTemplate> {
+    Ok(CustomTemplate {
+        id: row.get(0)?,
+        name: row.get(1)?,
+        sections: serde_json::from_str(&row.get::<_, String>(2)?).unwrap_or_default(),
+        instructions: row.get(3)?,
     })
 }
 
@@ -814,5 +1220,212 @@ mod tests {
         store.set_meta("k", "1").unwrap();
         store.set_meta("k", "2").unwrap();
         assert_eq!(store.meta("k").unwrap().as_deref(), Some("2"));
+    }
+
+    #[test]
+    fn tags_filter_the_list() {
+        let (store, _dir) = temp_store();
+        let a = store.create_meeting("Intake", 1_000, true).unwrap();
+        let b = store.create_meeting("Lecture", 2_000, true).unwrap();
+        let stored = store
+            .set_tags(
+                a,
+                &[
+                    "  #Smith matter ".into(),
+                    "smith MATTER".into(),
+                    "Urgent".into(),
+                    " ".into(),
+                ],
+            )
+            .unwrap();
+        assert_eq!(stored, vec!["Smith matter", "Urgent"]);
+        store.set_tags(b, &["Biology".into()]).unwrap();
+        assert_eq!(
+            store.all_tags().unwrap(),
+            vec!["Biology", "Smith matter", "Urgent"]
+        );
+        let m = store.get_meeting(a).unwrap().unwrap();
+        assert_eq!(m.tags, vec!["Smith matter", "Urgent"]);
+        let only = store.list_meetings_tagged(20, 0, Some("urgent")).unwrap();
+        assert_eq!(
+            only.meetings.iter().map(|m| m.id).collect::<Vec<_>>(),
+            vec![a]
+        );
+        assert_eq!(
+            store
+                .list_meetings_tagged(20, 0, None)
+                .unwrap()
+                .meetings
+                .len(),
+            2
+        );
+        assert_eq!(
+            store
+                .list_meetings_tagged(20, 0, Some(" "))
+                .unwrap()
+                .meetings
+                .len(),
+            2
+        );
+        store.set_tags(a, &[]).unwrap();
+        assert!(store.get_meeting(a).unwrap().unwrap().tags.is_empty());
+        store.delete_meeting(b).unwrap();
+        assert!(store.all_tags().unwrap().is_empty());
+    }
+
+    #[test]
+    fn custom_templates_round_trip_encrypted() {
+        let (store, _dir) = temp_store();
+        let t = CustomTemplate {
+            id: 0,
+            name: "Board minutes".into(),
+            sections: vec!["Motions".into(), "Votes".into()],
+            instructions: "Record who moved and seconded each motion.".into(),
+        };
+        let id = store.save_template(&t, 5).unwrap();
+        assert!(id > 0);
+        let back = store.template(id).unwrap().unwrap();
+        assert_eq!(back, CustomTemplate { id, ..t.clone() });
+        let edited = CustomTemplate {
+            id,
+            name: "Board".into(),
+            ..t.clone()
+        };
+        assert_eq!(store.save_template(&edited, 6).unwrap(), id);
+        assert_eq!(store.templates().unwrap(), vec![edited]);
+        store.delete_template(id).unwrap();
+        assert!(store.templates().unwrap().is_empty());
+        // Nothing of it is readable in the file.
+        let bytes = std::fs::read(store.path()).unwrap();
+        let hay = String::from_utf8_lossy(&bytes);
+        assert!(!hay.contains("seconded"));
+    }
+
+    #[test]
+    fn notes_titles_and_questions() {
+        let (store, _dir) = temp_store();
+        let id = store
+            .create_meeting("Meeting 27 Dec, 10:00", 0, true)
+            .unwrap();
+        assert!(store.get_meeting(id).unwrap().unwrap().title_auto);
+        store
+            .set_ai_notes(
+                id,
+                "## Summary\nBudget agreed.",
+                "general",
+                9,
+                Some("Budget agreed"),
+            )
+            .unwrap();
+        let m = store.get_meeting(id).unwrap().unwrap();
+        assert_eq!(m.title, "Budget agreed");
+        assert_eq!(m.ai_notes_template, "general");
+        assert_eq!(m.ai_notes_at, Some(9));
+        // Once the user names it, notes no longer rename it.
+        store.rename(id, "Q3 budget").unwrap();
+        store
+            .set_ai_notes(id, "## Summary\nOther.", "general", 10, Some("Other"))
+            .unwrap();
+        let m = store.get_meeting(id).unwrap().unwrap();
+        assert_eq!(m.title, "Q3 budget");
+        assert!(!m.title_auto);
+        store.edit_ai_notes(id, "edited").unwrap();
+        store.set_template(id, "soap").unwrap();
+        store.set_local_ai_only(id, true).unwrap();
+        store.set_matter(id, " Smith / 14 ").unwrap();
+        let m = store.get_meeting(id).unwrap().unwrap();
+        assert_eq!(m.ai_notes, "edited");
+        assert_eq!(m.template_id, "soap");
+        assert!(m.local_ai_only);
+        assert_eq!(m.matter, "Smith / 14");
+
+        let q = store
+            .add_question(id, "When?", "Friday [01:02].", 20, true)
+            .unwrap();
+        store
+            .add_question(id, "Who?", "You [00:10].", 21, false)
+            .unwrap();
+        let qs = store.questions(id).unwrap();
+        assert_eq!(qs.len(), 2);
+        assert_eq!(qs[0], q);
+        assert!(!qs[1].complete);
+        store.clear_questions(id).unwrap();
+        assert!(store.questions(id).unwrap().is_empty());
+
+        store.rename_speaker(id, "them", " Dr. Lee ").unwrap();
+        assert!(store
+            .speaker_names(id)
+            .unwrap()
+            .contains(&("them".to_string(), "Dr. Lee".to_string())));
+    }
+
+    #[test]
+    fn the_transcript_is_replaced_whole() {
+        let (store, _dir) = temp_store();
+        let id = store.create_meeting("M", 0, true).unwrap();
+        let j = job(&store, id, SpeakerSource::Mic, 0, 5);
+        store
+            .commit_job(&j, Some(NewText("live words budgit")))
+            .unwrap();
+        store
+            .replace_segments(
+                id,
+                &[
+                    NewSegment {
+                        source: SpeakerSource::Mic,
+                        start_ms: 0,
+                        end_ms: 2_000,
+                        text: "accurate words budget".into(),
+                    },
+                    NewSegment {
+                        source: SpeakerSource::System,
+                        start_ms: 2_000,
+                        end_ms: 4_000,
+                        text: "  ".into(),
+                    },
+                ],
+            )
+            .unwrap();
+        let segs = store.all_segments(id).unwrap();
+        assert_eq!(segs.len(), 1);
+        assert_eq!(segs[0].text, "accurate words budget");
+        // The search index follows.
+        assert!(store.search("budgit", 10).unwrap().is_empty());
+        let hits = store.search_in_meeting(id, "\"budget\"*", 10).unwrap();
+        assert_eq!(hits, vec![segs[0].id]);
+        store.set_accuracy(id, AccuracyStatus::Pending).unwrap();
+        store.set_status(id, MeetingStatus::Complete).unwrap();
+        assert_eq!(store.accuracy_pending().unwrap(), vec![id]);
+        store.set_accuracy(id, AccuracyStatus::Done).unwrap();
+        assert!(store.accuracy_pending().unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_stage_1_database_migrates_and_keeps_its_titles() {
+        let dir = tempfile::tempdir().unwrap();
+        let keys = MeetingKeys::derive(&[3u8; 32]).unwrap();
+        let path = dir.path().join("meetings.db");
+        {
+            // The database as beta.1 left it.
+            let store = MeetingStore {
+                path: path.clone(),
+                key: Arc::new(keys.sqlcipher_pragma()),
+            };
+            let mut conn = store.connection().unwrap();
+            Migrations::new(MIGRATIONS[..1].to_vec())
+                .to_latest(&mut conn)
+                .unwrap();
+            conn.execute(
+                "INSERT INTO meetings (title, started_at, status) VALUES ('Renamed by me', 0, 'complete')",
+                [],
+            )
+            .unwrap();
+        }
+        let store = MeetingStore::open(&path, &keys).unwrap();
+        let m = &store.list_meetings(10, 0).unwrap().meetings[0];
+        assert_eq!(m.title, "Renamed by me");
+        assert!(!m.title_auto);
+        assert_eq!(m.accuracy, AccuracyStatus::None);
+        assert!(m.ai_notes.is_empty() && m.tags.is_empty());
     }
 }

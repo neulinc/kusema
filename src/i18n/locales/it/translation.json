@@ -1373,7 +1373,9 @@
         "update_check": "Controllo degli aggiornamenti",
         "voice_edit": "Modifica vocale",
         "web_search": "Ricerca web",
-        "link_fetch": "Lettura link"
+        "link_fetch": "Lettura link",
+        "meeting_notes": "Note di riunione",
+        "meeting_question": "Domanda su una riunione"
       },
       "data": {
         "text": "Testo",
@@ -1988,7 +1990,6 @@
   "meetings": {
     "title": "Riunioni",
     "beta": "Beta",
-    "intro": "Registra una chiamata e ottieni una trascrizione privata, creata su questo computer. Ciò che dici è etichettato «Tu»; ciò che la chiamata riproduce dagli altoparlanti o dalle cuffie, «Altri». Tutto viene salvato cifrato e niente lascia questo computer.",
     "start": "Avvia riunione",
     "stop": "Interrompi",
     "recording": "Registrazione",
@@ -2085,6 +2086,199 @@
     },
     "errors": {
       "start": "Impossibile avviare la riunione: {{error}}"
+    },
+    "introAi": "Registra una chiamata e ottieni una trascrizione privata, fatta su questo computer. Ciò che dici è etichettato «Tu»; ciò che la chiamata riproduce da altoparlanti o cuffie è «Altri». Tutto è salvato cifrato. Note e domande usano l’IA di questo computer, a meno che tu non scelga un’IA cloud: in quel caso Kusema ti mostra prima cosa verrebbe inviato.",
+    "ai": {
+      "title": "Note IA",
+      "template": "Modello",
+      "generate": "Scrivi note",
+      "regenerate": "Riscrivi",
+      "edit": "Modifica",
+      "empty": "Kusema può scrivere note dalla trascrizione, usando le tue note private come ordine del giorno.",
+      "review": "Scritto dall’IA dalla trascrizione. Controllalo prima di farci affidamento o condividerlo.",
+      "failed": "Impossibile completare: {{error}}",
+      "matter": "Cliente / pratica",
+      "matterPlaceholder": "Per la registrazione del tempo",
+      "notSetUp": "Nessuna IA è ancora configurata per le note delle riunioni.",
+      "noLocal": {
+        "administrator": "L’amministratore consente solo IA su questo computer per le riunioni, e nessuna è configurata.",
+        "privileged": "La modalità Privileged consente solo IA su questo computer, e nessuna è configurata.",
+        "meeting": "Questa riunione usa solo IA su questo computer, e nessuna è configurata."
+      },
+      "setUp": "Configura IA",
+      "progress": {
+        "starting": "Avvio…",
+        "reading": "Lettura della trascrizione, parte {{done}} di {{total}}…",
+        "merging": "Unione delle parti…",
+        "writing": "Scrittura delle note…"
+      },
+      "cloud": {
+        "title": "Inviare a un’IA cloud?",
+        "description": "Questo usa {{provider}}: il testo della riunione lascia questo computer e va a {{host}}.",
+        "meeting": "Riunione",
+        "size": "Quantità",
+        "characters": "Circa {{chars}} caratteri di trascrizione e note",
+        "destination": "Inviato a",
+        "ledger": "La richiesta viene annotata nel registro della privacy. L’audio non viene mai inviato.",
+        "send": "Invia"
+      },
+      "localOnly": {
+        "label": "Solo IA locale",
+        "description": "Note, domande ed email di questa riunione usano IA su questo computer, mai un’IA cloud.",
+        "forced": "L’amministratore consente solo IA su questo computer per le riunioni."
+      }
+    },
+    "questions": {
+      "title": "Chiedi su questa riunione",
+      "placeholder": "Fai una domanda su questa riunione",
+      "listening": "In ascolto… premi di nuovo il microfono per finire",
+      "ask": "Chiedi",
+      "voice": "Chiedi a voce",
+      "stopVoice": "Finisci di parlare",
+      "voiceFailed": "Domanda non compresa: {{error}}",
+      "transcribing": "Trascrizione della domanda…",
+      "thinking": "Lettura della riunione…",
+      "fromExcerpts": "Risposta basata su estratti di una trascrizione lunga; ciò che non è stato trovato potrebbe comunque essere stato detto.",
+      "clear": "Cancella domande"
+    },
+    "share": {
+      "title": "Esporta e condividi",
+      "includeTranscript": "Includi la trascrizione",
+      "exportWord": "Esporta in Word",
+      "exportMarkdown": "Esporta in Markdown",
+      "copy": "Copia",
+      "copied": "Copiato.",
+      "copyFailed": "Impossibile copiare.",
+      "exported": "Esportato.",
+      "word": "Documento Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Note",
+        "myNotes": "Le mie note",
+        "transcript": "Trascrizione"
+      }
+    },
+    "email": {
+      "draft": "Bozza di email di follow-up",
+      "drafting": "Stesura dell’email…",
+      "needsNotes": "Scrivi prima le note; l’email viene preparata da quelle.",
+      "title": "Email di follow-up",
+      "subject": "Oggetto",
+      "body": "Messaggio",
+      "open": "Apri nell’app di posta",
+      "close": "Chiudi",
+      "neverSent": "Kusema non invia mai email. Controlla la bozza, poi copiala o aprila nella tua app di posta.",
+      "shortened": "Il messaggio era troppo lungo per un link email ed è stato accorciato. Usa Copia per il testo completo."
+    },
+    "tags": {
+      "add": "Aggiungi tag",
+      "remove": "Rimuovi il tag {{tag}}",
+      "filter": "Tag",
+      "all": "Tutti"
+    },
+    "speakers": {
+      "placeholder": "Nome (facoltativo)"
+    },
+    "accuracy": {
+      "pending": "Creazione di una trascrizione più accurata…",
+      "downloading": "Download del modello di accuratezza ({{percent}}%)…",
+      "transcribing": "Creazione di una trascrizione più accurata ({{done}} di {{total}})…",
+      "done": "Trascrizione verificata con il modello di accuratezza.",
+      "failed": "Il passaggio di accuratezza non è riuscito; questa è la trascrizione dal vivo.",
+      "retry": "Riprova"
+    },
+    "settings": {
+      "title": "Impostazioni riunioni",
+      "model": {
+        "label": "Modello vocale per le riunioni",
+        "description": "Il modello che scrive la trascrizione dal vivo. Può essere diverso da quello della dettatura.",
+        "sameAsDictation": "Come la dettatura ({{model}})",
+        "sameAsDictationNoModel": "Come la dettatura"
+      },
+      "accuracy": {
+        "label": "Passaggio di accuratezza dopo la riunione",
+        "description": "Dopo lo stop, Kusema ritrascrive entrambi i lati con {{model}} ({{size}} MB) e sostituisce la trascrizione dal vivo. L’audio è conservato fino alla fine.",
+        "autoOn": "Automatico (attivo su questo computer)",
+        "autoOff": "Automatico (disattivo su questo computer)",
+        "on": "Attivo",
+        "off": "Disattivo",
+        "hardware": "Questo computer: {{memory}} GB di memoria, {{cores}} thread del processore, {{gpu}}.",
+        "gpu": "scheda grafica con {{memory}} GB",
+        "noGpu": "nessuna memoria grafica rilevata",
+        "download": "Scaricato al primo uso ({{size}} MB) e verificato con un’impronta nota."
+      },
+      "ai": {
+        "label": "IA per le riunioni",
+        "description": "Scrive note, risponde alle domande e prepara email. Automatico usa prima l’IA di questo computer.",
+        "policy": "L’amministratore consente solo IA su questo computer per le riunioni.",
+        "automatic": "Automatico (prima questo computer)",
+        "model": "Modello (facoltativo)"
+      },
+      "context": {
+        "label": "Dimensione del contesto dell’IA locale",
+        "description": "Quanto testo l’IA di questo computer può leggere in una volta. Le riunioni lunghe vengono lette a parti.",
+        "tokens": "{{formatted}} token"
+      },
+      "template": {
+        "label": "Modello predefinito",
+        "description": "Per le nuove riunioni. Puoi cambiarlo per ogni riunione."
+      },
+      "billing": {
+        "label": "Arrotondamento del tempo fatturabile",
+        "description": "Per il modello Registrazione tempo fatturabile: la durata viene arrotondata per eccesso a questo valore.",
+        "choice0": "Non arrotondare",
+        "choice6": "0,1 ore (6 minuti)",
+        "choice15": "0,25 ore (15 minuti)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Generale",
+          "description": "Riepilogo, decisioni, azioni"
+        },
+        "action_items": {
+          "name": "Azioni",
+          "description": "Chi fa cosa, ed entro quando"
+        },
+        "client_intake": {
+          "name": "Colloquio iniziale (legale)",
+          "description": "Parti, fatti, date, obiettivi; una bozza per l’avvocato"
+        },
+        "billable_time": {
+          "name": "Registrazione tempo fatturabile",
+          "description": "Data, cliente o pratica, tempo arrotondato, descrizione"
+        },
+        "soap": {
+          "name": "Nota SOAP",
+          "description": "Soggettivo, oggettivo, valutazione, piano; una bozza per il clinico"
+        },
+        "dap": {
+          "name": "Nota DAP",
+          "description": "Dati, valutazione, piano; una bozza per il clinico"
+        },
+        "lecture": {
+          "name": "Appunti di lezione",
+          "description": "Idee chiave, termini, esempi, domande"
+        }
+      },
+      "custom": {
+        "title": "I tuoi modelli",
+        "empty": "Ancora nessuno. Creane uno con sezioni e istruzioni tue.",
+        "new": "Nuovo modello",
+        "edit": "Modifica",
+        "delete": "Elimina"
+      },
+      "editor": {
+        "newTitle": "Nuovo modello",
+        "editTitle": "Modifica modello",
+        "name": "Nome",
+        "sections": "Sezioni, una per riga",
+        "sectionsPlaceholder": "Riepilogo\nRischi\nProssimi passi",
+        "instructions": "Istruzioni",
+        "instructionsPlaceholder": "Cosa deve contenere ogni sezione, con parole tue.",
+        "stored": "Salvato cifrato con le tue riunioni."
+      }
     }
   }
 }

@@ -1370,7 +1370,9 @@
         "update_check": "Updateprüfung",
         "voice_edit": "Sprachbearbeitung",
         "web_search": "Websuche",
-        "link_fetch": "Link lesen"
+        "link_fetch": "Link lesen",
+        "meeting_notes": "Besprechungsnotizen",
+        "meeting_question": "Frage zu einer Besprechung"
       },
       "data": {
         "text": "Text",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Besprechungen",
     "beta": "Beta",
-    "intro": "Nimm ein Gespräch auf und erhalte ein privates Transkript, erstellt auf diesem Computer. Was du sagst, steht unter „Du“; was das Gespräch über deine Lautsprecher oder Kopfhörer abspielt, unter „Andere“. Alles wird verschlüsselt gespeichert, und nichts verlässt diesen Computer.",
     "start": "Besprechung starten",
     "stop": "Beenden",
     "recording": "Aufnahme läuft",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Die Besprechung konnte nicht gestartet werden: {{error}}"
+    },
+    "introAi": "Nimm einen Anruf auf und erhalte ein privates Transkript, erstellt auf diesem Computer. Was du sagst, heißt „Du“; was der Anruf über Lautsprecher oder Kopfhörer abspielt, heißt „Andere“. Alles wird verschlüsselt gespeichert. Notizen und Fragen nutzen die KI auf diesem Computer, außer du wählst eine Cloud-KI – dann zeigt Kusema vorher, was gesendet würde.",
+    "ai": {
+      "title": "KI-Notizen",
+      "template": "Vorlage",
+      "generate": "Notizen schreiben",
+      "regenerate": "Neu schreiben",
+      "edit": "Bearbeiten",
+      "empty": "Kusema kann aus dem Transkript Notizen schreiben und nutzt deine privaten Notizen als Tagesordnung.",
+      "review": "Von KI aus dem Transkript geschrieben. Prüfe es, bevor du dich darauf verlässt oder es teilst.",
+      "failed": "Konnte nicht abgeschlossen werden: {{error}}",
+      "matter": "Mandant / Akte",
+      "matterPlaceholder": "Für den Zeiteintrag",
+      "notSetUp": "Für Besprechungsnotizen ist noch keine KI eingerichtet.",
+      "noLocal": {
+        "administrator": "Deine Administration erlaubt für Besprechungen nur KI auf diesem Computer, und keine ist eingerichtet.",
+        "privileged": "Der Privileged-Modus erlaubt nur KI auf diesem Computer, und keine ist eingerichtet.",
+        "meeting": "Diese Besprechung nutzt nur KI auf diesem Computer, und keine ist eingerichtet."
+      },
+      "setUp": "KI einrichten",
+      "progress": {
+        "starting": "Wird gestartet …",
+        "reading": "Transkript wird gelesen, Teil {{done}} von {{total}} …",
+        "merging": "Teile werden zusammengeführt …",
+        "writing": "Notizen werden geschrieben …"
+      },
+      "cloud": {
+        "title": "An eine Cloud-KI senden?",
+        "description": "Dies nutzt {{provider}}: Besprechungstext verlässt diesen Computer und geht an {{host}}.",
+        "meeting": "Besprechung",
+        "size": "Umfang",
+        "characters": "Etwa {{chars}} Zeichen aus Transkript und Notizen",
+        "destination": "Gesendet an",
+        "ledger": "Die Anfrage wird im Datenschutzprotokoll festgehalten. Audio wird nie gesendet.",
+        "send": "Senden"
+      },
+      "localOnly": {
+        "label": "Nur lokale KI",
+        "description": "Notizen, Fragen und E-Mails zu dieser Besprechung nutzen KI auf diesem Computer, nie eine Cloud-KI.",
+        "forced": "Deine Administration erlaubt für Besprechungen nur KI auf diesem Computer."
+      }
+    },
+    "questions": {
+      "title": "Fragen zu dieser Besprechung",
+      "placeholder": "Stelle eine Frage zu dieser Besprechung",
+      "listening": "Hört zu … drücke erneut aufs Mikrofon, um abzuschließen",
+      "ask": "Fragen",
+      "voice": "Per Sprache fragen",
+      "stopVoice": "Sprechen beenden",
+      "voiceFailed": "Die Frage war nicht zu verstehen: {{error}}",
+      "transcribing": "Deine Frage wird transkribiert …",
+      "thinking": "Besprechung wird gelesen …",
+      "fromExcerpts": "Aus Teilen eines langen Transkripts beantwortet; was nicht gefunden wurde, kann trotzdem gesagt worden sein.",
+      "clear": "Fragen löschen"
+    },
+    "share": {
+      "title": "Exportieren und teilen",
+      "includeTranscript": "Transkript einschließen",
+      "exportWord": "Als Word exportieren",
+      "exportMarkdown": "Als Markdown exportieren",
+      "copy": "Kopieren",
+      "copied": "Kopiert.",
+      "copyFailed": "Kopieren fehlgeschlagen.",
+      "exported": "Exportiert.",
+      "word": "Word-Dokument",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Notizen",
+        "myNotes": "Meine Notizen",
+        "transcript": "Transkript"
+      }
+    },
+    "email": {
+      "draft": "Folge-E-Mail entwerfen",
+      "drafting": "E-Mail wird entworfen …",
+      "needsNotes": "Schreibe zuerst Notizen; die E-Mail wird daraus entworfen.",
+      "title": "Folge-E-Mail",
+      "subject": "Betreff",
+      "body": "Nachricht",
+      "open": "In E-Mail-Programm öffnen",
+      "close": "Schließen",
+      "neverSent": "Kusema sendet nie E-Mails. Prüfe den Entwurf, dann kopiere ihn oder öffne ihn in deinem E-Mail-Programm.",
+      "shortened": "Die Nachricht war für einen E-Mail-Link zu lang und wurde gekürzt. Nutze „Kopieren“ für den vollen Text."
+    },
+    "tags": {
+      "add": "Schlagwort hinzufügen",
+      "remove": "Schlagwort {{tag}} entfernen",
+      "filter": "Schlagwörter",
+      "all": "Alle"
+    },
+    "speakers": {
+      "placeholder": "Name (optional)"
+    },
+    "accuracy": {
+      "pending": "Genaueres Transkript wird erstellt …",
+      "downloading": "Genauigkeitsmodell wird heruntergeladen ({{percent}} %) …",
+      "transcribing": "Genaueres Transkript wird erstellt ({{done}} von {{total}}) …",
+      "done": "Transkript mit dem Genauigkeitsmodell geprüft.",
+      "failed": "Der Genauigkeitsdurchlauf konnte nicht laufen; dies ist das Live-Transkript.",
+      "retry": "Erneut versuchen"
+    },
+    "settings": {
+      "title": "Besprechungseinstellungen",
+      "model": {
+        "label": "Sprachmodell für Besprechungen",
+        "description": "Das Modell für das Live-Transkript. Es kann ein anderes sein als beim Diktieren.",
+        "sameAsDictation": "Wie beim Diktieren ({{model}})",
+        "sameAsDictationNoModel": "Wie beim Diktieren"
+      },
+      "accuracy": {
+        "label": "Genauigkeitsdurchlauf nach der Besprechung",
+        "description": "Nach dem Stopp transkribiert Kusema beide Seiten erneut mit {{model}} ({{size}} MB) und ersetzt das Live-Transkript. Das Audio bleibt bis dahin erhalten.",
+        "autoOn": "Automatisch (an für diesen Computer)",
+        "autoOff": "Automatisch (aus für diesen Computer)",
+        "on": "An",
+        "off": "Aus",
+        "hardware": "Dieser Computer: {{memory}} GB Arbeitsspeicher, {{cores}} Prozessor-Threads, {{gpu}}.",
+        "gpu": "Grafik mit {{memory}} GB",
+        "noGpu": "kein Grafikspeicher gemeldet",
+        "download": "Wird beim ersten Mal heruntergeladen ({{size}} MB) und gegen einen bekannten Fingerabdruck geprüft."
+      },
+      "ai": {
+        "label": "KI für Besprechungen",
+        "description": "Schreibt Notizen, beantwortet Fragen und entwirft E-Mails. Automatisch nutzt zuerst KI auf diesem Computer.",
+        "policy": "Deine Administration erlaubt für Besprechungen nur KI auf diesem Computer.",
+        "automatic": "Automatisch (zuerst dieser Computer)",
+        "model": "Modell (optional)"
+      },
+      "context": {
+        "label": "Kontextgröße der lokalen KI",
+        "description": "Wie viel Text die KI auf diesem Computer auf einmal lesen kann. Lange Besprechungen werden passend in Teilen gelesen.",
+        "tokens": "{{formatted}} Tokens"
+      },
+      "template": {
+        "label": "Standardvorlage",
+        "description": "Für neue Besprechungen. Du kannst sie je Besprechung ändern."
+      },
+      "billing": {
+        "label": "Rundung abrechenbarer Zeit",
+        "description": "Für die Vorlage „Abrechenbarer Zeiteintrag“: Die Besprechungsdauer wird darauf aufgerundet.",
+        "choice0": "Nicht runden",
+        "choice6": "0,1 Stunde (6 Minuten)",
+        "choice15": "0,25 Stunde (15 Minuten)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Allgemein",
+          "description": "Zusammenfassung, Entscheidungen, Aufgaben"
+        },
+        "action_items": {
+          "name": "Aufgaben",
+          "description": "Wer macht was, bis wann"
+        },
+        "client_intake": {
+          "name": "Mandantenaufnahme (Recht)",
+          "description": "Parteien, Fakten, Daten, Ziele; ein Entwurf für die Anwältin oder den Anwalt"
+        },
+        "billable_time": {
+          "name": "Abrechenbarer Zeiteintrag",
+          "description": "Datum, Mandant oder Akte, gerundete Zeit, Leistungsbeschreibung"
+        },
+        "soap": {
+          "name": "SOAP-Notiz",
+          "description": "Subjektiv, objektiv, Beurteilung, Plan; ein Entwurf für das Fachpersonal"
+        },
+        "dap": {
+          "name": "DAP-Notiz",
+          "description": "Daten, Beurteilung, Plan; ein Entwurf für das Fachpersonal"
+        },
+        "lecture": {
+          "name": "Vorlesungsnotizen",
+          "description": "Kernideen, Begriffe, Beispiele, Fragen"
+        }
+      },
+      "custom": {
+        "title": "Deine Vorlagen",
+        "empty": "Noch keine. Erstelle eine mit eigenen Abschnitten und Anweisungen.",
+        "new": "Neue Vorlage",
+        "edit": "Bearbeiten",
+        "delete": "Löschen"
+      },
+      "editor": {
+        "newTitle": "Neue Vorlage",
+        "editTitle": "Vorlage bearbeiten",
+        "name": "Name",
+        "sections": "Abschnitte, einer pro Zeile",
+        "sectionsPlaceholder": "Zusammenfassung\nRisiken\nNächste Schritte",
+        "instructions": "Anweisungen",
+        "instructionsPlaceholder": "Was in jeden Abschnitt gehört, in deinen Worten.",
+        "stored": "Verschlüsselt mit deinen Besprechungen gespeichert."
+      }
     }
   }
 }

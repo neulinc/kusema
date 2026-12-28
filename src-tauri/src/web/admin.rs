@@ -12,6 +12,7 @@
 //! | `DisableMeetings`    | REG_DWORD | 1: no Meetings page; meetings can't be recorded       |
 //! | `MaxAudioRetentionDays` | REG_DWORD | Most days meeting audio may be kept (0: never kept) |
 //! | `RequireConsentReminder` | REG_DWORD | 1: the recording-consent reminder can't be skipped |
+//! | `MeetingsLocalAIOnly` | REG_DWORD | 1: meeting notes and questions use AI on this computer only |
 //!
 //! Read once at startup: a change applies the next time Kusema starts.
 //! See docs/it-admin.md.
@@ -43,6 +44,10 @@ pub struct AdminPolicy {
     /// Kusema Meetings: the consent reminder shows before every recording,
     /// with no "skip for now".
     pub require_consent_reminder: bool,
+    /// Kusema Meetings: notes, questions and drafts about a meeting may
+    /// only use AI on this computer (or the office network, where
+    /// Privileged mode allows it); never a cloud provider.
+    pub meetings_local_ai_only: bool,
 }
 
 impl AdminPolicy {
@@ -97,6 +102,9 @@ fn read_registry() -> AdminPolicy {
     let require_consent_reminder = key
         .get_value::<u32, _>("RequireConsentReminder")
         .is_ok_and(|v| v != 0);
+    let meetings_local_ai_only = key
+        .get_value::<u32, _>("MeetingsLocalAIOnly")
+        .is_ok_and(|v| v != 0);
     AdminPolicy {
         disable_web_access,
         hidden_providers,
@@ -105,6 +113,7 @@ fn read_registry() -> AdminPolicy {
         disable_meetings,
         max_audio_retention_days,
         require_consent_reminder,
+        meetings_local_ai_only,
     }
 }
 

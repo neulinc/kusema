@@ -1370,7 +1370,9 @@
         "update_check": "Søgning efter opdatering",
         "voice_edit": "Stemmeredigering",
         "web_search": "Websøgning",
-        "link_fetch": "Læsning af link"
+        "link_fetch": "Læsning af link",
+        "meeting_notes": "Mødenoter",
+        "meeting_question": "Spørgsmål om et møde"
       },
       "data": {
         "text": "Tekst",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Møder",
     "beta": "Beta",
-    "intro": "Optag et opkald, og få en privat transskription, lavet på denne computer. Det, du siger, mærkes \"Dig\"; det, opkaldet afspiller i dine højttalere eller hovedtelefoner, mærkes \"Andre\". Alt gemmes krypteret, og intet forlader denne computer.",
     "start": "Start møde",
     "stop": "Stop",
     "recording": "Optager",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Mødet kunne ikke startes: {{error}}"
+    },
+    "introAi": "Optag et opkald og få en privat transskription, lavet på denne computer. Det, du siger, mærkes »Dig«; det, opkaldet afspiller i højttalere eller hovedtelefoner, mærkes »Andre«. Alt gemmes krypteret. Noter og spørgsmål bruger AI på denne computer, medmindre du vælger en cloud-AI – så viser Kusema først, hvad der ville blive sendt.",
+    "ai": {
+      "title": "AI-noter",
+      "template": "Skabelon",
+      "generate": "Skriv noter",
+      "regenerate": "Skriv igen",
+      "edit": "Rediger",
+      "empty": "Kusema kan skrive noter ud fra transskriptionen og bruger dine private noter som dagsorden.",
+      "review": "Skrevet af AI ud fra transskriptionen. Tjek det, før du stoler på det eller deler det.",
+      "failed": "Kunne ikke afsluttes: {{error}}",
+      "matter": "Klient / sag",
+      "matterPlaceholder": "Til tidsregistreringen",
+      "notSetUp": "Der er endnu ingen AI sat op til mødenoter.",
+      "noLocal": {
+        "administrator": "Din administrator tillader kun AI på denne computer til møder, og ingen er sat op.",
+        "privileged": "Privileged-tilstand tillader kun AI på denne computer, og ingen er sat op.",
+        "meeting": "Dette møde bruger kun AI på denne computer, og ingen er sat op."
+      },
+      "setUp": "Opsæt AI",
+      "progress": {
+        "starting": "Starter…",
+        "reading": "Læser transskriptionen, del {{done}} af {{total}}…",
+        "merging": "Samler delene…",
+        "writing": "Skriver noterne…"
+      },
+      "cloud": {
+        "title": "Send til en cloud-AI?",
+        "description": "Dette bruger {{provider}}, så mødetekst forlader computeren og sendes til {{host}}.",
+        "meeting": "Møde",
+        "size": "Mængde",
+        "characters": "Omkring {{chars}} tegn transskription og noter",
+        "destination": "Sendes til",
+        "ledger": "Anmodningen registreres i privatlivsloggen. Lyd sendes aldrig.",
+        "send": "Send"
+      },
+      "localOnly": {
+        "label": "Kun lokal AI",
+        "description": "Noter, spørgsmål og e-mails til dette møde bruger AI på denne computer, aldrig en cloud-AI.",
+        "forced": "Din administrator tillader kun AI på denne computer til møder."
+      }
+    },
+    "questions": {
+      "title": "Spørg om dette møde",
+      "placeholder": "Stil et spørgsmål om dette møde",
+      "listening": "Lytter… tryk på mikrofonen igen for at afslutte",
+      "ask": "Spørg",
+      "voice": "Spørg med stemmen",
+      "stopVoice": "Stop med at tale",
+      "voiceFailed": "Spørgsmålet kunne ikke høres: {{error}}",
+      "transcribing": "Transskriberer dit spørgsmål…",
+      "thinking": "Læser mødet…",
+      "fromExcerpts": "Besvaret ud fra dele af en lang transskription; noget, der ikke blev fundet, kan stadig være sagt.",
+      "clear": "Ryd spørgsmål"
+    },
+    "share": {
+      "title": "Eksporter og del",
+      "includeTranscript": "Medtag transskriptionen",
+      "exportWord": "Eksporter til Word",
+      "exportMarkdown": "Eksporter til Markdown",
+      "copy": "Kopiér",
+      "copied": "Kopieret.",
+      "copyFailed": "Kunne ikke kopiere.",
+      "exported": "Eksporteret.",
+      "word": "Word-dokument",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Noter",
+        "myNotes": "Mine noter",
+        "transcript": "Transskription"
+      }
+    },
+    "email": {
+      "draft": "Skriv opfølgningsmail",
+      "drafting": "Skriver mailen…",
+      "needsNotes": "Skriv noter først; mailen skrives ud fra dem.",
+      "title": "Opfølgningsmail",
+      "subject": "Emne",
+      "body": "Besked",
+      "open": "Åbn i mailprogram",
+      "close": "Luk",
+      "neverSent": "Kusema sender aldrig mails. Tjek udkastet, og kopiér det eller åbn det i dit mailprogram.",
+      "shortened": "Beskeden var for lang til et maillink og blev forkortet. Brug Kopiér for hele teksten."
+    },
+    "tags": {
+      "add": "Tilføj mærke",
+      "remove": "Fjern mærket {{tag}}",
+      "filter": "Mærker",
+      "all": "Alle"
+    },
+    "speakers": {
+      "placeholder": "Navn (valgfrit)"
+    },
+    "accuracy": {
+      "pending": "Laver en mere præcis transskription…",
+      "downloading": "Henter præcisionsmodellen ({{percent}} %)…",
+      "transcribing": "Laver en mere præcis transskription ({{done}} af {{total}})…",
+      "done": "Transskriptionen er tjekket med præcisionsmodellen.",
+      "failed": "Præcisionskørslen kunne ikke køre; dette er live-transskriptionen.",
+      "retry": "Prøv igen"
+    },
+    "settings": {
+      "title": "Mødeindstillinger",
+      "model": {
+        "label": "Talemodel til møder",
+        "description": "Modellen, der skriver live-transskriptionen. Den kan være en anden end den, du dikterer med.",
+        "sameAsDictation": "Samme som diktering ({{model}})",
+        "sameAsDictationNoModel": "Samme som diktering"
+      },
+      "accuracy": {
+        "label": "Præcisionskørsel efter mødet",
+        "description": "Når du stopper, transskriberer Kusema begge sider igen med {{model}} ({{size}} MB) og erstatter live-transskriptionen. Lyden gemmes, til den er færdig.",
+        "autoOn": "Automatisk (til for denne computer)",
+        "autoOff": "Automatisk (fra for denne computer)",
+        "on": "Til",
+        "off": "Fra",
+        "hardware": "Denne computer: {{memory}} GB hukommelse, {{cores}} processortråde, {{gpu}}.",
+        "gpu": "grafikkort med {{memory}} GB",
+        "noGpu": "ingen grafikhukommelse rapporteret",
+        "download": "Hentes første gang ({{size}} MB) og tjekkes mod et kendt fingeraftryk."
+      },
+      "ai": {
+        "label": "AI til møder",
+        "description": "Skriver noter, besvarer spørgsmål og skriver mails. Automatisk bruger AI på denne computer først.",
+        "policy": "Din administrator tillader kun AI på denne computer til møder.",
+        "automatic": "Automatisk (denne computer først)",
+        "model": "Model (valgfrit)"
+      },
+      "context": {
+        "label": "Kontekststørrelse for lokal AI",
+        "description": "Hvor meget tekst AI'en på denne computer kan læse ad gangen. Lange møder læses i dele.",
+        "tokens": "{{formatted}} tokens"
+      },
+      "template": {
+        "label": "Standardskabelon",
+        "description": "Til nye møder. Du kan ændre den for hvert møde."
+      },
+      "billing": {
+        "label": "Afrunding af fakturerbar tid",
+        "description": "Til skabelonen Fakturerbar tidsregistrering: mødets længde rundes op til dette.",
+        "choice0": "Rund ikke af",
+        "choice6": "0,1 time (6 minutter)",
+        "choice15": "0,25 time (15 minutter)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Generelt",
+          "description": "Resumé, beslutninger, opgaver"
+        },
+        "action_items": {
+          "name": "Opgaver",
+          "description": "Hvem gør hvad, og hvornår"
+        },
+        "client_intake": {
+          "name": "Klientindtag (jura)",
+          "description": "Parter, fakta, datoer, mål; et udkast til advokaten"
+        },
+        "billable_time": {
+          "name": "Fakturerbar tidsregistrering",
+          "description": "Dato, klient eller sag, afrundet tid, beskrivelse"
+        },
+        "soap": {
+          "name": "SOAP-notat",
+          "description": "Subjektivt, objektivt, vurdering, plan; et udkast til behandleren"
+        },
+        "dap": {
+          "name": "DAP-notat",
+          "description": "Data, vurdering, plan; et udkast til behandleren"
+        },
+        "lecture": {
+          "name": "Forelæsningsnoter",
+          "description": "Hovedideer, begreber, eksempler, spørgsmål"
+        }
+      },
+      "custom": {
+        "title": "Dine skabeloner",
+        "empty": "Ingen endnu. Lav en med dine egne afsnit og instruktioner.",
+        "new": "Ny skabelon",
+        "edit": "Rediger",
+        "delete": "Slet"
+      },
+      "editor": {
+        "newTitle": "Ny skabelon",
+        "editTitle": "Rediger skabelon",
+        "name": "Navn",
+        "sections": "Afsnit, ét pr. linje",
+        "sectionsPlaceholder": "Resumé\nRisici\nNæste skridt",
+        "instructions": "Instruktioner",
+        "instructionsPlaceholder": "Hvad hvert afsnit skal indeholde, med dine ord.",
+        "stored": "Gemt krypteret sammen med dine møder."
+      }
     }
   }
 }

@@ -1370,7 +1370,9 @@
         "update_check": "Pemeriksaan pembaruan",
         "voice_edit": "Edit suara",
         "web_search": "Pencarian web",
-        "link_fetch": "Pembacaan tautan"
+        "link_fetch": "Pembacaan tautan",
+        "meeting_notes": "Catatan rapat",
+        "meeting_question": "Pertanyaan tentang rapat"
       },
       "data": {
         "text": "Teks",
@@ -1980,7 +1982,6 @@
   "meetings": {
     "title": "Rapat",
     "beta": "Beta",
-    "intro": "Rekam panggilan dan dapatkan transkrip pribadi yang dibuat di komputer ini. Ucapan Anda diberi label \"Anda\"; apa yang diputar panggilan di speaker atau headphone Anda diberi label \"Lainnya\". Semuanya disimpan terenkripsi dan tidak ada yang keluar dari komputer ini.",
     "start": "Mulai rapat",
     "stop": "Hentikan",
     "recording": "Merekam",
@@ -2076,6 +2077,199 @@
     },
     "errors": {
       "start": "Tidak dapat memulai rapat: {{error}}"
+    },
+    "introAi": "Rekam panggilan dan dapatkan transkrip pribadi, dibuat di komputer ini. Yang Anda ucapkan diberi label \"Anda\"; yang diputar panggilan lewat speaker atau headphone diberi label \"Lainnya\". Semuanya disimpan terenkripsi. Catatan dan pertanyaan memakai AI di komputer ini, kecuali Anda memilih AI cloud; Kusema lalu menunjukkan dulu apa yang akan dikirim.",
+    "ai": {
+      "title": "Catatan AI",
+      "template": "Templat",
+      "generate": "Tulis Catatan",
+      "regenerate": "Tulis Ulang",
+      "edit": "Edit",
+      "empty": "Kusema dapat menulis catatan dari transkrip, dengan catatan pribadi Anda sebagai agenda.",
+      "review": "Ditulis oleh AI dari transkrip. Periksa sebelum Anda mengandalkan atau membagikannya.",
+      "failed": "Tidak dapat diselesaikan: {{error}}",
+      "matter": "Klien / perkara",
+      "matterPlaceholder": "Untuk entri waktu",
+      "notSetUp": "Belum ada AI yang disiapkan untuk catatan rapat.",
+      "noLocal": {
+        "administrator": "Administrator Anda hanya mengizinkan AI di komputer ini untuk rapat, dan belum ada yang disiapkan.",
+        "privileged": "Mode Privileged hanya mengizinkan AI di komputer ini, dan belum ada yang disiapkan.",
+        "meeting": "Rapat ini hanya memakai AI di komputer ini, dan belum ada yang disiapkan."
+      },
+      "setUp": "Siapkan AI",
+      "progress": {
+        "starting": "Memulai…",
+        "reading": "Membaca transkrip, bagian {{done}} dari {{total}}…",
+        "merging": "Menggabungkan bagian…",
+        "writing": "Menulis catatan…"
+      },
+      "cloud": {
+        "title": "Kirim ke AI cloud?",
+        "description": "Ini memakai {{provider}}, jadi teks rapat keluar dari komputer ini dan dikirim ke {{host}}.",
+        "meeting": "Rapat",
+        "size": "Jumlah",
+        "characters": "Sekitar {{chars}} karakter transkrip dan catatan",
+        "destination": "Dikirim ke",
+        "ledger": "Permintaan dicatat di log privasi. Audio tidak pernah dikirim.",
+        "send": "Kirim"
+      },
+      "localOnly": {
+        "label": "Hanya AI lokal",
+        "description": "Catatan, pertanyaan, dan email untuk rapat ini memakai AI di komputer ini, tidak pernah AI cloud.",
+        "forced": "Administrator Anda hanya mengizinkan AI di komputer ini untuk rapat."
+      }
+    },
+    "questions": {
+      "title": "Tanya tentang Rapat Ini",
+      "placeholder": "Ajukan pertanyaan tentang rapat ini",
+      "listening": "Mendengarkan… tekan mikrofon lagi untuk selesai",
+      "ask": "Tanya",
+      "voice": "Tanya dengan suara",
+      "stopVoice": "Selesai bicara",
+      "voiceFailed": "Pertanyaan tidak terdengar: {{error}}",
+      "transcribing": "Mentranskripsikan pertanyaan Anda…",
+      "thinking": "Membaca rapat…",
+      "fromExcerpts": "Dijawab dari bagian transkrip yang panjang; sesuatu yang tidak ditemukan mungkin tetap diucapkan.",
+      "clear": "Hapus Pertanyaan"
+    },
+    "share": {
+      "title": "Ekspor dan Bagikan",
+      "includeTranscript": "Sertakan transkrip",
+      "exportWord": "Ekspor ke Word",
+      "exportMarkdown": "Ekspor ke Markdown",
+      "copy": "Salin",
+      "copied": "Disalin.",
+      "copyFailed": "Tidak dapat menyalin.",
+      "exported": "Diekspor.",
+      "word": "Dokumen Word",
+      "markdown": "Markdown",
+      "headings": {
+        "notes": "Catatan",
+        "myNotes": "Catatan saya",
+        "transcript": "Transkrip"
+      }
+    },
+    "email": {
+      "draft": "Draf Email Tindak Lanjut",
+      "drafting": "Menyusun email…",
+      "needsNotes": "Tulis catatan dulu; email disusun dari catatan itu.",
+      "title": "Email Tindak Lanjut",
+      "subject": "Subjek",
+      "body": "Pesan",
+      "open": "Buka di Aplikasi Email",
+      "close": "Tutup",
+      "neverSent": "Kusema tidak pernah mengirim email. Periksa drafnya, lalu salin atau buka di aplikasi email Anda.",
+      "shortened": "Pesan terlalu panjang untuk tautan email, jadi dipendekkan. Gunakan Salin untuk teks lengkapnya."
+    },
+    "tags": {
+      "add": "Tambah tag",
+      "remove": "Hapus tag {{tag}}",
+      "filter": "Tag",
+      "all": "Semua"
+    },
+    "speakers": {
+      "placeholder": "Nama (opsional)"
+    },
+    "accuracy": {
+      "pending": "Membuat transkrip yang lebih akurat…",
+      "downloading": "Mengunduh model akurasi ({{percent}}%)…",
+      "transcribing": "Membuat transkrip yang lebih akurat ({{done}} dari {{total}})…",
+      "done": "Transkrip diperiksa dengan model akurasi.",
+      "failed": "Pemeriksaan akurasi tidak dapat berjalan; ini transkrip langsung.",
+      "retry": "Coba lagi"
+    },
+    "settings": {
+      "title": "Pengaturan Rapat",
+      "model": {
+        "label": "Model Suara untuk Rapat",
+        "description": "Model yang menulis transkrip langsung. Bisa berbeda dari model dikte Anda.",
+        "sameAsDictation": "Sama seperti dikte ({{model}})",
+        "sameAsDictationNoModel": "Sama seperti dikte"
+      },
+      "accuracy": {
+        "label": "Pemeriksaan Akurasi Setelah Rapat",
+        "description": "Setelah Anda berhenti, Kusema mentranskripsikan ulang kedua sisi dengan {{model}} ({{size}} MB) dan mengganti transkrip langsung. Audio disimpan sampai selesai.",
+        "autoOn": "Otomatis (aktif untuk komputer ini)",
+        "autoOff": "Otomatis (nonaktif untuk komputer ini)",
+        "on": "Aktif",
+        "off": "Nonaktif",
+        "hardware": "Komputer ini: memori {{memory}} GB, {{cores}} thread prosesor, {{gpu}}.",
+        "gpu": "grafis dengan {{memory}} GB",
+        "noGpu": "memori grafis tidak dilaporkan",
+        "download": "Diunduh saat pertama dipakai ({{size}} MB) dan diperiksa dengan sidik jari yang diketahui."
+      },
+      "ai": {
+        "label": "AI untuk Rapat",
+        "description": "Menulis catatan, menjawab pertanyaan, dan menyusun email. Otomatis memakai AI di komputer ini lebih dulu.",
+        "policy": "Administrator Anda hanya mengizinkan AI di komputer ini untuk rapat.",
+        "automatic": "Otomatis (komputer ini dulu)",
+        "model": "Model (opsional)"
+      },
+      "context": {
+        "label": "Ukuran Konteks AI Lokal",
+        "description": "Seberapa banyak teks yang dapat dibaca AI di komputer ini sekaligus. Rapat panjang dibaca per bagian.",
+        "tokens": "{{formatted}} token"
+      },
+      "template": {
+        "label": "Templat Default",
+        "description": "Untuk rapat baru. Anda dapat mengubahnya per rapat."
+      },
+      "billing": {
+        "label": "Pembulatan Waktu Tagihan",
+        "description": "Untuk templat Entri waktu tagihan: durasi rapat dibulatkan ke atas ke nilai ini.",
+        "choice0": "Jangan bulatkan",
+        "choice6": "0,1 jam (6 menit)",
+        "choice15": "0,25 jam (15 menit)"
+      }
+    },
+    "templates": {
+      "builtIn": {
+        "general": {
+          "name": "Umum",
+          "description": "Ringkasan, keputusan, tindak lanjut"
+        },
+        "action_items": {
+          "name": "Tindak lanjut",
+          "description": "Siapa mengerjakan apa, dan kapan"
+        },
+        "client_intake": {
+          "name": "Wawancara awal klien (hukum)",
+          "description": "Pihak, fakta, tanggal, tujuan; draf untuk pengacara"
+        },
+        "billable_time": {
+          "name": "Entri waktu tagihan",
+          "description": "Tanggal, klien atau perkara, waktu dibulatkan, uraian"
+        },
+        "soap": {
+          "name": "Catatan SOAP",
+          "description": "Subjektif, objektif, penilaian, rencana; draf untuk klinisi"
+        },
+        "dap": {
+          "name": "Catatan DAP",
+          "description": "Data, penilaian, rencana; draf untuk klinisi"
+        },
+        "lecture": {
+          "name": "Catatan kuliah",
+          "description": "Ide utama, istilah, contoh, pertanyaan"
+        }
+      },
+      "custom": {
+        "title": "Templat Anda",
+        "empty": "Belum ada. Buat satu dengan bagian dan instruksi Anda sendiri.",
+        "new": "Templat Baru",
+        "edit": "Edit",
+        "delete": "Hapus"
+      },
+      "editor": {
+        "newTitle": "Templat Baru",
+        "editTitle": "Edit Templat",
+        "name": "Nama",
+        "sections": "Bagian, satu per baris",
+        "sectionsPlaceholder": "Ringkasan\nRisiko\nLangkah berikutnya",
+        "instructions": "Instruksi",
+        "instructionsPlaceholder": "Isi setiap bagian, dengan kata-kata Anda sendiri.",
+        "stored": "Disimpan terenkripsi bersama rapat Anda."
+      }
     }
   }
 }

@@ -195,6 +195,7 @@ struct Harness {
     transcriber: Arc<ToneTranscriber>,
     retention: Arc<AtomicUsize>,
     clock: Arc<AtomicI64>,
+    accuracy: Arc<AtomicBool>,
     dir: tempfile::TempDir,
 }
 
@@ -213,6 +214,7 @@ fn harness_in(dir: tempfile::TempDir, transcriber: ToneTranscriber) -> Harness {
     let transcriber = Arc::new(transcriber);
     let retention = Arc::new(AtomicUsize::new(0));
     let clock = Arc::new(AtomicI64::new(1_700_000_000_000));
+    let accuracy = Arc::new(AtomicBool::new(false));
     let ctx = MeetingContext {
         store,
         vault,
@@ -228,6 +230,10 @@ fn harness_in(dir: tempfile::TempDir, transcriber: ToneTranscriber) -> Harness {
             let c = Arc::clone(&clock);
             Arc::new(move || c.load(Ordering::SeqCst))
         },
+        accuracy_pass: {
+            let a = Arc::clone(&accuracy);
+            Arc::new(move || a.load(Ordering::SeqCst))
+        },
     };
     Harness {
         ctx,
@@ -235,6 +241,7 @@ fn harness_in(dir: tempfile::TempDir, transcriber: ToneTranscriber) -> Harness {
         transcriber,
         retention,
         clock,
+        accuracy,
         dir,
     }
 }
@@ -379,11 +386,16 @@ fn speech_in_finds_the_speech_and_where_it_is() {
 }
 
 #[test]
-fn stop_keeps_the_last_moment_of_speech() {
-    let h = harness();
+fn stop_ends_capture_at_once_and_keeps_the_last_word() {
+    let h = harness_with(ToneTranscriber {
+        // Slow, so the indicator is seen to go off before the last text.
+        delay: Duration::from_millis(300),
+        speech_only: true,
+        ..Default::default()
+    });
     // Keep the audio, to measure it afterwards.
     h.retention.store(1, Ordering::SeqCst);
-    // Real time, still talking when Stop is pressed.
+    // Real time; "You" is mid-sentence (0-2.2 s) when Stop is pressed.
     let session = MeetingSession::start(
         h.ctx.clone(),
         Box::new(InjectedSource::new(InjectedScript {
@@ -398,12 +410,48 @@ fn stop_keeps_the_last_moment_of_speech() {
     .unwrap();
     let id = session.meeting_id;
     std::thread::sleep(Duration::from_millis(1000));
+    let pressed = Instant::now();
     session.stop();
+    // The recording indicator goes off at once, not after transcription.
+    while h.events.ended.lock().unwrap().is_empty() {
+        assert!(
+            pressed.elapsed() < Duration::from_millis(250),
+            "slow to end"
+        );
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    let off_after = pressed.elapsed();
+    let processing = h
+        .events
+        .states
+        .lock()
+        .unwrap()
+        .iter()
+        .any(|s| s.status == Some(MeetingStatus::Processing));
+    assert!(processing);
     session.join();
-    // About 1 s before Stop, plus the tail after it.
-    let kept = h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap() as f32 / RATE as f32;
-    assert!(kept >= 1.5, "{kept} s");
-    assert!(kept < 2.5, "{kept} s");
+
+    // Nothing captured after Stop: about the 1 s before it.
+    let kept = h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap();
+    let kept_ms = samples_to_ms(kept);
+    assert!((850..=1_150).contains(&kept_ms), "{kept_ms} ms kept");
+    // ...and the speech right up to Stop was transcribed, not cut off.
+    let segs = segments(&h, id);
+    let last_you = segs
+        .iter()
+        .filter(|s| s.source == SpeakerSource::Mic)
+        .max_by_key(|s| s.end_ms)
+        .expect("the last words are transcribed");
+    assert_eq!(last_you.text, "low");
+    assert!(
+        last_you.end_ms >= kept_ms - 40,
+        "{last_you:?}, {kept_ms} ms kept"
+    );
+    assert!(
+        off_after < Duration::from_millis(250),
+        "indicator off after {off_after:?}"
+    );
+    assert_eq!(h.events.finished.lock().unwrap().as_slice(), &[(id, true)]);
 }
 
 #[test]
@@ -781,4 +829,120 @@ fn a_meeting_makes_no_ledger_entries() {
         .unwrap();
     assert!(entries.is_empty());
     assert!(ledger.list_web(None, 100).unwrap().is_empty());
+}
+
+/// The "larger model": names the tone in capitals, so its text is told
+/// apart from the live transcript's.
+struct AccurateTranscriber {
+    fail: bool,
+}
+
+impl Transcriber for AccurateTranscriber {
+    fn speech(&self, audio: Vec<f32>) -> anyhow::Result<Option<Speech>> {
+        speech_in(&mut EnergyVad, &audio)
+    }
+    fn transcribe(&self, audio: Vec<f32>) -> anyhow::Result<String> {
+        if self.fail {
+            anyhow::bail!("the larger model failed");
+        }
+        Ok(tone_name(&audio).to_uppercase())
+    }
+}
+
+#[test]
+fn the_accuracy_pass_replaces_the_transcript_then_applies_retention() {
+    let h = harness();
+    h.accuracy.store(true, Ordering::SeqCst);
+    let id = record(&h, script(60.0));
+    let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
+    assert_eq!(m.status, MeetingStatus::Complete);
+    assert_eq!(m.accuracy, AccuracyStatus::Pending);
+    // The live transcript shows meanwhile, and the audio waits for the pass
+    // (retention is 0: it would otherwise be gone already).
+    let live = segments(&h, id);
+    assert!(
+        live.iter().all(|s| s.text == "low" || s.text == "high"),
+        "{live:?}"
+    );
+    assert!(h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap() > 0);
+    // ...and the sweep leaves it alone.
+    super::super::sweep(&h.ctx).unwrap();
+    assert!(h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap() > 0);
+    assert_eq!(h.ctx.store.accuracy_pending().unwrap(), vec![id]);
+
+    let mut seen = Vec::new();
+    super::super::accuracy::run_pass(&h.ctx, id, &AccurateTranscriber { fail: false }, &mut |p| {
+        seen.push(p)
+    })
+    .unwrap();
+    let accurate = segments(&h, id);
+    assert!(!accurate.is_empty());
+    // All of it from the larger model (capitals).
+    assert!(
+        accurate
+            .iter()
+            .all(|s| !s.text.chars().any(char::is_lowercase)),
+        "{accurate:?}"
+    );
+    // Both streams, still labelled, with the speech's times.
+    assert!(accurate
+        .iter()
+        .any(|s| s.source == SpeakerSource::Mic && s.text == "LOW"));
+    assert!(accurate
+        .iter()
+        .any(|s| s.source == SpeakerSource::System && s.text.contains("HIGH")));
+    for s in accurate
+        .iter()
+        .filter(|s| s.source == SpeakerSource::System)
+    {
+        let phase = (s.start_ms % 5_000) as f32 / 1000.0;
+        assert!((2.4..=2.6).contains(&phase), "{s:?}");
+    }
+    assert!(matches!(
+        seen.first(),
+        Some(super::super::accuracy::AccuracyProgress::Transcribing { done: 0, .. })
+    ));
+    assert_eq!(
+        seen.last(),
+        Some(&super::super::accuracy::AccuracyProgress::Done)
+    );
+    let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
+    assert_eq!(m.accuracy, AccuracyStatus::Done);
+    // Then retention: 0 days, so the audio is gone.
+    assert!(h.ctx.vault.meeting_ids_on_disk().is_empty());
+    // Search finds the new words only.
+    assert!(!h.ctx.store.search("LOW", 10).unwrap().is_empty());
+}
+
+#[test]
+fn a_failed_accuracy_pass_keeps_the_live_transcript_and_the_audio_a_day() {
+    let h = harness();
+    h.accuracy.store(true, Ordering::SeqCst);
+    let id = record(&h, script(30.0));
+    let live = segments(&h, id);
+    let result = super::super::accuracy::run_pass(
+        &h.ctx,
+        id,
+        &AccurateTranscriber { fail: true },
+        &mut |_| {},
+    );
+    assert!(result.is_err());
+    assert_eq!(segments(&h, id), live);
+    let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
+    assert_eq!(m.accuracy, AccuracyStatus::Failed);
+    let day = 24 * 3600 * 1000;
+    assert_eq!(
+        m.audio_kept_until,
+        Some(h.clock.load(Ordering::SeqCst) + day)
+    );
+    assert!(h.ctx.vault.stream_len(id, SpeakerSource::Mic).unwrap() > 0);
+}
+
+#[test]
+fn without_the_accuracy_pass_nothing_waits() {
+    let h = harness();
+    let id = record(&h, script(20.0));
+    let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
+    assert_eq!(m.accuracy, AccuracyStatus::None);
+    assert!(h.ctx.vault.meeting_ids_on_disk().is_empty());
 }
