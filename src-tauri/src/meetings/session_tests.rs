@@ -68,11 +68,33 @@ impl SpeechScorer for EnergyScorer {
     }
 }
 
+/// Holds a gated transcriber until the test opens it.
+#[derive(Default)]
+struct Gate {
+    open: Mutex<bool>,
+    opened: Condvar,
+}
+
+impl Gate {
+    fn open(&self) {
+        *self.open.lock().unwrap() = true;
+        self.opened.notify_all();
+    }
+
+    fn wait(&self) {
+        let open = self.open.lock().unwrap();
+        let _open = self.opened.wait_while(open, |open| !*open).unwrap();
+    }
+}
+
 /// Names the tone it hears: "low", "high", "low high" for both, or
-/// "silence". Optionally slow, or failing a number of times.
+/// "silence". Optionally slow, held at a gate, or failing a number of
+/// times.
 #[derive(Default)]
 struct ToneTranscriber {
     delay: Duration,
+    /// Every transcription waits here until the test opens it.
+    gate: Option<Arc<Gate>>,
     fail_first: AtomicUsize,
     calls: AtomicUsize,
     holds: AtomicI64,
@@ -157,6 +179,9 @@ impl Transcriber for ToneTranscriber {
         {
             anyhow::bail!("scripted transcription failure");
         }
+        if let Some(gate) = &self.gate {
+            gate.wait();
+        }
         std::thread::sleep(self.delay);
         Ok(tone_name(&audio))
     }
@@ -165,6 +190,8 @@ impl Transcriber for ToneTranscriber {
 #[derive(Default)]
 struct Recorded {
     states: Mutex<Vec<MeetingState>>,
+    /// Signalled on every new state.
+    state_changed: Condvar,
     levels: Mutex<Vec<MeetingLevels>>,
     segments: Mutex<Vec<MeetingSegment>>,
     ended: Mutex<Vec<(i64, MeetingEndReason)>>,
@@ -174,6 +201,7 @@ struct Recorded {
 impl MeetingEvents for Recorded {
     fn state(&self, state: &MeetingState) {
         self.states.lock().unwrap().push(state.clone());
+        self.state_changed.notify_all();
     }
     fn levels(&self, levels: MeetingLevels) {
         self.levels.lock().unwrap().push(levels);
@@ -186,6 +214,29 @@ impl MeetingEvents for Recorded {
     }
     fn finished(&self, meeting_id: i64, complete: bool) {
         self.finished.lock().unwrap().push((meeting_id, complete));
+    }
+}
+
+/// Only turns a hang into a failure: no test relies on how long anything
+/// takes.
+const HANG_GUARD: Duration = Duration::from_secs(120);
+
+impl Recorded {
+    /// Waits until a published state meets `wanted`.
+    fn wait_for_state(&self, what: &str, wanted: impl Fn(&MeetingState) -> bool) {
+        let states = self.states.lock().unwrap();
+        let (states, waited) = self
+            .state_changed
+            .wait_timeout_while(states, HANG_GUARD, |states| !states.iter().any(&wanted))
+            .unwrap();
+        assert!(
+            !waited.timed_out(),
+            "no state with {what}: {:?}",
+            states
+                .iter()
+                .map(|s| (s.status, s.elapsed_ms, s.backlog_ms))
+                .collect::<Vec<_>>()
+        );
     }
 }
 
@@ -494,34 +545,50 @@ fn silence_never_reaches_the_model() {
     );
 }
 
+/// Deterministic: the transcriber is held at a gate, so nothing drains
+/// while the audio comes in, whatever the machine's speed or load; no
+/// sleeps, and no assumption about how fast anything runs.
 #[test]
 fn a_backlog_shows_catching_up_and_loses_no_text() {
+    let gate = Arc::new(Gate::default());
     let h = harness_with(ToneTranscriber {
-        // Far slower than the audio arrives, even counting Stop's tail.
-        delay: Duration::from_millis(300),
+        gate: Some(Arc::clone(&gate)),
         ..Default::default()
     });
-    let id = record(&h, script(240.0));
-    assert!(
-        h.events
-            .states
-            .lock()
-            .unwrap()
-            .iter()
-            .any(|s| s.catching_up),
-        "never reported catching up: {:?}",
-        h.events
-            .states
-            .lock()
-            .unwrap()
-            .iter()
-            .map(|s| (s.status, s.elapsed_ms, s.backlog_ms))
-            .collect::<Vec<_>>()
-    );
+    let mut script = script(240.0);
+    // As fast as the session takes it: the source never paces itself.
+    script.speed = 1e9;
+    let session = MeetingSession::start(
+        h.ctx.clone(),
+        Box::new(InjectedSource::new(script)),
+        "Test meeting",
+    )
+    .unwrap();
+    let id = session.meeting_id;
+    // All 240 s are in, and the worker hasn't finished a single chunk.
+    h.events
+        .wait_for_state("all the audio in", |s| s.elapsed_ms >= 240_000);
+    session.stop();
+    h.events.wait_for_state("catching up", |s| s.catching_up);
+    assert!(h
+        .events
+        .states
+        .lock()
+        .unwrap()
+        .iter()
+        .any(|s| s.catching_up && s.backlog_ms > CATCHING_UP_MS));
+    // Let the worker go: every chunk is transcribed, none lost.
+    gate.open();
+    session.join();
     let m = h.ctx.store.get_meeting(id).unwrap().unwrap();
     assert_eq!(m.status, MeetingStatus::Complete);
     assert_eq!(m.pending_chunks, 0);
     assert_tiled(&h, id, 240.0);
+    // The last state says it caught up.
+    let states = h.events.states.lock().unwrap();
+    let last = states.last().unwrap();
+    assert_eq!(last.status, Some(MeetingStatus::Complete));
+    assert!(!last.catching_up);
 }
 
 #[test]
