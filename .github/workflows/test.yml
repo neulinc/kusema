@@ -5,9 +5,13 @@ on:
     branches: [main]
     paths:
       - "src-tauri/**"
+      # A CI change runs the tests too, so a broken workflow shows up.
+      - ".github/workflows/**"
   pull_request:
     paths:
       - "src-tauri/**"
+      # A CI change runs the tests too, so a broken workflow shows up.
+      - ".github/workflows/**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
