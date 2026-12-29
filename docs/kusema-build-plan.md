@@ -134,7 +134,7 @@ If the build fails, open Claude Code in the folder and paste:
 ### Notes from Step 3
 
 - **Engine choice:** the `windows` crate (already a dependency) calling WinRT `Windows.Media.SpeechSynthesis` directly, not the `tts` crate. It gives the OneCore voices (David, Zira, Mark and any installed language packs) rather than legacy SAPI ones. Each sentence comes back as WAV and plays through rodio, so speech uses Kusema's selected output device and Cancel stops it instantly. The `tts` crate does its own playback (no output-device choice), brings in another `windows` version, and needs speech-dispatcher libraries to build on Linux. Windows 11's "Natural" Narrator voices aren't available to apps through this API.
-- **macOS / Linux:** `system.rs` uses `say` on macOS and `espeak-ng` on Linux, through the same WAV and rodio path. This code compiles on those platforms but hasn't been run there yet.
+- **macOS / Linux:** `system.rs` uses `say` on macOS and `espeak-ng` on Linux, through the same WAV and rodio path. This code compiles on those platforms but hasn't been run there yet. Decided for the Linux beta: the `espeak-ng` path goes (Kokoro only; see `docs/portability-report.md`).
 - **Where things live:** `src-tauri/src/tts/` (`TtsEngine` trait, `SpeechState`, `ReplySpeech`, `sentences.rs` splitter, `system.rs` engine). `llm_client::send_conversation` now streams (SSE) for both formats, and falls back to a plain JSON reply if a server ignores `stream: true`.
 - **Interrupts:** `utils::cancel_current_operation` (Escape, the overlay ✕, the tray's Cancel and `--cancel`), any recording-hotkey press, `TranscribeAction::start`, "New conversation", and turning "Speak replies" off all call `tts::stop`.
 - **For Step 5 (Kokoro):** ✅ done; see Notes from Step 5.
@@ -281,7 +281,7 @@ If the build fails, open Claude Code in the folder and paste:
 | v0.5.5  | Step 11f web search and link reading (off by default); DeepSeek and Google Gemini providers                                                                        |
 | Next    | Kusema Meetings, in three stages (see [Roadmap after 0.5.5](#roadmap-after-055)); Stage 1 in 0.6.0-beta.1, Stage 2 in 0.6.0-beta.2, then Stage 3; then Smart setup |
 | v0.6.0  | Signed Windows launch (Azure Artifact Signing), with Meetings as the headline                                                                                      |
-| Then    | Linux beta (X11 first, Wayland best effort; AppImage and .deb), then the Mac port; see [Platform plan](#platform-plan)                                             |
+| Then    | Linux beta (.deb first, AppImage too; Ubuntu GNOME, Mint Cinnamon, Fedora KDE), then the Mac port; see [Platform plan](#platform-plan)                             |
 | Later   | Kusema Server, a separate project (`neulinc/kusema-server`); see [Kusema Server](#kusema-server-separate-project-after-v060-and-the-linux-beta)                    |
 | v0.6.x  | Quick wins; then Kusema for Firms, Ask your knowledge base (KB1–KB3)                                                                                               |
 | Launch  | Launch gate: model hosting ✅, Windows code signing, product page, launch                                                                                          |
@@ -352,13 +352,23 @@ Cited answers from the user's own material, on the computer by default.
 
 ### Platform plan
 
-Agreed 2026-12-27. Order: 0.6.0-beta.2 → Meetings Stage 3 → Smart setup → v0.6.0 signed Windows launch → **Linux beta** (X11 first, Wayland best effort; AppImage and .deb) → Mac.
+Agreed 2026-12-27. Order: 0.6.0-beta.2 → Meetings Stage 3 → Smart setup → v0.6.0 signed Windows launch → **Linux beta** → Mac. The Linux plan, with every Windows-only piece and its replacement, is `docs/portability-report.md`.
 
 From now on, new platform-specific code goes behind a platform interface, with the Windows implementation now and the others plugged in later:
 
 - **Audio capture:** done (`MeetingAudioSource`; WASAPI loopback now, PulseAudio/PipeWire monitor on Linux, Core Audio process taps on Mac).
 - **Key storage:** DPAPI now; Secret Service on Linux and Keychain on Mac later.
-- **Admin policies:** the registry now; a policy file (such as `/etc/kusema/policy.json`) on Linux later.
+- **Admin policies:** the registry now; `/etc/kusema/policy.json` on Linux later.
+
+**Linux beta decisions** (2026-12-29; details in `docs/portability-report.md`, section 4):
+
+- **Licences:** no GPL or LGPL code copied into Kusema or linked statically. Dynamically linking unmodified system libraries (GTK, WebKitGTK, PipeWire, libpulse, ALSA) is fine. Prefer the PipeWire crate over libpulse.
+- **Downloads:** the .deb is the main one. The AppImage stays, with `bundleMediaFramework: false`, plus a third-party notices file listing any LGPL libraries it bundles, with source links.
+- **Kusema key on Wayland:** a GlobalShortcuts portal chord by default. The evdev engine is an opt-in under Advanced, which explains that it lets programs read every keystroke. On GNOME Wayland, Kusema runs under XWayland unless `KUSEMA_ALLOW_WAYLAND=1`.
+- **Supported desktops:** Ubuntu 24.04 GNOME (Wayland and X11), Linux Mint Cinnamon (X11), Fedora KDE Plasma 6 (Wayland). sway and others: "may work".
+- **Meetings without a Secret Service:** refuses to start, with a plain explanation. A passphrase option is deferred.
+- **Voices:** Kokoro only; the `espeak-ng` path is removed from Linux builds when the Linux work starts, and Settings says spoken replies are English only on Linux.
+- **Testing:** Ubuntu on the maintainer's PC (NVIDIA GTX 1650), plus VMs for Mint, Fedora KDE, the low-end tier and Ubuntu 22.04. AMD and Intel-only machines come from testers later.
 
 Linux-release blockers are listed in `docs/releasing.md` ("Before the first Linux release"), starting with the zbus advisory RUSTSEC-2026-0724 (fixed in Cargo.lock by 5.19.1; a temporary audit ignore stays until RustSec lists 5.19.1 as patched).
 
@@ -797,7 +807,7 @@ Not scheduled. The first two keep their detailed prompts, ready to use.
 
 ### Linux
 
-Make Linux a supported platform, with its own builds and release channel. It may compile today, but isn't supported or released.
+Make Linux a supported platform, with its own builds and release channel. It compiles today (the nix check builds it), but isn't supported or released. The plan and the decisions are in `docs/portability-report.md` and the [Platform plan](#platform-plan).
 
 ### Moonshine streaming engine
 

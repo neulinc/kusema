@@ -289,7 +289,8 @@ account or VM for the first item.
 ### Before the first Linux release (blockers)
 
 Kusema ships for Windows only today; a Linux beta is planned right after
-v0.6.0. Before any Linux build ships:
+v0.6.0 (plan and decisions: `docs/portability-report.md`). Before any Linux
+build ships:
 
 - [ ] **zbus, RUSTSEC-2026-0724** (D-Bus denial of service; zbus comes in
       through keyring, opener and single-instance). Cargo.lock has the fixed
@@ -297,6 +298,18 @@ v0.6.0. Before any Linux build ships:
       once RustSec lists 5.19.1 as patched, and make sure `cargo audit` passes
       without it and that zbus in Cargo.lock is still 5.19.1 or later (or
       6.9.0 or later).
+- [ ] **Licences:** no GPL or LGPL code copied into Kusema or linked
+      statically; system libraries (GTK, WebKitGTK, PipeWire, libpulse, ALSA)
+      only linked dynamically and unmodified.
+- [ ] **Packages:** the .deb is the main download. The AppImage is built with
+      `bundleMediaFramework: false`, and its third-party notices file lists
+      every LGPL library it bundles, with version, licence and source link.
+- [ ] **No espeak-ng:** the `espeak-ng` voice path is gone from Linux builds;
+      Settings says spoken replies are English only on Linux.
+- [ ] **Meetings without a Secret Service** refuses to start with a plain
+      explanation, and never stores the key unprotected.
+- [ ] **Supported desktops pass the checklist:** Ubuntu 24.04 GNOME (Wayland
+      and X11), Linux Mint Cinnamon (X11), Fedora KDE Plasma 6 (Wayland).
 
 ## Testers on 0.1.0
 

@@ -57,9 +57,9 @@ None of this needs new work beyond testing and renaming:
     1. **The GlobalShortcuts portal** (`org.freedesktop.portal.GlobalShortcuts`). It works on KDE Plasma 5.27+ and recent GNOME. It reports press and release, so hold-to-talk works. It usually won't accept a modifier on its own, so the default binding has to be a chord (for example Ctrl+Alt+Space), or the user picks a key in the desktop's dialog.
     2. **evdev + uinput**, SpeakoFlow's approach. Kusema would read `/dev/input/event*` and send back what it doesn't swallow through `/dev/uinput`. It needs the `input` group, which lets the user's processes read every keystroke on the machine, so it's a security cost the user has to agree to. Never the default.
     3. **A desktop shortcut that runs `kusema --toggle-transcription`.** It already works today. It gives toggle only, no hold.
-- **Plan:**
+- **Plan (decided, section 4):**
   - X11: the Kusema key as on Windows.
-  - Wayland: classic shortcuts through the portal by default, with the evdev engine as an opt-in "Advanced" choice that explains its cost.
+  - Wayland: a GlobalShortcuts portal chord by default; the evdev engine as an opt-in under Advanced, which explains its keystroke-access cost; on GNOME Wayland, the XWayland switch, with a `KUSEMA_ALLOW_WAYLAND=1` opt-out.
   - On Linux, Settings → Kusema key shows only what works (`KusemaKeySettings.tsx` already has an `isLinux` branch).
 - **Difficulty:** high.
 - **Risks:**
@@ -104,7 +104,7 @@ None of this needs new work beyond testing and renaming:
 - **Difficulty:** medium.
 - **Risks:**
   - **Data loss:** deleting the keyring, or resetting the login keyring after a password reset, makes all meetings unreadable. This is the same as losing a Windows profile, but it happens more easily on Linux. The Meetings page must say so plainly before the first meeting.
-  - With no Secret Service, Meetings must refuse to start, with an explanation, rather than store the key unprotected. A passphrase option could come later.
+  - With no Secret Service, Meetings refuses to start and explains why in plain words, rather than store the key unprotected (decided, section 4). A passphrase option is deferred.
   - A locked keyring at first use triggers the desktop's unlock prompt, so Kusema has to wait for it, not fail.
 
 ### 2.5 Administrator policies: registry → `/etc/kusema/policy.json`
@@ -191,9 +191,10 @@ None of this needs new work beyond testing and renaming:
 ### 2.10 Voices: Windows voices → Kokoro only
 
 - **Files:** `tts/system.rs` (Windows: WinRT `SpeechSynthesizer`, OneCore voices; Linux: `espeak-ng` or `espeak` if installed).
-- **Plan:**
+- **Plan (decided, section 4):**
   - On Linux, offer Kokoro voices only (already pinned for Linux; `tts/kokoro/`).
-  - Remove the `espeak-ng` path from Linux builds. eSpeak NG is GPL-3.0. Calling an installed program isn't linking, but the reuse report and the build plan already rule eSpeak out, and Kokoro covers English.
+  - Remove the `espeak-ng` path from Linux builds when the Linux work starts. eSpeak NG is GPL-3.0. Calling an installed program isn't linking, but the reuse report and the build plan already rule eSpeak out, and Kokoro covers English.
+  - Settings says spoken replies are in English only on Linux.
 - **Difficulty:** low.
 - **Risks:**
   - Kokoro has English voices only today, so spoken replies in other languages would have no voice on Linux. The voice settings should say "Spoken replies are in English only on Linux" rather than fail silently.
@@ -248,9 +249,9 @@ None of this needs new work beyond testing and renaming:
 
 - **Files:** `tauri.conf.json` (`bundle.targets: all`; Linux deb, rpm and AppImage settings from Handy); `Cargo.toml` (`tauri-plugin-updater` without its `zip` feature); `update_channel.rs` and the release workflow (which merges `windows-x86_64` and `windows-x86_64-nsis` into `latest-beta.json`); `.github/workflows/release.yml` (Windows only).
 - **Linux plan:**
-  - **Packages:**
-    - An AppImage that updates itself through the Tauri updater.
-    - A .deb, which the updater doesn't touch: users of the .deb get new versions from the Releases page (an apt repository could come later).
+  - **Packages (decided, section 4):**
+    - **The .deb is the main download.** The updater doesn't touch it: its users get new versions from the Releases page (an apt repository could come later).
+    - An AppImage that updates itself through the Tauri updater, built with `bundleMediaFramework: false` and shipped with a third-party notices file for any LGPL libraries it bundles.
     - rpm can stay a build artifact without support.
   - **Build:** on Ubuntu 22.04, for the widest glibc compatibility. Handy's `build.yml` already has the 22.04 and 24.04 jobs.
   - **Updater artifacts:** Linux uses `.AppImage.tar.gz` plus `.sig`, which needs the updater's archive support. The `zip` feature was dropped because of zip 4 advisories. Check whether `.tar.gz` needs `zip`; if it does, use a zip release with the fixes before turning it back on.
@@ -261,7 +262,7 @@ None of this needs new work beyond testing and renaming:
   - Run the beta channel's "never install a stable over a beta" test again for Linux.
 - **Difficulty:** medium.
 - **Risks:**
-  - AppImage bundles libraries, which raises the licence question in section 4.
+  - AppImage bundles libraries: check what `linuxdeploy` still bundles with the media framework off, and list each LGPL one in the notices file (section 4).
   - Updating an AppImage that sits in a read-only folder.
   - The FUSE requirement for AppImage on Ubuntu 22.04+ (`libfuse2`).
   - Code signing: there's no Linux equivalent of Authenticode. The updater signature covers updates, and downloads rely on HTTPS plus published SHA-256 sums.
@@ -303,7 +304,7 @@ Linux branches already exist in `DesktopBar.tsx`, `TryIt.tsx`, `Demo.tsx`, `Past
 From `docs/reference/speakoflow-reuse-report.md`, section 3:
 
 - **GNOME Wayland → XWayland switch** (their `main.rs`, `prefer_xwayland_for_overlay_on_gnome_wayland`). On GNOME Wayland, set `GDK_BACKEND=x11` before GTK starts, so the pill and glow can stay on top as X11 windows. This also brings back the X11 Kusema key, focus return and window screenshots for XWayland. Opt out with `KUSEMA_ALLOW_WAYLAND=1`.
-  - **Verdict:** adapt.
+  - **Verdict:** adapt. Decided: on by default on GNOME Wayland (section 4).
   - **Risk:** global keys and screenshots under XWayland only see other XWayland apps, not native Wayland ones, so test what still works.
 - **Shortcut reach check** (their `shortcut/environment.rs`). Detects whether keys can reach Kusema at all (`WaylandX11Only`, `NoKeyboardAccess` with the missing group or udev rule). When they can't, it shows how to bind a desktop shortcut to `--toggle-transcription` on GNOME or KDE. Map it onto the Kusema key and the classic shortcut engines, so Settings and first-run setup say honestly what works.
   - **Verdict:** adapt.
@@ -312,16 +313,28 @@ From `docs/reference/speakoflow-reuse-report.md`, section 3:
   - their packaging notes, especially that `xcap`'s PipeWire libraries don't build on Ubuntu 22.04, another reason to avoid it.
 - If any of their code is copied or closely adapted, attribute it as the reuse report's section 1.5 says (file header, NOTICE, README, credits). Nothing on its "Don't take" list is used here (`xcap`, `vad-rs`, LAME, kokoro-js/phonemizer and the rest).
 
-## 4. Decisions to make before the beta
+## 4. Decisions for the beta
 
-1. **LGPL system libraries.** Any Tauri app on Linux links GTK and WebKitGTK, and the audio stack (alsa-lib, libpulse) is LGPL-2.1 too.
-   - The .deb only depends on them as system packages, so we don't ship them.
-   - The AppImage bundles libraries into the file we distribute, including GStreamer with `bundleMediaFramework: true`.
-   - Decide whether the "no LGPL" rule means "we don't add LGPL code to Kusema", which dynamically linked OS libraries we don't change would meet, or also "we don't distribute LGPL binaries". The second rules out the AppImage as configured. You could keep the AppImage without the media framework and with the LGPL libraries as host dependencies, or offer the .deb only.
-   - Prefer the PipeWire crate (MIT) over libpulse wherever there's a choice.
-2. **The Kusema key on Wayland:** portal chord by default, with evdev as an opt-in (recommended), or X11/XWayland only for the beta.
-3. **Which desktops the beta supports:** recommended are Ubuntu 24.04 GNOME (Wayland and X11), Fedora KDE Plasma 6 (Wayland) and one wlroots compositor (sway). Others get "may work".
-4. **Meetings without a Secret Service:** refuse (recommended), or a passphrase.
+All decided by the maintainer on 2026-12-29.
+
+1. **LGPL and other copyleft libraries. Decided.**
+   - The rule means no GPL or LGPL code copied into Kusema, and none linked statically.
+   - Dynamically linking unmodified system libraries is fine: GTK, WebKitGTK, PipeWire, libpulse, ALSA.
+   - **The .deb is the main Linux download.** It lists those libraries as dependencies and ships none of them.
+   - **The AppImage stays, with `bundleMediaFramework: false`,** so GStreamer isn't bundled.
+   - A third-party notices file for Linux lists every LGPL library the AppImage still bundles, with its version, licence and a link to its source. The file ships inside the AppImage and is published with each release.
+   - Where there's a choice, prefer the PipeWire crate (MIT) over libpulse.
+2. **The Kusema key on Wayland. Decided.**
+   - By default, a chord through the GlobalShortcuts portal.
+   - The evdev engine is an opt-in under Advanced. Its explanation says plainly that it lets programs running as the user read every keystroke on the computer.
+   - The GNOME XWayland switch (section 3) is on by default on GNOME Wayland, with a `KUSEMA_ALLOW_WAYLAND=1` opt-out.
+3. **Supported desktops for the beta. Decided.**
+   - Supported: Ubuntu 24.04 GNOME (Wayland and X11), Linux Mint Cinnamon (X11) and Fedora KDE Plasma 6 (Wayland).
+   - sway and everything else: "may work". Bug reports are welcome, but they don't block a release.
+4. **Meetings with no Secret Service. Decided:** Meetings refuses to start and explains why in plain words. For example: "Meetings needs your desktop's keyring to protect recordings, and none is running." A passphrase option is deferred.
+5. **System voices. Decided.**
+   - The `espeak-ng` path is removed from Linux builds when the Linux work starts. It isn't removed now.
+   - Linux offers Kokoro voices only, and Settings says spoken replies are in English only on Linux.
 
 ## 5. Recommended build order
 
@@ -332,7 +345,7 @@ Each step ships behind its platform interface and keeps Windows unchanged:
    - Kusema names in packaging;
    - Ubuntu 22.04 and 24.04 build jobs in CI;
    - the zbus check;
-   - decisions 1–4.
+   - the Linux third-party notices file and `bundleMediaFramework: false`.
      Without the isolated test setup nothing else can be tested.
 2. **Admin policy file** (2.5) and **hardware probe** (2.7). Small, and setup depends on both.
 3. **Built-in local AI** (2.8): runtime pins and mirror, `PR_SET_PDEATHSIG`, check-downloads entries. Then Smart setup works end to end.
@@ -350,17 +363,27 @@ A first usable beta is steps 1–5 plus step 10: dictation, setup, the built-in 
 
 All tests follow the isolated testing rule: injected audio and test transcripts only, never a real microphone, system audio or personal data.
 
-| Machine                                                                    | Why                                                                                               |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Laptop with an NVIDIA GPU (4–8 GB, proprietary driver), Ubuntu 24.04 GNOME | GPU tier, Vulkan llama.cpp, Wayland and X11 sessions on the same machine; NVIDIA + Wayland quirks |
-| Desktop or laptop with an AMD GPU (Mesa RADV), Fedora KDE Plasma 6         | Second GPU vendor, KDE Wayland (layer-shell, portal shortcuts, KWallet)                           |
-| Laptop with Intel integrated graphics only, 16 GB, on battery              | Standard tier, CPU llama.cpp, battery detection, shared-memory GPU handled as "no GPU"            |
-| Low-end machine (8 GB, 4 threads) or a VM sized like one                   | Basic tier, memory guard, disk-space limits                                                       |
-| A sway session (any of the above, second login)                            | wlroots: layer-shell glow, `ext-idle-notify`, `wlr-data-control`                                  |
-| Ubuntu 22.04 VM                                                            | Oldest supported glibc, AppImage and FUSE, `.deb` install                                         |
-| ARM64 machine (optional, later)                                            | Kokoro and transcribe-cpp ARM64 builds, if an ARM64 beta is wanted                                |
+**For the beta (decided):**
 
-Devices to test with each machine:
+| Machine                                                                                                           | Why                                                                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The maintainer's PC, Ubuntu 24.04 GNOME from a USB SSD or a dual boot, NVIDIA GTX 1650 (4 GB, proprietary driver) | Real hardware: GPU tier, Vulkan llama.cpp and speech models, Wayland and X11 sessions on the same machine, the XWayland switch, NVIDIA + Wayland quirks |
+| VM: Linux Mint Cinnamon (X11)                                                                                     | Supported desktop: X11 Kusema key, Cinnamon's tray, X11 glow, screenshots and per-app styles                                                            |
+| VM: Fedora KDE Plasma 6 (Wayland)                                                                                 | Supported desktop: portal shortcuts, layer-shell glow and pill, KWallet as Secret Service, KDE notifications                                            |
+| VM sized for the low-end tier (8 GB, 4 threads)                                                                   | Basic tier, memory guard, disk-space limits                                                                                                             |
+| VM: Ubuntu 22.04                                                                                                  | Oldest supported glibc, AppImage and FUSE, `.deb` install                                                                                               |
+
+The VMs have no real GPU, so they test the CPU paths only. Every GPU result comes from the maintainer's PC.
+
+**Later, from testers:**
+
+- a machine with an AMD GPU (Mesa RADV), as the second GPU vendor;
+- an Intel-only laptop on battery: Standard tier, CPU llama.cpp, battery detection, shared memory treated as "no GPU";
+- optionally ARM64, if an ARM64 beta is wanted.
+
+sway and other desktops are "may work". Test them when a tester offers.
+
+Devices to test on the maintainer's PC (VMs get injected sources only):
 
 - a USB headset;
 - Bluetooth headphones, to test profile switching during meetings;
