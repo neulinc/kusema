@@ -393,7 +393,7 @@ Decided 2026-12-29. A separate future project, in its own repository (`neulinc/k
 
 **Security from day one:** encrypted connections on the office network, device enrollment, sign-in for each user, encryption at rest, and audit logs.
 
-**The app–server API contract is specified in this repository first** (a document beside this plan, then tests against it), so the app and the server are built to the same contract and the app keeps working without a server.
+**The app–server API contract is specified in this repository first** ([kusema-server/api.md](kusema-server/api.md), with the design in [kusema-server/design.md](kusema-server/design.md); drafts as of 2026-12-29, then tests against it), so the app and the server are built to the same contract and the app keeps working without a server.
 
 **In the app now:** Smart setup leaves room for "Your organization's Kusema Server" as the preferred option once it exists (only the speech model stays on the computer), and the policy name `OrganizationServerUrl` is reserved but not read ([smart-setup-design.md](smart-setup-design.md), section 2a).
 
