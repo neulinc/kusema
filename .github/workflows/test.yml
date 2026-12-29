@@ -39,6 +39,10 @@ jobs:
       # The release build's profile and features (what `tauri build` adds):
       # code that only exists in debug builds passes every test above but
       # doesn't compile here, so it fails before anything is tagged.
+      # custom-protocol embeds the built frontend; this job doesn't build it,
+      # and the Rust code compiles the same against a placeholder page.
       - name: Compile the release profile
         working-directory: src-tauri
-        run: cargo check --release --locked --features tauri/custom-protocol
+        run: |
+          [ -e ../dist ] || { mkdir -p ../dist && echo '<!doctype html>' > ../dist/index.html; }
+          cargo check --release --locked --features tauri/custom-protocol

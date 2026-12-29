@@ -29,7 +29,7 @@
     "check:quality": "bun run check:translations && bun run check:model-languages && bun run check:catalog && bun run test:keyboard && bun run typecheck && bun run lint && bun run format:check",
     "test:frontend": "bun scripts/run-frontend-tests.ts",
     "test:rust": "cd src-tauri && cargo test",
-    "check:release-build": "cd src-tauri && cargo check --release --locked --features tauri/custom-protocol",
+    "check:release-build": "bun scripts/check-release-build.ts",
     "check": "bun run check:quality && bun run test:frontend && bun run credits --check && bun run test:rust && bun run check:release-build"
   },
   "dependencies": {
