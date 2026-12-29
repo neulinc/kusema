@@ -4,6 +4,7 @@
 pub mod first_wins;
 pub mod local_ai;
 pub mod mic_test;
+pub mod smart;
 
 use crate::settings;
 use tauri::{AppHandle, Emitter};

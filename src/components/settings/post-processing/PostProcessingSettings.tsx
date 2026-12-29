@@ -21,6 +21,8 @@ import { ModelSelect } from "../PostProcessingSettingsApi/ModelSelect";
 import { groupByDeveloper } from "../PostProcessingSettingsApi/bedrockModels";
 import { usePostProcessProviderState } from "../PostProcessingSettingsApi/usePostProcessProviderState";
 import { LocalProviderStatus } from "../PostProcessingSettingsApi/LocalProviderStatus";
+import { BuiltInLocalAi } from "../BuiltInLocalAi";
+import { useSettingsMode } from "@/hooks/useSettingsMode";
 import { CloudProviderNote } from "../PostProcessingSettingsApi/CloudProviderNote";
 import {
   BEDROCK_ID,
@@ -154,7 +156,8 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
         </>
       )}
 
-      {!state.isAppleProvider && (
+      {state.isBuiltIn && <BuiltInLocalAi />}
+      {!state.isAppleProvider && !state.isBuiltIn && (
         <SettingContainer
           title={t("settings.postProcessing.api.model.title")}
           description={
@@ -202,7 +205,7 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
           </div>
         </SettingContainer>
       )}
-      {state.isLocalProvider && state.selectedProvider && (
+      {state.isLocalProvider && !state.isBuiltIn && state.selectedProvider && (
         <LocalProviderStatus
           provider={state.selectedProvider}
           check={state.localCheck}
@@ -496,6 +499,7 @@ PostProcessingSettingsPrompts.displayName = "PostProcessingSettingsPrompts";
 export const PostProcessingSettings: React.FC = () => {
   const { t } = useTranslation();
   const { getSetting } = useSettings();
+  const { advanced } = useSettingsMode();
   const hotkeyShown = !hiddenShortcut(
     "transcribe_with_post_process",
     getSetting("classic_shortcuts") ?? false,
@@ -517,9 +521,11 @@ export const PostProcessingSettings: React.FC = () => {
         <PostProcessingSettingsApi />
       </SettingsGroup>
 
-      <SettingsGroup title={t("settings.postProcessing.prompts.title")}>
-        <PostProcessingSettingsPrompts />
-      </SettingsGroup>
+      {advanced && (
+        <SettingsGroup title={t("settings.postProcessing.prompts.title")}>
+          <PostProcessingSettingsPrompts />
+        </SettingsGroup>
+      )}
     </div>
   );
 };

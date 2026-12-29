@@ -13,7 +13,11 @@ import { KokoroVoices } from "./KokoroVoices";
 const MIN_RATE = 0.5;
 const MAX_RATE = 2.0;
 
-export const AssistantVoiceSettings: React.FC = () => {
+/** `details`: the voice, speed and preview rows (Simple shows only the
+ *  on/off switch unless the user already changed the voice or speed). */
+export const AssistantVoiceSettings: React.FC<{ details?: boolean }> = ({
+  details = true,
+}) => {
   const { t } = useTranslation();
   const { getSetting, updateSetting, isUpdating } = useSettings();
   const [voices, setVoices] = useState<Voice[]>([]);
@@ -22,6 +26,7 @@ export const AssistantVoiceSettings: React.FC = () => {
   const speakReplies = getSetting("assistant_speak_replies") ?? true;
   const voice = getSetting("assistant_voice") ?? null;
   const rate = getSetting("assistant_speech_rate") ?? 1;
+  const showDetails = details || voice !== null || rate !== 1;
 
   const loadVoices = useCallback(() => {
     commands
@@ -71,49 +76,53 @@ export const AssistantVoiceSettings: React.FC = () => {
         descriptionMode="tooltip"
         grouped
       />
-      <KokoroVoices onChange={loadVoices} />
-      <SettingContainer
-        title={t("settings.assistant.voice.voice.label")}
-        description={
-          voicesError ?? t("settings.assistant.voice.voice.description")
-        }
-        descriptionMode="tooltip"
-        grouped
-        disabled={!speakReplies}
-      >
-        <Dropdown
-          options={voiceOptions}
-          selectedValue={voice ?? ""}
-          onSelect={(value) =>
-            updateSetting("assistant_voice", value === "" ? null : value)
-          }
-          disabled={!speakReplies || isUpdating("assistant_voice")}
-        />
-      </SettingContainer>
-      <Slider
-        value={rate}
-        onChange={(value) => updateSetting("assistant_speech_rate", value)}
-        min={MIN_RATE}
-        max={MAX_RATE}
-        step={0.05}
-        label={t("settings.assistant.voice.rate.label")}
-        description={t("settings.assistant.voice.rate.description")}
-        descriptionMode="tooltip"
-        grouped
-        disabled={!speakReplies}
-        formatValue={(value) => `${value.toFixed(2)}×`}
-        onReset={() => updateSetting("assistant_speech_rate", 1)}
-      />
-      <SettingContainer
-        title={t("settings.assistant.voice.preview.label")}
-        description={t("settings.assistant.voice.preview.description")}
-        descriptionMode="tooltip"
-        grouped
-      >
-        <Button variant="secondary" size="sm" onClick={handlePreview}>
-          {t("settings.assistant.voice.preview.button")}
-        </Button>
-      </SettingContainer>
+      {showDetails && (
+        <>
+          <KokoroVoices onChange={loadVoices} />
+          <SettingContainer
+            title={t("settings.assistant.voice.voice.label")}
+            description={
+              voicesError ?? t("settings.assistant.voice.voice.description")
+            }
+            descriptionMode="tooltip"
+            grouped
+            disabled={!speakReplies}
+          >
+            <Dropdown
+              options={voiceOptions}
+              selectedValue={voice ?? ""}
+              onSelect={(value) =>
+                updateSetting("assistant_voice", value === "" ? null : value)
+              }
+              disabled={!speakReplies || isUpdating("assistant_voice")}
+            />
+          </SettingContainer>
+          <Slider
+            value={rate}
+            onChange={(value) => updateSetting("assistant_speech_rate", value)}
+            min={MIN_RATE}
+            max={MAX_RATE}
+            step={0.05}
+            label={t("settings.assistant.voice.rate.label")}
+            description={t("settings.assistant.voice.rate.description")}
+            descriptionMode="tooltip"
+            grouped
+            disabled={!speakReplies}
+            formatValue={(value) => `${value.toFixed(2)}×`}
+            onReset={() => updateSetting("assistant_speech_rate", 1)}
+          />
+          <SettingContainer
+            title={t("settings.assistant.voice.preview.label")}
+            description={t("settings.assistant.voice.preview.description")}
+            descriptionMode="tooltip"
+            grouped
+          >
+            <Button variant="secondary" size="sm" onClick={handlePreview}>
+              {t("settings.assistant.voice.preview.button")}
+            </Button>
+          </SettingContainer>
+        </>
+      )}
     </SettingsGroup>
   );
 };

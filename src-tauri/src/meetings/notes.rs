@@ -159,7 +159,9 @@ const OUTPUT_CONTRACT: &str = concat!(
     "around the whole answer. Write nothing that wasn't said in the meeting or in the user's notes: no invented ",
     "attendees, facts, deadlines or advice of your own. Where a section asks for something that wasn't said, write ",
     "\"Not discussed\": never a placeholder, a blank to fill in, a bracketed example or a made-up name. ",
-    "Use the speakers' labels exactly as they appear."
+    "Use the speakers' labels exactly as they appear. Keep dates and times as they were said: never turn ",
+    "\"Thursday\", \"tomorrow\" or \"next week\" into a calendar date, and never add a year, number, amount or ",
+    "name that wasn't said."
 );
 
 /// Final notes only: a short title on the first line, taken off before
@@ -759,6 +761,18 @@ pub struct GeneratedNotes {
     pub title: Option<String>,
 }
 
+/// How notes are written. Extract for a model below a 30B-class (it only
+/// quotes key lines, see `extract`); Full for a 30B-class model or cloud AI.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum NotesStyle {
+    Full,
+    Extract,
+}
+
+/// The line at the top of all AI notes, in English like their headings.
+pub const CHECK_LINE: &str = "_Draft, check against the transcript._";
+
 /// One request: the prompt in, the reply text out.
 pub type Ask<'a> = dyn FnMut(String) -> Result<String, String> + 'a;
 
@@ -778,13 +792,44 @@ Choose a different model for meetings."
     Ok(reply)
 }
 
-/// Writes the notes: one request if the transcript fits, else map-reduce.
+/// Full notes: one request if the transcript fits, else map-reduce.
+#[cfg(test)]
 pub fn generate(
     input: &NotesInput,
     budget: NotesBudget,
     ask: &mut Ask,
     progress: &mut dyn FnMut(NotesProgress),
 ) -> Result<GeneratedNotes, String> {
+    generate_in(NotesStyle::Full, input, budget, ask, progress)
+}
+
+/// Notes in `style`.
+pub fn generate_in(
+    style: NotesStyle,
+    input: &NotesInput,
+    budget: NotesBudget,
+    ask: &mut Ask,
+    progress: &mut dyn FnMut(NotesProgress),
+) -> Result<GeneratedNotes, String> {
+    if style == NotesStyle::Extract {
+        let e = super::extract::generate(input, budget, ask, progress)?;
+        if e.dropped > 0 {
+            // A count only: never the lines themselves.
+            log::info!(
+                "Extract notes: {} quoted lines didn't match the transcript and were left out",
+                e.dropped
+            );
+        }
+        let body = format!("{}\n\n{}", super::extract::EXTRACT_NOTE, e.body);
+        let notes = finish_notes(&body, input, e.skipped, e.windows, style);
+        return Ok(GeneratedNotes {
+            notes,
+            template_id: input.template.id(),
+            windows: e.windows as u32,
+            skipped_windows: e.skipped as u32,
+            title: None,
+        });
+    }
     let lines = transcript_lines(input.segments, input.speaker_names, false);
     if lines.is_empty() {
         return Err("This meeting has no transcript to write notes from.".into());
@@ -844,7 +889,7 @@ pub fn generate(
         )?
     };
     let (title, body) = split_title_line(&body);
-    let notes = finish_notes(&body, input, skipped, windows.len());
+    let notes = finish_notes(&body, input, skipped, windows.len(), style);
     Ok(GeneratedNotes {
         title: title.or_else(|| title_from_notes(&body)),
         notes,
@@ -886,11 +931,41 @@ fn reduce_partials(ask: &mut Ask, mut partials: Vec<String>, budget: usize) -> S
     partials.join("\n\n")
 }
 
-/// Kusema's own additions: owners on every action item, the draft line for
-/// clinical and legal templates, the billable header, and a note of any
-/// part left out.
-fn finish_notes(body: &str, input: &NotesInput, skipped: usize, windows: usize) -> String {
-    let mut body = assign_unowned_actions(body);
+/// Kusema's own additions: owners on every action item, the facts check,
+/// the "check against the transcript" line, the draft line for clinical
+/// and legal templates, the billable header, and a note of any part left
+/// out.
+fn finish_notes(
+    body: &str,
+    input: &NotesInput,
+    skipped: usize,
+    windows: usize,
+    style: NotesStyle,
+) -> String {
+    let mut body = match style {
+        NotesStyle::Full => assign_unowned_actions(body),
+        // Quotes only: there is nothing to assign or check.
+        NotesStyle::Extract => body.to_string(),
+    };
+    let mut flagged = 0;
+    if style == NotesStyle::Full {
+        let names: Vec<&str> = input
+            .speaker_names
+            .iter()
+            .map(|(_, n)| n.as_str())
+            .collect();
+        let sources = super::facts::Sources::new(
+            input
+                .segments
+                .iter()
+                .map(|s| s.text.as_str())
+                .chain(std::iter::once(input.my_notes))
+                .chain(names)
+                .chain(["You", "Others", "Unassigned"]),
+        );
+        let template_words = input.template.instruction();
+        (body, flagged) = super::facts::check(&body, &sources, &template_words);
+    }
     let mut top = Vec::new();
     if let Some(draft) = input.template.draft_for() {
         let banner = draft.banner();
@@ -898,21 +973,25 @@ fn finish_notes(body: &str, input: &NotesInput, skipped: usize, windows: usize) 
         body = body.replace(banner, "").trim().to_string();
         top.push(banner.to_string());
     }
+    top.push(CHECK_LINE.to_string());
     if input.template.is_billable() {
         if let Some(header) = &input.billable {
             top.push(header.markdown());
         }
+    }
+    if flagged > 0 {
+        top.push(format!(
+            "_Note: {flagged} detail(s) below couldn't be found in the transcript and are marked {}. Check them._",
+            super::facts::FLAG
+        ));
     }
     if skipped > 0 {
         top.push(format!(
             "_Note: {skipped} of {windows} parts of the transcript couldn't be read by the AI and are missing from these notes._"
         ));
     }
-    if top.is_empty() {
-        body
-    } else {
-        format!("{}\n\n{}", top.join("\n\n"), body)
-    }
+    body = body.replace(CHECK_LINE, "").trim().to_string();
+    format!("{}\n\n{}", top.join("\n\n"), body)
 }
 
 #[cfg(test)]

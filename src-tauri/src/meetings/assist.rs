@@ -510,7 +510,8 @@ impl MeetingsManager {
             return Err("Notes for this meeting are being written.".into());
         }
         let this = Arc::clone(self);
-        let budget = NotesBudget::for_target(local, s.meetings.local_context_tokens);
+        let style = super::extract::style_for(&target.provider.id, &target.model, local);
+        let built_in = target.provider.id == crate::local_ai::PROVIDER_ID;
         let increment = s.meetings.billing_increment_minutes;
         std::thread::spawn(move || {
             let result = (|| -> Result<notes::GeneratedNotes, String> {
@@ -542,7 +543,17 @@ impl MeetingsManager {
                     if local { "local" } else { "cloud" },
                     template.id()
                 );
-                notes::generate(
+                // The built-in model is started with a context sized to fit
+                // the whole meeting in one pass when memory allows.
+                let context = if built_in {
+                    let chars: usize = segments.iter().map(|s| s.text.len() + 24).sum();
+                    crate::local_ai::context_for_notes(&target.model, chars)
+                } else {
+                    s.meetings.local_context_tokens
+                };
+                let budget = NotesBudget::for_target(local, context);
+                notes::generate_in(
+                    style,
                     &input,
                     budget,
                     &mut |prompt| {
@@ -614,8 +625,14 @@ impl MeetingsManager {
         let segments = ctx.store.all_segments(meeting_id).map_err(err)?;
         let names = ctx.store.speaker_names(meeting_id).map_err(err)?;
         let budget = if local {
+            let context = if target.provider.id == crate::local_ai::PROVIDER_ID {
+                let chars: usize = segments.iter().map(|s| s.text.len() + 24).sum();
+                crate::local_ai::context_for_notes(&target.model, chars)
+            } else {
+                s.meetings.local_context_tokens
+            };
             // The answer, rules and a few turns of history beside it.
-            ((s.meetings.local_context_tokens as usize).saturating_sub(2_500)).max(1_000) * 2
+            ((context as usize).saturating_sub(2_500)).max(1_000) * 2
         } else {
             CLOUD_QUESTION_CHARS
         };

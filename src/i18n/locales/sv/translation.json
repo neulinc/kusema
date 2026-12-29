@@ -29,7 +29,12 @@
     "privacy": "Integritet",
     "vocabulary": "Ordförråd",
     "label": "Inställningsavsnitt",
-    "meetings": "Möten"
+    "meetings": "Möten",
+    "mode": {
+      "label": "Inställningsvy",
+      "simple": "Enkel",
+      "advanced": "Avancerad"
+    }
   },
   "onboarding": {
     "customModelDescription": "Stöds inte officiellt",
@@ -308,7 +313,75 @@
           "askScreen": "Fråga om min skärm"
         },
         "typeToKusema": "För att skriva en fråga i stället:"
+      },
+      "role": {
+        "title": "Vad arbetar du mest med?",
+        "sub": "Kusema anpassar ordförråd och mötesanteckningar efter det. Du kan ändra allt senare.",
+        "law": {
+          "name": "Juridik",
+          "what": "Juridiskt ordförråd, klientintag, debiterbar tid"
+        },
+        "healthcare": {
+          "name": "Vård",
+          "what": "Medicinskt ordförråd, SOAP- och DAP-anteckningar"
+        },
+        "student": {
+          "name": "Student",
+          "what": "Föreläsningsanteckningar och en Assistent som förklarar i stället för att ge svaret"
+        },
+        "general": {
+          "name": "Något annat",
+          "what": "Allmänna mötesanteckningar"
+        }
+      },
+      "recommend": {
+        "checking": "Kontrollerar din dator...",
+        "nothingSent": "Inget skickas någonstans.",
+        "title": "Det här föreslår vi",
+        "computer": "Den här datorn: {{ram}} GB minne, {{cpu}} ({{threads}} trådar).",
+        "gpu": "Grafik: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Din dator har ett grafikkort som kan köra AI snabbt.",
+          "strong": "Din dator är kraftfull nog att köra AI själv, lite långsamt.",
+          "standard": "Din dator klarar diktering och möten bra och kan köra en liten AI.",
+          "basic": "Din dator klarar diktering bra. För AI-funktioner fungerar en moln-AI bäst."
+        },
+        "speech": "Taligenkänning: {{model}}",
+        "speechDefault": "modellen för ditt språk",
+        "speedCheck": "När den har laddats ned mäter Kusema datorns hastighet och kan byta till en snabbare modell så att livemöten hänger med.",
+        "accuracy": "Noggrannhetskörning för möten ({{size}})",
+        "accuracyNote": "Gör mötesutskrifter mer noggranna. Körs efter varje möte och tar en stund.",
+        "ai": {
+          "title": "AI på den här datorn: {{model}} ({{size}})",
+          "none": "Ingen AI för tillfället",
+          "other": "En annan AI: en molnleverantör, Ollama eller LM Studio",
+          "otherNote": "Du ställer in den efter övningen.",
+          "choose": "Välj AI",
+          "basic": "Den här datorn passar bättre för en moln-AI. Du kan lägga till en under Inställningar → AI-leverantör.",
+          "memory": "Den minsta inbyggda AI:n behöver cirka {{need}} GB ledigt minne, och den här datorn har {{free}} GB ledigt just nu.",
+          "disk": "Det finns inte tillräckligt med ledigt diskutrymme för den inbyggda AI:n.",
+          "policy": "Din administratör har valt AI för den här datorn.",
+          "unsupported": "Den inbyggda AI:n är ännu inte tillgänglig på det här systemet.",
+          "fullNotes": "Skriver fullständiga mötesanteckningar. Inget lämnar den här datorn.",
+          "extractNotes": "Snyggar till dikteringar och svarar på frågor. Mötesanteckningar är nyckelrader citerade ordagrant ur utskriften; skrivna sammanfattningar kräver en större modell eller en moln-AI. Inget lämnar den här datorn.",
+          "usEu": "Från en utvecklare i USA/EU, för organisationer med regler om modellers ursprung."
+        },
+        "privileged": "Privileged-läge: blockera all moln-AI",
+        "privilegedNote": "För ärenden som måste stanna på den här datorn. Du kan stänga av det när som helst.",
+        "privilegedOff": "Förblir avstängt: den AI som skulle finnas kvar skriver inte fullständiga mötesanteckningar. Slå på det under Inställningar → Integritet om du behöver det.",
+        "droppedForDisk": "Vissa valfria nedladdningar utelämnades eftersom det inte finns tillräckligt med ledigt diskutrymme.",
+        "battery": "Långa mötesanteckningar fungerar bäst med datorn ansluten till ström.",
+        "drafts": "AI-anteckningar är utkast. Kontrollera dem mot utskriften.",
+        "customize": "Anpassa",
+        "hideChoices": "Dölj val",
+        "accept": "Ladda ned {{size}} och fortsätt"
       }
+    },
+    "skipSetup": {
+      "title": "Ladda ned {{size}} modeller?",
+      "description": "Din administratör har ställt in Kusema. Diktering och AI behöver de här nedladdningarna.",
+      "download": "Ladda ned",
+      "notNow": "Inte nu"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Leverantör",
           "description": "Välj en OpenAI- eller Anthropic-kompatibel leverantör.",
           "localName": "{{name}} (på den här datorn)",
-          "private": "Privat: stannar på den här datorn"
+          "private": "Privat: stannar på den här datorn",
+          "more": "Fler leverantörer..."
         },
         "apiFormat": {
           "title": "API-format",
@@ -1047,6 +1121,26 @@
           "okModel": "Ansluten. Modeller i den här regionen: {{count}}. Den valda modellen svarade.",
           "openWeight": "Modeller från andra utvecklare, som DeepSeek och Qwen, körs i konton som AWS äger och driver och som utvecklaren inte har åtkomst till, och AWS delar inte ditt innehåll med dem.",
           "claudeAccess": "Claude-modeller på Bedrock kräver åtkomst till Anthropics modeller i ditt AWS-konto. I kommersiella regioner aktiveras den vid första användningen för de flesta konton; om Bedrock säger att en Claude-modell inte är tillgänglig för ditt konto måste AWS aktivera den åt dig (i AWS GovCloud: Bedrock-konsolen → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Körs på den här datorn. Inget skickas någonstans.",
+          "unsupported": "Den inbyggda AI:n är ännu inte tillgänglig på det här systemet.",
+          "fullNotes": "Skriver fullständiga mötesanteckningar.",
+          "extractNotes": "Mötesanteckningar är citerade nyckelrader ur utskriften, inte sammanfattningar.",
+          "usEu": "Från en utvecklare i USA/EU, för organisationer med regler om modellers ursprung.",
+          "noCorrection": "Används inte för korrigering av utskrifter.",
+          "tooBig": "Behöver cirka {{need}} GB ledigt minne; {{free}} GB är ledigt nu.",
+          "notAllowed": "Inte tillåtet av din administratör.",
+          "running": "Körs nu ({{context}}k kontext).",
+          "download": "Ladda ned ({{size}})",
+          "downloading": "Laddar ned...",
+          "downloadingPercent": "Laddar ned {{percent}} %",
+          "cancel": "Avbryt",
+          "delete": "Ta bort",
+          "runtime": "Den första nedladdningen innehåller även AI-motorn ({{size}}).",
+          "correctionUses": "Korrigering av utskrifter använder {{model}}.",
+          "correctionUnavailable": "Korrigering av utskrifter är inte tillgänglig: den valda modellen används inte för det. Ladda ned Qwen3.5 4B för att använda den för korrigering.",
+          "name": "Inbyggd (på den här datorn)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Visa Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Tal- och röstmodeller ({{count}})",
+        "models": "Tal-, röst- och AI-modeller ({{count}})",
         "components": "Komponenter med öppen källkod ({{count}})",
         "notices": "Fullständiga licenstexter",
         "loading": "Läser in..."
@@ -1607,6 +1701,27 @@
       "label": "Liveförhandsvisning",
       "description": "Visar dina ord i pillret medan du talar. Det som skrivs ändras inte. Kräver en modell med livetext, som Parakeet Unified eller Nemotron Streaming.",
       "autoOff": "Avslagen eftersom den här datorn inte hann med. Slå på den för att försöka igen."
+    },
+    "rerun": {
+      "group": "Konfiguration",
+      "title": "Kör konfigurationen igen",
+      "description": "Kontrollerar datorn igen och föreslår ändringar. Inget ändras förrän du tillämpar dem.",
+      "button": "Kör konfigurationen igen...",
+      "check": "Kontrollera den här datorn",
+      "cancel": "Avbryt",
+      "apply": "Tillämpa",
+      "nothing": "Dina inställningar stämmer redan med förslagen.",
+      "changes": "Det här skulle ändras",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Dina möten, din historik, dina ord och nycklar påverkas inte.",
+      "speech": "Taligenkänning",
+      "ai": "AI",
+      "builtIn": "På den här datorn: {{model}}",
+      "template": "Mötesmall och ordförrådspaket",
+      "accuracy": "Noggrannhetskörning för möten",
+      "privileged": "Privileged-läge",
+      "on": "På",
+      "off": "Av"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "okänd modell",
     "pasteFailedTitle": "Det gick inte att klistra in texten",
     "pasteFailed": "Texten kunde inte klistras in i det aktiva programmet.",
-    "transcriptionFailedTitle": "Transkriptionen misslyckades"
+    "transcriptionFailedTitle": "Transkriptionen misslyckades",
+    "localAi": {
+      "refusedTitle": "Inte tillräckligt med minne för AI-modellen",
+      "refused": "Den här AI-modellen behöver cirka {{need}} GB ledigt minne, och den här datorn har {{free}} GB ledigt just nu. Stäng några program och försök igen, eller välj en mindre modell under Inställningar → AI-leverantör.",
+      "stoppedTitle": "AI-modellen stoppades",
+      "stopped": "Kusema stoppade AI-modellen eftersom datorns minne höll på att ta slut. Ditt arbete är säkert. Stäng några program och försök igen, eller välj en mindre modell."
+    }
   },
   "appLanguage": {
     "title": "Applikationsspråk",

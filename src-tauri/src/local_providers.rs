@@ -1,5 +1,5 @@
-//! Built-in AI providers that run on this computer: Ollama and LM Studio. They
-//! need no API key, Privileged mode allows them through the network gate's
+//! Built-in AI providers that run on this computer: Kusema's own built-in
+//! local AI (`local_ai`), Ollama and LM Studio. They need no API key, Privileged mode allows them through the network gate's
 //! loopback rule, and every request still goes to the privacy ledger.
 //!
 //! Kept out of `settings.rs` so merges from Handy stay small: settings adds
@@ -26,6 +26,7 @@ fn local(id: &str, label: &str, base_url: &str) -> PostProcessProvider {
 /// The local providers, in the order they're listed: before the cloud ones.
 pub fn providers() -> Vec<PostProcessProvider> {
     vec![
+        crate::local_ai::provider(),
         local(OLLAMA_ID, "Ollama", "http://localhost:11434/v1"),
         local(LM_STUDIO_ID, "LM Studio", "http://localhost:1234/v1"),
     ]
@@ -34,7 +35,10 @@ pub fn providers() -> Vec<PostProcessProvider> {
 /// Providers that work without an API key: these, and Custom, which is usually
 /// a server on this computer or the office network.
 pub fn key_optional(provider_id: &str) -> bool {
-    matches!(provider_id, OLLAMA_ID | LM_STUDIO_ID | CUSTOM_ID)
+    matches!(
+        provider_id,
+        crate::local_ai::PROVIDER_ID | OLLAMA_ID | LM_STUDIO_ID | CUSTOM_ID
+    )
 }
 
 /// The built-in provider a Custom URL is really pointing at, if any.
@@ -148,9 +152,13 @@ mod tests {
             .iter()
             .map(|p| p.id.as_str())
             .collect();
-        assert_eq!(&ids[..2], [OLLAMA_ID, LM_STUDIO_ID]);
+        assert_eq!(
+            &ids[..3],
+            [crate::local_ai::PROVIDER_ID, OLLAMA_ID, LM_STUDIO_ID]
+        );
         assert_eq!(ids.last(), Some(&CUSTOM_ID));
         assert!(key_optional(OLLAMA_ID) && key_optional(LM_STUDIO_ID) && key_optional(CUSTOM_ID));
+        assert!(key_optional(crate::local_ai::PROVIDER_ID));
         assert!(!key_optional("openai"));
         for provider in providers() {
             assert!(crate::network::is_on_this_computer(&provider.base_url));

@@ -23,11 +23,20 @@ pub mod ai;
 pub mod ask;
 pub mod assist;
 pub mod audio_store;
+// The rules the Stage 3 correction pass must pass (decided 2026-12-29),
+// built and regression-tested ahead of the pass that will call them.
+#[allow(dead_code)]
+pub mod correction;
 pub mod crypto;
 #[cfg(test)]
 mod demo_seed;
 pub mod export;
+pub mod extract;
+pub mod facts;
 pub mod level;
+#[cfg(test)]
+#[path = "local_ai_bench_tests.rs"]
+mod local_ai_bench;
 #[cfg(windows)]
 pub mod loopback_windows;
 pub mod notes;

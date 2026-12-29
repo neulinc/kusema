@@ -29,7 +29,12 @@
     "privacy": "Datenschutz",
     "vocabulary": "Wortschatz",
     "label": "Einstellungsbereiche",
-    "meetings": "Besprechungen"
+    "meetings": "Besprechungen",
+    "mode": {
+      "label": "Einstellungsansicht",
+      "simple": "Einfach",
+      "advanced": "Erweitert"
+    }
   },
   "onboarding": {
     "customModelDescription": "Nicht offiziell unterstützt",
@@ -308,7 +313,75 @@
           "askScreen": "Zu meinem Bildschirm fragen"
         },
         "typeToKusema": "Um stattdessen eine Frage zu tippen:"
+      },
+      "role": {
+        "title": "Womit arbeiten Sie hauptsächlich?",
+        "sub": "Kusema passt Wortschatz und Besprechungsnotizen daran an. Sie können alles später ändern.",
+        "law": {
+          "name": "Recht",
+          "what": "Juristischer Wortschatz, Mandantenaufnahme, abrechenbare Zeiteinträge"
+        },
+        "healthcare": {
+          "name": "Gesundheitswesen",
+          "what": "Medizinischer Wortschatz, SOAP- und DAP-Notizen"
+        },
+        "student": {
+          "name": "Studium",
+          "what": "Vorlesungsnotizen und ein Assistent, der erklärt statt vorzusagen"
+        },
+        "general": {
+          "name": "Etwas anderes",
+          "what": "Allgemeine Besprechungsnotizen"
+        }
+      },
+      "recommend": {
+        "checking": "Ihr Computer wird geprüft …",
+        "nothingSent": "Es wird nichts gesendet.",
+        "title": "Unser Vorschlag",
+        "computer": "Dieser Computer: {{ram}} GB Arbeitsspeicher, {{cpu}} ({{threads}} Threads).",
+        "gpu": "Grafik: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Ihr Computer hat eine Grafikkarte, die KI schnell ausführen kann.",
+          "strong": "Ihr Computer kann KI selbst ausführen, etwas langsam.",
+          "standard": "Ihr Computer bewältigt Diktat und Besprechungen gut und kann eine kleine KI ausführen.",
+          "basic": "Ihr Computer bewältigt Diktat gut. Für KI-Funktionen eignet sich eine Cloud-KI am besten."
+        },
+        "speech": "Spracherkennung: {{model}}",
+        "speechDefault": "das Modell für Ihre Sprache",
+        "speedCheck": "Nach dem Download prüft Kusema die Geschwindigkeit dieses Computers und wechselt eventuell zu einem schnelleren Modell, damit Live-Besprechungen mithalten.",
+        "accuracy": "Genauigkeitsdurchlauf für Besprechungen ({{size}})",
+        "accuracyNote": "Macht Besprechungsprotokolle genauer. Läuft nach jeder Besprechung und dauert eine Weile.",
+        "ai": {
+          "title": "KI auf diesem Computer: {{model}} ({{size}})",
+          "none": "Vorerst keine KI",
+          "other": "Eine andere KI: ein Cloud-Anbieter, Ollama oder LM Studio",
+          "otherNote": "Sie richten sie nach der Übung ein.",
+          "choose": "KI auswählen",
+          "basic": "Dieser Computer eignet sich besser für eine Cloud-KI. Sie können eine unter Einstellungen → KI-Anbieter hinzufügen.",
+          "memory": "Die kleinste integrierte KI braucht etwa {{need}} GB freien Arbeitsspeicher, und dieser Computer hat gerade {{free}} GB frei.",
+          "disk": "Für die integrierte KI ist nicht genug freier Speicherplatz vorhanden.",
+          "policy": "Ihr Administrator hat die KI für diesen Computer festgelegt.",
+          "unsupported": "Die integrierte KI ist auf diesem System noch nicht verfügbar.",
+          "fullNotes": "Schreibt vollständige Besprechungsnotizen. Nichts verlässt diesen Computer.",
+          "extractNotes": "Bereinigt Diktate und beantwortet Fragen. Besprechungsnotizen sind wörtlich zitierte Schlüsselzeilen aus dem Protokoll; geschriebene Zusammenfassungen brauchen ein größeres Modell oder eine Cloud-KI. Nichts verlässt diesen Computer.",
+          "usEu": "Von einem Entwickler aus den USA/der EU, für Organisationen mit Richtlinien zur Modellherkunft."
+        },
+        "privileged": "Privileged-Modus: jede Cloud-KI sperren",
+        "privilegedNote": "Für Angelegenheiten, die auf diesem Computer bleiben müssen. Sie können ihn jederzeit ausschalten.",
+        "privilegedOff": "Bleibt aus: Die verbleibende KI schreibt keine vollständigen Besprechungsnotizen. Schalten Sie ihn bei Bedarf unter Einstellungen → Datenschutz ein.",
+        "droppedForDisk": "Einige optionale Downloads wurden weggelassen, weil nicht genug Speicherplatz frei ist.",
+        "battery": "Lange Besprechungsnotizen gelingen am besten, wenn der Computer am Netz hängt.",
+        "drafts": "KI-Notizen sind Entwürfe. Prüfen Sie sie anhand des Protokolls.",
+        "customize": "Anpassen",
+        "hideChoices": "Auswahl ausblenden",
+        "accept": "{{size}} herunterladen und weiter"
       }
+    },
+    "skipSetup": {
+      "title": "{{size}} an Modellen herunterladen?",
+      "description": "Ihr Administrator hat Kusema eingerichtet. Diktat und KI brauchen diese Downloads.",
+      "download": "Herunterladen",
+      "notNow": "Nicht jetzt"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Anbieter",
           "description": "Wähle einen OpenAI- oder Anthropic-kompatiblen Anbieter.",
           "localName": "{{name}} (auf diesem Computer)",
-          "private": "Privat: bleibt auf diesem Computer"
+          "private": "Privat: bleibt auf diesem Computer",
+          "more": "Weitere Anbieter …"
         },
         "apiFormat": {
           "title": "API-Format",
@@ -1047,6 +1121,26 @@
           "okModel": "Verbunden. Modelle in dieser Region: {{count}}. Das gewählte Modell hat geantwortet.",
           "openWeight": "Modelle anderer Entwickler wie DeepSeek und Qwen laufen in Konten, die AWS besitzt und betreibt und auf die der Entwickler keinen Zugriff hat, und AWS gibt Ihre Inhalte nicht an sie weiter.",
           "claudeAccess": "Claude-Modelle auf Bedrock erfordern Zugriff auf Anthropic-Modelle in Ihrem AWS-Konto. In kommerziellen Regionen wird er für die meisten Konten bei der ersten Nutzung aktiviert; meldet Bedrock, dass ein Claude-Modell für Ihr Konto nicht verfügbar ist, muss AWS ihn für Sie freischalten (in AWS GovCloud: Bedrock-Konsole → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Läuft auf diesem Computer. Es wird nichts gesendet.",
+          "unsupported": "Die integrierte KI ist auf diesem System noch nicht verfügbar.",
+          "fullNotes": "Schreibt vollständige Besprechungsnotizen.",
+          "extractNotes": "Besprechungsnotizen sind zitierte Schlüsselzeilen aus dem Protokoll, keine Zusammenfassungen.",
+          "usEu": "Von einem Entwickler aus den USA/der EU, für Organisationen mit Richtlinien zur Modellherkunft.",
+          "noCorrection": "Wird nicht für die Protokollkorrektur verwendet.",
+          "tooBig": "Braucht etwa {{need}} GB freien Arbeitsspeicher; {{free}} GB sind gerade frei.",
+          "notAllowed": "Von Ihrem Administrator nicht erlaubt.",
+          "running": "Läuft gerade ({{context}}k Kontext).",
+          "download": "Herunterladen ({{size}})",
+          "downloading": "Wird heruntergeladen …",
+          "downloadingPercent": "Wird heruntergeladen: {{percent}} %",
+          "cancel": "Abbrechen",
+          "delete": "Löschen",
+          "runtime": "Der erste Download enthält auch die KI-Laufzeit ({{size}}).",
+          "correctionUses": "Die Protokollkorrektur verwendet {{model}}.",
+          "correctionUnavailable": "Die Protokollkorrektur ist nicht verfügbar: Das gewählte Modell wird dafür nicht verwendet. Laden Sie Qwen3.5 4B herunter, um es für die Korrektur zu nutzen.",
+          "name": "Integriert (auf diesem Computer)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Handy ansehen"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Sprach- und Stimmmodelle ({{count}})",
+        "models": "Sprach-, Stimm- und KI-Modelle ({{count}})",
         "components": "Open-Source-Komponenten ({{count}})",
         "notices": "Vollständige Lizenztexte",
         "loading": "Wird geladen..."
@@ -1607,6 +1701,27 @@
       "label": "Live-Vorschau",
       "description": "Zeigt Ihre Worte beim Sprechen in der Leiste. Was getippt wird, ändert sich nicht. Braucht ein Modell mit Live-Text, etwa Parakeet Unified oder Nemotron Streaming.",
       "autoOff": "Ausgeschaltet, weil dieser Computer nicht mitkam. Schalten Sie sie ein, um es noch einmal zu versuchen."
+    },
+    "rerun": {
+      "group": "Einrichtung",
+      "title": "Einrichtung erneut ausführen",
+      "description": "Prüft diesen Computer erneut und schlägt Änderungen vor. Nichts ändert sich, bevor Sie sie übernehmen.",
+      "button": "Einrichtung erneut ausführen …",
+      "check": "Diesen Computer prüfen",
+      "cancel": "Abbrechen",
+      "apply": "Übernehmen",
+      "nothing": "Ihre Einstellungen entsprechen bereits den Vorschlägen.",
+      "changes": "Das würde sich ändern",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Ihre Besprechungen, Ihr Verlauf, Ihre Wörter und Schlüssel sind nicht betroffen.",
+      "speech": "Spracherkennung",
+      "ai": "KI",
+      "builtIn": "Auf diesem Computer: {{model}}",
+      "template": "Besprechungsvorlage und Wortschatzpaket",
+      "accuracy": "Genauigkeitsdurchlauf für Besprechungen",
+      "privileged": "Privileged-Modus",
+      "on": "Ein",
+      "off": "Aus"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "unbekanntes Modell",
     "pasteFailedTitle": "Text konnte nicht eingefügt werden",
     "pasteFailed": "Der Text konnte nicht in die aktive Anwendung eingefügt werden.",
-    "transcriptionFailedTitle": "Transkription fehlgeschlagen"
+    "transcriptionFailedTitle": "Transkription fehlgeschlagen",
+    "localAi": {
+      "refusedTitle": "Nicht genug Arbeitsspeicher für das KI-Modell",
+      "refused": "Dieses KI-Modell braucht etwa {{need}} GB freien Arbeitsspeicher, und dieser Computer hat gerade {{free}} GB frei. Schließen Sie einige Programme und versuchen Sie es erneut, oder wählen Sie unter Einstellungen → KI-Anbieter ein kleineres Modell.",
+      "stoppedTitle": "KI-Modell angehalten",
+      "stopped": "Kusema hat das KI-Modell angehalten, weil der Arbeitsspeicher knapp wurde. Ihre Arbeit ist sicher. Schließen Sie einige Programme und versuchen Sie es erneut, oder wählen Sie ein kleineres Modell."
+    }
   },
   "appLanguage": {
     "title": "Anwendungssprache",

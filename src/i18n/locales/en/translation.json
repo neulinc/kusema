@@ -29,7 +29,12 @@
     "privacy": "Privacy",
     "vocabulary": "Vocabulary",
     "label": "Settings sections",
-    "meetings": "Meetings"
+    "meetings": "Meetings",
+    "mode": {
+      "label": "Settings view",
+      "simple": "Simple",
+      "advanced": "Advanced"
+    }
   },
   "onboarding": {
     "customModelDescription": "Not officially supported",
@@ -308,7 +313,75 @@
           "askScreen": "Ask about my screen"
         },
         "typeToKusema": "To type a question instead:"
+      },
+      "role": {
+        "title": "What do you mostly do?",
+        "sub": "Kusema sets its vocabulary and meeting notes to suit. You can change everything later.",
+        "law": {
+          "name": "Law",
+          "what": "Legal vocabulary, client intake notes, billable time entries"
+        },
+        "healthcare": {
+          "name": "Healthcare",
+          "what": "Medical vocabulary, SOAP and DAP notes"
+        },
+        "student": {
+          "name": "Student",
+          "what": "Lecture notes, and an Assistant that explains instead of answering"
+        },
+        "general": {
+          "name": "Something else",
+          "what": "General meeting notes"
+        }
+      },
+      "recommend": {
+        "checking": "Checking your computer...",
+        "nothingSent": "Nothing is sent anywhere.",
+        "title": "Here's what we suggest",
+        "computer": "This computer: {{ram}} GB of memory, {{cpu}} ({{threads}} threads).",
+        "gpu": "Graphics: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Your computer has a graphics card that can run AI quickly.",
+          "strong": "Your computer is powerful enough to run AI on its own, a little slowly.",
+          "standard": "Your computer handles dictation and meetings well, and can run a small AI.",
+          "basic": "Your computer handles dictation well. For AI features, a cloud AI works best."
+        },
+        "speech": "Speech recognition: {{model}}",
+        "speechDefault": "the model for your language",
+        "speedCheck": "Once it's downloaded, Kusema checks this computer's speed and may switch to a faster model so live meetings keep up.",
+        "accuracy": "Meeting accuracy pass ({{size}})",
+        "accuracyNote": "Makes meeting transcripts more accurate. Runs after each meeting, which takes a while.",
+        "ai": {
+          "title": "AI on this computer: {{model}} ({{size}})",
+          "none": "No AI for now",
+          "other": "Another AI: a cloud provider, Ollama or LM Studio",
+          "otherNote": "You'll set it up after the practice.",
+          "choose": "Choose the AI",
+          "basic": "This computer is better suited to a cloud AI. You can add one in Settings → AI Provider.",
+          "memory": "The smallest built-in AI needs about {{need}} GB of free memory, and this computer has {{free}} GB free right now.",
+          "disk": "There isn't enough free disk space for the built-in AI.",
+          "policy": "Your administrator has chosen the AI for this computer.",
+          "unsupported": "The built-in AI isn't available on this system yet.",
+          "fullNotes": "Writes full meeting notes. Nothing leaves this computer.",
+          "extractNotes": "Cleans up dictation and answers questions. Meeting notes are key lines quoted word for word from the transcript; written summaries need a larger model or a cloud AI. Nothing leaves this computer.",
+          "usEu": "From a US/EU developer, for organizations with model-origin policies."
+        },
+        "privileged": "Privileged mode: block all cloud AI",
+        "privilegedNote": "For matters that must stay on this computer. You can turn it off at any time.",
+        "privilegedOff": "Left off: the AI that would remain doesn't write full meeting notes. Turn it on in Settings → Privacy if you need it.",
+        "droppedForDisk": "Some optional downloads were left out because there isn't enough free disk space.",
+        "battery": "Long meeting notes run best with the computer plugged in.",
+        "drafts": "AI notes are drafts. Check them against the transcript.",
+        "customize": "Customize",
+        "hideChoices": "Hide choices",
+        "accept": "Download {{size}} and continue"
       }
+    },
+    "skipSetup": {
+      "title": "Download {{size}} of models?",
+      "description": "Your administrator set up Kusema. It needs these downloads before dictation and AI work.",
+      "download": "Download",
+      "notNow": "Not now"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Provider",
           "description": "Select an OpenAI-compatible or Anthropic-compatible provider.",
           "localName": "{{name}} (on this computer)",
-          "private": "Private: stays on this computer"
+          "private": "Private: stays on this computer",
+          "more": "More providers..."
         },
         "apiFormat": {
           "title": "API Format",
@@ -1047,6 +1121,26 @@
           "okModel": "Connected. Models in this region: {{count}}. The chosen model answered.",
           "openWeight": "Models from other developers, such as DeepSeek and Qwen, run in accounts owned and operated by AWS that the developer can't access, and AWS doesn't share your content with them.",
           "claudeAccess": "Claude models on Bedrock require Anthropic model access in your AWS account. In commercial regions it's enabled on first use for most accounts; if Bedrock says a Claude model isn't available for your account, AWS has to enable it for you (in AWS GovCloud: Bedrock console → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Runs on this computer. Nothing is sent anywhere.",
+          "unsupported": "The built-in AI isn't available on this system yet.",
+          "fullNotes": "Writes full meeting notes.",
+          "extractNotes": "Meeting notes are key lines quoted from the transcript, not summaries.",
+          "usEu": "From a US/EU developer, for organizations with model-origin policies.",
+          "noCorrection": "Not used for transcript correction.",
+          "tooBig": "Needs about {{need}} GB of free memory; {{free}} GB is free now.",
+          "notAllowed": "Not allowed by your administrator.",
+          "running": "Running now ({{context}}k context).",
+          "download": "Download ({{size}})",
+          "downloading": "Downloading...",
+          "downloadingPercent": "Downloading {{percent}}%",
+          "cancel": "Cancel",
+          "delete": "Delete",
+          "runtime": "The first download also includes the AI runtime ({{size}}).",
+          "correctionUses": "Transcript correction uses {{model}}.",
+          "correctionUnavailable": "Transcript correction is unavailable: the selected model isn't used for it. Download Qwen3.5 4B to use it for correction.",
+          "name": "Built-in (on this computer)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "View Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Speech and voice models ({{count}})",
+        "models": "Speech, voice and AI models ({{count}})",
         "components": "Open-source components ({{count}})",
         "notices": "Full license texts",
         "loading": "Loading..."
@@ -1607,6 +1701,27 @@
       "label": "Live preview",
       "description": "Shows your words in the pill as you speak. What's typed doesn't change. Needs a model with live text, such as Parakeet Unified or Nemotron Streaming.",
       "autoOff": "Turned off because this computer couldn't keep up. Turn it on to try again."
+    },
+    "rerun": {
+      "group": "Setup",
+      "title": "Re-run setup",
+      "description": "Checks this computer again and suggests changes. Nothing changes until you apply them.",
+      "button": "Re-run setup...",
+      "check": "Check this computer",
+      "cancel": "Cancel",
+      "apply": "Apply",
+      "nothing": "Your settings already match the suggestions.",
+      "changes": "Here's what would change",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Your meetings, history, words and keys aren't affected.",
+      "speech": "Speech recognition",
+      "ai": "AI",
+      "builtIn": "On this computer: {{model}}",
+      "template": "Meeting template and vocabulary pack",
+      "accuracy": "Meeting accuracy pass",
+      "privileged": "Privileged mode",
+      "on": "On",
+      "off": "Off"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "unknown model",
     "pasteFailedTitle": "Failed to Paste Text",
     "pasteFailed": "Text could not be pasted into the active application.",
-    "transcriptionFailedTitle": "Transcription Failed"
+    "transcriptionFailedTitle": "Transcription Failed",
+    "localAi": {
+      "refusedTitle": "Not enough memory for the AI model",
+      "refused": "This AI model needs about {{need}} GB of free memory, and this computer has {{free}} GB free right now. Close some programs and try again, or choose a smaller model in Settings → AI Provider.",
+      "stoppedTitle": "AI model stopped",
+      "stopped": "Kusema stopped the AI model because this computer was running low on memory. Your work is safe. Close some programs and try again, or choose a smaller model."
+    }
   },
   "appLanguage": {
     "title": "Application Language",

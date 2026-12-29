@@ -29,7 +29,12 @@
     "privacy": "Privacy",
     "vocabulary": "Woordenschat",
     "label": "Instellingsonderdelen",
-    "meetings": "Vergaderingen"
+    "meetings": "Vergaderingen",
+    "mode": {
+      "label": "Weergave van instellingen",
+      "simple": "Eenvoudig",
+      "advanced": "Geavanceerd"
+    }
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
@@ -308,7 +313,75 @@
           "askScreen": "Vraag over mijn scherm"
         },
         "typeToKusema": "Om in plaats daarvan een vraag te typen:"
+      },
+      "role": {
+        "title": "Wat doet u vooral?",
+        "sub": "Kusema stemt de woordenschat en vergadernotities daarop af. U kunt alles later wijzigen.",
+        "law": {
+          "name": "Recht",
+          "what": "Juridische woordenschat, intakenotities, declarabele uren"
+        },
+        "healthcare": {
+          "name": "Zorg",
+          "what": "Medische woordenschat, SOAP- en DAP-notities"
+        },
+        "student": {
+          "name": "Student",
+          "what": "Collegeaantekeningen, en een Assistent die uitlegt in plaats van voorzegt"
+        },
+        "general": {
+          "name": "Iets anders",
+          "what": "Algemene vergadernotities"
+        }
+      },
+      "recommend": {
+        "checking": "Uw computer wordt gecontroleerd...",
+        "nothingSent": "Er wordt niets verstuurd.",
+        "title": "Dit stellen we voor",
+        "computer": "Deze computer: {{ram}} GB geheugen, {{cpu}} ({{threads}} threads).",
+        "gpu": "Grafisch: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Uw computer heeft een videokaart die AI snel kan draaien.",
+          "strong": "Uw computer is krachtig genoeg om zelf AI te draaien, wat langzaam.",
+          "standard": "Uw computer kan dicteren en vergaderingen goed aan, en kan een kleine AI draaien.",
+          "basic": "Uw computer kan dicteren goed aan. Voor AI-functies werkt een cloud-AI het best."
+        },
+        "speech": "Spraakherkenning: {{model}}",
+        "speechDefault": "het model voor uw taal",
+        "speedCheck": "Na het downloaden meet Kusema de snelheid van deze computer en schakelt zo nodig over op een sneller model, zodat live vergaderingen bijblijven.",
+        "accuracy": "Nauwkeurigheidsronde voor vergaderingen ({{size}})",
+        "accuracyNote": "Maakt vergadertranscripties nauwkeuriger. Draait na elke vergadering en duurt even.",
+        "ai": {
+          "title": "AI op deze computer: {{model}} ({{size}})",
+          "none": "Voorlopig geen AI",
+          "other": "Een andere AI: een cloudaanbieder, Ollama of LM Studio",
+          "otherNote": "U stelt die in na de oefening.",
+          "choose": "Kies de AI",
+          "basic": "Deze computer is beter geschikt voor een cloud-AI. U kunt er een toevoegen via Instellingen → AI-provider.",
+          "memory": "De kleinste ingebouwde AI heeft ongeveer {{need}} GB vrij geheugen nodig, en deze computer heeft nu {{free}} GB vrij.",
+          "disk": "Er is niet genoeg vrije schijfruimte voor de ingebouwde AI.",
+          "policy": "Uw beheerder heeft de AI voor deze computer gekozen.",
+          "unsupported": "De ingebouwde AI is nog niet beschikbaar op dit systeem.",
+          "fullNotes": "Schrijft volledige vergadernotities. Er verlaat niets deze computer.",
+          "extractNotes": "Maakt dictaten op en beantwoordt vragen. Vergadernotities zijn sleutelregels die letterlijk uit het transcript zijn geciteerd; geschreven samenvattingen vragen een groter model of een cloud-AI. Er verlaat niets deze computer.",
+          "usEu": "Van een ontwikkelaar uit de VS/EU, voor organisaties met beleid over de herkomst van modellen."
+        },
+        "privileged": "Privileged-modus: alle cloud-AI blokkeren",
+        "privilegedNote": "Voor zaken die op deze computer moeten blijven. U kunt hem altijd uitzetten.",
+        "privilegedOff": "Blijft uit: de AI die overblijft schrijft geen volledige vergadernotities. Zet hem zo nodig aan via Instellingen → Privacy.",
+        "droppedForDisk": "Sommige optionele downloads zijn weggelaten omdat er niet genoeg vrije schijfruimte is.",
+        "battery": "Lange vergadernotities lukken het best met de computer aan de stroom.",
+        "drafts": "AI-notities zijn concepten. Controleer ze aan de hand van het transcript.",
+        "customize": "Aanpassen",
+        "hideChoices": "Keuzes verbergen",
+        "accept": "{{size}} downloaden en doorgaan"
       }
+    },
+    "skipSetup": {
+      "title": "{{size}} aan modellen downloaden?",
+      "description": "Uw beheerder heeft Kusema ingesteld. Dicteren en AI hebben deze downloads nodig.",
+      "download": "Downloaden",
+      "notNow": "Niet nu"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Provider",
           "description": "Selecteer een OpenAI- of Anthropic-compatibele provider.",
           "localName": "{{name}} (op deze computer)",
-          "private": "Privé: blijft op deze computer"
+          "private": "Privé: blijft op deze computer",
+          "more": "Meer aanbieders..."
         },
         "apiFormat": {
           "title": "API-indeling",
@@ -1047,6 +1121,26 @@
           "okModel": "Verbonden. Modellen in deze regio: {{count}}. Het gekozen model heeft geantwoord.",
           "openWeight": "Modellen van andere ontwikkelaars, zoals DeepSeek en Qwen, draaien in accounts die AWS bezit en beheert en waar de ontwikkelaar geen toegang toe heeft, en AWS deelt je inhoud niet met hen.",
           "claudeAccess": "Claude-modellen op Bedrock vereisen toegang tot de modellen van Anthropic in je AWS-account. In commerciële regio's wordt die voor de meeste accounts bij het eerste gebruik ingeschakeld; zegt Bedrock dat een Claude-model niet beschikbaar is voor je account, dan moet AWS het voor je inschakelen (in AWS GovCloud: Bedrock-console → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Draait op deze computer. Er wordt niets verstuurd.",
+          "unsupported": "De ingebouwde AI is nog niet beschikbaar op dit systeem.",
+          "fullNotes": "Schrijft volledige vergadernotities.",
+          "extractNotes": "Vergadernotities zijn geciteerde sleutelregels uit het transcript, geen samenvattingen.",
+          "usEu": "Van een ontwikkelaar uit de VS/EU, voor organisaties met beleid over de herkomst van modellen.",
+          "noCorrection": "Wordt niet gebruikt voor transcriptcorrectie.",
+          "tooBig": "Heeft ongeveer {{need}} GB vrij geheugen nodig; nu is {{free}} GB vrij.",
+          "notAllowed": "Niet toegestaan door uw beheerder.",
+          "running": "Draait nu ({{context}}k context).",
+          "download": "Downloaden ({{size}})",
+          "downloading": "Downloaden...",
+          "downloadingPercent": "Downloaden {{percent}}%",
+          "cancel": "Annuleren",
+          "delete": "Verwijderen",
+          "runtime": "De eerste download bevat ook de AI-runtime ({{size}}).",
+          "correctionUses": "Transcriptcorrectie gebruikt {{model}}.",
+          "correctionUnavailable": "Transcriptcorrectie is niet beschikbaar: het gekozen model wordt daar niet voor gebruikt. Download Qwen3.5 4B om het voor correctie te gebruiken.",
+          "name": "Ingebouwd (op deze computer)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Handy bekijken"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Spraak- en stemmodellen ({{count}})",
+        "models": "Spraak-, stem- en AI-modellen ({{count}})",
         "components": "Opensourcecomponenten ({{count}})",
         "notices": "Volledige licentieteksten",
         "loading": "Laden..."
@@ -1607,6 +1701,27 @@
       "label": "Live voorbeeld",
       "description": "Toont je woorden in de pil terwijl je praat. Wat getypt wordt verandert niet. Vereist een model met live tekst, zoals Parakeet Unified of Nemotron Streaming.",
       "autoOff": "Uitgezet omdat deze computer het niet kon bijhouden. Zet het aan om het opnieuw te proberen."
+    },
+    "rerun": {
+      "group": "Installatie",
+      "title": "Installatie opnieuw uitvoeren",
+      "description": "Controleert deze computer opnieuw en stelt wijzigingen voor. Er verandert niets tot u ze toepast.",
+      "button": "Installatie opnieuw uitvoeren...",
+      "check": "Deze computer controleren",
+      "cancel": "Annuleren",
+      "apply": "Toepassen",
+      "nothing": "Uw instellingen komen al overeen met de voorstellen.",
+      "changes": "Dit zou er veranderen",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Uw vergaderingen, geschiedenis, woorden en sleutels blijven ongemoeid.",
+      "speech": "Spraakherkenning",
+      "ai": "AI",
+      "builtIn": "Op deze computer: {{model}}",
+      "template": "Vergadersjabloon en woordenschatpakket",
+      "accuracy": "Nauwkeurigheidsronde voor vergaderingen",
+      "privileged": "Privileged-modus",
+      "on": "Aan",
+      "off": "Uit"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "onbekend model",
     "pasteFailedTitle": "Tekst plakken mislukt",
     "pasteFailed": "Tekst kon niet worden geplakt in de actieve applicatie.",
-    "transcriptionFailedTitle": "Transcriptie mislukt"
+    "transcriptionFailedTitle": "Transcriptie mislukt",
+    "localAi": {
+      "refusedTitle": "Niet genoeg geheugen voor het AI-model",
+      "refused": "Dit AI-model heeft ongeveer {{need}} GB vrij geheugen nodig, en deze computer heeft nu {{free}} GB vrij. Sluit enkele programma's en probeer het opnieuw, of kies een kleiner model via Instellingen → AI-provider.",
+      "stoppedTitle": "AI-model gestopt",
+      "stopped": "Kusema heeft het AI-model gestopt omdat het geheugen van deze computer bijna op was. Uw werk is veilig. Sluit enkele programma's en probeer het opnieuw, of kies een kleiner model."
+    }
   },
   "appLanguage": {
     "title": "Interfacetaal",

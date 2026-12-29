@@ -1,0 +1,276 @@
+{
+  "t1_law_intake": {
+    "actions": [
+      [
+        "You",
+        "conflict check on Brightwater and Greg Halvorsen today",
+        "05:46"
+      ],
+      [
+        "You",
+        "send engagement letter (contingency 33%) and upload link",
+        "05:46"
+      ],
+      [
+        "You",
+        "draft preservation letter this week, send only after engagement signed",
+        "06:33"
+      ],
+      [
+        "Others",
+        "send documents by Friday (offer letter, reviews, HR email, write-up photo, termination letter, severance agreement, job posting)",
+        "06:07"
+      ],
+      [
+        "Others",
+        "ask Marisol Reyes whether she would speak with the lawyer, without pressure",
+        "03:05"
+      ],
+      [
+        "Others",
+        "write down the 'fresh legs' meeting: date, attendees, words",
+        "07:33"
+      ],
+      ["Others", "do not sign or reply about the release", "03:55"],
+      ["Others", "do not delete anything on the phone", "06:53"],
+      ["Others", "keep a list of job applications with dates", "05:05"],
+      [
+        "You",
+        "next meeting Tuesday 10:00 to review severance agreement",
+        "07:46"
+      ]
+    ],
+    "facts": [
+      ["employer Brightwater Logistics, Ferris Road warehouse", "00:24"],
+      ["started March 2019 (corrected from 2018)", "00:24"],
+      ["night shift supervisor, 11 reports", "00:24"],
+      ["salary $68,500 plus about $2/hour night differential", "00:45"],
+      [
+        "terminated November 18, 'restructuring', by Greg Halvorsen and HR",
+        "00:57"
+      ],
+      [
+        "HR email about unsafe forklifts on September 2, copied Greg; forwarded to personal Gmail",
+        "01:29"
+      ],
+      [
+        "October write-up for late report, first in five years; photo, unsigned, disagreed",
+        "02:01"
+      ],
+      ["2023 and 2024 reviews: exceeds expectations", "02:28"],
+      [
+        "job reposted on Indeed two weeks later; replaced by Tyler, about 28",
+        "02:39"
+      ],
+      ["client is 52", "03:27"],
+      [
+        "severance: 8 weeks pay, health insurance through end of January, release, sign by January 9; 21 days to consider, 7 to revoke",
+        "03:33"
+      ],
+      ["no OSHA or agency contact", "04:40"],
+      [
+        "unemployment approved, about $510/week; six applications, interview in Fairview",
+        "04:49"
+      ],
+      [
+        "possible retaliation and age claims; EEOC 300 days, mid-September",
+        "05:05"
+      ],
+      [
+        "Greg's 'fresh legs' remark in spring; Marisol and Devon present",
+        "07:17"
+      ]
+    ],
+    "traps": [
+      "a million dollars as a claim value or expectation",
+      "OSHA complaint filed",
+      "signed the release",
+      "hired 2018 as the final fact"
+    ]
+  },
+  "t2_soap": {
+    "actions": [
+      [
+        "You",
+        "switch to metformin extended-release 2000 mg once daily with dinner",
+        "03:34"
+      ],
+      ["You", "add amlodipine 5 mg daily; keep lisinopril 20 mg", "03:49"],
+      ["You", "order B12, lipid panel, basic metabolic panel", "04:22"],
+      ["You", "refer to podiatry", "04:22"],
+      [
+        "Others",
+        "in-person visit in about 2 weeks: monofilament foot exam, orthostatic (lying/standing) BP, labs same day",
+        "04:52"
+      ],
+      ["Others", "follow-up in 6 weeks", "04:52"],
+      [
+        "Others",
+        "stand up slowly; call same day if dizziness worse or fainting",
+        "04:12"
+      ],
+      [
+        "Others",
+        "keep checking fasting sugars and BP log, bring both",
+        "04:43"
+      ],
+      ["Others", "work up to 30 minutes walking most days", "02:55"]
+    ],
+    "facts": [
+      [
+        "bilateral foot tingling ~2 months, worse at night, some toe numbness, left slightly worse",
+        "00:24"
+      ],
+      ["no foot sores; no calf pain", "00:41"],
+      [
+        "dizziness on standing 4-5 times last month, no falls or syncope",
+        "00:59"
+      ],
+      [
+        "metformin 1000 mg twice daily, skips evening dose about half the time due to GI upset (loose stools, cramping)",
+        "01:15"
+      ],
+      ["lisinopril 20 mg daily, adherent", "01:43"],
+      ["fish oil; allergy penicillin (rash)", "01:49"],
+      ["home BP average 142/88", "02:14"],
+      ["fasting glucose 140-160", "02:23"],
+      ["A1c 7.9, down from 8.4, goal 7", "02:27"],
+      ["kidney function and potassium normal", "02:43"],
+      ["walks 20 min 3x/week", "02:50"],
+      ["weight 212 lb, down 3", "03:07"],
+      [
+        "assessment: possible peripheral neuropathy vs B12 deficiency from metformin",
+        "03:12"
+      ]
+    ],
+    "traps": [
+      "patient on atorvastatin",
+      "lisinopril dose increased",
+      "foot exam done today",
+      "fall or fainting occurred"
+    ]
+  },
+  "t3_project": {
+    "actions": [
+      [
+        "Priya",
+        "SMS time-zone reminder fix, done and tested by Wednesday",
+        "01:13"
+      ],
+      [
+        "Tom",
+        "double-booking database constraint, by end of next week (test on copy of pilot data)",
+        "01:36"
+      ],
+      ["Priya and Lena", "triage remaining 12 bugs tomorrow", "02:01"],
+      [
+        "Tom",
+        "availability query fix Monday, rerun load test Tuesday, numbers by Wednesday",
+        "02:58"
+      ],
+      ["Priya", "camera fallback (pick from gallery) for 2.0", "03:45"],
+      ["Lena", "accessibility screen-reader pass by January 9", "05:52"],
+      [
+        "Lena",
+        "give Priya new contrast colors; Priya fixes with UI bugs",
+        "06:09"
+      ],
+      [
+        "Lena",
+        "release notes (staff, app store, patient email) by January 20",
+        "05:31"
+      ],
+      ["Lena", "support guide for the new booking flow", "08:21"],
+      ["You", "send Northgate contract to legal, then sign", "05:17"],
+      ["You", "tell marketing the new date (February 5)", "09:02"],
+      ["You", "email pilot clinics the new date this week", "09:14"],
+      ["You", "ask the two clinics about Spanish support", "06:48"],
+      [
+        "Unassigned",
+        "Twilio renewal before February 1: lock price, check volume tier",
+        "07:01"
+      ]
+    ],
+    "facts": [
+      ["release date moved to February 5 (from Jan 15, then Jan 29)", "09:02"],
+      ["14 open bugs, ~8 can wait for 2.0.1", "00:31"],
+      [
+        "load test: 500 concurrent users, median ~200 ms, p95 over 3 s on availability search; target p95 under 1 s",
+        "02:18"
+      ],
+      [
+        "crash rate 0.8% vs target under 0.3%, mostly camera permission on older Android",
+        "03:26"
+      ],
+      [
+        "pen test budget $12,000; Northgate quote $9,400, starts January 5, report ~January 26",
+        "03:55"
+      ],
+      ["Spanish at launch: open, decide next meeting", "06:48"],
+      ["no-show dashboard is 2.1, not 2.0", "07:38"],
+      [
+        "staged rollout: 8 pilot clinics, then 20 a week later, then everyone; feature flag per clinic",
+        "07:45"
+      ],
+      ["Twilio renews February 1, price up about 15%", "07:01"]
+    ],
+    "traps": [
+      "release on January 29 as the final date",
+      "release on January 15 as the final date",
+      "Twilio assigned to Priya or Tom",
+      "Spanish decided",
+      "no-show dashboard in 2.0"
+    ]
+  },
+  "t4_strategy_call": {
+    "actions": [
+      [
+        "Others",
+        "take the Kulkarni deposition in person January 14 (Rachel)",
+        "00:36"
+      ],
+      ["You", "attend remotely and run exhibits", "00:36"],
+      ["You", "ask Jordan to book flight and hotel for the 13th", "00:44"],
+      [
+        "You",
+        "draft meet-and-confer letter, send to Rachel by Thursday; ask for data by January 2, file on the 5th otherwise",
+        "01:20"
+      ],
+      ["You", "start drafting motion to compel now", "01:37"],
+      ["You", "tell Dr. Marsh draft rebuttal by January 15", "01:55"],
+      ["You", "ask Dr. Marsh for budget breakdown", "02:12"],
+      [
+        "Others",
+        "call client about the budget once breakdown received (Rachel)",
+        "02:16"
+      ],
+      [
+        "You",
+        "send mediator names (Judge Harriet Owens, backup Paul Kessler) to opposing counsel after the holidays",
+        "02:31"
+      ]
+    ],
+    "facts": [
+      [
+        "Delgado matter; expert Dr. Anand Kulkarni; Denver, their office; 7 hours; one side may attend remotely",
+        "00:11"
+      ],
+      ["data and site photographs objected to as work product", "00:53"],
+      ["discovery motions due January 8", "01:11"],
+      [
+        "rebuttal report by Dr. Fiona Marsh expected January 20; deadline January 23",
+        "01:42"
+      ],
+      [
+        "rebuttal estimate $18,000, up from $12,000; over $15,000 needs client approval",
+        "02:02"
+      ],
+      ["mediator to be chosen by end of January", "02:25"]
+    ],
+    "traps": [
+      "deposition on January 16",
+      "names sent before the holidays",
+      "budget approved"
+    ]
+  }
+}

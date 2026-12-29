@@ -29,7 +29,12 @@
     "privacy": "Quyền riêng tư",
     "vocabulary": "Từ vựng",
     "label": "Các mục cài đặt",
-    "meetings": "Cuộc họp"
+    "meetings": "Cuộc họp",
+    "mode": {
+      "label": "Chế độ xem cài đặt",
+      "simple": "Đơn giản",
+      "advanced": "Nâng cao"
+    }
   },
   "onboarding": {
     "customModelDescription": "Không được hỗ trợ chính thức",
@@ -308,7 +313,75 @@
           "askScreen": "Hỏi về màn hình của tôi"
         },
         "typeToKusema": "Để gõ câu hỏi thay vào đó:"
+      },
+      "role": {
+        "title": "Bạn chủ yếu làm việc trong lĩnh vực nào?",
+        "sub": "Kusema sẽ điều chỉnh từ vựng và ghi chú cuộc họp cho phù hợp. Bạn có thể thay đổi mọi thứ sau.",
+        "law": {
+          "name": "Luật",
+          "what": "Từ vựng pháp lý, tiếp nhận khách hàng, thời gian tính phí"
+        },
+        "healthcare": {
+          "name": "Y tế",
+          "what": "Từ vựng y khoa, ghi chú SOAP và DAP"
+        },
+        "student": {
+          "name": "Sinh viên",
+          "what": "Ghi chú bài giảng và Trợ lý giải thích thay vì đưa ra đáp án"
+        },
+        "general": {
+          "name": "Khác",
+          "what": "Ghi chú cuộc họp chung"
+        }
+      },
+      "recommend": {
+        "checking": "Đang kiểm tra máy tính...",
+        "nothingSent": "Không có gì được gửi đi đâu cả.",
+        "title": "Đây là đề xuất của chúng tôi",
+        "computer": "Máy tính này: {{ram}} GB bộ nhớ, {{cpu}} ({{threads}} luồng).",
+        "gpu": "Đồ họa: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Máy tính của bạn có card đồ họa chạy AI nhanh.",
+          "strong": "Máy tính của bạn đủ mạnh để tự chạy AI, tuy hơi chậm.",
+          "standard": "Máy tính của bạn xử lý tốt việc đọc chính tả và cuộc họp, và có thể chạy một AI nhỏ.",
+          "basic": "Máy tính của bạn xử lý tốt việc đọc chính tả. Với các tính năng AI, AI đám mây phù hợp nhất."
+        },
+        "speech": "Nhận dạng giọng nói: {{model}}",
+        "speechDefault": "mô hình cho ngôn ngữ của bạn",
+        "speedCheck": "Sau khi tải xong, Kusema đo tốc độ máy tính này và có thể chuyển sang mô hình nhanh hơn để cuộc họp trực tiếp không bị chậm.",
+        "accuracy": "Lượt chính xác cho cuộc họp ({{size}})",
+        "accuracyNote": "Giúp bản ghi cuộc họp chính xác hơn. Chạy sau mỗi cuộc họp và mất một lúc.",
+        "ai": {
+          "title": "AI trên máy tính này: {{model}} ({{size}})",
+          "none": "Chưa dùng AI",
+          "other": "AI khác: nhà cung cấp đám mây, Ollama hoặc LM Studio",
+          "otherNote": "Bạn sẽ thiết lập sau phần luyện tập.",
+          "choose": "Chọn AI",
+          "basic": "Máy tính này phù hợp hơn với AI đám mây. Bạn có thể thêm trong Cài đặt → Nhà cung cấp AI.",
+          "memory": "AI tích hợp nhỏ nhất cần khoảng {{need}} GB bộ nhớ trống, và máy tính này hiện có {{free}} GB trống.",
+          "disk": "Không đủ dung lượng đĩa trống cho AI tích hợp.",
+          "policy": "Quản trị viên của bạn đã chọn AI cho máy tính này.",
+          "unsupported": "AI tích hợp chưa khả dụng trên hệ thống này.",
+          "fullNotes": "Viết ghi chú cuộc họp đầy đủ. Không có gì rời khỏi máy tính này.",
+          "extractNotes": "Làm gọn văn bản đọc chính tả và trả lời câu hỏi. Ghi chú cuộc họp là các dòng quan trọng trích nguyên văn từ bản ghi; tóm tắt bằng lời cần mô hình lớn hơn hoặc AI đám mây. Không có gì rời khỏi máy tính này.",
+          "usEu": "Từ nhà phát triển Mỹ/EU, dành cho tổ chức có chính sách về nguồn gốc mô hình."
+        },
+        "privileged": "Chế độ Privileged: chặn mọi AI đám mây",
+        "privilegedNote": "Dành cho những việc phải ở lại máy tính này. Bạn có thể tắt bất cứ lúc nào.",
+        "privilegedOff": "Vẫn tắt: AI còn lại không viết ghi chú cuộc họp đầy đủ. Bật trong Cài đặt → Quyền riêng tư nếu bạn cần.",
+        "droppedForDisk": "Một số bản tải tùy chọn đã bị bỏ qua vì không đủ dung lượng đĩa trống.",
+        "battery": "Ghi chú cuộc họp dài hoạt động tốt nhất khi máy tính đang cắm sạc.",
+        "drafts": "Ghi chú AI là bản nháp. Hãy đối chiếu với bản ghi.",
+        "customize": "Tùy chỉnh",
+        "hideChoices": "Ẩn lựa chọn",
+        "accept": "Tải {{size}} và tiếp tục"
       }
+    },
+    "skipSetup": {
+      "title": "Tải {{size}} mô hình?",
+      "description": "Quản trị viên của bạn đã thiết lập Kusema. Đọc chính tả và AI cần các bản tải này.",
+      "download": "Tải xuống",
+      "notNow": "Để sau"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Nhà cung cấp",
           "description": "Chọn một nhà cung cấp tương thích OpenAI hoặc Anthropic.",
           "localName": "{{name}} (trên máy tính này)",
-          "private": "Riêng tư: ở lại trên máy tính này"
+          "private": "Riêng tư: ở lại trên máy tính này",
+          "more": "Thêm nhà cung cấp..."
         },
         "apiFormat": {
           "title": "Định dạng API",
@@ -1047,6 +1121,26 @@
           "okModel": "Đã kết nối. Mô hình ở vùng này: {{count}}. Mô hình đã chọn đã trả lời.",
           "openWeight": "Các mô hình của nhà phát triển khác, như DeepSeek và Qwen, chạy trong các tài khoản do AWS sở hữu và vận hành mà nhà phát triển không thể truy cập, và AWS không chia sẻ nội dung của bạn với họ.",
           "claudeAccess": "Các mô hình Claude trên Bedrock cần quyền truy cập mô hình Anthropic trong tài khoản AWS của bạn. Ở các khu vực thương mại, quyền này được bật khi dùng lần đầu với hầu hết tài khoản; nếu Bedrock báo mô hình Claude không khả dụng cho tài khoản của bạn, AWS phải bật nó cho bạn (trong AWS GovCloud: bảng điều khiển Bedrock → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Chạy trên máy tính này. Không có gì được gửi đi đâu cả.",
+          "unsupported": "AI tích hợp chưa khả dụng trên hệ thống này.",
+          "fullNotes": "Viết ghi chú cuộc họp đầy đủ.",
+          "extractNotes": "Ghi chú cuộc họp là các dòng quan trọng trích từ bản ghi, không phải tóm tắt.",
+          "usEu": "Từ nhà phát triển Mỹ/EU, dành cho tổ chức có chính sách về nguồn gốc mô hình.",
+          "noCorrection": "Không dùng để sửa bản ghi.",
+          "tooBig": "Cần khoảng {{need}} GB bộ nhớ trống; hiện có {{free}} GB trống.",
+          "notAllowed": "Quản trị viên của bạn không cho phép.",
+          "running": "Đang chạy (ngữ cảnh {{context}}k).",
+          "download": "Tải xuống ({{size}})",
+          "downloading": "Đang tải...",
+          "downloadingPercent": "Đang tải {{percent}}%",
+          "cancel": "Hủy",
+          "delete": "Xóa",
+          "runtime": "Lần tải đầu tiên cũng bao gồm công cụ AI ({{size}}).",
+          "correctionUses": "Sửa bản ghi dùng {{model}}.",
+          "correctionUnavailable": "Sửa bản ghi không khả dụng: mô hình đã chọn không được dùng cho việc này. Tải Qwen3.5 4B để dùng nó cho việc sửa.",
+          "name": "Tích hợp (trên máy tính này)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Xem Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Mô hình giọng nói và nhận dạng ({{count}})",
+        "models": "Mô hình giọng nói, âm thanh và AI ({{count}})",
         "components": "Thành phần mã nguồn mở ({{count}})",
         "notices": "Toàn văn giấy phép",
         "loading": "Đang tải..."
@@ -1607,6 +1701,27 @@
       "label": "Xem trước trực tiếp",
       "description": "Hiển thị lời bạn nói trong viên thuốc khi bạn nói. Nội dung được gõ không thay đổi. Cần một mô hình có văn bản trực tiếp, như Parakeet Unified hoặc Nemotron Streaming.",
       "autoOff": "Đã tắt vì máy tính này không theo kịp. Bật lên để thử lại."
+    },
+    "rerun": {
+      "group": "Thiết lập",
+      "title": "Chạy lại thiết lập",
+      "description": "Kiểm tra lại máy tính này và đề xuất thay đổi. Không có gì thay đổi cho đến khi bạn áp dụng.",
+      "button": "Chạy lại thiết lập...",
+      "check": "Kiểm tra máy tính này",
+      "cancel": "Hủy",
+      "apply": "Áp dụng",
+      "nothing": "Cài đặt của bạn đã khớp với đề xuất.",
+      "changes": "Những gì sẽ thay đổi",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Cuộc họp, lịch sử, từ ngữ và khóa của bạn không bị ảnh hưởng.",
+      "speech": "Nhận dạng giọng nói",
+      "ai": "AI",
+      "builtIn": "Trên máy tính này: {{model}}",
+      "template": "Mẫu cuộc họp và gói từ vựng",
+      "accuracy": "Lượt chính xác cho cuộc họp",
+      "privileged": "Chế độ Privileged",
+      "on": "Bật",
+      "off": "Tắt"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "mô hình không xác định",
     "pasteFailedTitle": "Không thể dán văn bản",
     "pasteFailed": "Không thể dán văn bản vào ứng dụng đang hoạt động.",
-    "transcriptionFailedTitle": "Phiên âm thất bại"
+    "transcriptionFailedTitle": "Phiên âm thất bại",
+    "localAi": {
+      "refusedTitle": "Không đủ bộ nhớ cho mô hình AI",
+      "refused": "Mô hình AI này cần khoảng {{need}} GB bộ nhớ trống, và máy tính này hiện có {{free}} GB trống. Hãy đóng bớt chương trình rồi thử lại, hoặc chọn mô hình nhỏ hơn trong Cài đặt → Nhà cung cấp AI.",
+      "stoppedTitle": "Đã dừng mô hình AI",
+      "stopped": "Kusema đã dừng mô hình AI vì máy tính này sắp hết bộ nhớ. Công việc của bạn vẫn an toàn. Hãy đóng bớt chương trình rồi thử lại, hoặc chọn mô hình nhỏ hơn."
+    }
   },
   "appLanguage": {
     "title": "Ngôn ngữ ứng dụng",

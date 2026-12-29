@@ -13,6 +13,18 @@
 //! | `MaxAudioRetentionDays` | REG_DWORD | Most days meeting audio may be kept (0: never kept) |
 //! | `RequireConsentReminder` | REG_DWORD | 1: the recording-consent reminder can't be skipped |
 //! | `MeetingsLocalAIOnly` | REG_DWORD | 1: meeting notes and questions use AI on this computer only |
+//! | `SkipSetup`          | REG_DWORD | 1: no setup screens; these policies and the hardware check decide |
+//! | `SetupRole`          | REG_SZ    | law, healthcare, student or general                    |
+//! | `SpeechModel`        | REG_SZ    | A speech model id, used instead of the recommendation  |
+//! | `MeetingsAccuracyPass` | REG_DWORD | 0 off, 1 on (1 also approves its download)          |
+//! | `LocalAIModel`       | REG_SZ    | The only built-in local AI model allowed, or `none`    |
+//! | `DefaultAIProvider`  | REG_SZ    | The AI provider new users start with                   |
+//! | `DefaultAIModel`     | REG_SZ    | Its model                                              |
+//! | `ApproveDownloads`   | REG_DWORD | 1: models these policies name download without asking  |
+//! | `SettingsMode`       | REG_SZ    | simple, advanced or simple-locked                      |
+//!
+//! Reserved, not read yet: `OrganizationServerUrl`, for "Your organization's
+//! Kusema Server" (a separate future project; see docs/kusema-build-plan.md).
 //!
 //! Read once at startup: a change applies the next time Kusema starts.
 //! See docs/it-admin.md.
@@ -48,6 +60,35 @@ pub struct AdminPolicy {
     /// only use AI on this computer (or the office network, where
     /// Privileged mode allows it); never a cloud provider.
     pub meetings_local_ai_only: bool,
+    /// Smart setup: no setup screens; the policies below and the hardware
+    /// check decide everything.
+    pub skip_setup: bool,
+    /// "law", "healthcare", "student" or "general".
+    pub setup_role: Option<String>,
+    /// A speech model id, used instead of the recommendation.
+    pub speech_model: Option<String>,
+    /// The meetings accuracy pass: Some(true) also approves its download.
+    pub meetings_accuracy_pass: Option<bool>,
+    /// The only built-in local AI model allowed (`none`: turned off).
+    pub local_ai_model: Option<String>,
+    /// The AI provider (and model) new users start with. Keys are never set
+    /// by policy.
+    pub default_ai_provider: Option<String>,
+    pub default_ai_model: Option<String>,
+    /// Models these policies name download without asking.
+    pub approve_downloads: bool,
+    /// "simple", "advanced" or "simple-locked".
+    pub settings_mode: Option<String>,
+}
+
+/// Reserved for "Your organization's Kusema Server": planned, not read yet.
+#[allow(dead_code)]
+pub const ORGANIZATION_SERVER_URL: &str = "OrganizationServerUrl";
+
+/// A text policy, trimmed and lowercased; empty counts as unset.
+fn parse_word(value: &str) -> Option<String> {
+    let value = value.trim().to_ascii_lowercase();
+    (!value.is_empty()).then_some(value)
 }
 
 impl AdminPolicy {
@@ -105,7 +146,31 @@ fn read_registry() -> AdminPolicy {
     let meetings_local_ai_only = key
         .get_value::<u32, _>("MeetingsLocalAIOnly")
         .is_ok_and(|v| v != 0);
+    let word = |name: &str| {
+        key.get_value::<String, _>(name)
+            .ok()
+            .and_then(|v| parse_word(&v))
+    };
     AdminPolicy {
+        skip_setup: key.get_value::<u32, _>("SkipSetup").is_ok_and(|v| v != 0),
+        setup_role: word("SetupRole"),
+        speech_model: word("SpeechModel"),
+        meetings_accuracy_pass: key
+            .get_value::<u32, _>("MeetingsAccuracyPass")
+            .ok()
+            .map(|v| v != 0),
+        local_ai_model: word("LocalAIModel"),
+        default_ai_provider: word("DefaultAIProvider"),
+        // A model id keeps its case.
+        default_ai_model: key
+            .get_value::<String, _>("DefaultAIModel")
+            .ok()
+            .map(|v| v.trim().to_string())
+            .filter(|v| !v.is_empty()),
+        approve_downloads: key
+            .get_value::<u32, _>("ApproveDownloads")
+            .is_ok_and(|v| v != 0),
+        settings_mode: word("SettingsMode"),
         disable_web_access,
         hidden_providers,
         searxng_url,
@@ -135,6 +200,15 @@ fn read() -> AdminPolicy {
                     .flat_map(|id| parse_provider_list(id))
                     .collect();
                 policy.searxng_url = policy.searxng_url.as_deref().and_then(parse_url);
+                for word in [
+                    &mut policy.setup_role,
+                    &mut policy.speech_model,
+                    &mut policy.local_ai_model,
+                    &mut policy.default_ai_provider,
+                    &mut policy.settings_mode,
+                ] {
+                    *word = word.as_deref().and_then(parse_word);
+                }
                 log::info!("Admin policy from KUSEMA_DEBUG_ADMIN_POLICY: {policy:?}");
                 return policy;
             }

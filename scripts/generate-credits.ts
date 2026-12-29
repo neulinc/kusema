@@ -82,6 +82,28 @@ const OTHER_MODELS: Model[] = [
     license: "Apache 2.0",
     url: "https://huggingface.co/MediaTek-Research/Breeze-ASR-25",
   },
+  // Built-in local AI (src-tauri/src/local_ai/catalog.rs), each mirrored at
+  // huggingface.co/kusema with its license and a model card.
+  {
+    name: "Qwen3.5 4B (GGUF by ggml-org)",
+    license: "Apache 2.0",
+    url: "https://huggingface.co/Qwen/Qwen3.5-4B",
+  },
+  {
+    name: "Qwen3.5 9B (GGUF quantized by Kusema)",
+    license: "Apache 2.0",
+    url: "https://huggingface.co/Qwen/Qwen3.5-9B",
+  },
+  {
+    name: "Qwen3.6 35B-A3B (GGUF by ggml-org)",
+    license: "Apache 2.0",
+    url: "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+  },
+  {
+    name: "Ministral 3 8B Instruct 2512 (GGUF by Mistral AI)",
+    license: "Apache 2.0",
+    url: "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+  },
 ];
 
 // Downloaded at run time, so in no package manifest.
@@ -93,6 +115,22 @@ const OTHER_COMPONENTS: Component[] = [
     version: "1.31.1",
     license: "MIT",
     url: "https://onnxruntime.ai",
+  },
+  {
+    // The built-in local AI's server, from the official Windows Vulkan build,
+    // mirrored at huggingface.co/kusema/llama-cpp-runtime. Both license texts
+    // are in the notices below.
+    name: "llama.cpp (llama-server)",
+    version: "b13759",
+    license: "MIT",
+    url: "https://github.com/ggml-org/llama.cpp",
+  },
+  {
+    // Shipped in the llama.cpp build as libomp.dll.
+    name: "LLVM OpenMP runtime (libomp)",
+    version: "from llama.cpp b13759",
+    license: "Apache-2.0 WITH LLVM-exception",
+    url: "https://openmp.llvm.org",
   },
   {
     // Parts of Kusema Meetings are adapted from its source (commit 5a79218e);
@@ -341,6 +379,18 @@ const speakoflowLicense = readFileSync(
 )
   .replace(/\r\n/g, "\n")
   .trim();
+const llamaCppLicense = readFileSync(
+  join(ROOT, "src/content/licenses/llama-cpp-license.txt"),
+  "utf8",
+)
+  .replace(/\r\n/g, "\n")
+  .trim();
+const llvmOpenMpLicense = readFileSync(
+  join(ROOT, "src/content/licenses/llvm-openmp-license.txt"),
+  "utf8",
+)
+  .replace(/\r\n/g, "\n")
+  .trim();
 const nvidiaLicense = readFileSync(
   join(ROOT, "src/content/licenses/nvidia-open-model-license.txt"),
   "utf8",
@@ -367,6 +417,19 @@ const notices = [
   speakoflowLicense,
   "",
   RULE,
+  "llama.cpp",
+  RULE,
+  "Kusema's built-in local AI runs llama-server from llama.cpp (build b13759), used under the MIT License.",
+  "https://github.com/ggml-org/llama.cpp",
+  "",
+  llamaCppLicense,
+  "",
+  RULE,
+  "LLVM OpenMP runtime (libomp.dll, shipped with llama.cpp)",
+  RULE,
+  llvmOpenMpLicense,
+  "",
+  RULE,
   "NVIDIA models",
   RULE,
   NVIDIA_NOTICE,
@@ -377,7 +440,7 @@ const notices = [
   nvidiaLicense,
   "",
   RULE,
-  "Speech and voice models",
+  "Speech, voice and AI models",
   RULE,
   ...models.map((m) => `${m.name}: ${m.license}\n  ${m.url}`),
   "",

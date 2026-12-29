@@ -29,7 +29,12 @@
     "privacy": "隱私",
     "vocabulary": "詞彙",
     "label": "設定區段",
-    "meetings": "會議"
+    "meetings": "會議",
+    "mode": {
+      "label": "設定檢視",
+      "simple": "簡易",
+      "advanced": "進階"
+    }
   },
   "onboarding": {
     "customModelDescription": "官方不支援",
@@ -308,7 +313,75 @@
           "askScreen": "詢問我的螢幕"
         },
         "typeToKusema": "改為輸入問題："
+      },
+      "role": {
+        "title": "您主要從事什麼工作?",
+        "sub": "Kusema 會據此調整詞彙和會議筆記。所有設定之後都可以變更。",
+        "law": {
+          "name": "法律",
+          "what": "法律詞彙、客戶接案、計費工時"
+        },
+        "healthcare": {
+          "name": "醫療",
+          "what": "醫學詞彙、SOAP 和 DAP 筆記"
+        },
+        "student": {
+          "name": "學生",
+          "what": "課堂筆記,以及只講解不直接給答案的助理"
+        },
+        "general": {
+          "name": "其他",
+          "what": "一般會議筆記"
+        }
+      },
+      "recommend": {
+        "checking": "正在檢查您的電腦...",
+        "nothingSent": "不會傳送任何內容到任何地方。",
+        "title": "我們的建議",
+        "computer": "這台電腦:{{ram}} GB 記憶體,{{cpu}}({{threads}} 執行緒)。",
+        "gpu": "顯示卡:{{gpu}},{{vram}} GB。",
+        "tier": {
+          "gpu": "您的電腦有可以快速執行 AI 的顯示卡。",
+          "strong": "您的電腦足以自行執行 AI,只是速度稍慢。",
+          "standard": "您的電腦可以順利處理聽寫和會議,也能執行小型 AI。",
+          "basic": "您的電腦可以順利處理聽寫。AI 功能最適合使用雲端 AI。"
+        },
+        "speech": "語音辨識:{{model}}",
+        "speechDefault": "適合您語言的模型",
+        "speedCheck": "下載完成後,Kusema 會測量這台電腦的速度,並可能切換到更快的模型,讓即時會議不落後。",
+        "accuracy": "會議精確度處理({{size}})",
+        "accuracyNote": "讓會議逐字稿更準確。每次會議後執行,需要一些時間。",
+        "ai": {
+          "title": "本機 AI:{{model}}({{size}})",
+          "none": "暫不使用 AI",
+          "other": "其他 AI:雲端服務商、Ollama 或 LM Studio",
+          "otherNote": "您將在練習後進行設定。",
+          "choose": "選擇 AI",
+          "basic": "這台電腦較適合使用雲端 AI。您可以在 設定 → AI 提供者 中新增。",
+          "memory": "最小的內建 AI 需要約 {{need}} GB 可用記憶體,而這台電腦目前可用 {{free}} GB。",
+          "disk": "磁碟可用空間不足,無法使用內建 AI。",
+          "policy": "管理員已為這台電腦選擇了 AI。",
+          "unsupported": "此系統尚不支援內建 AI。",
+          "fullNotes": "撰寫完整的會議筆記。任何內容都不會離開這台電腦。",
+          "extractNotes": "整理聽寫內容並回答問題。會議筆記是從逐字稿逐字引用的關鍵語句;撰寫摘要需要更大的模型或雲端 AI。任何內容都不會離開這台電腦。",
+          "usEu": "來自美國/歐盟開發者,適合對模型來源有政策要求的組織。"
+        },
+        "privileged": "Privileged 模式:封鎖所有雲端 AI",
+        "privilegedNote": "用於必須留在這台電腦上的事務。您可以隨時關閉。",
+        "privilegedOff": "維持關閉:剩下的 AI 不會撰寫完整的會議筆記。如有需要,請在 設定 → 隱私 中開啟。",
+        "droppedForDisk": "由於磁碟可用空間不足,已略過部分選用下載。",
+        "battery": "長時間會議的筆記最好在電腦接上電源時產生。",
+        "drafts": "AI 筆記是草稿。請對照逐字稿核對。",
+        "customize": "自訂",
+        "hideChoices": "隱藏選項",
+        "accept": "下載 {{size}} 並繼續"
       }
+    },
+    "skipSetup": {
+      "title": "要下載 {{size}} 的模型嗎?",
+      "description": "管理員已設定 Kusema。聽寫和 AI 需要這些下載。",
+      "download": "下載",
+      "notNow": "稍後再說"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "供應商",
           "description": "選擇一個相容 OpenAI 或 Anthropic 的供應商",
           "localName": "{{name}}（本機）",
-          "private": "私密：不會離開這台電腦"
+          "private": "私密：不會離開這台電腦",
+          "more": "更多服務商..."
         },
         "apiFormat": {
           "title": "API 格式",
@@ -1047,6 +1121,26 @@
           "okModel": "已連線。此區域的模型：{{count}} 個。所選模型已回覆。",
           "openWeight": "其他開發者的模型（例如 DeepSeek 和 Qwen）在 AWS 擁有並營運、開發者無法存取的帳戶中執行，AWS 不會與他們分享您的內容。",
           "claudeAccess": "在 Bedrock 上使用 Claude 模型，需要在您的 AWS 帳戶中具備 Anthropic 模型存取權。在商業區域，大多數帳戶首次使用時即會啟用；若 Bedrock 表示您的帳戶無法使用某個 Claude 模型，則需由 AWS 為您啟用（AWS GovCloud：Bedrock 主控台 → Bedrock configurations → Model access）。"
+        },
+        "builtIn": {
+          "intro": "在這台電腦上執行。不會傳送任何內容到任何地方。",
+          "unsupported": "此系統尚不支援內建 AI。",
+          "fullNotes": "撰寫完整的會議筆記。",
+          "extractNotes": "會議筆記是引用自逐字稿的關鍵語句,而不是摘要。",
+          "usEu": "來自美國/歐盟開發者,適合對模型來源有政策要求的組織。",
+          "noCorrection": "不用於逐字稿校正。",
+          "tooBig": "需要約 {{need}} GB 可用記憶體;目前可用 {{free}} GB。",
+          "notAllowed": "管理員不允許。",
+          "running": "執行中({{context}}k 內容長度)。",
+          "download": "下載({{size}})",
+          "downloading": "正在下載...",
+          "downloadingPercent": "正在下載 {{percent}}%",
+          "cancel": "取消",
+          "delete": "刪除",
+          "runtime": "首次下載也包含 AI 引擎({{size}})。",
+          "correctionUses": "逐字稿校正使用 {{model}}。",
+          "correctionUnavailable": "逐字稿校正無法使用:所選模型不用於此用途。下載 Qwen3.5 4B 即可用於校正。",
+          "name": "內建(本機)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "檢視 Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "語音辨識與語音模型（{{count}}）",
+        "models": "語音辨識、語音和 AI 模型({{count}})",
         "components": "開放原始碼元件（{{count}}）",
         "notices": "完整授權條款",
         "loading": "正在載入..."
@@ -1607,6 +1701,27 @@
       "label": "即時預覽",
       "description": "在你說話時把你的話顯示在膠囊中。輸入的內容不會改變。需要支援即時文字的模型，例如 Parakeet Unified 或 Nemotron Streaming。",
       "autoOff": "因這台電腦跟不上而關閉。開啟即可再試一次。"
+    },
+    "rerun": {
+      "group": "初始設定",
+      "title": "重新執行設定",
+      "description": "重新檢查這台電腦並建議變更。在您套用之前不會變更任何內容。",
+      "button": "重新執行設定...",
+      "check": "檢查這台電腦",
+      "cancel": "取消",
+      "apply": "套用",
+      "nothing": "您的設定已與建議一致。",
+      "changes": "將會變更的內容",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "您的會議、歷史紀錄、字詞和金鑰不受影響。",
+      "speech": "語音辨識",
+      "ai": "AI",
+      "builtIn": "本機:{{model}}",
+      "template": "會議範本和詞彙包",
+      "accuracy": "會議精確度處理",
+      "privileged": "Privileged 模式",
+      "on": "開啟",
+      "off": "關閉"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "未知模型",
     "pasteFailedTitle": "貼上文字失敗",
     "pasteFailed": "無法將文字貼上至目前作用中的應用程式。",
-    "transcriptionFailedTitle": "轉錄失敗"
+    "transcriptionFailedTitle": "轉錄失敗",
+    "localAi": {
+      "refusedTitle": "記憶體不足,無法執行 AI 模型",
+      "refused": "此 AI 模型需要約 {{need}} GB 可用記憶體,而這台電腦目前可用 {{free}} GB。請關閉一些程式後重試,或在 設定 → AI 提供者 中選擇更小的模型。",
+      "stoppedTitle": "AI 模型已停止",
+      "stopped": "由於這台電腦記憶體即將不足,Kusema 停止了 AI 模型。您的工作內容是安全的。請關閉一些程式後重試,或選擇更小的模型。"
+    }
   },
   "appLanguage": {
     "title": "應用程式語言",

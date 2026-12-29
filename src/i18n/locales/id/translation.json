@@ -29,7 +29,12 @@
     "privacy": "Privasi",
     "vocabulary": "Kosakata",
     "label": "Bagian pengaturan",
-    "meetings": "Rapat"
+    "meetings": "Rapat",
+    "mode": {
+      "label": "Tampilan pengaturan",
+      "simple": "Sederhana",
+      "advanced": "Lanjutan"
+    }
   },
   "onboarding": {
     "customModelDescription": "Tidak didukung secara resmi",
@@ -308,7 +313,75 @@
           "askScreen": "Tanya tentang layar saya"
         },
         "typeToKusema": "Untuk mengetik pertanyaan:"
+      },
+      "role": {
+        "title": "Apa bidang pekerjaan utama Anda?",
+        "sub": "Kusema menyesuaikan kosakata dan catatan rapat sesuai pilihan ini. Semuanya bisa diubah nanti.",
+        "law": {
+          "name": "Hukum",
+          "what": "Kosakata hukum, penerimaan klien, waktu yang dapat ditagih"
+        },
+        "healthcare": {
+          "name": "Kesehatan",
+          "what": "Kosakata medis, catatan SOAP dan DAP"
+        },
+        "student": {
+          "name": "Pelajar",
+          "what": "Catatan kuliah dan Asisten yang menjelaskan alih-alih memberi jawaban"
+        },
+        "general": {
+          "name": "Lainnya",
+          "what": "Catatan rapat umum"
+        }
+      },
+      "recommend": {
+        "checking": "Memeriksa komputer Anda...",
+        "nothingSent": "Tidak ada yang dikirim ke mana pun.",
+        "title": "Ini saran kami",
+        "computer": "Komputer ini: memori {{ram}} GB, {{cpu}} ({{threads}} thread).",
+        "gpu": "Grafis: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Komputer Anda memiliki kartu grafis yang dapat menjalankan AI dengan cepat.",
+          "strong": "Komputer Anda cukup kuat untuk menjalankan AI sendiri, meski agak lambat.",
+          "standard": "Komputer Anda menangani dikte dan rapat dengan baik, dan dapat menjalankan AI kecil.",
+          "basic": "Komputer Anda menangani dikte dengan baik. Untuk fitur AI, AI cloud paling cocok."
+        },
+        "speech": "Pengenalan ucapan: {{model}}",
+        "speechDefault": "model untuk bahasa Anda",
+        "speedCheck": "Setelah diunduh, Kusema mengukur kecepatan komputer ini dan mungkin beralih ke model yang lebih cepat agar rapat langsung tidak tertinggal.",
+        "accuracy": "Pemeriksaan akurasi rapat ({{size}})",
+        "accuracyNote": "Membuat transkrip rapat lebih akurat. Berjalan setelah setiap rapat dan memerlukan waktu.",
+        "ai": {
+          "title": "AI di komputer ini: {{model}} ({{size}})",
+          "none": "Belum ada AI",
+          "other": "AI lain: penyedia cloud, Ollama, atau LM Studio",
+          "otherNote": "Anda akan mengaturnya setelah latihan.",
+          "choose": "Pilih AI",
+          "basic": "Komputer ini lebih cocok untuk AI cloud. Anda dapat menambahkannya di Pengaturan → Penyedia AI.",
+          "memory": "AI bawaan terkecil memerlukan sekitar {{need}} GB memori kosong, dan komputer ini saat ini memiliki {{free}} GB kosong.",
+          "disk": "Ruang disk kosong tidak cukup untuk AI bawaan.",
+          "policy": "Administrator Anda telah memilih AI untuk komputer ini.",
+          "unsupported": "AI bawaan belum tersedia di sistem ini.",
+          "fullNotes": "Menulis catatan rapat lengkap. Tidak ada yang keluar dari komputer ini.",
+          "extractNotes": "Merapikan dikte dan menjawab pertanyaan. Catatan rapat berupa baris penting yang dikutip kata demi kata dari transkrip; ringkasan tertulis memerlukan model yang lebih besar atau AI cloud. Tidak ada yang keluar dari komputer ini.",
+          "usEu": "Dari pengembang AS/UE, untuk organisasi dengan kebijakan asal model."
+        },
+        "privileged": "Mode Privileged: blokir semua AI cloud",
+        "privilegedNote": "Untuk perkara yang harus tetap di komputer ini. Anda dapat mematikannya kapan saja.",
+        "privilegedOff": "Tetap nonaktif: AI yang tersisa tidak menulis catatan rapat lengkap. Aktifkan di Pengaturan → Privasi jika Anda memerlukannya.",
+        "droppedForDisk": "Beberapa unduhan opsional dilewati karena ruang disk kosong tidak cukup.",
+        "battery": "Catatan rapat panjang paling baik saat komputer tersambung ke listrik.",
+        "drafts": "Catatan AI adalah draf. Periksa dengan transkrip.",
+        "customize": "Sesuaikan",
+        "hideChoices": "Sembunyikan pilihan",
+        "accept": "Unduh {{size}} dan lanjutkan"
       }
+    },
+    "skipSetup": {
+      "title": "Unduh model {{size}}?",
+      "description": "Administrator Anda telah mengatur Kusema. Dikte dan AI memerlukan unduhan ini.",
+      "download": "Unduh",
+      "notNow": "Nanti saja"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Penyedia",
           "description": "Pilih penyedia yang kompatibel dengan OpenAI atau Anthropic.",
           "localName": "{{name}} (di komputer ini)",
-          "private": "Pribadi: tetap di komputer ini"
+          "private": "Pribadi: tetap di komputer ini",
+          "more": "Penyedia lainnya..."
         },
         "apiFormat": {
           "title": "Format API",
@@ -1047,6 +1121,26 @@
           "okModel": "Terhubung. Model di region ini: {{count}}. Model yang dipilih menjawab.",
           "openWeight": "Model dari pengembang lain, seperti DeepSeek dan Qwen, berjalan di akun yang dimiliki dan dioperasikan AWS yang tidak dapat diakses pengembang, dan AWS tidak membagikan konten Anda kepada mereka.",
           "claudeAccess": "Model Claude di Bedrock memerlukan akses model Anthropic di akun AWS Anda. Di region komersial, akses ini aktif saat pertama digunakan untuk sebagian besar akun; jika Bedrock menyatakan model Claude tidak tersedia untuk akun Anda, AWS harus mengaktifkannya untuk Anda (di AWS GovCloud: konsol Bedrock → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Berjalan di komputer ini. Tidak ada yang dikirim ke mana pun.",
+          "unsupported": "AI bawaan belum tersedia di sistem ini.",
+          "fullNotes": "Menulis catatan rapat lengkap.",
+          "extractNotes": "Catatan rapat berupa kutipan baris penting dari transkrip, bukan ringkasan.",
+          "usEu": "Dari pengembang AS/UE, untuk organisasi dengan kebijakan asal model.",
+          "noCorrection": "Tidak digunakan untuk koreksi transkrip.",
+          "tooBig": "Memerlukan sekitar {{need}} GB memori kosong; saat ini {{free}} GB kosong.",
+          "notAllowed": "Tidak diizinkan oleh administrator Anda.",
+          "running": "Berjalan (konteks {{context}}k).",
+          "download": "Unduh ({{size}})",
+          "downloading": "Mengunduh...",
+          "downloadingPercent": "Mengunduh {{percent}}%",
+          "cancel": "Batal",
+          "delete": "Hapus",
+          "runtime": "Unduhan pertama juga mencakup mesin AI ({{size}}).",
+          "correctionUses": "Koreksi transkrip menggunakan {{model}}.",
+          "correctionUnavailable": "Koreksi transkrip tidak tersedia: model yang dipilih tidak digunakan untuk itu. Unduh Qwen3.5 4B untuk menggunakannya dalam koreksi.",
+          "name": "Bawaan (di komputer ini)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Lihat Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Model ucapan dan suara ({{count}})",
+        "models": "Model ucapan, suara, dan AI ({{count}})",
         "components": "Komponen sumber terbuka ({{count}})",
         "notices": "Teks lisensi lengkap",
         "loading": "Memuat..."
@@ -1607,6 +1701,27 @@
       "label": "Pratinjau langsung",
       "description": "Menampilkan kata-kata Anda di pil saat Anda berbicara. Yang diketik tidak berubah. Perlu model dengan teks langsung, seperti Parakeet Unified atau Nemotron Streaming.",
       "autoOff": "Dinonaktifkan karena komputer ini tidak bisa mengikuti. Aktifkan untuk mencoba lagi."
+    },
+    "rerun": {
+      "group": "Penyiapan",
+      "title": "Jalankan penyiapan lagi",
+      "description": "Memeriksa komputer ini lagi dan menyarankan perubahan. Tidak ada yang berubah sampai Anda menerapkannya.",
+      "button": "Jalankan penyiapan lagi...",
+      "check": "Periksa komputer ini",
+      "cancel": "Batal",
+      "apply": "Terapkan",
+      "nothing": "Pengaturan Anda sudah sesuai dengan saran.",
+      "changes": "Ini yang akan berubah",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Rapat, riwayat, kata, dan kunci Anda tidak terpengaruh.",
+      "speech": "Pengenalan ucapan",
+      "ai": "AI",
+      "builtIn": "Di komputer ini: {{model}}",
+      "template": "Templat rapat dan paket kosakata",
+      "accuracy": "Pemeriksaan akurasi rapat",
+      "privileged": "Mode Privileged",
+      "on": "Aktif",
+      "off": "Nonaktif"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "model tidak dikenal",
     "pasteFailedTitle": "Gagal Menempelkan Teks",
     "pasteFailed": "Teks tidak dapat ditempelkan ke aplikasi aktif.",
-    "transcriptionFailedTitle": "Transkripsi Gagal"
+    "transcriptionFailedTitle": "Transkripsi Gagal",
+    "localAi": {
+      "refusedTitle": "Memori tidak cukup untuk model AI",
+      "refused": "Model AI ini memerlukan sekitar {{need}} GB memori kosong, dan komputer ini saat ini memiliki {{free}} GB kosong. Tutup beberapa program dan coba lagi, atau pilih model yang lebih kecil di Pengaturan → Penyedia AI.",
+      "stoppedTitle": "Model AI dihentikan",
+      "stopped": "Kusema menghentikan model AI karena memori komputer ini hampir habis. Pekerjaan Anda aman. Tutup beberapa program dan coba lagi, atau pilih model yang lebih kecil."
+    }
   },
   "appLanguage": {
     "title": "Bahasa Aplikasi",

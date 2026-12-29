@@ -9,6 +9,7 @@ import {
 } from "@/bindings";
 import { useAdminPolicy } from "@/lib/cloudProviders";
 import { useSettings } from "@/hooks/useSettings";
+import { useSettingsMode } from "@/hooks/useSettingsMode";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { Dropdown } from "../ui/Dropdown";
@@ -18,6 +19,7 @@ import { SettingsGroup } from "../ui/SettingsGroup";
 import { Textarea } from "../ui/Textarea";
 import { ToggleSwitch } from "../ui/ToggleSwitch";
 import { templateOptions } from "./MeetingAssist";
+import { providerLabel } from "@/lib/localProviders";
 
 const SAME_AS_DICTATION = "__dictation__";
 const AUTOMATIC = "__auto__";
@@ -125,6 +127,7 @@ export const MeetingSettingsPanel: React.FC<{ onChanged?: () => void }> = ({
   const { t } = useTranslation();
   const policy = useAdminPolicy();
   const { getSetting } = useSettings();
+  const { advanced } = useSettingsMode();
   const [options, setOptions] = useState<MeetingOptions | null>(null);
   const [editing, setEditing] = useState<CustomTemplate | null>(null);
 
@@ -192,7 +195,7 @@ export const MeetingSettingsPanel: React.FC<{ onChanged?: () => void }> = ({
   ).filter((p) => !policy.hidden_providers.includes(p.id.toLowerCase()));
   const providerOptions = [
     { value: AUTOMATIC, label: t("meetings.settings.ai.automatic") },
-    ...providers.map((p) => ({ value: p.id, label: p.label })),
+    ...providers.map((p) => ({ value: p.id, label: providerLabel(p, t) })),
   ];
 
   const billingOptions = BILLING_CHOICES.map((m) => ({
@@ -207,31 +210,44 @@ export const MeetingSettingsPanel: React.FC<{ onChanged?: () => void }> = ({
     onChanged?.();
   };
 
+  // Simple shows the template, accuracy pass and billing; the finer items
+  // appear too once the user has changed them (Advanced shows all).
+  const show = {
+    model: advanced || s.model != null,
+    translate: advanced || s.translate_to_english,
+    ai: advanced || s.ai_provider_id != null,
+    context: advanced || s.local_context_tokens !== 4096,
+  };
+
   return (
     <SettingsGroup title={t("meetings.settings.title")}>
-      <SettingContainer
-        title={t("meetings.settings.model.label")}
-        description={t("meetings.settings.model.description")}
-        descriptionMode="inline"
-        layout="stacked"
-        grouped
-      >
-        <Dropdown
-          options={modelOptions}
-          selectedValue={s.model ?? SAME_AS_DICTATION}
-          onSelect={(v) =>
-            void change({ model: v === SAME_AS_DICTATION ? null : v })
-          }
+      {show.model && (
+        <SettingContainer
+          title={t("meetings.settings.model.label")}
+          description={t("meetings.settings.model.description")}
+          descriptionMode="inline"
+          layout="stacked"
+          grouped
+        >
+          <Dropdown
+            options={modelOptions}
+            selectedValue={s.model ?? SAME_AS_DICTATION}
+            onSelect={(v) =>
+              void change({ model: v === SAME_AS_DICTATION ? null : v })
+            }
+          />
+        </SettingContainer>
+      )}
+      {show.translate && (
+        <ToggleSwitch
+          label={t("meetings.settings.translate.label")}
+          description={t("meetings.settings.translate.description")}
+          descriptionMode="inline"
+          grouped
+          checked={s.translate_to_english}
+          onChange={(on) => void change({ translate_to_english: on })}
         />
-      </SettingContainer>
-      <ToggleSwitch
-        label={t("meetings.settings.translate.label")}
-        description={t("meetings.settings.translate.description")}
-        descriptionMode="inline"
-        grouped
-        checked={s.translate_to_english}
-        onChange={(on) => void change({ translate_to_english: on })}
-      />
+      )}
       <SettingContainer
         title={t("meetings.settings.accuracy.label")}
         description={t("meetings.settings.accuracy.description", {
@@ -268,59 +284,63 @@ export const MeetingSettingsPanel: React.FC<{ onChanged?: () => void }> = ({
           )}
         </div>
       </SettingContainer>
-      <SettingContainer
-        title={t("meetings.settings.ai.label")}
-        description={
-          options.local_ai_only_policy
-            ? t("meetings.settings.ai.policy")
-            : t("meetings.settings.ai.description")
-        }
-        descriptionMode="inline"
-        layout="stacked"
-        grouped
-      >
-        <div className="flex flex-wrap gap-2">
-          <Dropdown
-            options={providerOptions}
-            selectedValue={s.ai_provider_id ?? AUTOMATIC}
-            onSelect={(v) =>
-              void change({ ai_provider_id: v === AUTOMATIC ? null : v })
-            }
-          />
-          {s.ai_provider_id && (
-            <Input
-              variant="compact"
-              aria-label={t("meetings.settings.ai.model")}
-              placeholder={t("meetings.settings.ai.model")}
-              defaultValue={s.ai_model ?? ""}
-              onBlur={(e) => {
-                const v = e.target.value.trim();
-                if (v !== (s.ai_model ?? "")) {
-                  void change({ ai_model: v || null });
-                }
-              }}
+      {show.ai && (
+        <SettingContainer
+          title={t("meetings.settings.ai.label")}
+          description={
+            options.local_ai_only_policy
+              ? t("meetings.settings.ai.policy")
+              : t("meetings.settings.ai.description")
+          }
+          descriptionMode="inline"
+          layout="stacked"
+          grouped
+        >
+          <div className="flex flex-wrap gap-2">
+            <Dropdown
+              options={providerOptions}
+              selectedValue={s.ai_provider_id ?? AUTOMATIC}
+              onSelect={(v) =>
+                void change({ ai_provider_id: v === AUTOMATIC ? null : v })
+              }
             />
-          )}
-        </div>
-      </SettingContainer>
-      <SettingContainer
-        title={t("meetings.settings.context.label")}
-        description={t("meetings.settings.context.description")}
-        descriptionMode="inline"
-        layout="stacked"
-        grouped
-      >
-        <Dropdown
-          options={CONTEXT_CHOICES.map((n) => ({
-            value: String(n),
-            label: t("meetings.settings.context.tokens", {
-              formatted: n.toLocaleString(),
-            }),
-          }))}
-          selectedValue={String(s.local_context_tokens)}
-          onSelect={(v) => void change({ local_context_tokens: Number(v) })}
-        />
-      </SettingContainer>
+            {s.ai_provider_id && (
+              <Input
+                variant="compact"
+                aria-label={t("meetings.settings.ai.model")}
+                placeholder={t("meetings.settings.ai.model")}
+                defaultValue={s.ai_model ?? ""}
+                onBlur={(e) => {
+                  const v = e.target.value.trim();
+                  if (v !== (s.ai_model ?? "")) {
+                    void change({ ai_model: v || null });
+                  }
+                }}
+              />
+            )}
+          </div>
+        </SettingContainer>
+      )}
+      {show.context && (
+        <SettingContainer
+          title={t("meetings.settings.context.label")}
+          description={t("meetings.settings.context.description")}
+          descriptionMode="inline"
+          layout="stacked"
+          grouped
+        >
+          <Dropdown
+            options={CONTEXT_CHOICES.map((n) => ({
+              value: String(n),
+              label: t("meetings.settings.context.tokens", {
+                formatted: n.toLocaleString(),
+              }),
+            }))}
+            selectedValue={String(s.local_context_tokens)}
+            onSelect={(v) => void change({ local_context_tokens: Number(v) })}
+          />
+        </SettingContainer>
+      )}
       <SettingContainer
         title={t("meetings.settings.template.label")}
         description={t("meetings.settings.template.description")}

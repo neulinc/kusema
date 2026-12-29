@@ -63,6 +63,16 @@ fn manifest() -> Vec<Download> {
         })
         .collect();
     all.extend(legacy_models());
+    // The built-in local AI: llama.cpp's runtime and the GGUF models, each
+    // from Kusema's mirror and from its original source.
+    all.extend(crate::local_ai::catalog::download_urls().into_iter().map(
+        |(what, url, size, sha256)| Download {
+            what,
+            url,
+            size: Some(size),
+            sha256,
+        },
+    ));
     use crate::tts::kokoro::assets;
     // Every platform's ONNX Runtime (the small zip, then the NuGet package),
     // not just the one this check happens to run on.
@@ -136,6 +146,17 @@ fn every_download_is_pinned_and_listed_once() {
         1
     );
     assert!(all.iter().any(|d| d.url.ends_with("us_gold.json")));
+    // The local AI runtime (mirror and llama.cpp's release) and every
+    // built-in model.
+    assert_eq!(
+        all.iter().filter(|d| d.what == "local AI runtime").count(),
+        2
+    );
+    for m in crate::local_ai::catalog::MODELS {
+        assert!(all
+            .iter()
+            .any(|d| d.url.contains("huggingface.co/kusema/") && d.url.ends_with(m.file)));
+    }
     assert!(all.iter().any(|d| d.url.ends_with("af_heart.bin")));
 }
 

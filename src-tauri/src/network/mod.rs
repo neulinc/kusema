@@ -421,6 +421,28 @@ pub async fn send(
     }
 }
 
+/// Kusema built-in local AI: is the llama-server Kusema started on
+/// `127.0.0.1:port` ready? The HTTP status of its `/health`, or None if it
+/// doesn't answer within `timeout`. Loopback only, by construction: no
+/// name is resolved and nothing leaves this computer, so the ledger isn't
+/// involved (the AI requests themselves still go through `send`).
+pub fn loopback_health(port: u16, timeout: std::time::Duration) -> Option<u16> {
+    use std::io::{Read, Write};
+    use std::net::{Ipv4Addr, SocketAddr, TcpStream};
+    let address = SocketAddr::from((Ipv4Addr::LOCALHOST, port));
+    let mut stream = TcpStream::connect_timeout(&address, timeout).ok()?;
+    stream.set_read_timeout(Some(timeout)).ok()?;
+    stream.set_write_timeout(Some(timeout)).ok()?;
+    stream
+        .write_all(b"GET /health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+        .ok()?;
+    let mut head = [0u8; 64];
+    let read = stream.read(&mut head).ok()?;
+    let line = std::str::from_utf8(&head[..read]).ok()?;
+    // "HTTP/1.1 200 OK"
+    line.split_whitespace().nth(1)?.parse().ok()
+}
+
 /// For a request a library will make itself: records it, or refuses it.
 /// `url` is where it's going, as far as anyone here can know (the library may
 /// follow redirects this can't see).

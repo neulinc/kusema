@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { isKeyOptional } from "@/lib/localProviders";
+import { isKeyOptional, providerLabel } from "@/lib/localProviders";
 import { useSettings } from "../../../hooks/useSettings";
 import { SettingsGroup } from "../../ui/SettingsGroup";
 import { SettingContainer } from "../../ui/SettingContainer";
@@ -48,7 +48,9 @@ export const AssistantProviderSettings: React.FC<{
   const problem = !provider
     ? t("settings.assistant.provider.noProvider")
     : needsKey && !hasKey
-      ? t("settings.assistant.provider.noKey", { provider: provider.label })
+      ? t("settings.assistant.provider.noKey", {
+          provider: providerLabel(provider, t),
+        })
       : !model
         ? t("settings.assistant.provider.noModel")
         : null;
@@ -61,7 +63,9 @@ export const AssistantProviderSettings: React.FC<{
         descriptionMode="tooltip"
         grouped
       >
-        <span className="text-sm">{provider?.label ?? providerId}</span>
+        <span className="text-sm">
+          {provider ? providerLabel(provider, t) : providerId}
+        </span>
       </SettingContainer>
       <SettingContainer
         title={t("settings.assistant.provider.model")}

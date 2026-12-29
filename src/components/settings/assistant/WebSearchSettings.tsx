@@ -17,6 +17,7 @@ import { Input } from "../../ui/Input";
 import { Button } from "../../ui/Button";
 import { Alert } from "../../ui/Alert";
 import { TextLink } from "../../ui/TextLink";
+import { providerLabel } from "@/lib/localProviders";
 
 /** Neulinc's page about hosting SearXNG for a firm. No tracking parameters. */
 export const NEULINC_SEARXNG_URL = "https://neulinc.com/kusema";
@@ -47,10 +48,10 @@ export const WebSearchSettings: React.FC = () => {
   const privileged = getSetting("privileged_mode") ?? false;
   const aiProviderId = getSetting("post_process_provider_id") ?? "";
   const builtinName = BUILTIN_SEARCH[aiProviderId];
-  const aiLabel =
-    (getSetting("post_process_providers") ?? []).find(
-      (p) => p.id === aiProviderId,
-    )?.label ?? aiProviderId;
+  const aiProvider = (getSetting("post_process_providers") ?? []).find(
+    (p) => p.id === aiProviderId,
+  );
+  const aiLabel = aiProvider ? providerLabel(aiProvider, t) : aiProviderId;
 
   const [hasKey, setHasKey] = useState(false);
   const [keyDraft, setKeyDraft] = useState("");

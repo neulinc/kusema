@@ -149,6 +149,33 @@ fn build_system_prompt(prompt_template: &str) -> String {
     prompt_template.replace("${output}", "").trim().to_string()
 }
 
+/// The prompt with `transcription` in place of `${output}`. When the
+/// prompt opens with the transcript (`<transcript>${output}</transcript>`,
+/// as the built-in prompts do), the transcript moves to the end: the
+/// instructions stay the same from one dictation to the next, so a local
+/// server (llama.cpp, Ollama, LM Studio) reuses them from its prompt cache
+/// instead of reading them again after every new transcript.
+pub(crate) fn instructions_first(prompt: &str, transcription: &str) -> String {
+    const OPENING: &str = "<transcript>\n${output}\n</transcript>";
+    let trimmed = prompt.trim_start();
+    let Some(rest) = trimmed.strip_prefix(OPENING) else {
+        return prompt.replace("${output}", transcription);
+    };
+    if rest.contains("${output}") {
+        return prompt.replace("${output}", transcription);
+    }
+    let rest = rest.trim_start().replacen(
+        "The above is",
+        "The text in the <transcript> tags at the end is",
+        1,
+    );
+    format!(
+        "{}\n\n<transcript>\n{}\n</transcript>",
+        rest.trim_end(),
+        transcription
+    )
+}
+
 /// Returns `true` when a transcription has no meaningful content to
 /// post-process (empty or whitespace-only). Used to skip the post-processing
 /// LLM call when nothing was actually transcribed, which would otherwise make
@@ -391,8 +418,9 @@ async fn post_process_transcription(
         }
     }
 
-    // Legacy mode: Replace ${output} variable in the prompt with the actual text
-    let processed_prompt = prompt.replace("${output}", transcription);
+    // Legacy mode: the prompt with the text in place of ${output}, the
+    // instructions first so a local server can reuse them from its cache.
+    let processed_prompt = instructions_first(&prompt, transcription);
     debug!("Processed prompt length: {} chars", processed_prompt.len());
 
     match crate::llm_client::send_chat_completion(
@@ -1263,6 +1291,31 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn instructions_come_before_the_transcript() {
+        let prompt = "<transcript>\n${output}\n</transcript>\n\nThe above is dictated text. Clean it.\nReturn only the cleaned text.";
+        let built = super::instructions_first(prompt, "um hello there");
+        assert_eq!(
+            built,
+            "The text in the <transcript> tags at the end is dictated text. Clean it.\nReturn only the cleaned text.\n\n<transcript>\num hello there\n</transcript>"
+        );
+        // The same instructions lead every request.
+        let other = super::instructions_first(prompt, "second dictation");
+        assert_eq!(
+            built.split("<transcript>").next(),
+            other.split("<transcript>").next()
+        );
+        // A prompt of the user's own is left as written.
+        assert_eq!(super::instructions_first("Fix: ${output}", "x"), "Fix: x");
+        let defaults = crate::settings::get_default_settings();
+        let built = super::instructions_first(&defaults.post_process_prompts[0].prompt, "text");
+        assert!(
+            built.ends_with("<transcript>\ntext\n</transcript>"),
+            "{built}"
+        );
+        assert!(!built.contains("The above is"));
+    }
+
     use super::{
         complete_unless_cancelled, is_blank_transcription, should_use_streaming_overlay,
         strip_think_block,

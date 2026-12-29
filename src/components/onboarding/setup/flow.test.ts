@@ -13,27 +13,35 @@ import {
   visibleSteps,
 } from "./flow";
 
-// The screens, in order. Windows has no permissions screen.
+// The screens, in order. Windows has no permissions screen, and the AI
+// assistant screen only follows when Customize chose another AI.
 const windows = visibleSteps(false);
 assert.deepEqual(windows, [
   "welcome",
+  "role",
+  "recommend",
   "microphone",
   "practice",
-  "assistant",
   "done",
 ]);
-assert.equal(visibleSteps(true)[1], "permissions");
+assert.equal(visibleSteps(true)[3], "permissions");
+const otherAi = visibleSteps(false, true);
+assert.equal(stepAfter(otherAi, "practice"), "assistant");
+assert.equal(stepAfter(otherAi, "assistant"), "done");
 
 // Walking the flow.
-assert.equal(stepAfter(windows, "welcome"), "microphone");
-assert.equal(stepAfter(windows, "assistant"), "done");
+assert.equal(stepAfter(windows, "welcome"), "role");
+assert.equal(stepAfter(windows, "role"), "recommend");
+assert.equal(stepAfter(windows, "recommend"), "microphone");
+assert.equal(stepAfter(windows, "practice"), "done");
 assert.equal(stepAfter(windows, "done"), null);
-assert.equal(stepBefore(windows, "microphone"), "welcome");
+assert.equal(stepBefore(windows, "microphone"), "recommend");
 assert.equal(stepBefore(windows, "welcome"), null);
 
 // A step saved by an older version, or one no longer shown, starts over.
 assert.equal(resolveStep(windows, "practice"), "practice");
 assert.equal(resolveStep(windows, "permissions"), "welcome");
+assert.equal(resolveStep(windows, "assistant"), "welcome");
 
 // The default model follows the language.
 assert.equal(defaultModelFor("en"), ENGLISH_MODEL);

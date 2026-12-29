@@ -93,6 +93,11 @@
    "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
   },
   {
+   "name": "Ministral 3 8B Instruct 2512 (GGUF by Mistral AI)",
+   "license": "Apache 2.0",
+   "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF"
+  },
+  {
    "name": "misaki phonemizer data",
    "license": "Apache 2.0",
    "url": "https://github.com/hexgrad/misaki"
@@ -219,6 +224,21 @@
    "name": "Qwen3-ASR 1.7B",
    "license": "Apache 2.0",
    "url": "https://huggingface.co/handy-computer/Qwen3-ASR-1.7B-gguf"
+  },
+  {
+   "name": "Qwen3.5 4B (GGUF by ggml-org)",
+   "license": "Apache 2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B"
+  },
+  {
+   "name": "Qwen3.5 9B (GGUF quantized by Kusema)",
+   "license": "Apache 2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+  },
+  {
+   "name": "Qwen3.6 35B-A3B (GGUF by ggml-org)",
+   "license": "Apache 2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
   },
   {
    "name": "Silero VAD",
@@ -4906,6 +4926,18 @@
   }
  ],
  "others": [
+  {
+   "name": "llama.cpp (llama-server)",
+   "version": "b13759",
+   "license": "MIT",
+   "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  {
+   "name": "LLVM OpenMP runtime (libomp)",
+   "version": "from llama.cpp b13759",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "url": "https://openmp.llvm.org"
+  },
   {
    "name": "ONNX Runtime",
    "version": "1.31.1",

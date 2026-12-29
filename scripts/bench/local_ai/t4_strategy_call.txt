@@ -1,0 +1,33 @@
+# title: Strategy call: expert deposition and motion to compel (fictional)
+# template: general
+# my_notes:
+M 00:02 Hi Rachel, thanks for jumping on. I wanted to go over the Delgado matter before the holidays.
+O 00:08 Sure. Where are we with the expert deposition?
+M 00:11 Opposing counsel finally confirmed dates for their expert, Dr. Anand Kulkarni. They offered January fourteenth or January sixteenth, in Denver, at their office.
+O 00:22 Take the fourteenth. The sixteenth is a Friday and I don't want it running into the weekend. Is it a full day?
+M 00:29 They've agreed to seven hours on the record. They want it in person, but they'd allow one of us to attend remotely.
+O 00:36 I'll take the deposition in person. You can attend remotely and run the exhibits. Book my travel for the thirteenth.
+M 00:44 Will do. I'll ask Jordan to book the flight and the hotel.
+O 00:48 Good. What about his report? Have we gotten the underlying data?
+M 00:53 No, and that's the other thing. We asked for his test data and the photographs of the site in our second request for production, and they've objected to all of it as work product.
+O 01:04 That's not going to hold for a testifying expert. We need to move to compel before the deposition. What's the deadline?
+M 01:11 Under the scheduling order, discovery motions have to be filed by January eighth.
+O 01:16 Then let's get the meet and confer letter out this week. Can you draft it?
+M 01:20 Yes, I'll draft it tomorrow and send it to you by Thursday.
+O 01:24 Good. Ask for the data by January second, and say we'll file on the fifth if we don't have it. That leaves us a cushion.
+M 01:31 Okay. And for the motion itself, should I start drafting now, or wait to see their response?
+O 01:37 Start now. If they cave, we've lost a few hours. If they don't, we're ready.
+M 01:42 Makes sense. On our own expert, Dr. Fiona Marsh, she says she can have her rebuttal report done by the twentieth of January.
+O 01:50 The rebuttal deadline is the twenty-third, right?
+M 01:53 It's the twenty-third, yes.
+O 01:55 That's tight but fine. Tell her we want a draft by the fifteenth so we can review it after the Kulkarni deposition.
+M 02:02 I'll let her know. Budget-wise, she's estimated another eighteen thousand dollars for the rebuttal.
+O 02:08 That's more than she said in October. She said twelve.
+M 02:12 She said the site photographs changed the scope. I can ask her for a breakdown.
+O 02:16 Please do. I need to run anything over fifteen thousand by the client anyway. Actually, I'll call the client myself about the budget once we have her breakdown.
+M 02:25 Okay. One more thing. Mediation. The court wants us to pick a mediator by the end of January.
+O 02:31 Let's propose Judge Harriet Owens, retired, and Paul Kessler as a backup. Send those names to opposing counsel after the holidays, not before.
+M 02:40 Got it. After the holidays.
+O 02:43 Anything else?
+M 02:45 No, I think that's it.
+O 02:47 Great. Have a good break.

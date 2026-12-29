@@ -182,6 +182,99 @@ async detectLocalProvider(providerId: string) : Promise<Result<LocalAiStatus, st
 }
 },
 /**
+ * Setup's "Checking your computer": nothing leaves the computer.
+ */
+async checkHardware() : Promise<HardwareCheck> {
+    return await TAURI_INVOKE("check_hardware");
+},
+/**
+ * What setup suggests for this role and language on this computer.
+ */
+async getSetupRecommendation(role: Role, language: string, parakeetSpeed: number | null) : Promise<Recommendation> {
+    return await TAURI_INVOKE("get_setup_recommendation", { role, language, parakeetSpeed });
+},
+async applySetupChoices(choices: SetupChoices) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("apply_setup_choices", { choices }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setSettingsMode(mode: SettingsMode) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_settings_mode", { mode }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Basic computers: how many times faster than real time the loaded
+ * speech model transcribes 3 s of audio (the second of two runs, so
+ * loading doesn't count). Never touches a microphone: the audio is made
+ * up here.
+ */
+async measureSpeechSpeed() : Promise<Result<number, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("measure_speech_speed") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Under SkipSetup on a first run: applies the policies and the hardware
+ * recommendation, marks setup done, and starts the downloads when
+ * ApproveDownloads allows. Called once by the app at startup.
+ */
+async runSkipSetup() : Promise<SkipSetupStatus> {
+    return await TAURI_INVOKE("run_skip_setup");
+},
+/**
+ * SkipSetup without ApproveDownloads: the user said yes to the downloads.
+ */
+async approveSetupDownloads(speechModel: string | null, localAiModel: string | null) : Promise<void> {
+    await TAURI_INVOKE("approve_setup_downloads", { speechModel, localAiModel });
+},
+async getLocalAiStatus() : Promise<BuiltInAiStatus> {
+    return await TAURI_INVOKE("get_local_ai_status");
+},
+async downloadLocalAiModel(modelId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("download_local_ai_model", { modelId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async cancelLocalAiDownload() : Promise<void> {
+    await TAURI_INVOKE("cancel_local_ai_download");
+},
+async deleteLocalAiModel(modelId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_local_ai_model", { modelId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Makes `model_id` the built-in provider's model, and (with
+ * `use_for_ai`) the AI provider for cleanup, the Assistant and meetings.
+ */
+async selectLocalAiModel(modelId: string, useForAi: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("select_local_ai_model", { modelId, useForAi }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getCorrectionModel() : Promise<CorrectionModel> {
+    return await TAURI_INVOKE("get_correction_model");
+},
+/**
  * Starts the meter on the selected microphone, replacing any meter running.
  */
 async startMicTest() : Promise<Result<null, string>> {
@@ -2263,6 +2356,7 @@ transcriptionJob: "transcription-job"
 /** user-defined types **/
 
 export type AccuracyEvent = { meeting_id: number; progress: AccuracyProgress }
+export type AccuracyOffer = { shown: boolean; ticked: boolean; size_mb: number; downloaded: boolean; by_policy: boolean }
 /**
  * How a pass is going.
  */
@@ -2347,7 +2441,41 @@ require_consent_reminder: boolean;
  * only use AI on this computer (or the office network, where
  * Privileged mode allows it); never a cloud provider.
  */
-meetings_local_ai_only: boolean }
+meetings_local_ai_only: boolean; 
+/**
+ * Smart setup: no setup screens; the policies below and the hardware
+ * check decide everything.
+ */
+skip_setup: boolean; 
+/**
+ * "law", "healthcare", "student" or "general".
+ */
+setup_role: string | null; 
+/**
+ * A speech model id, used instead of the recommendation.
+ */
+speech_model: string | null; 
+/**
+ * The meetings accuracy pass: Some(true) also approves its download.
+ */
+meetings_accuracy_pass: boolean | null; 
+/**
+ * The only built-in local AI model allowed (`none`: turned off).
+ */
+local_ai_model: string | null; 
+/**
+ * The AI provider (and model) new users start with. Keys are never set
+ * by policy.
+ */
+default_ai_provider: string | null; default_ai_model: string | null; 
+/**
+ * Models these policies name download without asking.
+ */
+approve_downloads: boolean; 
+/**
+ * "simple", "advanced" or "simple-locked".
+ */
+settings_mode: string | null }
 /**
  * What the Cleanup settings say about AI cleanup's provider.
  */
@@ -2668,7 +2796,17 @@ mic_profiles?: Partial<{ [key in string]: MicProfile }>;
 /**
  * Ignore sound quieter than the measured room noise allows.
  */
-adaptive_vad?: boolean }
+adaptive_vad?: boolean; 
+/**
+ * Kusema smart setup: the Simple or Advanced view of Settings. Unset
+ * until first decided: Advanced for people who already used Kusema,
+ * Simple for new ones (`setup::smart::migrate`).
+ */
+settings_mode?: SettingsMode | null; 
+/**
+ * Kusema smart setup: the role picked in setup.
+ */
+setup_role?: Role | null }
 /**
  * One style and the programs it's for.
  */
@@ -2754,6 +2892,16 @@ export type BetaAvailability = "available" |
  */
 "msi_install"
 export type BindingResponse = { success: boolean; binding: ShortcutBinding | null; error: string | null }
+export type BuiltInAiStatus = { supported: boolean; runtime_ready: boolean; runtime_size_mb: number; free_ram_mb: number; models: BuiltInModelStatus[]; running: RunningInfo | null }
+export type BuiltInModelStatus = { id: string; label: string; developer: string; origin: Origin; license: string; size_mb: number; notes: NotesMode; correction_ok: boolean; downloaded: boolean; downloading: boolean; 
+/**
+ * The administrator's LocalAIModel policy allows it.
+ */
+allowed: boolean; 
+/**
+ * Whether it would load right now, at the smallest context.
+ */
+fits_now: Fit; memory_measured: boolean }
 export type BuiltInTemplate = "general" | "action_items" | "client_intake" | "billable_time" | "soap" | "dap" | "lecture"
 /**
  * Why the built-in search needs the user's go-ahead.
@@ -2819,6 +2967,21 @@ export type CommandInfo = { id: string; group: CommandGroup; phrases: string[];
  * Works in continuous dictation too, not only with the editing hotkey.
  */
 in_dictation: boolean }
+/**
+ * Which model may run the transcript correction pass, given the one the
+ * user chose. Ministral never does: with it chosen, the 4B does if it's
+ * allowed and downloaded; otherwise the pass is unavailable, and why.
+ */
+export type CorrectionModel = { kind: "use"; model: string } | { kind: "unavailable"; reason: CorrectionUnavailable }
+export type CorrectionUnavailable = 
+/**
+ * The chosen model isn't safe for it, and the 4B can't stand in.
+ */
+"model_not_suitable" | 
+/**
+ * No built-in model chosen.
+ */
+"no_model"
 export type CustomSounds = { start: boolean; stop: boolean }
 /**
  * A template the user wrote.
@@ -2892,6 +3055,15 @@ export type FirstWins = {
  * Setup finished, so wins count. Practice in setup doesn't.
  */
 active: boolean; dictated: boolean; new_paragraph: boolean; asked: boolean; dismissed: boolean }
+export type Fit = 
+/**
+ * Load it at this context.
+ */
+{ kind: "fits"; context: number } | 
+/**
+ * It doesn't fit even at the smallest context.
+ */
+{ kind: "too_big"; need_mb: number; free_mb: number }
 /**
  * One mode's colour, for the key on the settings page.
  */
@@ -2921,6 +3093,45 @@ export type Hardware = { memory_gb: number; logical_cores: number;
  * the GPU doesn't report it).
  */
 gpu_memory_mb: number | null }
+export type HardwareCheck = { info: HardwareInfo; tier: Tier }
+/**
+ * One reading of the computer. Megabytes throughout (1 MB = 1,048,576 bytes).
+ */
+export type HardwareInfo = { ram_total_mb: number; 
+/**
+ * Physical memory free right now (Windows' "available").
+ */
+ram_free_mb: number; 
+/**
+ * Commit headroom right now: how much more memory programs may take
+ * before Windows runs out of virtual memory.
+ */
+commit_free_mb: number; threads: number; avx2: boolean; 
+/**
+ * For the summary only.
+ */
+cpu_name: string; 
+/**
+ * The graphics card with the most memory of its own, if any.
+ */
+gpu_name: string | null; 
+/**
+ * That card's own memory; 0 for integrated graphics or none.
+ */
+gpu_dedicated_mb: number; 
+/**
+ * The speech engine's Vulkan list has a GPU with at least that memory:
+ * the GPU tier needs both readings to agree.
+ */
+gpu_usable: boolean; 
+/**
+ * Free space on the drive that holds the models folder.
+ */
+disk_free_mb: number; battery: boolean; on_battery: boolean; 
+/**
+ * A debug override stands in for the real reading (never in release).
+ */
+simulated: boolean }
 export type HistoryEntry = { id: number; file_name: string; timestamp: number; saved: boolean; title: string; transcription_text: string; post_processed_text: string | null; post_process_prompt: string | null; post_process_requested: boolean; 
 /**
  * The name of the file this entry was transcribed from; `None` for a
@@ -3089,6 +3300,20 @@ export type LedgerFilter = { purpose: Purpose | null; result: RequestResult | nu
  * Seconds since the epoch.
  */
 since: number | null }
+export type LocalAiOffer = { model: string | null; 
+/**
+ * Download size, the runtime included if it isn't there yet.
+ */
+size_mb: number; downloaded: boolean; notes: NotesMode | null; none_reason: NoLocalAi | null; 
+/**
+ * Every built-in model that would load right now, for Customize.
+ */
+fitting: string[]; 
+/**
+ * Chosen by the LocalAIModel policy.
+ */
+by_policy: boolean }
+export type LocalAiProgress = { model: string; downloaded: number; total: number; bytes_per_sec: number | null }
 export type LocalAiStatus = { found: boolean; 
 /**
  * Installed models. Empty when it's running but none are installed yet.
@@ -3320,6 +3545,7 @@ consent_skippable: boolean; retention_days: number; max_retention_days: number |
  * Meetings whose transcript is being finished now.
  */
 finishing: number[] }
+export type MemoryNotice = { kind: "refused"; model: string; need_gb: number; free_gb: number } | { kind: "stopped"; model: string }
 /**
  * What a microphone measured, kept per microphone for the VAD gate.
  */
@@ -3394,11 +3620,48 @@ sha256: string | null } } |
  */
 "Local"
 export type ModelUnloadTimeout = "never" | "immediately" | "min_2" | "min_5" | "min_10" | "min_15" | "hour_1" | "sec_15"
+/**
+ * Why setup doesn't suggest a built-in local AI.
+ */
+export type NoLocalAi = 
+/**
+ * Under 12 GB of memory, few threads or no AVX2: cloud AI works best.
+ */
+{ kind: "basic_computer" } | 
+/**
+ * The smallest model doesn't fit the memory free right now.
+ */
+{ kind: "not_enough_memory"; need_gb: number; free_gb: number } | 
+/**
+ * Not enough disk space with 2 GB to spare.
+ */
+{ kind: "not_enough_disk" } | 
+/**
+ * The administrator turned it off, or chose a model that doesn't fit.
+ */
+{ kind: "policy" } | 
+/**
+ * No pinned runtime for this platform yet.
+ */
+{ kind: "unsupported" }
 export type NoteTemplates = { built_in: BuiltInTemplate[]; custom: CustomTemplate[] }
 /**
  * A notes job's progress, end or failure.
  */
 export type NotesEvent = { meeting_id: number; progress: NotesProgress | null; done: boolean; error: string | null }
+/**
+ * Which notes a model can be trusted with.
+ */
+export type NotesMode = 
+/**
+ * Below a 30B-class model: notes are key transcript lines quoted word
+ * for word, checked against the transcript, never a summary.
+ */
+"extract" | 
+/**
+ * A 30B-class model (or cloud AI): written notes, with the facts check.
+ */
+"full"
 /**
  * Where a notes job is.
  */
@@ -3407,6 +3670,11 @@ export type NotesProgress =
  * Reading part `done + 1` of `total`.
  */
 { stage: "reading"; done: number; total: number } | { stage: "merging" } | { stage: "writing" }
+/**
+ * Where a model's developer is based, for organizations with model-origin
+ * policies. Shown under Customize; never a judgement of quality.
+ */
+export type Origin = "china" | "us_eu"
 export type OverlayPosition = "top" | "bottom"
 /**
  * Which recording overlay to display. `Minimal` and `Live` share one base
@@ -3451,6 +3719,21 @@ export type PrivateKind =
  * Selected text is attached ("Kusema, what does this mean?").
  */
 "selection"
+export type PrivilegedOff = 
+/**
+ * No local AI: Privileged mode would leave no AI at all.
+ */
+"no_local_ai" | 
+/**
+ * The local AI is below a 30B-class model: it quotes key lines
+ * instead of writing notes.
+ */
+"small_model"
+export type PrivilegedOffer = { 
+/**
+ * Shown at all (Law and Healthcare).
+ */
+shown: boolean; on: boolean; off_reason: PrivilegedOff | null }
 /**
  * Why a request was made.
  */
@@ -3481,6 +3764,19 @@ export type Purpose = "assistant_question" | "screen_question" | "post_processin
  * (or excerpts of it).
  */
 "meeting_question"
+export type Recommendation = { tier: Tier; role: Role; speech: SpeechChoice; 
+/**
+ * Download size of the speech model, if it isn't there yet.
+ */
+speech_size_mb: number; accuracy: AccuracyOffer; local_ai: LocalAiOffer; privileged: PrivilegedOffer; defaults: RoleDefaults; total_download_mb: number; 
+/**
+ * "local_ai", "accuracy": left out for disk space, in that order.
+ */
+dropped_for_disk: string[]; 
+/**
+ * A laptop on battery: long notes run best plugged in.
+ */
+battery_note: boolean }
 /**
  * Recording phase events for windows that follow along (onboarding's Try it).
  */
@@ -3509,6 +3805,12 @@ export type RequestResult = "sent" | "blocked" | "failed"
  * A retired ONNX model found on disk.
  */
 export type RetiredModel = { id: string; name: string; size_mb: number; replacement_repo: string }
+export type Role = "law" | "healthcare" | "student" | "general"
+/**
+ * What a role changes. Cleanup style and everything else stay as they are.
+ */
+export type RoleDefaults = { legal_vocabulary: boolean; medical_vocabulary: boolean; meeting_template: string; tutor: boolean }
+export type RunningInfo = { model: string; context: number }
 /**
  * What the card shows.
  */
@@ -3566,6 +3868,24 @@ uncovered_bindings: string[];
  * warning banner appears and explains why recording refused.
  */
 recorder_blocked: boolean }
+export type SettingsMode = "simple" | "advanced"
+/**
+ * What the user accepted on the Recommendation screen (or ticked on
+ * Re-run setup's list of changes). Each part is applied only if present.
+ */
+export type SetupChoices = { role: Role | null; 
+/**
+ * Apply the role's vocabulary and meeting template.
+ */
+role_defaults: boolean; 
+/**
+ * The meetings accuracy pass on (and its download approved) or off.
+ */
+accuracy: boolean | null; 
+/**
+ * A built-in model to use for AI, or "" for none.
+ */
+local_ai_model: string | null; privileged: boolean | null }
 /**
  * Where "Set up" goes.
  */
@@ -3597,6 +3917,11 @@ export type ShortcutActivation =
  */
 "hold_or_toggle"
 export type ShortcutBinding = { id: string; name: string; description: string; default_binding: string; current_binding: string }
+/**
+ * For SkipSetup: what's applied without screens, and whether the user must
+ * still approve the downloads (no ApproveDownloads policy).
+ */
+export type SkipSetupStatus = { active: boolean; needs_download_approval: boolean; speech_model: string | null; local_ai_model: string | null; total_download_mb: number }
 export type SoundTheme = "marimba" | "pop" | "custom"
 /**
  * Which device a stretch of audio came from. The two streams are never
@@ -3605,6 +3930,20 @@ export type SoundTheme = "marimba" | "pop" | "custom"
  * guess, and it is lost the moment the streams are summed.
  */
 export type SpeakerSource = "mic" | "system"
+export type SpeechChoice = { 
+/**
+ * None: setup's own choice for the language stands.
+ */
+model: string | null; 
+/**
+ * Basic computer, a language Canary covers, Parakeet not yet timed:
+ * time it once it's downloaded, then decide.
+ */
+speed_check_needed: boolean; 
+/**
+ * Chosen by the administrator's SpeechModel policy.
+ */
+by_policy: boolean }
 /**
  * Phase of the streaming overlay card, emitted to drive its UI state.
  */
@@ -3642,6 +3981,23 @@ export type StreamWorkKind = "transcribing" | "polishing"
  * and `Dark` force one of the two palettes Handy already ships.
  */
 export type Theme = "system" | "light" | "dark"
+export type Tier = 
+/**
+ * A graphics card with at least 8 GB of its own that Vulkan can use.
+ */
+"gpu" | 
+/**
+ * 16 GB or more and 8 threads, with AVX2.
+ */
+"strong" | 
+/**
+ * 12 GB or more and 4 threads, with AVX2.
+ */
+"standard" | 
+/**
+ * Anything else.
+ */
+"basic"
 export type TranscribeAcceleratorSetting = "auto" | "cpu" | "gpu"
 /**
  * Emitted when a dictation finishes (not on cancel); onboarding uses it to measure speed.

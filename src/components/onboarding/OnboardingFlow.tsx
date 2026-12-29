@@ -17,6 +17,8 @@ import { SetupAssistant } from "./setup/SetupAssistant";
 import { SetupDone } from "./setup/SetupDone";
 import { SetupMicrophone } from "./setup/SetupMicrophone";
 import { SetupPractice } from "./setup/SetupPractice";
+import { SetupRecommend } from "./setup/SetupRecommend";
+import { SetupRole } from "./setup/SetupRole";
 import { SetupWelcome } from "./setup/SetupWelcome";
 import {
   resolveStep,
@@ -70,12 +72,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     });
   };
 
-  // The model downloads from the moment setup opens, and follows the language.
-  // Reads the store since reset() runs first; a quit's download picks back up.
+  // The model downloads once the Recommendation is accepted (its size shown
+  // first), and follows the language after that. Reads the store since
+  // reset() runs first; a quit's download picks back up.
   const language = store.languages[0] ?? "en";
   const modelStarted = useRef(false);
   useEffect(() => {
-    if (preview || !models.offered.length) return;
+    if (preview || !store.speechAccepted || !models.offered.length) return;
     const { downloadId } = useOnboardingStore.getState();
     const chosen = setupModelChoice({
       language,
@@ -99,7 +102,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     const model = models.offered.find((m) => m.id === chosen);
     if (model && models.downloadState(model).state === "none")
       models.startDownload(model);
-  }, [models.offered.length, language]);
+  }, [models.offered.length, language, store.speechAccepted]);
 
   // Select the picked model as soon as it's on disk, so Try it can use it.
   const downloaded = models.offered.find((m) => m.id === store.downloadId);
@@ -114,6 +117,41 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     currentModel,
     selectModel,
   ]);
+
+  /** The recommendation's speech model, if the app offers it. */
+  const pickSpeechModel = (id: string) => {
+    if (preview || id === store.downloadId) return;
+    const { downloadId } = useOnboardingStore.getState();
+    if (downloadPick(models, id, downloadId))
+      store.set({ modelId: id, downloadId: id });
+  };
+  const speechName = (id: string) => {
+    const model = models.offered.find((m) => m.id === id);
+    return (model && models.infoFor(model)?.name) ?? id;
+  };
+
+  // A Basic computer: once Parakeet is in and selected, time it on 3 s of
+  // made-up speech; under 3x real time, Canary (where it covers the
+  // language) keeps live meetings from falling behind.
+  const speedChecked = useRef(false);
+  useEffect(() => {
+    if (preview || !store.speedCheck || speedChecked.current) return;
+    if (!downloadedInfo?.is_downloaded || currentModel !== downloadedInfo.id)
+      return;
+    speedChecked.current = true;
+    (async () => {
+      const speed = await commands.measureSpeechSpeed();
+      if (speed.status !== "ok") return;
+      const rec = await commands.getSetupRecommendation(
+        store.role ?? "general",
+        language,
+        speed.data,
+      );
+      if (rec.speech.model) pickSpeechModel(rec.speech.model);
+    })()
+      .catch(console.error)
+      .finally(() => store.set({ speedCheck: false }));
+  }, [preview, store.speedCheck, downloadedInfo?.is_downloaded, currentModel]);
 
   // Practice teaches holding, and the tray's tap, which only hold_or_toggle supports;
   // settings migrated from push_to_talk may still be Toggle or PushToTalk.
@@ -148,7 +186,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   if (!permissions.checked) return null;
 
   const steps = STEP_ORDER.filter(
-    (s) => s !== "permissions" || permissions.needed || store.welcomeBack,
+    (s) =>
+      (s !== "permissions" || permissions.needed || store.welcomeBack) &&
+      (s !== "assistant" || store.otherAi),
   );
   const step = resolveStep(steps, store.step);
   const progress = { index: steps.indexOf(step), count: steps.length };
@@ -222,6 +262,26 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
             saveLanguages();
             onward();
           }}
+        />
+      );
+    case "role":
+      return (
+        <SetupRole
+          progress={progress}
+          download={download}
+          onBack={back}
+          onContinue={onward}
+        />
+      );
+    case "recommend":
+      return (
+        <SetupRecommend
+          progress={progress}
+          download={download}
+          speechName={speechName}
+          pickSpeechModel={pickSpeechModel}
+          onBack={back}
+          onContinue={onward}
         />
       );
     case "permissions":

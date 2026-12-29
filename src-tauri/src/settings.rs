@@ -707,6 +707,14 @@ pub struct AppSettings {
     /// Ignore sound quieter than the measured room noise allows.
     #[serde(default = "default_adaptive_vad")]
     pub adaptive_vad: bool,
+    /// Kusema smart setup: the Simple or Advanced view of Settings. Unset
+    /// until first decided: Advanced for people who already used Kusema,
+    /// Simple for new ones (`setup::smart::migrate`).
+    #[serde(default)]
+    pub settings_mode: Option<crate::setup::smart::SettingsMode>,
+    /// Kusema smart setup: the role picked in setup.
+    #[serde(default)]
+    pub setup_role: Option<crate::setup::smart::Role>,
 }
 
 fn default_live_preview() -> bool {
@@ -1437,6 +1445,8 @@ pub fn get_default_settings() -> AppSettings {
         live_preview_auto_off: false,
         mic_profiles: Default::default(),
         adaptive_vad: default_adaptive_vad(),
+        settings_mode: None,
+        setup_role: None,
     }
 }
 
@@ -1544,6 +1554,7 @@ pub fn get_settings(app: &AppHandle) -> AppSettings {
         | crate::bedrock::apply(&mut settings)
         | crate::vocabulary::migrate(&mut settings)
         | crate::kusema_key::migrate::apply(&mut settings, &get_default_settings())
+        | crate::setup::smart::migrate(&mut settings)
     {
         crate::secrets::load_keys(&mut settings);
         store.set("settings", crate::secrets::for_disk(&settings));

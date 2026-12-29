@@ -73,6 +73,15 @@ const NO_POLICY: AdminPolicy = {
   meetings_local_ai_only: false,
   hidden_providers: [],
   searxng_url: null,
+  skip_setup: false,
+  setup_role: null,
+  speech_model: null,
+  meetings_accuracy_pass: null,
+  local_ai_model: null,
+  default_ai_provider: null,
+  default_ai_model: null,
+  approve_downloads: false,
+  settings_mode: null,
 };
 
 let cached: AdminPolicy | null = null;

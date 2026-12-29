@@ -22,6 +22,7 @@ import {
 } from "../../shared/WebSources";
 import { useAdminPolicy } from "@/lib/cloudProviders";
 import { useSettings } from "../../../hooks/useSettings";
+import { useSettingsMode } from "@/hooks/useSettingsMode";
 import { PrivilegedChip, PrivilegedToggle } from "../privacy/PrivilegedToggle";
 import {
   ASSISTANT_TABS,
@@ -52,6 +53,18 @@ export const AssistantSettings: React.FC<{
 }> = ({ onOpenPostProcessing }) => {
   const { t } = useTranslation();
   const { getSetting } = useSettings();
+  // Simple hides screen questions, web search and app styles unless the user
+  // has changed them from their defaults (Advanced shows all).
+  const { advanced } = useSettingsMode();
+  const show = {
+    appStyles: advanced || getSetting("app_styles_enabled") === false,
+    webSearch: advanced || getSetting("web_search")?.enabled === true,
+    screen:
+      advanced ||
+      getSetting("assistant_screen_provider_id") != null ||
+      getSetting("assistant_screen_model") != null ||
+      getSetting("assistant_screen_confirm") === false,
+  };
   const [messages, setMessages] = useState<ChatTurn[]>([]);
   const [error, setError] = useState<AssistantErrorPayload | null>(null);
   const [draft, setDraft] = useState("");
@@ -252,13 +265,13 @@ export const AssistantSettings: React.FC<{
 
           <AssistantAnswerSettings />
 
-          <AppStylesSettings />
+          {show.appStyles && <AppStylesSettings />}
 
-          <WebSearchSettings />
+          {show.webSearch && <WebSearchSettings />}
 
-          <AssistantScreenSettings />
+          {show.screen && <AssistantScreenSettings />}
 
-          <AssistantVoiceSettings />
+          <AssistantVoiceSettings details={advanced} />
         </div>
       )}
 

@@ -282,6 +282,34 @@ impl Template {
     pub fn is_billable(&self) -> bool {
         matches!(self, Template::BuiltIn(BuiltInTemplate::BillableTime))
     }
+
+    /// The template's section headings, in order (extract mode groups the
+    /// quoted lines under these). A custom template without sections gets
+    /// one: "Key lines".
+    pub fn headings(&self) -> Vec<String> {
+        let mut headings: Vec<String> = match self {
+            Template::Custom(t) => t.sections.clone(),
+            Template::BuiltIn(t) => {
+                let instruction = t.instruction();
+                let mut found = Vec::new();
+                let mut rest = instruction.as_str();
+                while let Some(at) = rest.find("## ") {
+                    let after = &rest[at + 3..];
+                    let end = after.find(['\n', '`']).unwrap_or(after.len());
+                    let heading = after[..end].trim().to_string();
+                    if !heading.is_empty() && !found.contains(&heading) {
+                        found.push(heading);
+                    }
+                    rest = &after[end..];
+                }
+                found
+            }
+        };
+        if headings.is_empty() {
+            headings.push("Key lines".to_string());
+        }
+        headings
+    }
 }
 
 /* ─────────────────────────── billable time ─────────────────────────── */

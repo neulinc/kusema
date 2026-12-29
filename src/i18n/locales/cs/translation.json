@@ -29,7 +29,12 @@
     "privacy": "Soukromí",
     "vocabulary": "Slovník",
     "label": "Části nastavení",
-    "meetings": "Schůzky"
+    "meetings": "Schůzky",
+    "mode": {
+      "label": "Zobrazení nastavení",
+      "simple": "Jednoduché",
+      "advanced": "Pokročilé"
+    }
   },
   "onboarding": {
     "customModelDescription": "Oficiálně nepodporováno",
@@ -310,7 +315,75 @@
           "askScreen": "Zeptat se na obrazovku"
         },
         "typeToKusema": "Chcete-li místo toho otázku napsat:"
+      },
+      "role": {
+        "title": "Čemu se většinou věnujete?",
+        "sub": "Kusema podle toho upraví slovní zásobu a poznámky ze schůzek. Vše můžete později změnit.",
+        "law": {
+          "name": "Právo",
+          "what": "Právní slovník, příjem klientů, fakturovatelný čas"
+        },
+        "healthcare": {
+          "name": "Zdravotnictví",
+          "what": "Lékařský slovník, poznámky SOAP a DAP"
+        },
+        "student": {
+          "name": "Student",
+          "what": "Poznámky z přednášek a Asistent, který vysvětluje místo toho, aby dal odpověď"
+        },
+        "general": {
+          "name": "Něco jiného",
+          "what": "Obecné poznámky ze schůzek"
+        }
+      },
+      "recommend": {
+        "checking": "Kontrolujeme počítač...",
+        "nothingSent": "Nic se nikam neodesílá.",
+        "title": "Tohle navrhujeme",
+        "computer": "Tento počítač: {{ram}} GB paměti, {{cpu}} ({{threads}} vláken).",
+        "gpu": "Grafika: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Počítač má grafickou kartu, na které AI běží rychle.",
+          "strong": "Počítač je dost výkonný, aby AI spustil sám, i když trochu pomalu.",
+          "standard": "Počítač dobře zvládá diktování i schůzky a dokáže spustit malou AI.",
+          "basic": "Počítač dobře zvládá diktování. Pro funkce AI je nejlepší cloudová AI."
+        },
+        "speech": "Rozpoznávání řeči: {{model}}",
+        "speechDefault": "model pro váš jazyk",
+        "speedCheck": "Po stažení Kusema změří rychlost počítače a může přepnout na rychlejší model, aby živé schůzky nezaostávaly.",
+        "accuracy": "Průchod přesnosti schůzek ({{size}})",
+        "accuracyNote": "Zpřesňuje přepisy schůzek. Spouští se po každé schůzce a chvíli trvá.",
+        "ai": {
+          "title": "AI v tomto počítači: {{model}} ({{size}})",
+          "none": "Zatím bez AI",
+          "other": "Jiná AI: cloudový poskytovatel, Ollama nebo LM Studio",
+          "otherNote": "Nastavíte ji po vyzkoušení.",
+          "choose": "Vyberte AI",
+          "basic": "Tento počítač se lépe hodí pro cloudovou AI. Můžete ji přidat v části Nastavení → Poskytovatel AI.",
+          "memory": "Nejmenší vestavěná AI potřebuje asi {{need}} GB volné paměti a tento počítač má právě teď volných {{free}} GB.",
+          "disk": "Na disku není dost místa pro vestavěnou AI.",
+          "policy": "AI pro tento počítač vybral váš správce.",
+          "unsupported": "Vestavěná AI zatím v tomto systému není k dispozici.",
+          "fullNotes": "Píše úplné poznámky ze schůzek. Nic neopouští tento počítač.",
+          "extractNotes": "Upravuje diktování a odpovídá na otázky. Poznámky ze schůzek jsou klíčové řádky citované doslovně z přepisu; psaná shrnutí vyžadují větší model nebo cloudovou AI. Nic neopouští tento počítač.",
+          "usEu": "Od vývojáře z USA/EU, pro organizace s pravidly o původu modelů."
+        },
+        "privileged": "Režim Privileged: blokovat veškerou cloudovou AI",
+        "privilegedNote": "Pro záležitosti, které musí zůstat v tomto počítači. Můžete ho kdykoli vypnout.",
+        "privilegedOff": "Zůstává vypnutý: AI, která by zbyla, nepíše úplné poznámky ze schůzek. Pokud ho potřebujete, zapněte ho v části Nastavení → Soukromí.",
+        "droppedForDisk": "Některá volitelná stahování byla vynechána, protože na disku není dost místa.",
+        "battery": "Poznámky z dlouhých schůzek fungují nejlépe, když je počítač připojený k napájení.",
+        "drafts": "Poznámky AI jsou koncepty. Porovnejte je s přepisem.",
+        "customize": "Přizpůsobit",
+        "hideChoices": "Skrýt možnosti",
+        "accept": "Stáhnout {{size}} a pokračovat"
       }
+    },
+    "skipSetup": {
+      "title": "Stáhnout modely ({{size}})?",
+      "description": "Kusema nastavil váš správce. Diktování a AI potřebují tato stahování.",
+      "download": "Stáhnout",
+      "notNow": "Teď ne"
     }
   },
   "modelTable": {
@@ -988,7 +1061,8 @@
           "title": "Poskytovatel",
           "description": "Vyberte poskytovatele kompatibilního s OpenAI nebo Anthropic.",
           "localName": "{{name}} (v tomto počítači)",
-          "private": "Soukromé: zůstává v tomto počítači"
+          "private": "Soukromé: zůstává v tomto počítači",
+          "more": "Další poskytovatelé..."
         },
         "apiFormat": {
           "title": "Formát API",
@@ -1053,6 +1127,26 @@
           "okModel": "Připojeno. Modely v tomto regionu: {{count}}. Zvolený model odpověděl.",
           "openWeight": "Modely jiných vývojářů, například DeepSeek a Qwen, běží v účtech, které vlastní a provozuje AWS a ke kterým vývojář nemá přístup, a AWS s nimi váš obsah nesdílí.",
           "claudeAccess": "Modely Claude v Bedrocku vyžadují přístup k modelům Anthropic ve vašem účtu AWS. V komerčních regionech se u většiny účtů zapne při prvním použití; pokud Bedrock hlásí, že model Claude není pro váš účet dostupný, musí ho AWS zapnout (v AWS GovCloud: konzole Bedrock → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Běží v tomto počítači. Nic se nikam neodesílá.",
+          "unsupported": "Vestavěná AI zatím v tomto systému není k dispozici.",
+          "fullNotes": "Píše úplné poznámky ze schůzek.",
+          "extractNotes": "Poznámky ze schůzek jsou citované klíčové řádky z přepisu, ne shrnutí.",
+          "usEu": "Od vývojáře z USA/EU, pro organizace s pravidly o původu modelů.",
+          "noCorrection": "Nepoužívá se k opravám přepisů.",
+          "tooBig": "Potřebuje asi {{need}} GB volné paměti; teď je volných {{free}} GB.",
+          "notAllowed": "Nepovoleno správcem.",
+          "running": "Běží ({{context}}k kontext).",
+          "download": "Stáhnout ({{size}})",
+          "downloading": "Stahování...",
+          "downloadingPercent": "Stahování: {{percent}} %",
+          "cancel": "Zrušit",
+          "delete": "Smazat",
+          "runtime": "První stažení zahrnuje i modul AI ({{size}}).",
+          "correctionUses": "Opravy přepisů používají {{model}}.",
+          "correctionUnavailable": "Opravy přepisů nejsou k dispozici: vybraný model se k tomu nepoužívá. Stáhněte Qwen3.5 4B a použijte ho k opravám.",
+          "name": "Vestavěná (v tomto počítači)"
         }
       },
       "prompts": {
@@ -1318,7 +1412,7 @@
           "button": "Zobrazit Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Modely řeči a hlasu ({{count}})",
+        "models": "Modely řeči, hlasu a AI ({{count}})",
         "components": "Open-source komponenty ({{count}})",
         "notices": "Úplná znění licencí",
         "loading": "Načítání..."
@@ -1619,6 +1713,27 @@
       "label": "Živý náhled",
       "description": "Při mluvení ukazuje vaše slova v panelu. Napsaný text se nemění. Potřebuje model s živým textem, například Parakeet Unified nebo Nemotron Streaming.",
       "autoOff": "Vypnuto, protože tento počítač nestíhal. Zapněte ho a zkuste to znovu."
+    },
+    "rerun": {
+      "group": "Nastavení",
+      "title": "Spustit nastavení znovu",
+      "description": "Znovu zkontroluje počítač a navrhne změny. Nic se nezmění, dokud je nepoužijete.",
+      "button": "Spustit nastavení znovu...",
+      "check": "Zkontrolovat tento počítač",
+      "cancel": "Zrušit",
+      "apply": "Použít",
+      "nothing": "Vaše nastavení už odpovídá návrhům.",
+      "changes": "Toto by se změnilo",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Schůzky, historie, slova a klíče zůstanou beze změny.",
+      "speech": "Rozpoznávání řeči",
+      "ai": "AI",
+      "builtIn": "V tomto počítači: {{model}}",
+      "template": "Šablona schůzky a balíček slovní zásoby",
+      "accuracy": "Průchod přesnosti schůzek",
+      "privileged": "Režim Privileged",
+      "on": "Zapnuto",
+      "off": "Vypnuto"
     }
   },
   "footer": {
@@ -1664,7 +1779,13 @@
     "modelLoadFailedUnknown": "neznámý model",
     "pasteFailedTitle": "Vložení textu se nezdařilo",
     "pasteFailed": "Text nebylo možné vložit do aktivní aplikace.",
-    "transcriptionFailedTitle": "Přepis selhal"
+    "transcriptionFailedTitle": "Přepis selhal",
+    "localAi": {
+      "refusedTitle": "Nedostatek paměti pro model AI",
+      "refused": "Tento model AI potřebuje asi {{need}} GB volné paměti a tento počítač má právě teď volných {{free}} GB. Zavřete některé programy a zkuste to znovu, nebo zvolte menší model v části Nastavení → Poskytovatel AI.",
+      "stoppedTitle": "Model AI zastaven",
+      "stopped": "Kusema zastavila model AI, protože počítači docházela paměť. Vaše práce je v bezpečí. Zavřete některé programy a zkuste to znovu, nebo zvolte menší model."
+    }
   },
   "appLanguage": {
     "title": "Jazyk aplikace",

@@ -49,12 +49,35 @@ struct ReasoningParams {
     reasoning: Option<ReasoningConfig>,
     #[serde(skip_serializing_if = "Option::is_none")]
     thinking: Option<Value>,
+    /// Kusema built-in local AI (llama-server): Qwen's thinking switch.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    chat_template_kwargs: Option<Value>,
+    /// Kusema built-in local AI: llama-server's default (0.8) is meant for
+    /// chat; notes and cleanup want the transcript, not variety.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    temperature: Option<f32>,
 }
 
 impl ReasoningParams {
     fn is_empty(&self) -> bool {
-        self.reasoning_effort.is_none() && self.reasoning.is_none() && self.thinking.is_none()
+        self.reasoning_effort.is_none()
+            && self.reasoning.is_none()
+            && self.thinking.is_none()
+            && self.chat_template_kwargs.is_none()
     }
+
+    /// Every request to the built-in local AI: no thinking, low temperature.
+    fn built_in_local() -> Self {
+        ReasoningParams {
+            chat_template_kwargs: Some(serde_json::json!({ "enable_thinking": false })),
+            temperature: Some(0.2),
+            ..Default::default()
+        }
+    }
+}
+
+fn is_built_in_local(provider: &PostProcessProvider) -> bool {
+    provider.id == crate::local_ai::PROVIDER_ID
 }
 
 /// Pick the reasoning-disable request fields an endpoint understands.
@@ -404,6 +427,44 @@ pub async fn send_chat_completion_with_schema(
     json_schema: Option<Value>,
     disable_reasoning: bool,
 ) -> Result<Option<String>, String> {
+    if is_built_in_local(provider) {
+        let chars = user_content.len() + system_prompt.as_ref().map_or(0, String::len);
+        let (local, key) = crate::local_ai::resolve(provider, model, chars).await?;
+        // Its servers have no structured output: plain text back.
+        return crate::local_ai::after_request(
+            chat_completion_with_schema(
+                &local,
+                key,
+                model,
+                user_content,
+                system_prompt,
+                None,
+                disable_reasoning,
+            )
+            .await,
+        );
+    }
+    chat_completion_with_schema(
+        provider,
+        api_key,
+        model,
+        user_content,
+        system_prompt,
+        json_schema,
+        disable_reasoning,
+    )
+    .await
+}
+
+async fn chat_completion_with_schema(
+    provider: &PostProcessProvider,
+    api_key: String,
+    model: &str,
+    user_content: String,
+    system_prompt: Option<String>,
+    json_schema: Option<Value>,
+    disable_reasoning: bool,
+) -> Result<Option<String>, String> {
     let base_url = provider.base_url.trim_end_matches('/');
     let url = format!("{}/chat/completions", base_url);
 
@@ -442,7 +503,9 @@ pub async fn send_chat_completion_with_schema(
     });
 
     let key = endpoint_key(provider, model);
-    let reasoning = if disable_reasoning && !is_known_rejected(&key) {
+    let reasoning = if is_built_in_local(provider) {
+        ReasoningParams::built_in_local()
+    } else if disable_reasoning && !is_known_rejected(&key) {
         reasoning_disable_params(provider)
     } else {
         ReasoningParams::default()
@@ -948,6 +1011,34 @@ pub async fn send_conversation_for<F: FnMut(&str)>(
     model: &str,
     system_prompt: &str,
     turns: &[ChatTurn],
+    on_text: F,
+) -> Result<Option<String>, String> {
+    if is_built_in_local(provider) {
+        let chars = system_prompt.len() + turns.iter().map(|t| t.content.len()).sum::<usize>();
+        let (local, key) = crate::local_ai::resolve(provider, model, chars).await?;
+        return crate::local_ai::after_request(
+            conversation_for(purpose, &local, key, model, system_prompt, turns, on_text).await,
+        );
+    }
+    conversation_for(
+        purpose,
+        provider,
+        api_key,
+        model,
+        system_prompt,
+        turns,
+        on_text,
+    )
+    .await
+}
+
+async fn conversation_for<F: FnMut(&str)>(
+    purpose: Option<Purpose>,
+    provider: &PostProcessProvider,
+    api_key: String,
+    model: &str,
+    system_prompt: &str,
+    turns: &[ChatTurn],
     mut on_text: F,
 ) -> Result<Option<String>, String> {
     // Kusema: Claude on Amazon Bedrock takes the Messages API.
@@ -984,7 +1075,10 @@ pub async fn send_conversation_for<F: FnMut(&str)>(
         )
         .await?
     } else {
-        let body = chat_conversation_request(model, system_prompt, turns);
+        let mut body = chat_conversation_request(model, system_prompt, turns);
+        if is_built_in_local(provider) {
+            body.reasoning = ReasoningParams::built_in_local();
+        }
         post_json(
             provider,
             &api_key,
@@ -1068,6 +1162,13 @@ pub async fn fetch_models(
     provider: &PostProcessProvider,
     api_key: String,
 ) -> Result<Vec<String>, String> {
+    // The built-in local AI's models are Kusema's own list: no server needed.
+    if is_built_in_local(provider) {
+        return Ok(crate::local_ai::catalog::MODELS
+            .iter()
+            .map(|m| m.id.to_string())
+            .collect());
+    }
     let base_url = provider.base_url.trim_end_matches('/');
     let url = format!("{}/models", base_url);
 

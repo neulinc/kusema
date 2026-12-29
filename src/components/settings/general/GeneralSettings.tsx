@@ -21,6 +21,8 @@ import { ModelSettingsCard } from "./ModelSettingsCard";
 import { PreferredLanguages } from "../PreferredLanguages";
 import { ChineseScriptSetting } from "../ChineseScript";
 import { isChinese } from "@/lib/utils/languageSuggestions";
+import { useSettingsMode } from "@/hooks/useSettingsMode";
+import { RerunSetup } from "./RerunSetup";
 
 export const GeneralSettings: React.FC<{
   onOpenPostProcessing?: () => void;
@@ -28,10 +30,34 @@ export const GeneralSettings: React.FC<{
   const { t } = useTranslation();
   const { audioFeedbackEnabled, getSetting } = useSettings();
   const isWindows = type() === "windows";
+  // Simple hides the finer sound and display settings (Advanced shows all).
+  // One the user has changed from its default stays visible in Simple, so
+  // nothing they rely on disappears without a trace.
+  const { advanced } = useSettingsMode();
+  const isDefaultDevice = (name: string | null | undefined) =>
+    !name || name.toLowerCase() === "default";
+  const show = {
+    glow:
+      advanced ||
+      getSetting("glow_enabled") === false ||
+      getSetting("glow_dictation") === true ||
+      getSetting("dictation_sounds") === false ||
+      (getSetting("glow_thickness") ?? 24) !== 24 ||
+      (getSetting("glow_intensity") ?? 80) !== 80,
+    channel: advanced || getSetting("selected_channel") != null,
+    mute: advanced || getSetting("mute_while_recording") === true,
+    // The output device and volume only matter with feedback sounds on.
+    feedback:
+      advanced ||
+      audioFeedbackEnabled ||
+      !isDefaultDevice(getSetting("selected_output_device")) ||
+      (getSetting("audio_feedback_volume") ?? 1) !== 1,
+  };
   // Only for Chinese speakers, or anyone who already picked a script.
-  const speaksChinese =
-    (getSetting("spoken_languages") ?? []).some(isChinese) ||
+  const pickedScript =
     (getSetting("chinese_script") ?? "as_transcribed") !== "as_transcribed";
+  const speaksChinese =
+    (getSetting("spoken_languages") ?? []).some(isChinese) || pickedScript;
   return (
     <div className="max-w-3xl w-full mx-auto space-y-6">
       <SimplerKeysCard />
@@ -39,28 +65,37 @@ export const GeneralSettings: React.FC<{
       <KusemaKeySettings />
       <ContinuousDictationSettings />
       {isWindows && <VoiceEditingSettings />}
-      {isWindows && <RecordingGlowSettings />}
+      {isWindows && show.glow && <RecordingGlowSettings />}
       <CleanupSettings onOpenPostProcessing={onOpenPostProcessing} />
       <SettingsGroup title={t("settings.languages.title")}>
         <PreferredLanguages descriptionMode="tooltip" grouped={true} />
-        {speaksChinese && (
+        {speaksChinese && (advanced || pickedScript) && (
           <ChineseScriptSetting descriptionMode="tooltip" grouped={true} />
         )}
       </SettingsGroup>
       <ModelSettingsCard />
       <SettingsGroup title={t("settings.sound.title")}>
         <MicrophoneSelector descriptionMode="tooltip" grouped={true} />
-        <ChannelSelector descriptionMode="tooltip" grouped={true} />
+        {show.channel && (
+          <ChannelSelector descriptionMode="tooltip" grouped={true} />
+        )}
         <MicCheckSettings />
-        <MuteWhileRecording descriptionMode="tooltip" grouped={true} />
-        <AudioFeedback descriptionMode="tooltip" grouped={true} />
-        <OutputDeviceSelector
-          descriptionMode="tooltip"
-          grouped={true}
-          disabled={!audioFeedbackEnabled}
-        />
-        <VolumeSlider disabled={!audioFeedbackEnabled} />
+        {show.mute && (
+          <MuteWhileRecording descriptionMode="tooltip" grouped={true} />
+        )}
+        {show.feedback && (
+          <>
+            <AudioFeedback descriptionMode="tooltip" grouped={true} />
+            <OutputDeviceSelector
+              descriptionMode="tooltip"
+              grouped={true}
+              disabled={!audioFeedbackEnabled}
+            />
+            <VolumeSlider disabled={!audioFeedbackEnabled} />
+          </>
+        )}
       </SettingsGroup>
+      <RerunSetup />
     </div>
   );
 };

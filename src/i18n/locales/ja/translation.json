@@ -29,7 +29,12 @@
     "privacy": "プライバシー",
     "vocabulary": "語彙",
     "label": "設定のセクション",
-    "meetings": "会議"
+    "meetings": "会議",
+    "mode": {
+      "label": "設定の表示",
+      "simple": "シンプル",
+      "advanced": "詳細"
+    }
   },
   "onboarding": {
     "customModelDescription": "公式サポート対象外",
@@ -308,7 +313,75 @@
           "askScreen": "画面について質問"
         },
         "typeToKusema": "質問を入力する場合:"
+      },
+      "role": {
+        "title": "主にどのようなお仕事ですか?",
+        "sub": "Kusema はそれに合わせて語彙と会議メモを調整します。すべて後から変更できます。",
+        "law": {
+          "name": "法務",
+          "what": "法律用語、依頼者の受付、請求対象時間"
+        },
+        "healthcare": {
+          "name": "医療",
+          "what": "医療用語、SOAP・DAP メモ"
+        },
+        "student": {
+          "name": "学生",
+          "what": "講義ノートと、答えを教える代わりに説明してくれるアシスタント"
+        },
+        "general": {
+          "name": "その他",
+          "what": "一般的な会議メモ"
+        }
+      },
+      "recommend": {
+        "checking": "このコンピューターを確認しています...",
+        "nothingSent": "どこにも何も送信されません。",
+        "title": "おすすめの設定",
+        "computer": "このコンピューター: メモリ {{ram}} GB、{{cpu}}({{threads}} スレッド)。",
+        "gpu": "グラフィックス: {{gpu}}、{{vram}} GB。",
+        "tier": {
+          "gpu": "このコンピューターには AI を高速に実行できるグラフィックスカードがあります。",
+          "strong": "このコンピューターは単独で AI を実行できる性能がありますが、やや低速です。",
+          "standard": "このコンピューターは音声入力と会議を快適に処理でき、小さな AI も実行できます。",
+          "basic": "このコンピューターは音声入力を快適に処理できます。AI 機能にはクラウド AI が最適です。"
+        },
+        "speech": "音声認識: {{model}}",
+        "speechDefault": "お使いの言語用のモデル",
+        "speedCheck": "ダウンロード後、Kusema はこのコンピューターの速度を測定し、ライブ会議が遅れないよう高速なモデルに切り替えることがあります。",
+        "accuracy": "会議の精度向上処理({{size}})",
+        "accuracyNote": "会議の文字起こしをより正確にします。会議ごとに実行され、少し時間がかかります。",
+        "ai": {
+          "title": "このコンピューターの AI: {{model}}({{size}})",
+          "none": "今は AI を使わない",
+          "other": "他の AI: クラウドプロバイダー、Ollama、LM Studio",
+          "otherNote": "練習の後で設定します。",
+          "choose": "AI を選択",
+          "basic": "このコンピューターにはクラウド AI が適しています。設定 → AI プロバイダー で追加できます。",
+          "memory": "最小の内蔵 AI には約 {{need}} GB の空きメモリが必要ですが、現在の空きは {{free}} GB です。",
+          "disk": "内蔵 AI 用のディスク空き容量が足りません。",
+          "policy": "このコンピューターの AI は管理者が選択しています。",
+          "unsupported": "内蔵 AI はこのシステムではまだ利用できません。",
+          "fullNotes": "完全な会議メモを作成します。このコンピューターから何も出ていきません。",
+          "extractNotes": "音声入力の整形と質問への回答を行います。会議メモは文字起こしから原文のまま引用した重要な行です。要約文を作るにはより大きなモデルかクラウド AI が必要です。このコンピューターから何も出ていきません。",
+          "usEu": "米国/EU の開発元によるモデルです。モデルの出所に関する方針がある組織向け。"
+        },
+        "privileged": "Privileged モード: すべてのクラウド AI をブロック",
+        "privilegedNote": "このコンピューター内に留めるべき案件向けです。いつでもオフにできます。",
+        "privilegedOff": "オフのままです: 残る AI は完全な会議メモを作成しません。必要な場合は 設定 → プライバシー でオンにしてください。",
+        "droppedForDisk": "ディスクの空き容量が足りないため、一部の任意のダウンロードを省略しました。",
+        "battery": "長い会議のメモは、コンピューターを電源に接続した状態で作成するのが最適です。",
+        "drafts": "AI のメモは下書きです。文字起こしと照らし合わせて確認してください。",
+        "customize": "カスタマイズ",
+        "hideChoices": "選択肢を隠す",
+        "accept": "{{size}} をダウンロードして続行"
       }
+    },
+    "skipSetup": {
+      "title": "{{size}} のモデルをダウンロードしますか?",
+      "description": "管理者が Kusema を設定しました。音声入力と AI にはこれらのダウンロードが必要です。",
+      "download": "ダウンロード",
+      "notNow": "後で"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "プロバイダー",
           "description": "OpenAI 互換または Anthropic 互換のプロバイダーを選択。",
           "localName": "{{name}}（このコンピューター）",
-          "private": "プライベート: このコンピューターの外に出ません"
+          "private": "プライベート: このコンピューターの外に出ません",
+          "more": "その他のプロバイダー..."
         },
         "apiFormat": {
           "title": "API 形式",
@@ -1047,6 +1121,26 @@
           "okModel": "接続しました。このリージョンのモデル: {{count}} 個。選んだモデルが応答しました。",
           "openWeight": "DeepSeek や Qwen など他の開発元のモデルは、AWS が所有・運用し開発元がアクセスできないアカウントで動作します。AWS はお客様のコンテンツを開発元と共有しません。",
           "claudeAccess": "Bedrock で Claude モデルを使うには、AWS アカウントで Anthropic のモデルへのアクセスが必要です。商用リージョンでは多くのアカウントで初回利用時に有効になります。Bedrock が Claude モデルはこのアカウントでは利用できないと返す場合は、AWS に有効化してもらう必要があります（AWS GovCloud の場合: Bedrock コンソール → Bedrock configurations → Model access）。"
+        },
+        "builtIn": {
+          "intro": "このコンピューターで実行されます。どこにも何も送信されません。",
+          "unsupported": "内蔵 AI はこのシステムではまだ利用できません。",
+          "fullNotes": "完全な会議メモを作成します。",
+          "extractNotes": "会議メモは文字起こしから引用した重要な行で、要約ではありません。",
+          "usEu": "米国/EU の開発元によるモデルです。モデルの出所に関する方針がある組織向け。",
+          "noCorrection": "文字起こしの修正には使用されません。",
+          "tooBig": "約 {{need}} GB の空きメモリが必要です。現在の空きは {{free}} GB です。",
+          "notAllowed": "管理者により許可されていません。",
+          "running": "実行中(コンテキスト {{context}}k)。",
+          "download": "ダウンロード({{size}})",
+          "downloading": "ダウンロード中...",
+          "downloadingPercent": "ダウンロード中 {{percent}}%",
+          "cancel": "キャンセル",
+          "delete": "削除",
+          "runtime": "最初のダウンロードには AI エンジン({{size}})も含まれます。",
+          "correctionUses": "文字起こしの修正には {{model}} を使用します。",
+          "correctionUnavailable": "文字起こしの修正は利用できません: 選択したモデルはこの用途に使用されません。修正に使うには Qwen3.5 4B をダウンロードしてください。",
+          "name": "内蔵(このコンピューター)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Handy を見る"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "音声認識・音声モデル ({{count}})",
+        "models": "音声認識・音声・AI モデル({{count}})",
         "components": "オープンソース コンポーネント ({{count}})",
         "notices": "ライセンス全文",
         "loading": "読み込み中..."
@@ -1607,6 +1701,27 @@
       "label": "ライブ プレビュー",
       "description": "話している間、言葉をピルに表示します。入力される内容は変わりません。Parakeet Unified や Nemotron Streaming など、ライブ テキストに対応したモデルが必要です。",
       "autoOff": "このコンピューターで処理が追いつかなかったため、オフにしました。もう一度試すにはオンにしてください。"
+    },
+    "rerun": {
+      "group": "セットアップ",
+      "title": "セットアップをやり直す",
+      "description": "このコンピューターを再確認し、変更を提案します。適用するまで何も変更されません。",
+      "button": "セットアップをやり直す...",
+      "check": "このコンピューターを確認",
+      "cancel": "キャンセル",
+      "apply": "適用",
+      "nothing": "設定はすでに提案と一致しています。",
+      "changes": "変更される内容",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "会議、履歴、単語、キーには影響しません。",
+      "speech": "音声認識",
+      "ai": "AI",
+      "builtIn": "このコンピューター: {{model}}",
+      "template": "会議テンプレートと語彙パック",
+      "accuracy": "会議の精度向上処理",
+      "privileged": "Privileged モード",
+      "on": "オン",
+      "off": "オフ"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "不明なモデル",
     "pasteFailedTitle": "テキストの貼り付けに失敗しました",
     "pasteFailed": "アクティブなアプリにテキストを貼り付けられませんでした。",
-    "transcriptionFailedTitle": "文字起こしに失敗しました"
+    "transcriptionFailedTitle": "文字起こしに失敗しました",
+    "localAi": {
+      "refusedTitle": "AI モデルに必要なメモリが足りません",
+      "refused": "この AI モデルには約 {{need}} GB の空きメモリが必要ですが、現在の空きは {{free}} GB です。いくつかのプログラムを閉じてもう一度試すか、設定 → AI プロバイダー で小さいモデルを選んでください。",
+      "stoppedTitle": "AI モデルを停止しました",
+      "stopped": "このコンピューターのメモリが不足しかけたため、Kusema は AI モデルを停止しました。作業内容は失われていません。いくつかのプログラムを閉じてもう一度試すか、小さいモデルを選んでください。"
+    }
   },
   "appLanguage": {
     "title": "アプリの言語",

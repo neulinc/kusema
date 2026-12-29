@@ -29,7 +29,12 @@
     "privacy": "隐私",
     "vocabulary": "词汇",
     "label": "设置分区",
-    "meetings": "会议"
+    "meetings": "会议",
+    "mode": {
+      "label": "设置视图",
+      "simple": "简洁",
+      "advanced": "高级"
+    }
   },
   "onboarding": {
     "customModelDescription": "非官方支持",
@@ -308,7 +313,75 @@
           "askScreen": "询问我的屏幕"
         },
         "typeToKusema": "改为输入问题："
+      },
+      "role": {
+        "title": "您主要从事什么工作?",
+        "sub": "Kusema 会据此调整词汇和会议笔记。所有设置以后都可以更改。",
+        "law": {
+          "name": "法律",
+          "what": "法律词汇、客户接案、计费工时"
+        },
+        "healthcare": {
+          "name": "医疗",
+          "what": "医学词汇、SOAP 和 DAP 笔记"
+        },
+        "student": {
+          "name": "学生",
+          "what": "课堂笔记,以及只讲解不直接给答案的助手"
+        },
+        "general": {
+          "name": "其他",
+          "what": "一般会议笔记"
+        }
+      },
+      "recommend": {
+        "checking": "正在检查您的电脑...",
+        "nothingSent": "不会向任何地方发送任何内容。",
+        "title": "我们的建议",
+        "computer": "这台电脑:{{ram}} GB 内存,{{cpu}}({{threads}} 线程)。",
+        "gpu": "显卡:{{gpu}},{{vram}} GB。",
+        "tier": {
+          "gpu": "您的电脑有可以快速运行 AI 的显卡。",
+          "strong": "您的电脑足以自行运行 AI,只是速度稍慢。",
+          "standard": "您的电脑可以很好地处理听写和会议,也能运行小型 AI。",
+          "basic": "您的电脑可以很好地处理听写。AI 功能最适合使用云端 AI。"
+        },
+        "speech": "语音识别:{{model}}",
+        "speechDefault": "适合您语言的模型",
+        "speedCheck": "下载完成后,Kusema 会测量这台电脑的速度,并可能切换到更快的模型,让实时会议不落后。",
+        "accuracy": "会议精确度处理({{size}})",
+        "accuracyNote": "让会议转写更准确。每次会议后运行,需要一些时间。",
+        "ai": {
+          "title": "本机 AI:{{model}}({{size}})",
+          "none": "暂不使用 AI",
+          "other": "其他 AI:云服务商、Ollama 或 LM Studio",
+          "otherNote": "您将在练习后进行设置。",
+          "choose": "选择 AI",
+          "basic": "这台电脑更适合使用云端 AI。您可以在 设置 → AI 提供方 中添加。",
+          "memory": "最小的内置 AI 需要约 {{need}} GB 可用内存,而这台电脑当前可用 {{free}} GB。",
+          "disk": "磁盘可用空间不足,无法使用内置 AI。",
+          "policy": "管理员已为这台电脑选择了 AI。",
+          "unsupported": "此系统暂不支持内置 AI。",
+          "fullNotes": "撰写完整的会议笔记。任何内容都不会离开这台电脑。",
+          "extractNotes": "整理听写内容并回答问题。会议笔记是从转写中逐字引用的关键语句;撰写摘要需要更大的模型或云端 AI。任何内容都不会离开这台电脑。",
+          "usEu": "来自美国/欧盟开发者,适合对模型来源有政策要求的组织。"
+        },
+        "privileged": "Privileged 模式:阻止所有云端 AI",
+        "privilegedNote": "用于必须留在这台电脑上的事务。您可以随时关闭。",
+        "privilegedOff": "保持关闭:剩下的 AI 不会撰写完整的会议笔记。如有需要,请在 设置 → 隐私 中开启。",
+        "droppedForDisk": "由于磁盘可用空间不足,已跳过部分可选下载。",
+        "battery": "长时间会议的笔记最好在电脑接通电源时生成。",
+        "drafts": "AI 笔记是草稿。请对照转写核对。",
+        "customize": "自定义",
+        "hideChoices": "隐藏选项",
+        "accept": "下载 {{size}} 并继续"
       }
+    },
+    "skipSetup": {
+      "title": "要下载 {{size}} 的模型吗?",
+      "description": "管理员已设置 Kusema。听写和 AI 需要这些下载。",
+      "download": "下载",
+      "notNow": "以后再说"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "提供商",
           "description": "选择一个兼容 OpenAI 或 Anthropic 的提供商。",
           "localName": "{{name}}（本机）",
-          "private": "私密：不离开这台电脑"
+          "private": "私密：不离开这台电脑",
+          "more": "更多服务商..."
         },
         "apiFormat": {
           "title": "API 格式",
@@ -1047,6 +1121,26 @@
           "okModel": "已连接。此区域的模型：{{count}} 个。所选模型已回复。",
           "openWeight": "其他开发者的模型（例如 DeepSeek 和 Qwen）在 AWS 拥有并运营、开发者无法访问的账户中运行，AWS 不会与他们共享你的内容。",
           "claudeAccess": "在 Bedrock 上使用 Claude 模型，需要在你的 AWS 账户中拥有 Anthropic 模型访问权限。在商业区域，大多数账户首次使用时即会启用；如果 Bedrock 提示某个 Claude 模型对你的账户不可用，则需要由 AWS 为你启用（AWS GovCloud：Bedrock 控制台 → Bedrock configurations → Model access）。"
+        },
+        "builtIn": {
+          "intro": "在这台电脑上运行。不会向任何地方发送任何内容。",
+          "unsupported": "此系统暂不支持内置 AI。",
+          "fullNotes": "撰写完整的会议笔记。",
+          "extractNotes": "会议笔记是引用自转写的关键语句,而不是摘要。",
+          "usEu": "来自美国/欧盟开发者,适合对模型来源有政策要求的组织。",
+          "noCorrection": "不用于转写校正。",
+          "tooBig": "需要约 {{need}} GB 可用内存;当前可用 {{free}} GB。",
+          "notAllowed": "管理员不允许。",
+          "running": "正在运行({{context}}k 上下文)。",
+          "download": "下载({{size}})",
+          "downloading": "正在下载...",
+          "downloadingPercent": "正在下载 {{percent}}%",
+          "cancel": "取消",
+          "delete": "删除",
+          "runtime": "首次下载还包括 AI 引擎({{size}})。",
+          "correctionUses": "转写校正使用 {{model}}。",
+          "correctionUnavailable": "转写校正不可用:所选模型不用于此用途。下载 Qwen3.5 4B 即可用于校正。",
+          "name": "内置(本机)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "查看 Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "语音识别与语音模型（{{count}}）",
+        "models": "语音识别、语音和 AI 模型({{count}})",
         "components": "开源组件（{{count}}）",
         "notices": "完整许可证文本",
         "loading": "正在加载..."
@@ -1607,6 +1701,27 @@
       "label": "实时预览",
       "description": "在你说话时把你的话显示在胶囊中。输入的内容不会改变。需要支持实时文字的模型，例如 Parakeet Unified 或 Nemotron Streaming。",
       "autoOff": "因这台电脑跟不上而关闭。开启即可再试一次。"
+    },
+    "rerun": {
+      "group": "初始设置",
+      "title": "重新运行设置",
+      "description": "重新检查这台电脑并建议更改。在您应用之前不会更改任何内容。",
+      "button": "重新运行设置...",
+      "check": "检查这台电脑",
+      "cancel": "取消",
+      "apply": "应用",
+      "nothing": "您的设置已与建议一致。",
+      "changes": "将会更改的内容",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "您的会议、历史记录、词语和密钥不受影响。",
+      "speech": "语音识别",
+      "ai": "AI",
+      "builtIn": "本机:{{model}}",
+      "template": "会议模板和词汇包",
+      "accuracy": "会议精确度处理",
+      "privileged": "Privileged 模式",
+      "on": "开启",
+      "off": "关闭"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "未知模型",
     "pasteFailedTitle": "粘贴文本失败",
     "pasteFailed": "无法将文本粘贴到当前活动的应用程序中。",
-    "transcriptionFailedTitle": "转录失败"
+    "transcriptionFailedTitle": "转录失败",
+    "localAi": {
+      "refusedTitle": "内存不足,无法运行 AI 模型",
+      "refused": "此 AI 模型需要约 {{need}} GB 可用内存,而这台电脑当前可用 {{free}} GB。请关闭一些程序后重试,或在 设置 → AI 提供方 中选择更小的模型。",
+      "stoppedTitle": "AI 模型已停止",
+      "stopped": "由于这台电脑内存即将不足,Kusema 停止了 AI 模型。您的工作内容是安全的。请关闭一些程序后重试,或选择更小的模型。"
+    }
   },
   "appLanguage": {
     "title": "应用语言",

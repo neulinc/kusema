@@ -1,0 +1,77 @@
+# title: Initial consultation: termination after safety complaint (fictional)
+# template: client_intake
+# my_notes:
+# Dana - fired Nov, "restructuring"
+# HR complaint re forklifts?
+# severance - deadline?
+M 00:04 Thanks for making the time, Dana. Before we start, just so you know, this conversation is confidential, and I'm taking notes so I don't miss anything. Can you hear me all right?
+O 00:13 Yes, I can hear you fine. Thank you for seeing me so quickly.
+M 00:18 Of course. So tell me in your own words what happened, and then I'll ask questions.
+O 00:24 Okay. So I worked at Brightwater Logistics, at the warehouse on Ferris Road. I started there in March of 2018, no, sorry, March 2019, I always mix that up. I was a shift supervisor on the night shift, I had eleven people under me.
+M 00:42 And what was your pay at the end?
+O 00:45 Sixty-eight thousand five hundred a year, plus the night differential, which was about two dollars an hour.
+M 00:53 Okay. And when did your employment end?
+O 00:57 November eighteenth. They called me into the office at the start of my shift, it was my manager, Greg Halvorsen, and someone from HR I'd never met, and they said my position was being eliminated as part of a restructuring.
+M 01:13 Did they give you anything in writing?
+O 01:16 A termination letter, one page, and a severance agreement. The letter just says restructuring, effective immediately.
+M 01:24 Okay. Now, in my notes you mentioned a complaint to HR. Tell me about that.
+O 01:29 Right. So in the summer we had two forklifts with bad brakes. One of my guys almost got pinned against the racking in July. I told Greg twice and nothing happened. So on September second I sent an email to HR, to the general HR address, and I copied Greg, and I said these forklifts are unsafe and someone is going to get hurt.
+M 01:52 Do you still have that email?
+O 01:54 I forwarded it to my personal Gmail the same day, so yes, I have it.
+M 01:58 Good. What happened after you sent it?
+O 02:01 Greg was cold after that. He stopped putting me on the schedule meetings. In October he wrote me up for a late report, which, I'd never been written up in five years. And then six weeks later I was gone.
+M 02:16 The write-up, do you have a copy of that?
+O 02:19 I have a photo of it on my phone. I didn't sign it, I wrote that I disagreed.
+M 02:24 And your performance reviews before that, how were they?
+O 02:28 Good. Twenty twenty-three and twenty twenty-four both said exceeds expectations. I have the PDFs.
+M 02:35 Was anyone else let go in this restructuring?
+O 02:39 Not that I know of. And here's the thing. Two weeks after I left, they posted my exact job on Indeed. Night shift supervisor, same building. And I heard from a coworker that they hired a guy named Tyler, he's maybe twenty-eight.
+M 02:55 Who told you that?
+O 02:57 Marisol Reyes. She's a lead on nights, she's still there. She's the one who saw the forklift thing in July too.
+M 03:05 Would Marisol be willing to talk to us, do you think?
+O 03:09 I think so, but she's worried about her job. I can ask her.
+M 03:14 Please do, but don't pressure her, and don't discuss the details of what you and I talk about. Just ask whether she'd be willing to speak with me.
+O 03:22 Okay.
+M 03:24 How old are you, Dana, if you don't mind me asking?
+O 03:27 Fifty-two.
+M 03:29 Okay. Now, the severance agreement. What does it offer?
+O 03:33 Eight weeks of pay, and they'll pay my health insurance through the end of January. But I have to sign a release, and it says I have to sign by January ninth.
+M 03:45 Have you signed anything yet?
+O 03:47 No. My brother-in-law says I should hold out, he says people get a million dollars for this. I don't know about that.
+M 03:55 I can't promise any amount, and it's far too early to put a number on it. What I'd ask is that you don't sign the release, and don't reply to them about it, until we've looked at it together.
+O 04:06 Okay, I won't sign it.
+M 04:08 Did the agreement mention anything about age, a waiting period, a time to change your mind?
+O 04:14 There's a part about twenty-one days to consider it and seven days after signing to revoke. I didn't really understand it.
+M 04:22 That's typical language for releasing age claims. We'll go through it. Now, other than the forklift email, did you ever complain about anything else? Discrimination, pay, anything like that?
+O 04:33 No. Just the safety thing.
+M 04:36 Did you ever contact OSHA, or any government agency?
+O 04:40 No, I didn't. I thought about it but I thought HR would handle it.
+M 04:45 Okay. And after you were let go, have you applied for unemployment?
+O 04:49 Yes, I applied the week after. I got approved, I think it's about five hundred and ten a week.
+M 04:56 Have you been looking for work?
+O 04:58 Yes, I've applied to six places. I have an interview at a distribution center in Fairview next week.
+M 05:05 Good, keep a list of every application with the date. That matters later. Now, I want to explain how this could work. There may be a retaliation claim because of the safety complaint, and possibly an age discrimination claim, given who replaced you. I'm not saying you'll win either one, I need to see the documents first.
+O 05:24 I understand.
+M 05:26 There are deadlines. For the age claim, there's a deadline to file a charge with the EEOC, it's three hundred days from the termination in this state. That would be in mid-September next year, but I don't want to wait anywhere near that long. And the release deadline of January ninth is the more urgent one.
+O 05:44 Okay.
+M 05:46 Before I can take this on, I have to run a conflict check on Brightwater and on Greg Halvorsen. I'll do that today. If it's clear, I'll send you an engagement letter. For a case like this I'd usually work on a contingency, thirty-three percent of any recovery, and we'd cover costs up front. It'll all be in the letter.
+O 06:05 That sounds fair.
+M 06:07 Now, the documents. Can you send me the offer letter, both reviews, the HR email, the photo of the write-up, the termination letter, the severance agreement, and the job posting if you can find it?
+O 06:19 Yes. I took a screenshot of the posting. When do you need them?
+M 06:23 By Friday if you can. You can upload them to the secure link I'll email you, please don't send them from a work account.
+O 06:30 I don't have a work account anymore anyway.
+M 06:33 Right. Also, I'm going to send Brightwater a letter asking them to keep all the records, emails, the forklift maintenance logs, the scheduling records. That's a preservation letter. I'll draft it this week, but I won't send it until you've signed the engagement letter.
+O 06:50 Okay. Should I delete anything on my phone?
+M 06:53 No. Please don't delete anything, texts, emails, photos, anything related to work. Keep it all exactly as it is.
+O 07:01 Okay, I won't.
+M 07:03 One more thing. Did you have any company property, a laptop, a badge, keys?
+O 07:08 I gave back my badge and keys that night. I never had a laptop.
+M 07:13 Good. Is there anything else you think I should know?
+O 07:17 Just that Greg said something once. In a meeting in the spring, he said the night shift needed fresh legs. I remember because it bothered me.
+M 07:27 Was anyone else in that meeting?
+O 07:29 Marisol was, and a guy named Devon from days.
+M 07:33 That's useful. Write down what you remember about that meeting, the date if you can, who was there, and the exact words as best you remember. Just for me, not for anyone else.
+O 07:44 Okay, I can do that.
+M 07:46 Great. So to sum up: I'll run the conflict check today and send you the engagement letter and the upload link. You'll send the documents by Friday and write down the fresh legs meeting. You'll ask Marisol whether she'd talk to me. And you won't sign the release. Then we'll meet again next week, say Tuesday at ten, to go through the severance agreement.
+O 08:08 Tuesday at ten works. Thank you so much.
+M 08:11 You're welcome. Talk soon.

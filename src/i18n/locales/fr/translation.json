@@ -29,7 +29,12 @@
     "privacy": "Confidentialité",
     "vocabulary": "Vocabulaire",
     "label": "Sections des réglages",
-    "meetings": "Réunions"
+    "meetings": "Réunions",
+    "mode": {
+      "label": "Affichage des paramètres",
+      "simple": "Simple",
+      "advanced": "Avancé"
+    }
   },
   "onboarding": {
     "customModelDescription": "Non officiellement pris en charge",
@@ -309,7 +314,75 @@
           "askScreen": "Poser une question sur mon écran"
         },
         "typeToKusema": "Pour taper une question à la place :"
+      },
+      "role": {
+        "title": "Que faites-vous surtout ?",
+        "sub": "Kusema adapte son vocabulaire et ses notes de réunion en conséquence. Vous pourrez tout modifier plus tard.",
+        "law": {
+          "name": "Droit",
+          "what": "Vocabulaire juridique, notes d'entretien client, saisies de temps facturable"
+        },
+        "healthcare": {
+          "name": "Santé",
+          "what": "Vocabulaire médical, notes SOAP et DAP"
+        },
+        "student": {
+          "name": "Études",
+          "what": "Notes de cours, et un Assistant qui explique au lieu de donner la réponse"
+        },
+        "general": {
+          "name": "Autre chose",
+          "what": "Notes de réunion générales"
+        }
+      },
+      "recommend": {
+        "checking": "Vérification de votre ordinateur…",
+        "nothingSent": "Rien n'est envoyé nulle part.",
+        "title": "Voici ce que nous suggérons",
+        "computer": "Cet ordinateur : {{ram}} Go de mémoire, {{cpu}} ({{threads}} threads).",
+        "gpu": "Graphismes : {{gpu}}, {{vram}} Go.",
+        "tier": {
+          "gpu": "Votre ordinateur a une carte graphique capable de faire tourner l'IA rapidement.",
+          "strong": "Votre ordinateur est assez puissant pour faire tourner l'IA lui-même, un peu lentement.",
+          "standard": "Votre ordinateur gère bien la dictée et les réunions, et peut faire tourner une petite IA.",
+          "basic": "Votre ordinateur gère bien la dictée. Pour les fonctions d'IA, une IA dans le cloud convient mieux."
+        },
+        "speech": "Reconnaissance vocale : {{model}}",
+        "speechDefault": "le modèle de votre langue",
+        "speedCheck": "Une fois le téléchargement terminé, Kusema mesure la vitesse de cet ordinateur et peut passer à un modèle plus rapide pour que les réunions en direct suivent.",
+        "accuracy": "Passe de précision des réunions ({{size}})",
+        "accuracyNote": "Rend les transcriptions de réunion plus précises. S'exécute après chaque réunion, ce qui prend un moment.",
+        "ai": {
+          "title": "IA sur cet ordinateur : {{model}} ({{size}})",
+          "none": "Pas d'IA pour l'instant",
+          "other": "Une autre IA : un fournisseur cloud, Ollama ou LM Studio",
+          "otherNote": "Vous la configurerez après l'exercice.",
+          "choose": "Choisir l'IA",
+          "basic": "Cet ordinateur convient mieux à une IA dans le cloud. Vous pouvez en ajouter une dans Paramètres → Fournisseur d'IA.",
+          "memory": "La plus petite IA intégrée a besoin d'environ {{need}} Go de mémoire libre, et cet ordinateur a {{free}} Go libres en ce moment.",
+          "disk": "Il n'y a pas assez d'espace disque libre pour l'IA intégrée.",
+          "policy": "Votre administrateur a choisi l'IA de cet ordinateur.",
+          "unsupported": "L'IA intégrée n'est pas encore disponible sur ce système.",
+          "fullNotes": "Rédige des notes de réunion complètes. Rien ne quitte cet ordinateur.",
+          "extractNotes": "Nettoie les dictées et répond aux questions. Les notes de réunion sont des lignes clés citées mot pour mot de la transcription ; des résumés rédigés demandent un modèle plus grand ou une IA dans le cloud. Rien ne quitte cet ordinateur.",
+          "usEu": "D'un développeur des États-Unis ou de l'UE, pour les organisations ayant des règles sur l'origine des modèles."
+        },
+        "privileged": "Mode Privileged : bloquer toute IA dans le cloud",
+        "privilegedNote": "Pour les dossiers qui doivent rester sur cet ordinateur. Vous pouvez le désactiver à tout moment.",
+        "privilegedOff": "Laissé désactivé : l'IA qui resterait ne rédige pas de notes de réunion complètes. Activez-le dans Paramètres → Confidentialité si nécessaire.",
+        "droppedForDisk": "Certains téléchargements facultatifs ont été omis faute d'espace disque libre.",
+        "battery": "Les longues notes de réunion fonctionnent mieux avec l'ordinateur branché.",
+        "drafts": "Les notes de l'IA sont des brouillons. Vérifiez-les avec la transcription.",
+        "customize": "Personnaliser",
+        "hideChoices": "Masquer les choix",
+        "accept": "Télécharger {{size}} et continuer"
       }
+    },
+    "skipSetup": {
+      "title": "Télécharger {{size}} de modèles ?",
+      "description": "Votre administrateur a configuré Kusema. La dictée et l'IA ont besoin de ces téléchargements.",
+      "download": "Télécharger",
+      "notNow": "Pas maintenant"
     }
   },
   "modelTable": {
@@ -985,7 +1058,8 @@
           "title": "Fournisseur",
           "description": "Sélectionnez un fournisseur compatible OpenAI ou Anthropic.",
           "localName": "{{name}} (sur cet ordinateur)",
-          "private": "Privé : reste sur cet ordinateur"
+          "private": "Privé : reste sur cet ordinateur",
+          "more": "Plus de fournisseurs…"
         },
         "apiFormat": {
           "title": "Format d'API",
@@ -1050,6 +1124,26 @@
           "okModel": "Connecté. Modèles dans cette région : {{count}}. Le modèle choisi a répondu.",
           "openWeight": "Les modèles d'autres développeurs, comme DeepSeek et Qwen, s'exécutent dans des comptes détenus et gérés par AWS auxquels le développeur n'a pas accès, et AWS ne partage pas votre contenu avec eux.",
           "claudeAccess": "Les modèles Claude sur Bedrock nécessitent l'accès aux modèles d'Anthropic dans votre compte AWS. Dans les régions commerciales, il est activé à la première utilisation pour la plupart des comptes ; si Bedrock indique qu'un modèle Claude n'est pas disponible pour votre compte, AWS doit l'activer pour vous (dans AWS GovCloud : console Bedrock → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Fonctionne sur cet ordinateur. Rien n'est envoyé nulle part.",
+          "unsupported": "L'IA intégrée n'est pas encore disponible sur ce système.",
+          "fullNotes": "Rédige des notes de réunion complètes.",
+          "extractNotes": "Les notes de réunion sont des lignes clés citées de la transcription, pas des résumés.",
+          "usEu": "D'un développeur des États-Unis ou de l'UE, pour les organisations ayant des règles sur l'origine des modèles.",
+          "noCorrection": "N'est pas utilisé pour la correction des transcriptions.",
+          "tooBig": "A besoin d'environ {{need}} Go de mémoire libre ; {{free}} Go sont libres actuellement.",
+          "notAllowed": "Non autorisé par votre administrateur.",
+          "running": "En cours d'exécution (contexte {{context}}k).",
+          "download": "Télécharger ({{size}})",
+          "downloading": "Téléchargement…",
+          "downloadingPercent": "Téléchargement : {{percent}} %",
+          "cancel": "Annuler",
+          "delete": "Supprimer",
+          "runtime": "Le premier téléchargement comprend aussi le moteur d'IA ({{size}}).",
+          "correctionUses": "La correction des transcriptions utilise {{model}}.",
+          "correctionUnavailable": "La correction des transcriptions n'est pas disponible : le modèle choisi n'est pas utilisé pour cela. Téléchargez Qwen3.5 4B pour l'utiliser pour la correction.",
+          "name": "Intégrée (sur cet ordinateur)"
         }
       },
       "prompts": {
@@ -1315,7 +1409,7 @@
           "button": "Voir Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Modèles de reconnaissance et de voix ({{count}})",
+        "models": "Modèles de reconnaissance, de voix et d'IA ({{count}})",
         "components": "Composants open source ({{count}})",
         "notices": "Textes complets des licences",
         "loading": "Chargement..."
@@ -1613,6 +1707,27 @@
       "label": "Aperçu en direct",
       "description": "Affiche vos mots dans la pastille pendant que vous parlez. Ce qui est tapé ne change pas. Nécessite un modèle avec texte en direct, comme Parakeet Unified ou Nemotron Streaming.",
       "autoOff": "Désactivé parce que cet ordinateur n'arrivait pas à suivre. Activez-le pour réessayer."
+    },
+    "rerun": {
+      "group": "Configuration",
+      "title": "Relancer la configuration",
+      "description": "Vérifie à nouveau cet ordinateur et propose des changements. Rien ne change tant que vous ne les appliquez pas.",
+      "button": "Relancer la configuration…",
+      "check": "Vérifier cet ordinateur",
+      "cancel": "Annuler",
+      "apply": "Appliquer",
+      "nothing": "Vos paramètres correspondent déjà aux suggestions.",
+      "changes": "Voici ce qui changerait",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Vos réunions, votre historique, vos mots et vos clés ne sont pas touchés.",
+      "speech": "Reconnaissance vocale",
+      "ai": "IA",
+      "builtIn": "Sur cet ordinateur : {{model}}",
+      "template": "Modèle de réunion et pack de vocabulaire",
+      "accuracy": "Passe de précision des réunions",
+      "privileged": "Mode Privileged",
+      "on": "Activé",
+      "off": "Désactivé"
     }
   },
   "footer": {
@@ -1658,7 +1773,13 @@
     "modelLoadFailedUnknown": "modèle inconnu",
     "pasteFailedTitle": "Échec du collage du texte",
     "pasteFailed": "Le texte n'a pas pu être collé dans l'application active.",
-    "transcriptionFailedTitle": "Échec de la transcription"
+    "transcriptionFailedTitle": "Échec de la transcription",
+    "localAi": {
+      "refusedTitle": "Mémoire insuffisante pour le modèle d'IA",
+      "refused": "Ce modèle d'IA a besoin d'environ {{need}} Go de mémoire libre, et cet ordinateur a {{free}} Go libres en ce moment. Fermez quelques programmes et réessayez, ou choisissez un modèle plus petit dans Paramètres → Fournisseur d'IA.",
+      "stoppedTitle": "Modèle d'IA arrêté",
+      "stopped": "Kusema a arrêté le modèle d'IA parce que cet ordinateur manquait de mémoire. Votre travail est en sécurité. Fermez quelques programmes et réessayez, ou choisissez un modèle plus petit."
+    }
   },
   "appLanguage": {
     "title": "Langue de l'application",

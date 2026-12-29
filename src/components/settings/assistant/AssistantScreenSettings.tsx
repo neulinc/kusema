@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { isKeyOptional } from "@/lib/localProviders";
+import { isKeyOptional, providerLabel } from "@/lib/localProviders";
 import { isHidden, useAdminPolicy } from "@/lib/cloudProviders";
 import { useSettings } from "../../../hooks/useSettings";
 import { SettingsGroup } from "../../ui/SettingsGroup";
@@ -42,14 +42,14 @@ export const AssistantScreenSettings: React.FC = () => {
       value: SAME_AS_ASSISTANT,
       label: assistantProvider
         ? t("settings.assistant.screen.provider.sameNamed", {
-            provider: assistantProvider.label,
+            provider: providerLabel(assistantProvider, t),
           })
         : t("settings.assistant.screen.provider.same"),
     },
     ...providers
       .filter((p) => !UNSUPPORTED_PROVIDERS.includes(p.id))
       .filter((p) => !isHidden(policy, p.id) || p.id === screenProviderId)
-      .map((p) => ({ value: p.id, label: p.label })),
+      .map((p) => ({ value: p.id, label: providerLabel(p, t) })),
   ];
 
   const missingKey =
@@ -86,7 +86,7 @@ export const AssistantScreenSettings: React.FC = () => {
           <Alert variant="warning">
             {t("settings.assistant.screen.confirm.offWarning", {
               provider:
-                effectiveProvider?.label ??
+                (effectiveProvider && providerLabel(effectiveProvider, t)) ??
                 t("settings.assistant.screen.provider.yourProvider"),
             })}
           </Alert>
@@ -137,7 +137,7 @@ export const AssistantScreenSettings: React.FC = () => {
         <div className="px-4 py-3">
           <Alert variant="warning">
             {t("settings.assistant.provider.noKey", {
-              provider: screenProvider.label,
+              provider: providerLabel(screenProvider, t),
             })}
           </Alert>
         </div>

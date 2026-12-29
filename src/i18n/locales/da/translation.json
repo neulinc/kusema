@@ -29,7 +29,12 @@
     "privacy": "Privatliv",
     "vocabulary": "Ordforråd",
     "label": "Indstillingsafsnit",
-    "meetings": "Møder"
+    "meetings": "Møder",
+    "mode": {
+      "label": "Visning af indstillinger",
+      "simple": "Enkel",
+      "advanced": "Avanceret"
+    }
   },
   "onboarding": {
     "customModelDescription": "Ikke officielt understøttet",
@@ -308,7 +313,75 @@
           "askScreen": "Spørg om min skærm"
         },
         "typeToKusema": "For at skrive et spørgsmål i stedet:"
+      },
+      "role": {
+        "title": "Hvad arbejder du mest med?",
+        "sub": "Kusema tilpasser ordforråd og mødenoter efter det. Du kan ændre alt senere.",
+        "law": {
+          "name": "Jura",
+          "what": "Juridisk ordforråd, klientindtag, fakturerbar tid"
+        },
+        "healthcare": {
+          "name": "Sundhed",
+          "what": "Medicinsk ordforråd, SOAP- og DAP-noter"
+        },
+        "student": {
+          "name": "Studerende",
+          "what": "Forelæsningsnoter og en Assistent, der forklarer i stedet for at give svaret"
+        },
+        "general": {
+          "name": "Noget andet",
+          "what": "Generelle mødenoter"
+        }
+      },
+      "recommend": {
+        "checking": "Tjekker din computer...",
+        "nothingSent": "Der sendes intet nogen steder hen.",
+        "title": "Det foreslår vi",
+        "computer": "Denne computer: {{ram}} GB hukommelse, {{cpu}} ({{threads}} tråde).",
+        "gpu": "Grafik: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Din computer har et grafikkort, der kan køre AI hurtigt.",
+          "strong": "Din computer er kraftig nok til selv at køre AI, lidt langsomt.",
+          "standard": "Din computer klarer diktering og møder godt og kan køre en lille AI.",
+          "basic": "Din computer klarer diktering godt. Til AI-funktioner fungerer en cloud-AI bedst."
+        },
+        "speech": "Talegenkendelse: {{model}}",
+        "speechDefault": "modellen til dit sprog",
+        "speedCheck": "Når den er hentet, måler Kusema computerens hastighed og skifter måske til en hurtigere model, så livemøder kan følge med.",
+        "accuracy": "Nøjagtighedsgennemgang af møder ({{size}})",
+        "accuracyNote": "Gør mødeudskrifter mere nøjagtige. Kører efter hvert møde og tager lidt tid.",
+        "ai": {
+          "title": "AI på denne computer: {{model}} ({{size}})",
+          "none": "Ingen AI indtil videre",
+          "other": "En anden AI: en cloududbyder, Ollama eller LM Studio",
+          "otherNote": "Du sætter den op efter øvelsen.",
+          "choose": "Vælg AI",
+          "basic": "Denne computer egner sig bedre til en cloud-AI. Du kan tilføje en under Indstillinger → AI-udbyder.",
+          "memory": "Den mindste indbyggede AI kræver ca. {{need}} GB ledig hukommelse, og denne computer har {{free}} GB ledig lige nu.",
+          "disk": "Der er ikke nok ledig diskplads til den indbyggede AI.",
+          "policy": "Din administrator har valgt AI'en til denne computer.",
+          "unsupported": "Den indbyggede AI er endnu ikke tilgængelig på dette system.",
+          "fullNotes": "Skriver fulde mødenoter. Intet forlader denne computer.",
+          "extractNotes": "Renser dikteringer og besvarer spørgsmål. Mødenoter er nøglelinjer citeret ordret fra udskriften; skrevne resuméer kræver en større model eller en cloud-AI. Intet forlader denne computer.",
+          "usEu": "Fra en udvikler i USA/EU, til organisationer med regler om modellers oprindelse."
+        },
+        "privileged": "Privileged-tilstand: bloker al cloud-AI",
+        "privilegedNote": "Til sager, der skal blive på denne computer. Du kan slå den fra når som helst.",
+        "privilegedOff": "Forbliver slået fra: den AI, der ville være tilbage, skriver ikke fulde mødenoter. Slå den til under Indstillinger → Privatliv, hvis du har brug for den.",
+        "droppedForDisk": "Nogle valgfrie downloads blev udeladt, fordi der ikke er nok ledig diskplads.",
+        "battery": "Lange mødenoter fungerer bedst med computeren tilsluttet strøm.",
+        "drafts": "AI-noter er udkast. Tjek dem mod udskriften.",
+        "customize": "Tilpas",
+        "hideChoices": "Skjul valg",
+        "accept": "Hent {{size}}, og fortsæt"
       }
+    },
+    "skipSetup": {
+      "title": "Vil du hente {{size}} modeller?",
+      "description": "Din administrator har sat Kusema op. Diktering og AI kræver disse downloads.",
+      "download": "Hent",
+      "notNow": "Ikke nu"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Udbyder",
           "description": "Vælg en OpenAI- eller Anthropic-kompatibel udbyder.",
           "localName": "{{name}} (på denne computer)",
-          "private": "Privat: bliver på denne computer"
+          "private": "Privat: bliver på denne computer",
+          "more": "Flere udbydere..."
         },
         "apiFormat": {
           "title": "API-format",
@@ -1047,6 +1121,26 @@
           "okModel": "Forbundet. Modeller i denne region: {{count}}. Den valgte model svarede.",
           "openWeight": "Modeller fra andre udviklere, som DeepSeek og Qwen, kører i konti, som AWS ejer og driver, og som udvikleren ikke har adgang til, og AWS deler ikke dit indhold med dem.",
           "claudeAccess": "Claude-modeller på Bedrock kræver adgang til Anthropics modeller i din AWS-konto. I kommercielle regioner slås den til ved første brug for de fleste konti; hvis Bedrock siger, at en Claude-model ikke er tilgængelig for din konto, skal AWS slå den til for dig (i AWS GovCloud: Bedrock-konsollen → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Kører på denne computer. Der sendes intet nogen steder hen.",
+          "unsupported": "Den indbyggede AI er endnu ikke tilgængelig på dette system.",
+          "fullNotes": "Skriver fulde mødenoter.",
+          "extractNotes": "Mødenoter er citerede nøglelinjer fra udskriften, ikke resuméer.",
+          "usEu": "Fra en udvikler i USA/EU, til organisationer med regler om modellers oprindelse.",
+          "noCorrection": "Bruges ikke til rettelse af udskrifter.",
+          "tooBig": "Kræver ca. {{need}} GB ledig hukommelse; {{free}} GB er ledig nu.",
+          "notAllowed": "Ikke tilladt af din administrator.",
+          "running": "Kører nu ({{context}}k kontekst).",
+          "download": "Hent ({{size}})",
+          "downloading": "Henter...",
+          "downloadingPercent": "Henter {{percent}} %",
+          "cancel": "Annuller",
+          "delete": "Slet",
+          "runtime": "Den første download indeholder også AI-motoren ({{size}}).",
+          "correctionUses": "Rettelse af udskrifter bruger {{model}}.",
+          "correctionUnavailable": "Rettelse af udskrifter er ikke tilgængelig: den valgte model bruges ikke til det. Hent Qwen3.5 4B for at bruge den til rettelse.",
+          "name": "Indbygget (på denne computer)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Se Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Tale- og stemmemodeller ({{count}})",
+        "models": "Tale-, stemme- og AI-modeller ({{count}})",
         "components": "Open source-komponenter ({{count}})",
         "notices": "Fulde licenstekster",
         "loading": "Indlæser..."
@@ -1607,6 +1701,27 @@
       "label": "Live forhåndsvisning",
       "description": "Viser dine ord i pillen, mens du taler. Det, der skrives, ændres ikke. Kræver en model med live tekst, som Parakeet Unified eller Nemotron Streaming.",
       "autoOff": "Slået fra, fordi denne computer ikke kunne følge med. Slå den til for at prøve igen."
+    },
+    "rerun": {
+      "group": "Opsætning",
+      "title": "Kør opsætningen igen",
+      "description": "Tjekker computeren igen og foreslår ændringer. Intet ændres, før du anvender dem.",
+      "button": "Kør opsætningen igen...",
+      "check": "Tjek denne computer",
+      "cancel": "Annuller",
+      "apply": "Anvend",
+      "nothing": "Dine indstillinger svarer allerede til forslagene.",
+      "changes": "Det her ville ændre sig",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Dine møder, historik, ord og nøgler berøres ikke.",
+      "speech": "Talegenkendelse",
+      "ai": "AI",
+      "builtIn": "På denne computer: {{model}}",
+      "template": "Mødeskabelon og ordforrådspakke",
+      "accuracy": "Nøjagtighedsgennemgang af møder",
+      "privileged": "Privileged-tilstand",
+      "on": "Til",
+      "off": "Fra"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "ukendt model",
     "pasteFailedTitle": "Kunne ikke indsætte tekst",
     "pasteFailed": "Teksten kunne ikke indsættes i det aktive program.",
-    "transcriptionFailedTitle": "Transskription mislykkedes"
+    "transcriptionFailedTitle": "Transskription mislykkedes",
+    "localAi": {
+      "refusedTitle": "Ikke nok hukommelse til AI-modellen",
+      "refused": "Denne AI-model kræver ca. {{need}} GB ledig hukommelse, og denne computer har {{free}} GB ledig lige nu. Luk nogle programmer, og prøv igen, eller vælg en mindre model under Indstillinger → AI-udbyder.",
+      "stoppedTitle": "AI-model stoppet",
+      "stopped": "Kusema stoppede AI-modellen, fordi computeren var ved at løbe tør for hukommelse. Dit arbejde er i sikkerhed. Luk nogle programmer, og prøv igen, eller vælg en mindre model."
+    }
   },
   "appLanguage": {
     "title": "Applikationssprog",

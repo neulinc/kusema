@@ -1,0 +1,85 @@
+# title: Release planning: clinic scheduling app 2.0 (fictional)
+# template: action_items
+# my_notes:
+M 00:03 Okay, I think everyone's here. Priya, Tom, Lena, can you all hear me?
+O 00:08 Priya here, yes. Tom's here too, we're in the same room. Lena just joined.
+O 00:13 Hi, it's Lena, I can hear you.
+M 00:16 Great. So the agenda today is the 2.0 release of the scheduling app. Where we are on the bugs, the load test, the security review, the release notes, and whether the January fifteenth date still holds. Let's start with bugs. Priya?
+O 00:31 Sure. So we're down to fourteen open bugs tagged for the release. Most of them are small, UI things. There are two that worry me. The first is the SMS reminders. When a clinic is in a different time zone from the patient, the reminder goes out an hour early or an hour late. It's a daylight saving thing, we store the appointment in the clinic's time but the reminder job runs in UTC and converts with the wrong offset for part of the year.
+M 00:58 How many clinics does that affect?
+O 01:00 In the pilot, three of the eight clinics have patients across a time zone line. So it's real. The fix itself isn't hard, I just need to test it properly across the March change.
+M 01:11 When can you have it fixed?
+O 01:13 I can have the fix done and tested by Wednesday.
+M 01:16 Okay, Wednesday for the SMS fix. What's the second one?
+O 01:19 The second one is the double booking. If two receptionists book the same slot within about a second of each other, both bookings go through. It's rare, we've seen it twice in the pilot in two months, but when it happens a patient shows up and there's no room for them.
+O 01:36 Tom here. That's a database thing, we need a proper constraint on the slot table, not just the check in the app. I can take that one.
+M 01:44 Thanks, Tom. How long?
+O 01:46 A day to write it, but I want to run it against a copy of the pilot data first, because if there are existing double bookings the migration will fail. Let's say end of next week.
+M 01:56 End of next week for the double booking fix, Tom. And the other twelve bugs?
+O 02:01 Priya again. I'll triage them tomorrow with Lena. I think eight of them can wait for 2.0.1.
+M 02:08 Okay. Lena, does that work for you?
+O 02:10 Yes, tomorrow morning works. I'll put it in the calendar.
+M 02:14 Great. Next, the load test. Tom, where are we?
+O 02:18 So we ran the load test last Thursday with the new booking flow. We simulated five hundred concurrent users, which is about four times what the busiest pilot day looked like. The median response time was fine, around two hundred milliseconds. But the ninety-fifth percentile was over three seconds on the availability search, which is too slow.
+M 02:40 What's causing it?
+O 02:42 We think it's the query that builds the availability grid. It loads every appointment for the week for every provider, even if you're only looking at one provider. I have a fix in mind, an index plus loading only what's on screen. I'd like to rerun the load test after that.
+M 02:58 When could you rerun it?
+O 03:00 If the fix goes in Monday, I can rerun the load test Tuesday and send everyone the numbers by Wednesday.
+M 03:07 Perfect. What's the target we're aiming for?
+O 03:10 I'd say ninety-fifth percentile under one second at five hundred users.
+M 03:15 Okay, let's make that the bar. Under one second at the ninety-fifth percentile. If we don't hit it, we talk again. Now, crash rate. Priya, you were tracking that?
+O 03:26 Yes. On the mobile app the crash rate in the pilot is zero point eight percent of sessions. The target we set was under zero point three. Most of the crashes are one issue, the camera permission on older Android phones when patients upload their insurance card.
+M 03:43 Can we fix that for 2.0?
+O 03:45 I think so, but it's on the edge. I'd rather put a fallback in, let them pick a photo from the gallery if the camera fails, and do the real fix in 2.0.1.
+M 03:55 That's reasonable. Let's do the fallback for 2.0. Okay, security review. We budgeted twelve thousand dollars for an external penetration test. I got a quote from Northgate Security for nine thousand four hundred, and they can start on January fifth.
+O 04:12 Lena here. Did they say how long it takes?
+M 04:15 Two weeks of testing and then a report about a week later.
+O 04:19 So we'd have the report around the twenty-sixth of January. That's after the fifteenth.
+M 04:24 Right, that's the problem. We can't release before the pen test report, not with patient data. So January fifteenth doesn't work if we go with Northgate.
+O 04:34 Tom. Could we find someone who starts earlier?
+M 04:37 I asked two other firms. One couldn't start until February. The other one was twenty-two thousand, well over budget.
+O 04:45 Then I think the date has to move.
+M 04:48 I agree. Let's tentatively move the release to January twenty-ninth. That gives us a few days after the report to fix anything they find. Does anyone object?
+O 04:57 Priya. Twenty-ninth is fine for engineering. It actually takes pressure off the SMS fix.
+O 05:02 Lena. Fine with me, but marketing had planned an email for the fifteenth, so someone needs to tell them.
+M 05:08 I'll tell marketing. And I'll sign the Northgate quote today so they hold the fifth.
+O 05:14 Do we need legal to look at the Northgate contract?
+M 05:17 Good point. It's their standard agreement. I'll send it to legal before I sign, and if they're quick I'll still sign this week.
+O 05:25 Okay.
+M 05:27 Next, release notes and accessibility. Lena?
+O 05:31 So I've started the release notes. I have a draft for the clinic staff version, which is the long one, and I still need to write the short version for the app store and the email to patients. I'd like to have all three ready for review by January twentieth.
+M 05:47 That works with the new date. Can you also do the accessibility check we talked about?
+O 05:52 Yes. I want to run the screen reader pass on the booking flow and the reminders settings, on both iPhone and Android. I'll write up what I find. I'd say a week, so by the ninth.
+M 06:04 Great. Did you have a chance to look at the color contrast issue from the pilot feedback?
+O 06:09 I did. The gray text on the confirmation screen fails contrast. It's an easy fix, I'll give Priya the new colors.
+O 06:16 Priya. Send them over and I'll do it with the other UI bugs.
+M 06:20 Okay. Now, a bigger question. Several clinics asked for Spanish. Do we support Spanish at launch, or later?
+O 06:28 Lena. The app itself is ready for translation, the strings are all in one place. The problem is the SMS and email templates, and getting a proper translation reviewed. I don't think we can do a good job by the twenty-ninth.
+O 06:42 Tom. And support. If a Spanish-speaking patient calls, do the clinics handle that or do we?
+M 06:48 That's the question I can't answer today. I'd like to check with the two clinics that asked how they'd handle support. Let's leave Spanish open for now and decide at the next meeting.
+O 06:59 Okay.
+M 07:01 Then there's the Twilio contract for the SMS. Our current plan renews on February first and the price goes up, about fifteen percent. Somebody needs to check whether we can lock the old price if we commit for a year, and whether the volume tier still makes sense.
+O 07:18 Priya. Not me, I don't have access to the billing account.
+O 07:22 Tom. Me neither.
+M 07:24 Okay, I'll figure out who has access. Let's leave it for now, but it has to happen before February first.
+O 07:31 Lena. One thing on analytics. We said we'd add a dashboard for clinics showing no-show rates. Is that in 2.0?
+M 07:38 No, that's 2.1. It's not in scope for this release.
+O 07:42 Okay, good, I just wanted to be sure.
+M 07:45 Let's talk about the rollout. I'd like to do it in stages. First the eight pilot clinics on release day, then the next twenty clinics a week later, then everyone else. Any concerns?
+O 07:57 Tom. I'd want at least two days between the pilot clinics and the next group, to watch the error rates. A week is better.
+M 08:04 A week it is. Priya, can the app turn the new booking flow on per clinic?
+O 08:09 Yes, there's a feature flag per clinic. We can turn it on for each group and back off if something goes wrong.
+M 08:15 Great. And support. Lena, can you write a short guide for the support team on the new booking flow before release?
+O 08:21 Yes, I'll add it to the release notes work. It's mostly the same screenshots.
+M 08:26 Thanks. Okay, let me go back to the date for a second. I've been thinking about the twenty-ninth. Northgate's report comes about the twenty-sixth, which only leaves three days to fix anything they find. If they find something serious, we'd slip anyway. I'd rather set a date we can keep.
+O 08:44 Priya. What are you thinking?
+M 08:46 February fifth. A Thursday. That gives us a full week after the report.
+O 08:51 Tom. I'd prefer that honestly. And it's after the Twilio renewal, so we'd know the SMS costs.
+O 08:57 Lena. Fine by me. The release notes deadline can stay on the twentieth.
+M 09:02 Okay, so the release date is February fifth, not the twenty-ninth. I'll tell marketing the fifth when I talk to them.
+O 09:10 Priya. And the pilot clinics? Someone should let them know the new date.
+M 09:14 I'll email the pilot clinics this week with the new date. Okay, let me recap the action items. Priya, the SMS time zone fix by Wednesday, the camera fallback for 2.0, and the UI bugs including the contrast colors. Tom, the double booking constraint by the end of next week, and the availability query fix with the load test rerun, numbers by Wednesday. Lena, the accessibility pass by January ninth, the release notes, all three versions, and the support guide, by January twentieth. Priya and Lena, triage the remaining bugs tomorrow. Me, I'll send the Northgate contract to legal and then sign it, tell marketing about the new date, email the pilot clinics, and ask the two clinics about Spanish support. And the Twilio renewal still needs an owner.
+O 10:05 Priya. That's everything I have.
+O 10:08 Tom. Same.
+O 10:10 Lena. Yes, thanks.
+M 10:12 Great, thanks everyone.

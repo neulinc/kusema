@@ -40,7 +40,7 @@ import { Sidebar, SidebarSection, SECTIONS_CONFIG } from "./components/Sidebar";
 import { WhatsNewGate } from "./components/whats-new";
 import { KusemaKeysDialog } from "./components/shared/KusemaKeysDialog";
 import { saveTab } from "./components/settings/assistant/assistantTabs";
-import type { SetupPage } from "./bindings";
+import type { MemoryNotice, SetupPage } from "./bindings";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
 import { commands } from "@/bindings";
@@ -259,6 +259,27 @@ function App() {
     };
   }, [t]);
 
+  // The built-in local AI refused to load, or was stopped, for memory.
+  useEffect(() => {
+    const unlisten = listen<MemoryNotice>("local-ai-memory", (event) => {
+      const n = event.payload;
+      if (n.kind === "refused")
+        toast.error(t("errors.localAi.refusedTitle"), {
+          description: t("errors.localAi.refused", {
+            need: n.need_gb,
+            free: n.free_gb,
+          }),
+        });
+      else
+        toast.error(t("errors.localAi.stoppedTitle"), {
+          description: t("errors.localAi.stopped"),
+        });
+    });
+    return () => {
+      unlisten.then((fn) => fn());
+    };
+  }, [t]);
+
   // Listen for model loading failures and show a toast
   useEffect(() => {
     const unlisten = listen<ModelStateEvent>("model-state-changed", (event) => {
@@ -305,8 +326,30 @@ function App() {
     }
   };
 
+  /** The administrator's SkipSetup: applied by the backend; downloads may
+   * still need the user's yes, with the size shown. */
+  const runSkipSetup = async () => {
+    const skip = await commands.runSkipSetup();
+    if (!skip.active || !skip.needs_download_approval) return;
+    const size = `${(skip.total_download_mb / 1024).toFixed(1)} GB`;
+    toast(t("onboarding.skipSetup.title", { size }), {
+      description: t("onboarding.skipSetup.description"),
+      duration: Infinity,
+      action: {
+        label: t("onboarding.skipSetup.download"),
+        onClick: () =>
+          void commands.approveSetupDownloads(
+            skip.speech_model,
+            skip.local_ai_model,
+          ),
+      },
+      cancel: { label: t("onboarding.skipSetup.notNow"), onClick: () => {} },
+    });
+  };
+
   const checkOnboardingStatus = async () => {
     try {
+      await runSkipSetup().catch((e) => console.warn("SkipSetup:", e));
       const settingsResult = await commands.getAppSettings();
       const hasCompletedOnboarding =
         settingsResult.status === "ok" &&

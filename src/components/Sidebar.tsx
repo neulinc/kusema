@@ -27,6 +27,13 @@ import {
 import { VocabularySettings } from "./settings/vocabulary/VocabularySettings";
 import { MeetingsPage } from "./meetings/MeetingsPage";
 import { useAdminPolicy } from "@/lib/cloudProviders";
+import { useSettingsMode } from "@/hooks/useSettingsMode";
+
+/**
+ * Sections only in Advanced settings (Debug follows the debug shortcut).
+ * The AI Provider page stays: Simple hides only its prompt editor.
+ */
+const ADVANCED_ONLY: string[] = ["models", "advanced"];
 
 export type SidebarSection = keyof typeof SECTIONS_CONFIG;
 
@@ -101,13 +108,9 @@ export const SECTIONS_CONFIG = {
     labelKey: "sidebar.postProcessing",
     icon: Sparkles,
     component: PostProcessingSettings,
-    // Also where a model chosen in setup is changed.
-    enabled: (settings) =>
-      (settings?.post_process_enabled ||
-        !!settings?.post_process_models?.[
-          settings?.post_process_provider_id
-        ]) ??
-      false,
+    // Always listed: setup, the built-in AI's messages and the memory
+    // notices all point here, including for someone who chose no AI yet.
+    enabled: () => true,
   },
   debug: {
     labelKey: "sidebar.debug",
@@ -135,10 +138,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { t } = useTranslation();
   const { settings } = useSettings();
   const policy = useAdminPolicy();
+  const mode = useSettingsMode();
 
   const availableSections = Object.entries(SECTIONS_CONFIG)
     .filter(([_, config]) => config.enabled(settings))
     .filter(([id]) => id !== "meetings" || !policy.disable_meetings)
+    .filter(
+      ([id]) =>
+        mode.advanced || !ADVANCED_ONLY.includes(id) || id === activeSection,
+    )
     .map(([id, config]) => ({ id: id as SidebarSection, ...config }));
 
   return (
@@ -147,6 +155,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
       className="flex flex-col w-44 h-full shrink-0 bg-sidebar border-e border-line items-center px-2"
     >
       <HandyTextLogo width={112} className="m-4" />
+      {!mode.locked && (
+        <div
+          role="radiogroup"
+          aria-label={t("sidebar.mode.label")}
+          className="flex w-full rounded-lg border border-line p-0.5 text-xs"
+        >
+          {([false, true] as const).map((advanced) => (
+            <button
+              key={String(advanced)}
+              type="button"
+              role="radio"
+              aria-checked={mode.advanced === advanced}
+              onClick={() => void mode.setAdvanced(advanced)}
+              className={`flex-1 cursor-pointer rounded-md px-1 py-1 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                mode.advanced === advanced
+                  ? "bg-selected text-text"
+                  : "text-ink-2 hover:text-text"
+              }`}
+            >
+              {t(advanced ? "sidebar.mode.advanced" : "sidebar.mode.simple")}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="flex flex-col w-full items-stretch gap-0.5 pt-2">
         {availableSections.map((section) => {
           const Icon = section.icon;

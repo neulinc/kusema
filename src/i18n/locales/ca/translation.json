@@ -29,7 +29,12 @@
     "privacy": "Privadesa",
     "vocabulary": "Vocabulari",
     "label": "Seccions de configuració",
-    "meetings": "Reunions"
+    "meetings": "Reunions",
+    "mode": {
+      "label": "Visualització de la configuració",
+      "simple": "Senzilla",
+      "advanced": "Avançada"
+    }
   },
   "onboarding": {
     "customModelDescription": "Sense suport oficial",
@@ -309,7 +314,75 @@
           "askScreen": "Pregunta sobre la meva pantalla"
         },
         "typeToKusema": "Per escriure una pregunta:"
+      },
+      "role": {
+        "title": "A què us dediqueu principalment?",
+        "sub": "Kusema ajusta el vocabulari i les notes de reunió en conseqüència. Ho podeu canviar tot més endavant.",
+        "law": {
+          "name": "Dret",
+          "what": "Vocabulari jurídic, notes d'entrevista amb clients, registres de temps facturable"
+        },
+        "healthcare": {
+          "name": "Salut",
+          "what": "Vocabulari mèdic, notes SOAP i DAP"
+        },
+        "student": {
+          "name": "Estudiant",
+          "what": "Apunts de classe i un Assistent que explica en lloc de donar la resposta"
+        },
+        "general": {
+          "name": "Una altra cosa",
+          "what": "Notes de reunió generals"
+        }
+      },
+      "recommend": {
+        "checking": "S'està comprovant l'ordinador...",
+        "nothingSent": "No s'envia res enlloc.",
+        "title": "Això és el que us suggerim",
+        "computer": "Aquest ordinador: {{ram}} GB de memòria, {{cpu}} ({{threads}} fils).",
+        "gpu": "Gràfics: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "L'ordinador té una targeta gràfica que pot executar IA ràpidament.",
+          "strong": "L'ordinador és prou potent per executar IA tot sol, una mica a poc a poc.",
+          "standard": "L'ordinador gestiona bé el dictat i les reunions, i pot executar una IA petita.",
+          "basic": "L'ordinador gestiona bé el dictat. Per a les funcions d'IA, és millor una IA al núvol."
+        },
+        "speech": "Reconeixement de veu: {{model}}",
+        "speechDefault": "el model per a la vostra llengua",
+        "speedCheck": "Un cop baixat, Kusema comprova la velocitat d'aquest ordinador i pot canviar a un model més ràpid perquè les reunions en directe no es quedin enrere.",
+        "accuracy": "Passada de precisió de reunions ({{size}})",
+        "accuracyNote": "Fa més precises les transcripcions de reunions. S'executa després de cada reunió i triga una estona.",
+        "ai": {
+          "title": "IA en aquest ordinador: {{model}} ({{size}})",
+          "none": "Cap IA de moment",
+          "other": "Una altra IA: un proveïdor al núvol, Ollama o LM Studio",
+          "otherNote": "La configurareu després de la pràctica.",
+          "choose": "Trieu la IA",
+          "basic": "Aquest ordinador és més adequat per a una IA al núvol. En podeu afegir una a Configuració → Proveïdor d'IA.",
+          "memory": "La IA integrada més petita necessita uns {{need}} GB de memòria lliure, i aquest ordinador en té {{free}} GB lliures ara mateix.",
+          "disk": "No hi ha prou espai lliure al disc per a la IA integrada.",
+          "policy": "L'administrador ha triat la IA d'aquest ordinador.",
+          "unsupported": "La IA integrada encara no està disponible en aquest sistema.",
+          "fullNotes": "Escriu notes de reunió completes. No surt res d'aquest ordinador.",
+          "extractNotes": "Neteja dictats i respon preguntes. Les notes de reunió són línies clau citades paraula per paraula de la transcripció; els resums redactats necessiten un model més gran o una IA al núvol. No surt res d'aquest ordinador.",
+          "usEu": "D'un desenvolupador dels EUA/UE, per a organitzacions amb polítiques sobre l'origen dels models."
+        },
+        "privileged": "Mode Privileged: bloquejar tota IA al núvol",
+        "privilegedNote": "Per als assumptes que s'han de quedar en aquest ordinador. El podeu desactivar en qualsevol moment.",
+        "privilegedOff": "Desactivat: la IA que quedaria no escriu notes de reunió completes. Activeu-lo a Configuració → Privadesa si el necessiteu.",
+        "droppedForDisk": "S'han omès algunes baixades opcionals perquè no hi ha prou espai lliure al disc.",
+        "battery": "Les notes de reunions llargues funcionen millor amb l'ordinador endollat.",
+        "drafts": "Les notes de la IA són esborranys. Compareu-les amb la transcripció.",
+        "customize": "Personalitza",
+        "hideChoices": "Amaga les opcions",
+        "accept": "Baixa {{size}} i continua"
       }
+    },
+    "skipSetup": {
+      "title": "Voleu baixar {{size}} de models?",
+      "description": "L'administrador ha configurat Kusema. El dictat i la IA necessiten aquestes baixades.",
+      "download": "Baixa",
+      "notNow": "Ara no"
     }
   },
   "modelTable": {
@@ -985,7 +1058,8 @@
           "title": "Proveïdor",
           "description": "Seleccioneu un proveïdor compatible amb OpenAI o Anthropic.",
           "localName": "{{name}} (en aquest ordinador)",
-          "private": "Privat: es queda en aquest ordinador"
+          "private": "Privat: es queda en aquest ordinador",
+          "more": "Més proveïdors..."
         },
         "apiFormat": {
           "title": "Format de l'API",
@@ -1050,6 +1124,26 @@
           "okModel": "Connectat. Models en aquesta regió: {{count}}. El model triat ha respost.",
           "openWeight": "Els models d'altres desenvolupadors, com DeepSeek i Qwen, s'executen en comptes propietat d'AWS i gestionats per AWS als quals el desenvolupador no té accés, i AWS no comparteix el vostre contingut amb ells.",
           "claudeAccess": "Els models Claude a Bedrock requereixen accés als models d'Anthropic al vostre compte d'AWS. A les regions comercials s'activa en el primer ús per a la majoria de comptes; si Bedrock diu que un model Claude no està disponible per al vostre compte, AWS us l'ha d'activar (a AWS GovCloud: consola de Bedrock → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "S'executa en aquest ordinador. No s'envia res enlloc.",
+          "unsupported": "La IA integrada encara no està disponible en aquest sistema.",
+          "fullNotes": "Escriu notes de reunió completes.",
+          "extractNotes": "Les notes de reunió són línies clau citades de la transcripció, no resums.",
+          "usEu": "D'un desenvolupador dels EUA/UE, per a organitzacions amb polítiques sobre l'origen dels models.",
+          "noCorrection": "No s'utilitza per corregir transcripcions.",
+          "tooBig": "Necessita uns {{need}} GB de memòria lliure; ara n'hi ha {{free}} GB de lliures.",
+          "notAllowed": "No permès per l'administrador.",
+          "running": "S'està executant (context de {{context}}k).",
+          "download": "Baixa ({{size}})",
+          "downloading": "S'està baixant...",
+          "downloadingPercent": "S'està baixant: {{percent}}%",
+          "cancel": "Cancel·la",
+          "delete": "Suprimeix",
+          "runtime": "La primera baixada inclou també el motor d'IA ({{size}}).",
+          "correctionUses": "La correcció de transcripcions fa servir {{model}}.",
+          "correctionUnavailable": "La correcció de transcripcions no està disponible: el model triat no s'utilitza per a això. Baixeu Qwen3.5 4B per fer-lo servir per a la correcció.",
+          "name": "Integrada (en aquest ordinador)"
         }
       },
       "prompts": {
@@ -1315,7 +1409,7 @@
           "button": "Mostra el Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Models de reconeixement i de veu ({{count}})",
+        "models": "Models de reconeixement, de veu i d'IA ({{count}})",
         "components": "Components de codi obert ({{count}})",
         "notices": "Textos complets de les llicències",
         "loading": "S'està carregant..."
@@ -1613,6 +1707,27 @@
       "label": "Previsualització en directe",
       "description": "Mostra les vostres paraules a la píndola mentre parleu. El que s'escriu no canvia. Cal un model amb text en directe, com Parakeet Unified o Nemotron Streaming.",
       "autoOff": "Desactivada perquè aquest ordinador no podia seguir el ritme. Activeu-la per tornar-ho a provar."
+    },
+    "rerun": {
+      "group": "Configuració inicial",
+      "title": "Torna a fer la configuració",
+      "description": "Torna a comprovar aquest ordinador i suggereix canvis. No canvia res fins que no els apliqueu.",
+      "button": "Torna a fer la configuració...",
+      "check": "Comprova aquest ordinador",
+      "cancel": "Cancel·la",
+      "apply": "Aplica",
+      "nothing": "La vostra configuració ja coincideix amb els suggeriments.",
+      "changes": "Això és el que canviaria",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Les reunions, l'historial, les paraules i les claus no es veuen afectats.",
+      "speech": "Reconeixement de veu",
+      "ai": "IA",
+      "builtIn": "En aquest ordinador: {{model}}",
+      "template": "Plantilla de reunió i paquet de vocabulari",
+      "accuracy": "Passada de precisió de reunions",
+      "privileged": "Mode Privileged",
+      "on": "Activat",
+      "off": "Desactivat"
     }
   },
   "footer": {
@@ -1658,7 +1773,13 @@
     "modelLoadFailedUnknown": "model desconegut",
     "pasteFailedTitle": "No s'ha pogut enganxar el text",
     "pasteFailed": "No s'ha pogut enganxar el text a l'aplicació activa.",
-    "transcriptionFailedTitle": "La transcripció ha fallat"
+    "transcriptionFailedTitle": "La transcripció ha fallat",
+    "localAi": {
+      "refusedTitle": "No hi ha prou memòria per al model d'IA",
+      "refused": "Aquest model d'IA necessita uns {{need}} GB de memòria lliure, i aquest ordinador en té {{free}} GB lliures ara mateix. Tanqueu alguns programes i torneu-ho a provar, o trieu un model més petit a Configuració → Proveïdor d'IA.",
+      "stoppedTitle": "Model d'IA aturat",
+      "stopped": "Kusema ha aturat el model d'IA perquè a aquest ordinador li quedava poca memòria. La vostra feina és segura. Tanqueu alguns programes i torneu-ho a provar, o trieu un model més petit."
+    }
   },
   "appLanguage": {
     "title": "Llengua de l'aplicació",

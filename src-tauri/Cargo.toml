@@ -178,6 +178,13 @@ windows = { version = "0.61.3", features = [
   "Win32_UI_Input_KeyboardAndMouse",
   # Kusema: voice editing reads and selects text through UI Automation
   "Win32_UI_Accessibility",
+  # Kusema smart setup: the hardware check (graphics memory, free disk, battery)
+  "Win32_Graphics_Dxgi",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Power",
+  # Kusema built-in local AI: llama-server runs in a Job Object that ends it with Kusema
+  "Win32_System_JobObjects",
 ] }
 winreg = "0.55"
 # Kusema Meetings: `#[implement]` (the output device watcher) expands to

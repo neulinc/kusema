@@ -29,7 +29,12 @@
     "privacy": "Prywatność",
     "vocabulary": "Słownictwo",
     "label": "Sekcje ustawień",
-    "meetings": "Spotkania"
+    "meetings": "Spotkania",
+    "mode": {
+      "label": "Widok ustawień",
+      "simple": "Prosty",
+      "advanced": "Zaawansowany"
+    }
   },
   "onboarding": {
     "customModelDescription": "Nieoficjalnie wspierane",
@@ -310,7 +315,75 @@
           "askScreen": "Zapytaj o mój ekran"
         },
         "typeToKusema": "Aby zamiast tego wpisać pytanie:"
+      },
+      "role": {
+        "title": "Czym zajmujesz się najczęściej?",
+        "sub": "Kusema dopasuje do tego słownictwo i notatki ze spotkań. Wszystko możesz później zmienić.",
+        "law": {
+          "name": "Prawo",
+          "what": "Słownictwo prawnicze, przyjmowanie klientów, czas rozliczeniowy"
+        },
+        "healthcare": {
+          "name": "Ochrona zdrowia",
+          "what": "Słownictwo medyczne, notatki SOAP i DAP"
+        },
+        "student": {
+          "name": "Nauka",
+          "what": "Notatki z wykładów i Asystent, który tłumaczy zamiast podawać odpowiedź"
+        },
+        "general": {
+          "name": "Coś innego",
+          "what": "Ogólne notatki ze spotkań"
+        }
+      },
+      "recommend": {
+        "checking": "Sprawdzanie komputera...",
+        "nothingSent": "Nic nie jest nigdzie wysyłane.",
+        "title": "Oto nasza propozycja",
+        "computer": "Ten komputer: {{ram}} GB pamięci, {{cpu}} ({{threads}} wątków).",
+        "gpu": "Grafika: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Komputer ma kartę graficzną, która szybko uruchamia AI.",
+          "strong": "Komputer jest wystarczająco mocny, by samodzielnie uruchamiać AI, choć nieco wolno.",
+          "standard": "Komputer dobrze radzi sobie z dyktowaniem i spotkaniami i może uruchomić małe AI.",
+          "basic": "Komputer dobrze radzi sobie z dyktowaniem. Do funkcji AI najlepiej sprawdzi się AI w chmurze."
+        },
+        "speech": "Rozpoznawanie mowy: {{model}}",
+        "speechDefault": "model dla Twojego języka",
+        "speedCheck": "Po pobraniu Kusema sprawdzi szybkość komputera i może przełączyć się na szybszy model, żeby nadążać podczas spotkań na żywo.",
+        "accuracy": "Przebieg dokładności spotkań ({{size}})",
+        "accuracyNote": "Zwiększa dokładność transkrypcji spotkań. Uruchamia się po każdym spotkaniu i trwa chwilę.",
+        "ai": {
+          "title": "AI na tym komputerze: {{model}} ({{size}})",
+          "none": "Na razie bez AI",
+          "other": "Inne AI: dostawca w chmurze, Ollama lub LM Studio",
+          "otherNote": "Skonfigurujesz je po ćwiczeniu.",
+          "choose": "Wybierz AI",
+          "basic": "Ten komputer lepiej nadaje się do AI w chmurze. Możesz je dodać w sekcji Ustawienia → Dostawca AI.",
+          "memory": "Najmniejsze wbudowane AI potrzebuje około {{need}} GB wolnej pamięci, a ten komputer ma teraz {{free}} GB wolnej.",
+          "disk": "Za mało wolnego miejsca na dysku na wbudowane AI.",
+          "policy": "AI dla tego komputera wybrał administrator.",
+          "unsupported": "Wbudowane AI nie jest jeszcze dostępne w tym systemie.",
+          "fullNotes": "Pisze pełne notatki ze spotkań. Nic nie opuszcza tego komputera.",
+          "extractNotes": "Porządkuje dyktowanie i odpowiada na pytania. Notatki ze spotkań to kluczowe wiersze cytowane dosłownie z transkrypcji; pisane podsumowania wymagają większego modelu lub AI w chmurze. Nic nie opuszcza tego komputera.",
+          "usEu": "Od twórcy z USA/UE, dla organizacji z zasadami dotyczącymi pochodzenia modeli."
+        },
+        "privileged": "Tryb Privileged: blokuj całe AI w chmurze",
+        "privilegedNote": "Do spraw, które muszą pozostać na tym komputerze. Możesz go wyłączyć w dowolnej chwili.",
+        "privilegedOff": "Pozostaje wyłączony: pozostałe AI nie pisze pełnych notatek ze spotkań. Włącz go w sekcji Ustawienia → Prywatność, jeśli go potrzebujesz.",
+        "droppedForDisk": "Pominięto niektóre opcjonalne pobrania, bo brakuje wolnego miejsca na dysku.",
+        "battery": "Notatki z długich spotkań działają najlepiej, gdy komputer jest podłączony do zasilania.",
+        "drafts": "Notatki AI to szkice. Porównaj je z transkrypcją.",
+        "customize": "Dostosuj",
+        "hideChoices": "Ukryj opcje",
+        "accept": "Pobierz {{size}} i kontynuuj"
       }
+    },
+    "skipSetup": {
+      "title": "Pobrać modele ({{size}})?",
+      "description": "Administrator skonfigurował Kusema. Dyktowanie i AI wymagają tych pobrań.",
+      "download": "Pobierz",
+      "notNow": "Nie teraz"
     }
   },
   "modelTable": {
@@ -988,7 +1061,8 @@
           "title": "Dostawca",
           "description": "Wybierz dostawcę zgodnego z OpenAI lub Anthropic.",
           "localName": "{{name}} (na tym komputerze)",
-          "private": "Prywatne: zostaje na tym komputerze"
+          "private": "Prywatne: zostaje na tym komputerze",
+          "more": "Więcej dostawców..."
         },
         "apiFormat": {
           "title": "Format API",
@@ -1053,6 +1127,26 @@
           "okModel": "Połączono. Modele w tym regionie: {{count}}. Wybrany model odpowiedział.",
           "openWeight": "Modele innych twórców, takie jak DeepSeek i Qwen, działają na kontach należących do AWS i przez nie obsługiwanych, do których twórca nie ma dostępu, a AWS nie udostępnia im Twoich treści.",
           "claudeAccess": "Modele Claude w Bedrock wymagają dostępu do modeli Anthropic na Twoim koncie AWS. W regionach komercyjnych dla większości kont włącza się on przy pierwszym użyciu; jeśli Bedrock informuje, że model Claude nie jest dostępny dla Twojego konta, AWS musi go włączyć (w AWS GovCloud: konsola Bedrock → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Działa na tym komputerze. Nic nie jest nigdzie wysyłane.",
+          "unsupported": "Wbudowane AI nie jest jeszcze dostępne w tym systemie.",
+          "fullNotes": "Pisze pełne notatki ze spotkań.",
+          "extractNotes": "Notatki ze spotkań to cytowane kluczowe wiersze z transkrypcji, a nie podsumowania.",
+          "usEu": "Od twórcy z USA/UE, dla organizacji z zasadami dotyczącymi pochodzenia modeli.",
+          "noCorrection": "Nie jest używany do poprawiania transkrypcji.",
+          "tooBig": "Potrzebuje około {{need}} GB wolnej pamięci; teraz wolne jest {{free}} GB.",
+          "notAllowed": "Niedozwolone przez administratora.",
+          "running": "Działa ({{context}}k kontekstu).",
+          "download": "Pobierz ({{size}})",
+          "downloading": "Pobieranie...",
+          "downloadingPercent": "Pobieranie: {{percent}}%",
+          "cancel": "Anuluj",
+          "delete": "Usuń",
+          "runtime": "Pierwsze pobranie obejmuje też silnik AI ({{size}}).",
+          "correctionUses": "Poprawianie transkrypcji używa modelu {{model}}.",
+          "correctionUnavailable": "Poprawianie transkrypcji jest niedostępne: wybrany model nie jest do tego używany. Pobierz Qwen3.5 4B, aby używać go do poprawiania.",
+          "name": "Wbudowane (na tym komputerze)"
         }
       },
       "prompts": {
@@ -1318,7 +1412,7 @@
           "button": "Zobacz Handy"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Modele mowy i głosu ({{count}})",
+        "models": "Modele mowy, głosu i AI ({{count}})",
         "components": "Komponenty open source ({{count}})",
         "notices": "Pełne teksty licencji",
         "loading": "Wczytywanie..."
@@ -1619,6 +1713,27 @@
       "label": "Podgląd na żywo",
       "description": "Pokazuje twoje słowa w pigułce, gdy mówisz. To, co zostaje wpisane, się nie zmienia. Wymaga modelu z tekstem na żywo, np. Parakeet Unified lub Nemotron Streaming.",
       "autoOff": "Wyłączony, bo ten komputer nie nadążał. Włącz go, aby spróbować ponownie."
+    },
+    "rerun": {
+      "group": "Konfiguracja",
+      "title": "Uruchom konfigurację ponownie",
+      "description": "Ponownie sprawdza komputer i proponuje zmiany. Nic się nie zmienia, dopóki ich nie zastosujesz.",
+      "button": "Uruchom konfigurację ponownie...",
+      "check": "Sprawdź ten komputer",
+      "cancel": "Anuluj",
+      "apply": "Zastosuj",
+      "nothing": "Twoje ustawienia już odpowiadają propozycjom.",
+      "changes": "Oto, co by się zmieniło",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Spotkania, historia, słowa i klucze pozostają bez zmian.",
+      "speech": "Rozpoznawanie mowy",
+      "ai": "AI",
+      "builtIn": "Na tym komputerze: {{model}}",
+      "template": "Szablon spotkania i pakiet słownictwa",
+      "accuracy": "Przebieg dokładności spotkań",
+      "privileged": "Tryb Privileged",
+      "on": "Wł.",
+      "off": "Wył."
     }
   },
   "footer": {
@@ -1664,7 +1779,13 @@
     "modelLoadFailedUnknown": "nieznany model",
     "pasteFailedTitle": "Nie udało się wkleić tekstu",
     "pasteFailed": "Nie można było wkleić tekstu do aktywnej aplikacji.",
-    "transcriptionFailedTitle": "Transkrypcja nie powiodła się"
+    "transcriptionFailedTitle": "Transkrypcja nie powiodła się",
+    "localAi": {
+      "refusedTitle": "Za mało pamięci dla modelu AI",
+      "refused": "Ten model AI potrzebuje około {{need}} GB wolnej pamięci, a ten komputer ma teraz {{free}} GB wolnej. Zamknij niektóre programy i spróbuj ponownie albo wybierz mniejszy model w sekcji Ustawienia → Dostawca AI.",
+      "stoppedTitle": "Model AI zatrzymany",
+      "stopped": "Kusema zatrzymała model AI, bo w komputerze kończyła się pamięć. Twoja praca jest bezpieczna. Zamknij niektóre programy i spróbuj ponownie albo wybierz mniejszy model."
+    }
   },
   "appLanguage": {
     "title": "Język aplikacji",

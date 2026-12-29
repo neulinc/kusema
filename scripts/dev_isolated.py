@@ -42,8 +42,8 @@ STATE = DEBUG / "isolated-run.json"
 RUN_LOG = DEBUG / "isolated-run.log"
 APP_LOG = DATA / "logs" / "handy.log"
 READY_TEXT = "Shortcuts initialized successfully"
-# Setup asks for its speech model as soon as it opens, before any shortcut.
-FIRST_RUN_READY_TEXT = "Downloading "
+# Setup logs this when it opens, before any shortcut.
+FIRST_RUN_READY_TEXT = "Setup: showing first-run setup"
 START_TIMEOUT_SECS = 580
 
 REAL = Path(os.environ["APPDATA"]) / "com.neulinc.kusema"

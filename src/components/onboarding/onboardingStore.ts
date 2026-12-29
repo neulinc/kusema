@@ -5,6 +5,7 @@ import {
   type ChineseScriptChoice,
 } from "@/lib/utils/languageSuggestions";
 
+import type { Role } from "@/bindings";
 import { SETUP_STEPS, type OnboardingStep } from "./setup/flow";
 
 export type { OnboardingStep };
@@ -31,6 +32,15 @@ interface Persisted {
   returnTo: OnboardingStep | null;
   /** Start Handy at login: set on All set, saved when they finish. */
   atLogin: boolean;
+  /** What they mostly do (Smart setup). */
+  role: Role | null;
+  /** Customize chose another AI: the AI assistant screen follows. */
+  otherAi: boolean;
+  /** A Basic computer: time the speech model once it's in, then decide. */
+  speedCheck: boolean;
+  /** The Recommendation was accepted: downloads may start (never before
+   *  their sizes were shown). */
+  speechAccepted: boolean;
 }
 
 interface OnboardingState extends Persisted {
@@ -58,6 +68,10 @@ const fresh = (): Persisted => ({
   lessons: { hold: false, tap: false },
   returnTo: null,
   atLogin: true,
+  role: null,
+  otherAi: false,
+  speedCheck: false,
+  speechAccepted: false,
 });
 
 const isStringList = (v: unknown): v is string[] =>
@@ -92,6 +106,18 @@ const load = (): Persisted => {
         (v) => v === null || STEP_ORDER.includes(v as OnboardingStep),
       ),
       atLogin: pick("atLogin", isBool),
+      role: pick(
+        "role",
+        (v) =>
+          v === null ||
+          ["law", "healthcare", "student", "general"].includes(v as string),
+      ),
+      otherAi: pick("otherAi", isBool),
+      speedCheck: pick("speedCheck", isBool),
+      // Progress saved before Smart setup had a download already running.
+      speechAccepted: isBool(fields.speechAccepted)
+        ? (fields.speechAccepted as boolean)
+        : typeof fields.downloadId === "string",
       lessons: pick(
         "lessons",
         (v) =>
@@ -119,6 +145,10 @@ const save = (state: OnboardingState) => {
     lessons: state.lessons,
     returnTo: state.returnTo,
     atLogin: state.atLogin,
+    role: state.role,
+    otherAi: state.otherAi,
+    speedCheck: state.speedCheck,
+    speechAccepted: state.speechAccepted,
   };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));

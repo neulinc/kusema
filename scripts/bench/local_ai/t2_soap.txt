@@ -1,0 +1,62 @@
+# title: Follow-up visit, diabetes and blood pressure (fictional patient)
+# template: soap
+# my_notes:
+# f/u DM2 + HTN
+# feet tingling?
+M 00:03 Good morning, Mr. Pierce. Can you see and hear me okay?
+O 00:07 Morning, doctor. Yes, it's working this time.
+M 00:11 Good. So this is your three-month follow-up for the diabetes and blood pressure. How have you been?
+O 00:17 Mostly all right. A couple of things I wanted to ask about.
+M 00:21 Sure, let's start with those.
+O 00:24 So for about two months now I've had this tingling in both feet, mostly at night. Like pins and needles. Sometimes it's a bit numb in the toes.
+M 00:35 Both feet equally?
+O 00:37 Yeah, about the same. Maybe the left a little worse.
+M 00:41 Any sores or cuts on your feet that you've noticed, anything that's slow to heal?
+O 00:46 No, nothing like that. My wife checks them, she's stricter than you.
+M 00:51 Good for her. Any pain in your calves when you walk?
+O 00:55 No.
+M 00:57 And the other thing?
+O 00:59 I get dizzy sometimes when I stand up fast. Just for a few seconds. It happened maybe four or five times in the last month.
+M 01:08 Have you fallen or passed out?
+O 01:11 No, I just grab the counter and it passes.
+M 01:15 Okay. Let's go through your medicines. You're on metformin one thousand milligrams twice a day, and lisinopril twenty milligrams once a day. Is that right?
+O 01:25 That's right. Although, to be honest, I've been skipping the evening metformin a lot. It upsets my stomach. Maybe half the time I skip it.
+M 01:35 Thanks for telling me, that's helpful. Diarrhea, cramping?
+O 01:39 Mostly loose stools and some cramping, yeah.
+M 01:43 And the lisinopril, you take that every day?
+O 01:46 Every morning, never miss it.
+M 01:49 Anything else, over the counter, supplements?
+O 01:52 Just a fish oil. Oh, and my wife takes atorvastatin, she asked me to ask you whether I should be on that too.
+M 02:01 Good question, we'll come back to that when we have your cholesterol results. Any allergies still just the penicillin?
+O 02:08 Just penicillin, I get a rash.
+M 02:11 Okay. You've been checking your blood pressure at home?
+O 02:14 Yes, I wrote them down. The average for the last two weeks was one forty-two over eighty-eight.
+M 02:21 And your sugars?
+O 02:23 Fasting mostly between one forty and one sixty.
+M 02:27 Okay. I have your lab results from last week. Your A1c is seven point nine. Three months ago it was eight point four, so that's moving in the right direction, but it's still above our goal of seven.
+O 02:41 Better than last time, at least.
+M 02:43 It is. Your kidney function was normal, and your potassium was normal. How about exercise?
+O 02:50 I walk about twenty minutes, three times a week, with the dog.
+M 02:55 That's great, keep that up. If you can work up to thirty minutes most days, even better.
+O 03:01 The dog would like that.
+M 03:04 Your weight today on your home scale?
+O 03:07 Two hundred and twelve pounds. Down three from last time.
+M 03:12 Good. So here's what I'm thinking. The tingling in your feet could be early nerve damage from diabetes, what we call peripheral neuropathy. It can also be from low vitamin B12, which metformin can cause. So I'd like to check a B12 level, and I'd like you to come in person so I can do a proper foot exam with the monofilament test.
+O 03:32 Okay, I can come in.
+M 03:34 For the stomach upset, I'm going to switch you to the extended-release metformin. You'd take two thousand milligrams once a day with dinner, instead of the two tablets. It's usually much easier on the stomach.
+O 03:46 One pill instead of two, I like that.
+M 03:49 For the blood pressure, it's still above goal, but because you're getting dizzy when you stand, I don't want to push the lisinopril higher right now. I'd like to add a low dose of amlodipine, five milligrams once a day. And when you come in, we'll check your blood pressure lying and standing, to see if it drops when you stand up.
+O 04:09 Will that make the dizziness worse?
+M 04:12 It can, so stand up slowly, especially in the morning, and if the dizziness gets worse or you faint, call us the same day.
+O 04:20 Okay.
+M 04:22 I'm also going to refer you to podiatry for a foot check, since you have diabetes and these symptoms. And I'll order a lipid panel and a basic metabolic panel along with the B12, so we can answer your wife's question about the statin.
+O 04:36 Sounds good.
+M 04:38 Any questions so far?
+O 04:40 Do I still need to check my sugar every morning?
+M 04:43 Yes, keep checking fasting sugars, and keep the blood pressure log too. Bring both when you come in.
+O 04:50 When should I come in?
+M 04:52 In about two weeks for the foot exam and the standing blood pressure, and the labs can be drawn the same day. Then a full follow-up in six weeks to see how the new medicines are working.
+O 05:04 Okay. Two weeks and six weeks.
+M 05:07 Right. The front desk will call you to book. Anything else?
+O 05:11 No, that's everything. Thanks, doctor.
+M 05:14 You're welcome, take care.

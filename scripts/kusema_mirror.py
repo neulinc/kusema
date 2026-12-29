@@ -17,12 +17,14 @@ Which files are hosted is decided here, and must match:
     src-tauri/src/tts/kokoro/assets.rs (ONNX Runtime for Kokoro voices: small
     per-platform zips of the library from Microsoft's official NuGet package,
     and the package itself)
+  - src-tauri/src/local_ai/catalog.rs (the built-in local AI: llama.cpp's
+    Windows Vulkan build and the GGUF models)
 
 Run after `hf auth login` with write access to the organization. This uses the
 stored login and never reads or prints the token. Safe to re-run: anything
 already published and correct is left alone.
 
-  python scripts/kusema_mirror.py [--tmpdir DIR] [--verify-only]
+  python scripts/kusema_mirror.py [--tmpdir DIR] [--verify-only] [--local-ai] [--qwen9b FILE]
 
 Keep --tmpdir off a nearly full drive: the legacy files pass through it (the
 Hub's own cache is pointed there too).
@@ -123,6 +125,69 @@ LICENSE_META = {
     "apache": ("license: apache-2.0", "Apache License 2.0"),
 }
 NOTICE_NVIDIA = "Licensed by NVIDIA Corporation under the NVIDIA Open Model License\n"
+
+# Built-in local AI (src-tauri/src/local_ai/catalog.rs pins the same files).
+# llama.cpp's official Windows Vulkan build, unmodified: Kusema unpacks only what
+# llama-server needs and checks each file's hash before every start.
+LLAMA_BUILD = "b13759"
+LLAMA_COMMIT = "fb64e154a6a6a0615c3520a5c24559a80794fd2d"
+LLAMA_ZIP = f"llama-{LLAMA_BUILD}-bin-win-vulkan-x64.zip"
+LLAMA_FILES = {LLAMA_ZIP: (31213082, "fd87831806e9cfb0287c46d0d923fd31fc040abbc57b0e3c72177a800963d8b8")}
+LLAMA_URL = f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_BUILD}/{LLAMA_ZIP}"
+LLAMA_LICENSE = f"https://raw.githubusercontent.com/ggml-org/llama.cpp/{LLAMA_COMMIT}/LICENSE"
+
+# GGUF models. "source" is (repo, revision) for an unmodified copy, or None for
+# a file Kusema built itself (the 9B: see QWEN9B_RECIPE).
+LOCAL_AI_MODELS = {
+    "Qwen3.5-4B-GGUF": {
+        "file": "Qwen3.5-4B-Q4_K_M.gguf",
+        "pin": (3032091584, "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14"),
+        "source": ("ggml-org/Qwen3.5-4B-GGUF", "8d43d974efc48399cb58957ad49c8b26bf5a109c"),
+        "base": "Qwen/Qwen3.5-4B",
+        "authors": "the Qwen team (Alibaba Cloud)",
+    },
+    "Qwen3.5-9B-GGUF": {
+        "file": "Qwen3.5-9B-Q4_K_M.gguf",
+        "pin": (5832000192, "da5a9208a944a08b8fa75dd177c83356f52bbb7125d9e901ac0aa82ccd38c1fd"),
+        "source": None,
+        "base": "Qwen/Qwen3.5-9B",
+        "authors": "the Qwen team (Alibaba Cloud)",
+    },
+    "Qwen3.6-35B-A3B-GGUF": {
+        "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+        "pin": (20542732576, "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"),
+        "source": ("ggml-org/Qwen3.6-35B-A3B-GGUF", "52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a"),
+        "base": "Qwen/Qwen3.6-35B-A3B",
+        "authors": "the Qwen team (Alibaba Cloud)",
+    },
+    "Ministral-3-8B-Instruct-2512-GGUF": {
+        "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+        "pin": (5198911904, "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761"),
+        "source": ("mistralai/Ministral-3-8B-Instruct-2512-GGUF", "0102285ad796bd99af90f58de616092e5630e970"),
+        "base": "mistralai/Ministral-3-8B-Instruct-2512",
+        "authors": "Mistral AI",
+    },
+}
+QWEN9B_REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+QWEN9B_RECIPE = f"""Kusema quantized this file itself from Qwen's own weights, so it can be rebuilt and
+checked by anyone:
+
+- **Source:** [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) at revision
+  `{QWEN9B_REVISION}` (Apache-2.0). Each safetensors file was checked against the Hub's SHA-256.
+- **Tools:** llama.cpp `{LLAMA_BUILD}` (commit `{LLAMA_COMMIT}`), Python 3.14.3, torch 2.11.0+cpu,
+  transformers 4.57.6.
+- **Commands:**
+
+  ```
+  python convert_hf_to_gguf.py Qwen3.5-9B --outtype f32 --outfile Qwen3.5-9B-F32.gguf
+  llama-quantize Qwen3.5-9B-F32.gguf Qwen3.5-9B-Q4_K_M.gguf Q4_K_M
+  ```
+
+  F32 rather than BF16 only because the converter's BF16 path ran out of memory on the build
+  computer; BF16 to F32 is exact, so the result is the same. No importance matrix is used.
+- **Result:** two separate runs gave byte-identical files with the SHA-256 below. Text only: the
+  image part of Qwen3.5 isn't included.
+"""
 MIRROR_NOTE = (
     "**This is a mirror for [Kusema](https://github.com/neulinc/kusema), a Windows dictation app.** "
     "The file is an unmodified copy, so its size and SHA-256 match what Kusema checks after every "
@@ -316,6 +381,112 @@ affiliated with or endorsed by Microsoft. Use the original source below unless y
 {file_table(files)}"""
 
 
+def card_for_llama(files):
+    return f"""---
+license: mit
+library_name: llama.cpp
+tags:
+  - llama.cpp
+  - mirror
+---
+
+# llama.cpp {LLAMA_BUILD}, Windows x64 (Vulkan)
+
+**This is a mirror for [Kusema](https://github.com/neulinc/kusema), a Windows dictation app.** The
+zip is an unmodified copy of llama.cpp's official release, so its size and SHA-256 match what Kusema
+checks after every download. Kusema's authors did not create this software and are not affiliated
+with or endorsed by its authors. Use the original source below unless you need this copy.
+
+## Source and attribution
+
+- **Original:** [{LLAMA_ZIP}](https://github.com/ggml-org/llama.cpp/releases/tag/{LLAMA_BUILD}),
+  built by llama.cpp's own release workflow from commit
+  [`{LLAMA_COMMIT}`](https://github.com/ggml-org/llama.cpp/commit/{LLAMA_COMMIT}).
+- **License:** MIT, copyright the ggml authors (`LICENSE` here). The zip also holds LLVM's OpenMP
+  runtime (`libomp.dll`) with its own license, `LICENSE-LLVM-OpenMP` (Apache-2.0 with LLVM
+  exceptions).
+- Kusema unpacks only `llama-server.exe` and the libraries it loads, runs it on 127.0.0.1 only, and
+  checks every unpacked file's SHA-256 before each start.
+
+## Files
+
+{file_table(files)}"""
+
+
+def card_for_local_ai(repo_name, info):
+    size, sha = info["pin"]
+    files = {info["file"]: (size, sha)}
+    if info["source"]:
+        repo, revision = info["source"]
+        origin = (
+            f"{MIRROR_NOTE}\n\n## Source and attribution\n\n"
+            f"- **Original:** [{repo}](https://huggingface.co/{repo}/tree/{revision}) at revision "
+            f"`{revision}`, unmodified.\n"
+            f"- **Model:** [{info['base']}](https://huggingface.co/{info['base']}) by {info['authors']}.\n"
+            "- **License:** Apache License 2.0 (`LICENSE` here).\n"
+        )
+    else:
+        origin = (
+            "**This is a quantization made for [Kusema](https://github.com/neulinc/kusema), a Windows "
+            "dictation app.** Kusema's authors did not create or train this model and are not affiliated "
+            "with or endorsed by its authors.\n\n## Source and attribution\n\n"
+            f"- **Model:** [{info['base']}](https://huggingface.co/{info['base']}) by {info['authors']}.\n"
+            "- **License:** Apache License 2.0 (`LICENSE` here), the model's own license.\n\n"
+            f"## How this file was made\n\n{QWEN9B_RECIPE}"
+        )
+    return f"""---
+license: apache-2.0
+base_model: {info['base']}
+base_model_relation: quantized
+library_name: gguf
+pipeline_tag: text-generation
+tags:
+  - gguf
+  - llama.cpp
+  - mirror
+---
+
+# {repo_name}
+
+{origin}
+Kusema runs it with llama.cpp on the user's own computer, for dictation cleanup, meeting notes and
+questions. Outputs are drafts for the user to check.
+
+## Files
+
+{file_table(files)}"""
+
+
+def local_ai_plans(qwen9b_path):
+    yield {
+        "repo": f"{ORG}/llama-cpp-runtime",
+        "files": LLAMA_FILES,
+        "card": card_for_llama(LLAMA_FILES),
+        "licenses": {"LICENSE": fetch(LLAMA_LICENSE)},
+        "source": lambda name: {"kind": "url", "url": LLAMA_URL},
+    }
+    for repo_name, info in LOCAL_AI_MODELS.items():
+        if info["source"]:
+            repo, revision = info["source"]
+            source = lambda name, r=repo, v=revision: {
+                "kind": "copy",
+                "hf": f"hf://{r}@{v}/{name}",
+                "url": f"https://huggingface.co/{r}/resolve/{v}/{name}",
+            }
+        else:
+            def source(name, p=qwen9b_path):
+                if not p:
+                    raise SystemExit(f"{name}: not on the Hub yet; pass --qwen9b with the file built by the recipe")
+                return {"kind": "local", "path": Path(p)}
+        yield {
+            "repo": f"{ORG}/{repo_name}",
+            "files": {info["file"]: info["pin"]},
+            "card": card_for_local_ai(repo_name, info),
+            "licenses": license_files("apache"),
+            "source": source,
+        }
+
+
 def runtime_package(tmp):
     """The NuGet package, downloaded once and checked against the pinned hash."""
     size, sha = ORT_FILES[ORT_PACKAGE]
@@ -414,6 +585,9 @@ def publish(api, plan, tmp, verify_only):
                 continue
             source = plan["source"](name)
             if source["kind"] == "local":
+                local = Path(source["path"])
+                if (local.stat().st_size, sha256_of(local)) != (size, sha):
+                    raise SystemExit(f"{name}: {local} doesn't match the pinned size and hash")
                 say(f"  {name}: verified; uploading")
                 api.upload_file(path_or_fileobj=str(source["path"]), path_in_repo=name, repo_id=repo, commit_message=f"Add {name}")
                 continue
@@ -501,6 +675,8 @@ def main():
     parser.add_argument("--tmpdir")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--only", help="publish just this repo, e.g. kusema/onnxruntime")
+    parser.add_argument("--local-ai", action="store_true", help="only the built-in local AI repos (llama.cpp and the GGUF models)")
+    parser.add_argument("--qwen9b", help="the Qwen3.5 9B GGUF built by the recipe, to upload it the first time")
     args = parser.parse_args()
 
     tmp = args.tmpdir or tempfile.mkdtemp(prefix="kusema-mirror-")
@@ -511,7 +687,8 @@ def main():
 
     api = HfApi()
     say(f"Publishing as {api.whoami().get('name')}")
-    all_plans = list(plans(tmp, args.verify_only))
+    all_plans = [] if args.local_ai else list(plans(tmp, args.verify_only))
+    all_plans += list(local_ai_plans(args.qwen9b))
     if args.only:
         all_plans = [p for p in all_plans if p["repo"] == args.only]
     for plan in all_plans:

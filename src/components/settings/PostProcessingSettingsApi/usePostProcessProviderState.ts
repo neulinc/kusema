@@ -2,9 +2,13 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSettings } from "../../../hooks/useSettings";
 import {
+  BUILT_IN_ID,
+  providerLabel,
+  isExternalLocalProvider,
   isKeyOptional,
   isLocalProvider,
   localFirst,
+  providerGroups,
 } from "@/lib/localProviders";
 import { isHidden, useAdminPolicy } from "@/lib/cloudProviders";
 import {
@@ -15,13 +19,18 @@ import {
 import type { ModelOption } from "./types";
 import type { DropdownOption } from "../../ui/Dropdown";
 
+/** The "More providers…" entry at the end of the list. */
+const MORE_OPTION = "__more_providers";
+
 type PostProcessProviderState = {
   providerOptions: DropdownOption[];
   selectedProviderId: string;
   selectedProvider: PostProcessProvider | undefined;
   isCustomProvider: boolean;
-  /** Ollama or LM Studio on this computer: no key, and a running check. */
+  /** On this computer (built-in, Ollama or LM Studio): no key. */
   isLocalProvider: boolean;
+  /** Kusema's built-in local AI: its own panel instead of a model list. */
+  isBuiltIn: boolean;
   /** Bumped to check a local provider again. */
   localCheck: number;
   isAppleProvider: boolean;
@@ -90,29 +99,51 @@ export const usePostProcessProviderState = (): PostProcessProviderState => {
   // Kusema: the private ones first, and labelled so; none the administrator
   // hid (unless it's the one already chosen, so the choice stays visible).
   const policy = useAdminPolicy();
+  const [showMore, setShowMore] = useState(false);
   const providerOptions = useMemo<DropdownOption[]>(() => {
-    return localFirst(
+    const visible = localFirst(
       providers.filter(
         (p) => !isHidden(policy, p.id) || p.id === selectedProviderId,
       ),
-    ).map((provider) =>
+    );
+    const { main, more } = providerGroups(
+      visible,
+      selectedProviderId,
+      (settings?.post_process_api_keys ?? {}) as Record<string, string>,
+    );
+    const options = (showMore ? [...main, ...more] : main).map((provider) =>
       isLocalProvider(provider.id)
         ? {
             value: provider.id,
-            label: t("settings.postProcessing.api.provider.localName", {
-              name: provider.label,
-            }),
+            // The built-in's own name already says "on this computer".
+            label:
+              provider.id === BUILT_IN_ID
+                ? providerLabel(provider, t)
+                : t("settings.postProcessing.api.provider.localName", {
+                    name: provider.label,
+                  }),
             description: t("settings.postProcessing.api.provider.private"),
           }
         : { value: provider.id, label: provider.label },
     );
-  }, [providers, t, policy, selectedProviderId]);
+    if (!showMore && more.length > 0)
+      options.push({
+        value: MORE_OPTION,
+        label: t("settings.postProcessing.api.provider.more"),
+        description: more.map((p) => p.label).join(", "),
+      });
+    return options;
+  }, [providers, t, policy, selectedProviderId, showMore, settings]);
 
   const handleProviderSelect = useCallback(
     async (providerId: string) => {
       // Clear error state on any selection attempt (allows dismissing the error)
       setAppleIntelligenceUnavailable(false);
 
+      if (providerId === MORE_OPTION) {
+        setShowMore(true);
+        return;
+      }
       if (providerId === selectedProviderId) return;
 
       // Check Apple Intelligence availability before selecting
@@ -140,6 +171,7 @@ export const usePostProcessProviderState = (): PostProcessProviderState => {
 
         // A local provider is checked by LocalProviderStatus instead.
         if (isLocalProvider(provider?.id)) return;
+        // (The built-in local AI has its own panel.)
         if (isKeyOptional(provider?.id) ? hasBaseUrl : hasApiKey) {
           void fetchPostProcessModels(providerId);
         }
@@ -212,7 +244,7 @@ export const usePostProcessProviderState = (): PostProcessProviderState => {
 
   const handleRefreshModels = useCallback(() => {
     if (isAppleProvider) return;
-    if (isLocalProvider(selectedProviderId)) {
+    if (isExternalLocalProvider(selectedProviderId)) {
       setLocalCheck((n) => n + 1);
       return;
     }
@@ -269,6 +301,7 @@ export const usePostProcessProviderState = (): PostProcessProviderState => {
     selectedProvider,
     isCustomProvider,
     isLocalProvider: isLocalProvider(selectedProvider?.id),
+    isBuiltIn: selectedProvider?.id === BUILT_IN_ID,
     localCheck,
     isAppleProvider,
     appleIntelligenceUnavailable,

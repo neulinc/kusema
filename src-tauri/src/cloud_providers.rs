@@ -55,21 +55,24 @@ pub fn providers() -> Vec<PostProcessProvider> {
     ]
 }
 
-/// The list's order: on this computer first, then the cloud providers Kusema
-/// recommends, then the rest as Handy had them, Custom last.
+/// The list's order: on this computer first (Kusema's built-in, Ollama, LM
+/// Studio), then the cloud providers shown by default, then those under
+/// "More providers" (`MORE_PROVIDER_IDS` in `src/lib/localProviders.ts`:
+/// Groq, Cerebras, Z.AI and Custom), Custom last.
 const ORDER: &[&str] = &[
+    crate::local_ai::PROVIDER_ID,
     "ollama",
     "lmstudio",
     "anthropic",
-    DEEPSEEK_ID,
-    GEMINI_ID,
     OPENAI_ID,
-    "zai",
+    GEMINI_ID,
+    DEEPSEEK_ID,
+    "bedrock_mantle",
     "openrouter",
+    "apple_intelligence",
     "groq",
     "cerebras",
-    "apple_intelligence",
-    "bedrock_mantle",
+    "zai",
 ];
 
 fn rank(id: &str) -> usize {
@@ -218,18 +221,21 @@ mod tests {
     }
 
     #[test]
-    fn local_first_then_anthropic_deepseek_gemini_openai() {
+    fn local_first_then_the_main_cloud_providers() {
         let settings = get_default_settings();
         let ids = ids(&settings);
         assert_eq!(
-            &ids[..6],
+            &ids[..9],
             [
+                "kusema_local",
                 "ollama",
                 "lmstudio",
                 "anthropic",
-                "deepseek",
+                "openai",
                 "gemini",
-                "openai"
+                "deepseek",
+                "bedrock_mantle",
+                "openrouter",
             ]
         );
         assert_eq!(ids.last().map(String::as_str), Some("custom"));
@@ -253,8 +259,8 @@ mod tests {
             .insert("openai".into(), "sk-keep".into());
         assert!(apply(&mut settings));
         assert_eq!(
-            &ids(&settings)[2..6],
-            ["anthropic", "deepseek", "gemini", "openai"]
+            &ids(&settings)[3..7],
+            ["anthropic", "openai", "gemini", "deepseek"]
         );
         assert_eq!(settings.post_process_api_keys["openai"], "sk-keep");
         // Running again changes nothing.

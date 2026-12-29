@@ -2,6 +2,8 @@
 
 export type OnboardingStep =
   | "welcome"
+  | "role"
+  | "recommend"
   | "permissions"
   | "microphone"
   | "practice"
@@ -10,6 +12,8 @@ export type OnboardingStep =
 
 export const SETUP_STEPS: OnboardingStep[] = [
   "welcome",
+  "role",
+  "recommend",
   "permissions",
   "microphone",
   "practice",
@@ -20,9 +24,20 @@ export const SETUP_STEPS: OnboardingStep[] = [
 export const ENGLISH_MODEL = "parakeet-unified-en-0.6b";
 export const OTHER_LANGUAGES_MODEL = "parakeet-tdt-0.6b-v3";
 
-/** The screens to show. Permissions only when something needs granting. */
-export const visibleSteps = (permissionsNeeded: boolean): OnboardingStep[] =>
-  SETUP_STEPS.filter((s) => s !== "permissions" || permissionsNeeded);
+/**
+ * The screens to show. Permissions only when something needs granting; the
+ * AI assistant screen only when Customize chose another AI (cloud, Ollama
+ * or LM Studio) instead of the recommendation.
+ */
+export const visibleSteps = (
+  permissionsNeeded: boolean,
+  otherAi = false,
+): OnboardingStep[] =>
+  SETUP_STEPS.filter(
+    (s) =>
+      (s !== "permissions" || permissionsNeeded) &&
+      (s !== "assistant" || otherAi),
+  );
 
 /** A saved step that no longer shows falls back to the first screen. */
 export const resolveStep = (

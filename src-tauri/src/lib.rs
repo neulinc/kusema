@@ -20,11 +20,13 @@ mod dictation;
 mod download_manifest;
 pub mod engine_supervisor;
 mod glow;
+mod hardware;
 mod helpers;
 mod input;
 mod kusema_key;
 mod language_detection;
 mod llm_client;
+mod local_ai;
 mod local_providers;
 mod managers;
 mod meetings;
@@ -255,6 +257,8 @@ fn initialize_core_logic(app_handle: &AppHandle) {
     app_handle.manage(history_manager.clone());
     app_handle.manage(tray::TrayState::new());
     app_handle.manage(TranscriptionJobManager::new(app_handle));
+    // Kusema built-in local AI: nothing starts until a request needs it.
+    local_ai::init(app_handle);
     // Kusema Meetings: opened on first use; at startup only checks for
     // meetings a crash interrupted (if Meetings has ever been used).
     match meetings::MeetingsManager::new(app_handle) {
@@ -752,6 +756,19 @@ pub fn run(cli_args: CliArgs) {
             setup::first_wins::dismiss_first_wins,
             setup::local_ai::detect_local_ai,
             setup::local_ai::detect_local_provider,
+            setup::smart::check_hardware,
+            setup::smart::get_setup_recommendation,
+            setup::smart::apply_setup_choices,
+            setup::smart::set_settings_mode,
+            setup::smart::measure_speech_speed,
+            setup::smart::run_skip_setup,
+            setup::smart::approve_setup_downloads,
+            local_ai::get_local_ai_status,
+            local_ai::download_local_ai_model,
+            local_ai::cancel_local_ai_download,
+            local_ai::delete_local_ai_model,
+            local_ai::select_local_ai_model,
+            local_ai::get_correction_model,
             setup::mic_test::start_mic_test,
             setup::mic_test::stop_mic_test,
             mic_check::start_mic_check,
@@ -1019,6 +1036,8 @@ pub fn run(cli_args: CliArgs) {
         .typ::<meetings::MeetingEndReason>()
         .typ::<meetings::assist::NotesEvent>()
         .typ::<meetings::assist::AccuracyEvent>()
+        .typ::<local_ai::MemoryNotice>()
+        .typ::<local_ai::LocalAiProgress>()
         .events(collect_events![
             managers::history::HistoryUpdatePayload,
             managers::transcription_jobs::TranscriptionJob,

@@ -29,7 +29,12 @@
     "privacy": "Gizlilik",
     "vocabulary": "Sözcük dağarcığı",
     "label": "Ayar bölümleri",
-    "meetings": "Toplantılar"
+    "meetings": "Toplantılar",
+    "mode": {
+      "label": "Ayarlar görünümü",
+      "simple": "Basit",
+      "advanced": "Gelişmiş"
+    }
   },
   "onboarding": {
     "customModelDescription": "Resmi olarak desteklenmiyor",
@@ -308,7 +313,75 @@
           "askScreen": "Ekranım hakkında sor"
         },
         "typeToKusema": "Bunun yerine soru yazmak için:"
+      },
+      "role": {
+        "title": "En çok hangi alanda çalışıyorsunuz?",
+        "sub": "Kusema sözcük dağarcığını ve toplantı notlarını buna göre ayarlar. Her şeyi daha sonra değiştirebilirsiniz.",
+        "law": {
+          "name": "Hukuk",
+          "what": "Hukuk terimleri, müvekkil kabulü, faturalanabilir süre"
+        },
+        "healthcare": {
+          "name": "Sağlık",
+          "what": "Tıbbi terimler, SOAP ve DAP notları"
+        },
+        "student": {
+          "name": "Öğrenci",
+          "what": "Ders notları ve cevabı vermek yerine açıklayan bir Asistan"
+        },
+        "general": {
+          "name": "Başka bir şey",
+          "what": "Genel toplantı notları"
+        }
+      },
+      "recommend": {
+        "checking": "Bilgisayarınız kontrol ediliyor...",
+        "nothingSent": "Hiçbir şey hiçbir yere gönderilmez.",
+        "title": "Önerimiz şu",
+        "computer": "Bu bilgisayar: {{ram}} GB bellek, {{cpu}} ({{threads}} iş parçacığı).",
+        "gpu": "Grafik: {{gpu}}, {{vram}} GB.",
+        "tier": {
+          "gpu": "Bilgisayarınızda yapay zekâyı hızlı çalıştırabilen bir ekran kartı var.",
+          "strong": "Bilgisayarınız yapay zekâyı kendi başına çalıştıracak kadar güçlü, biraz yavaş da olsa.",
+          "standard": "Bilgisayarınız dikte ve toplantıları iyi kaldırır ve küçük bir yapay zekâ çalıştırabilir.",
+          "basic": "Bilgisayarınız dikteyi iyi kaldırır. Yapay zekâ özellikleri için en iyisi bulut yapay zekâsıdır."
+        },
+        "speech": "Konuşma tanıma: {{model}}",
+        "speechDefault": "dilinize uygun model",
+        "speedCheck": "İndirildikten sonra Kusema bu bilgisayarın hızını ölçer ve canlı toplantılar geride kalmasın diye daha hızlı bir modele geçebilir.",
+        "accuracy": "Toplantı doğruluk geçişi ({{size}})",
+        "accuracyNote": "Toplantı dökümlerini daha doğru yapar. Her toplantıdan sonra çalışır ve biraz zaman alır.",
+        "ai": {
+          "title": "Bu bilgisayardaki yapay zekâ: {{model}} ({{size}})",
+          "none": "Şimdilik yapay zekâ yok",
+          "other": "Başka bir yapay zekâ: bulut sağlayıcı, Ollama veya LM Studio",
+          "otherNote": "Alıştırmadan sonra ayarlayacaksınız.",
+          "choose": "Yapay zekâyı seçin",
+          "basic": "Bu bilgisayar bulut yapay zekâsına daha uygun. Ayarlar → Yapay Zekâ Sağlayıcısı bölümünden ekleyebilirsiniz.",
+          "memory": "En küçük yerleşik yapay zekâ yaklaşık {{need}} GB boş bellek gerektirir; bu bilgisayarda şu anda {{free}} GB boş.",
+          "disk": "Yerleşik yapay zekâ için yeterli boş disk alanı yok.",
+          "policy": "Bu bilgisayarın yapay zekâsını yöneticiniz seçti.",
+          "unsupported": "Yerleşik yapay zekâ bu sistemde henüz kullanılamıyor.",
+          "fullNotes": "Tam toplantı notları yazar. Hiçbir şey bu bilgisayardan çıkmaz.",
+          "extractNotes": "Dikteleri düzenler ve soruları yanıtlar. Toplantı notları dökümden kelimesi kelimesine alıntılanan önemli satırlardır; yazılı özetler için daha büyük bir model veya bulut yapay zekâsı gerekir. Hiçbir şey bu bilgisayardan çıkmaz.",
+          "usEu": "ABD/AB'li bir geliştiriciden; model kökeni kuralları olan kuruluşlar için."
+        },
+        "privileged": "Privileged modu: tüm bulut yapay zekâsını engelle",
+        "privilegedNote": "Bu bilgisayarda kalması gereken konular için. İstediğiniz zaman kapatabilirsiniz.",
+        "privilegedOff": "Kapalı kalıyor: geriye kalacak yapay zekâ tam toplantı notları yazmıyor. Gerekirse Ayarlar → Gizlilik bölümünden açın.",
+        "droppedForDisk": "Yeterli boş disk alanı olmadığı için bazı isteğe bağlı indirmeler atlandı.",
+        "battery": "Uzun toplantı notları bilgisayar prize takılıyken en iyi sonucu verir.",
+        "drafts": "Yapay zekâ notları taslaktır. Dökümle karşılaştırın.",
+        "customize": "Özelleştir",
+        "hideChoices": "Seçenekleri gizle",
+        "accept": "{{size}} indir ve devam et"
       }
+    },
+    "skipSetup": {
+      "title": "{{size}} model indirilsin mi?",
+      "description": "Kusema'yı yöneticiniz ayarladı. Dikte ve yapay zekâ bu indirmelere ihtiyaç duyar.",
+      "download": "İndir",
+      "notNow": "Şimdi değil"
     }
   },
   "modelTable": {
@@ -982,7 +1055,8 @@
           "title": "Sağlayıcı",
           "description": "OpenAI veya Anthropic uyumlu bir sağlayıcı seçin.",
           "localName": "{{name}} (bu bilgisayarda)",
-          "private": "Gizli: bu bilgisayarda kalır"
+          "private": "Gizli: bu bilgisayarda kalır",
+          "more": "Diğer sağlayıcılar..."
         },
         "apiFormat": {
           "title": "API Biçimi",
@@ -1047,6 +1121,26 @@
           "okModel": "Bağlandı. Bu bölgedeki modeller: {{count}}. Seçilen model yanıt verdi.",
           "openWeight": "DeepSeek ve Qwen gibi diğer geliştiricilerin modelleri, AWS'nin sahip olduğu ve işlettiği, geliştiricinin erişemediği hesaplarda çalışır ve AWS içeriğinizi onlarla paylaşmaz.",
           "claudeAccess": "Bedrock'taki Claude modelleri, AWS hesabınızda Anthropic model erişimi gerektirir. Ticari bölgelerde çoğu hesap için ilk kullanımda etkinleşir; Bedrock bir Claude modelinin hesabınız için kullanılamadığını söylerse AWS'nin bunu sizin için etkinleştirmesi gerekir (AWS GovCloud'da: Bedrock konsolu → Bedrock configurations → Model access)."
+        },
+        "builtIn": {
+          "intro": "Bu bilgisayarda çalışır. Hiçbir şey hiçbir yere gönderilmez.",
+          "unsupported": "Yerleşik yapay zekâ bu sistemde henüz kullanılamıyor.",
+          "fullNotes": "Tam toplantı notları yazar.",
+          "extractNotes": "Toplantı notları dökümden alıntılanan önemli satırlardır, özet değildir.",
+          "usEu": "ABD/AB'li bir geliştiriciden; model kökeni kuralları olan kuruluşlar için.",
+          "noCorrection": "Döküm düzeltme için kullanılmaz.",
+          "tooBig": "Yaklaşık {{need}} GB boş bellek gerekir; şu anda {{free}} GB boş.",
+          "notAllowed": "Yöneticiniz izin vermiyor.",
+          "running": "Çalışıyor ({{context}}k bağlam).",
+          "download": "İndir ({{size}})",
+          "downloading": "İndiriliyor...",
+          "downloadingPercent": "İndiriliyor: %{{percent}}",
+          "cancel": "İptal",
+          "delete": "Sil",
+          "runtime": "İlk indirme yapay zekâ motorunu da içerir ({{size}}).",
+          "correctionUses": "Döküm düzeltme {{model}} kullanır.",
+          "correctionUnavailable": "Döküm düzeltme kullanılamıyor: seçili model bunun için kullanılmaz. Düzeltme için Qwen3.5 4B'yi indirin.",
+          "name": "Yerleşik (bu bilgisayarda)"
         }
       },
       "prompts": {
@@ -1312,7 +1406,7 @@
           "button": "Handy'yi görüntüle"
         },
         "nvidiaLicense": "NVIDIA Open Model License",
-        "models": "Konuşma ve ses modelleri ({{count}})",
+        "models": "Konuşma, ses ve yapay zekâ modelleri ({{count}})",
         "components": "Açık kaynak bileşenler ({{count}})",
         "notices": "Lisansların tam metinleri",
         "loading": "Yükleniyor..."
@@ -1607,6 +1701,27 @@
       "label": "Canlı önizleme",
       "description": "Konuşurken sözlerinizi hapta gösterir. Yazılan değişmez. Parakeet Unified veya Nemotron Streaming gibi canlı metin veren bir model gerekir.",
       "autoOff": "Bu bilgisayar yetişemediği için kapatıldı. Yeniden denemek için açın."
+    },
+    "rerun": {
+      "group": "Kurulum",
+      "title": "Kurulumu yeniden çalıştır",
+      "description": "Bilgisayarı yeniden kontrol eder ve değişiklik önerir. Siz uygulayana kadar hiçbir şey değişmez.",
+      "button": "Kurulumu yeniden çalıştır...",
+      "check": "Bu bilgisayarı kontrol et",
+      "cancel": "İptal",
+      "apply": "Uygula",
+      "nothing": "Ayarlarınız zaten önerilerle aynı.",
+      "changes": "Değişecekler",
+      "fromTo": "{{from}} → {{to}}",
+      "untouched": "Toplantılarınız, geçmişiniz, sözcükleriniz ve anahtarlarınız etkilenmez.",
+      "speech": "Konuşma tanıma",
+      "ai": "Yapay zekâ",
+      "builtIn": "Bu bilgisayarda: {{model}}",
+      "template": "Toplantı şablonu ve sözcük paketi",
+      "accuracy": "Toplantı doğruluk geçişi",
+      "privileged": "Privileged modu",
+      "on": "Açık",
+      "off": "Kapalı"
     }
   },
   "footer": {
@@ -1652,7 +1767,13 @@
     "modelLoadFailedUnknown": "bilinmeyen model",
     "pasteFailedTitle": "Metin yapıştırılamadı",
     "pasteFailed": "Metin etkin uygulamaya yapıştırılamadı.",
-    "transcriptionFailedTitle": "Transkripsiyon başarısız oldu"
+    "transcriptionFailedTitle": "Transkripsiyon başarısız oldu",
+    "localAi": {
+      "refusedTitle": "Yapay zekâ modeli için yeterli bellek yok",
+      "refused": "Bu yapay zekâ modeli yaklaşık {{need}} GB boş bellek gerektirir; bu bilgisayarda şu anda {{free}} GB boş. Bazı programları kapatıp yeniden deneyin veya Ayarlar → Yapay Zekâ Sağlayıcısı bölümünden daha küçük bir model seçin.",
+      "stoppedTitle": "Yapay zekâ modeli durduruldu",
+      "stopped": "Bilgisayarın belleği azaldığı için Kusema yapay zekâ modelini durdurdu. Çalışmanız güvende. Bazı programları kapatıp yeniden deneyin veya daha küçük bir model seçin."
+    }
   },
   "appLanguage": {
     "title": "Uygulama Dili",
