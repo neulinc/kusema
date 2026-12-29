@@ -5,8 +5,7 @@ use crate::settings::{get_settings, write_settings, ModelUnloadTimeout};
 use serde::Serialize;
 use specta::Type;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, State};
 
 #[derive(Serialize, Type)]
 pub struct ModelLoadStatus {
@@ -84,6 +83,23 @@ pub async fn debug_dictate_wav(
     if !crate::portable::is_debug_isolated() {
         return Err("Only available in an isolated debug run.".into());
     }
+    #[cfg(debug_assertions)]
+    return dictate_wav(app, path, cleanup).await;
+    #[cfg(not(debug_assertions))]
+    {
+        let _ = (app, path, cleanup);
+        Err("Only available in an isolated debug run.".into())
+    }
+}
+
+#[cfg(debug_assertions)]
+async fn dictate_wav(
+    app: AppHandle,
+    path: String,
+    cleanup: bool,
+) -> Result<DebugDictation, String> {
+    use std::time::{Duration, Instant};
+    use tauri::Manager;
     let tm = app
         .try_state::<Arc<TranscriptionManager>>()
         .ok_or("The speech engine isn't ready")?
@@ -129,7 +145,9 @@ pub async fn debug_dictate_wav(
     })
 }
 
+#[cfg(debug_assertions)]
 fn tm_model(app: &AppHandle) -> Option<String> {
+    use tauri::Manager;
     app.try_state::<Arc<TranscriptionManager>>()
         .and_then(|tm| tm.get_current_model())
 }
