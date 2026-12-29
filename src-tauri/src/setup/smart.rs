@@ -873,8 +873,9 @@ async fn skip_setup_once(app: AppHandle) -> SkipSetupStatus {
             s.post_process_enabled = true;
         }
         // Without ApproveDownloads the accuracy model waits for the user's
-        // yes too (given with the others, in approve_setup_downloads).
-        if !policy.approve_downloads {
+        // yes too (given with the others, in approve_setup_downloads),
+        // unless the administrator's MeetingsAccuracyPass approved it.
+        if !policy.approve_downloads && policy.meetings_accuracy_pass != Some(true) {
             s.meetings.accuracy_download_approved = false;
         }
         if let Some(model) = &rec.speech.model {
