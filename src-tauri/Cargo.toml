@@ -1,6 +1,6 @@
 [package]
 name = "handy"
-version = "0.6.0-beta.2"
+version = "0.6.0-beta.3"
 description = "Kusema"
 authors = ["Neulinc", "cjpais"]
 edition = "2021"
