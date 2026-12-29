@@ -371,7 +371,7 @@ Kusema's per-meeting consent reminder is our own work.
 
 ## 3. Mac and Linux
 
-There is no `docs/portability-report.md` in Kusema, so these are listed directly.
+Listed directly here; the full Linux plan is in `docs/portability-report.md`.
 
 Kusema and SpeakoFlow already share most of Handy's platform code:
 
