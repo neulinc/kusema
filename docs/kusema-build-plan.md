@@ -282,6 +282,7 @@ If the build fails, open Claude Code in the folder and paste:
 | Next    | Kusema Meetings, in three stages (see [Roadmap after 0.5.5](#roadmap-after-055)); Stage 1 in 0.6.0-beta.1, Stage 2 in 0.6.0-beta.2, then Stage 3; then Smart setup |
 | v0.6.0  | Signed Windows launch (Azure Artifact Signing), with Meetings as the headline                                                                                      |
 | Then    | Linux beta (X11 first, Wayland best effort; AppImage and .deb), then the Mac port; see [Platform plan](#platform-plan)                                             |
+| Later   | Kusema Server, a separate project (`neulinc/kusema-server`); see [Kusema Server](#kusema-server-separate-project-after-v060-and-the-linux-beta)                    |
 | v0.6.x  | Quick wins; then Kusema for Firms, Ask your knowledge base (KB1–KB3)                                                                                               |
 | Launch  | Launch gate: model hosting ✅, Windows code signing, product page, launch                                                                                          |
 
@@ -325,6 +326,8 @@ Agreed 2026-11-26. Steps 11e and 12 below still stand; their items are scheduled
 
 ### Smart setup (before the v0.6.0 launch)
 
+**Designed and approved; being built.** The design, with the decisions of 2026-12-29 (extract mode for notes on models below a 30B-class, the facts check, the correction-pass rules, Qwen3.5 4B by default with 9B, Ministral 3 8B and Qwen3.6 35B-A3B under Customize, and the memory safeguard), is [smart-setup-design.md](smart-setup-design.md); the measurements are [smart-setup-benchmark.md](smart-setup-benchmark.md). The sketch below is the original plan, kept for the record.
+
 One question, then sensible defaults, so a new user doesn't face a page of choices.
 
 - **The question:** "What will you use Kusema for?" — Law, Healthcare, Student, or General.
@@ -359,7 +362,30 @@ From now on, new platform-specific code goes behind a platform interface, with t
 
 Linux-release blockers are listed in `docs/releasing.md` ("Before the first Linux release"), starting with the zbus advisory RUSTSEC-2026-0724 (fixed in Cargo.lock by 5.19.1; a temporary audit ignore stays until RustSec lists 5.19.1 as patched).
 
-**Not planned:** meeting bots, SOC 2 or ISO certification, a BAA, SSO/SCIM, cloud sync or workspaces, mobile apps, and direct cloud-drive APIs for now (the Proton SDK isn't ready for third parties).
+Linux and Mac are platform targets of this repository, not separate projects.
+
+**Not planned:** meeting bots, SOC 2 or ISO certification, a BAA, SSO/SCIM, cloud sync or workspaces, mobile apps (apart from the Kusema Server phone companion, later), and direct cloud-drive APIs for now (the Proton SDK isn't ready for third parties).
+
+### Kusema Server (separate project, after v0.6.0 and the Linux beta)
+
+Decided 2026-12-29. A separate future project, in its own repository (`neulinc/kusema-server`), started after the v0.6.0 Windows launch and the Linux beta. It takes in the earlier "private AI gateway" idea: one server in the firm's office that the Kusema apps on its computers use instead of each computer running large models or reaching cloud AI on its own.
+
+**First version:**
+
+- **Shared large models**, so every computer gets full notes, questions and the correction pass. Planned default model: **Qwen3.6 35B-A3B** (already pinned and mirrored at `kusema/Qwen3.6-35B-A3B-GGUF`).
+- **Heavy transcription, opt-in:** the accuracy pass (and later diarization) run on the server when the user or IT chooses it.
+- **Firm-wide knowledge base** with per-matter permissions (the shared index from KB3).
+- **Private SearXNG** for web search that doesn't leave the firm's control.
+- **Model and update cache** with IT-approved rollout: computers download models and app updates from the server, and only versions IT approved.
+- **Central settings** through a web page, delivered to the apps as policies.
+
+**Later:** encrypted meeting backup with recovery keys held by the firm; central API keys with spending caps; a firm-wide privacy report (the ledger, combined); a Clio/MyCase hub; a usage dashboard; a dictation-review workflow (for example, an assistant reviewing a lawyer's dictation); a phone companion app.
+
+**Security from day one:** encrypted connections on the office network, device enrollment, sign-in for each user, encryption at rest, and audit logs.
+
+**The app–server API contract is specified in this repository first** (a document beside this plan, then tests against it), so the app and the server are built to the same contract and the app keeps working without a server.
+
+**In the app now:** Smart setup leaves room for "Your organization's Kusema Server" as the preferred option once it exists (only the speech model stays on the computer), and the policy name `OrganizationServerUrl` is reserved but not read ([smart-setup-design.md](smart-setup-design.md), section 2a).
 
 ---
 
