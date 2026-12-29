@@ -1207,6 +1207,20 @@ async getModelLoadStatus() : Promise<Result<ModelLoadStatus, string>> {
 async getLanguageStatus(modelId: string) : Promise<LanguageStatus> {
     return await TAURI_INVOKE("get_language_status", { modelId });
 },
+/**
+ * Isolated debug runs only (`scripts/dev_isolated.py`): dictation of a
+ * 16 kHz mono WAV through the real pipeline (speech model, then AI cleanup
+ * when asked), for end-to-end checks without a microphone. Opens no
+ * recorder, pastes nothing and touches no clipboard: it returns the text.
+ */
+async debugDictateWav(path: string, cleanup: boolean) : Promise<Result<DebugDictation, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("debug_dictate_wav", { path, cleanup }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async unloadModelManually() : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("unload_model_manually") };
@@ -2806,7 +2820,13 @@ settings_mode?: SettingsMode | null;
 /**
  * Kusema smart setup: the role picked in setup.
  */
-setup_role?: Role | null }
+setup_role?: Role | null; 
+/**
+ * Kusema: how long AI cleanup of one dictation takes with each
+ * built-in model on this computer (ms), measured once after its
+ * download and updated by real cleanups. Shown next to the switch.
+ */
+local_ai_cleanup_ms?: Partial<{ [key in string]: number }> }
 /**
  * One style and the programs it's for.
  */
@@ -3000,6 +3020,10 @@ instructions: string }
  * it, and the Privacy page's "0 bytes" rests on that.
  */
 export type DataKind = "text" | "image" | "none"
+/**
+ * What `debug_dictate_wav` did, with timings in ms.
+ */
+export type DebugDictation = { model: string | null; text: string; cleaned: string | null; load_ms: number; transcribe_ms: number; cleanup_ms: number | null }
 /**
  * Requests to one destination.
  */
@@ -3312,7 +3336,12 @@ fitting: string[];
 /**
  * Chosen by the LocalAIModel policy.
  */
-by_policy: boolean }
+by_policy: boolean; 
+/**
+ * AI cleanup of dictation on by default: only where the model runs on
+ * a graphics card, fast enough not to hold up each dictation.
+ */
+cleanup_on: boolean }
 export type LocalAiProgress = { model: string; downloaded: number; total: number; bytes_per_sec: number | null }
 export type LocalAiStatus = { found: boolean; 
 /**
@@ -3885,7 +3914,11 @@ accuracy: boolean | null;
 /**
  * A built-in model to use for AI, or "" for none.
  */
-local_ai_model: string | null; privileged: boolean | null }
+local_ai_model: string | null; privileged: boolean | null; 
+/**
+ * AI cleanup of dictation on or off.
+ */
+ai_cleanup: boolean | null }
 /**
  * Where "Set up" goes.
  */

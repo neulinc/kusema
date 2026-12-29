@@ -186,6 +186,7 @@ The 4B picks transcript lines and quotes them under the template's headings; Kus
 - **Wrong items: placement, not content.** The 4B files lines by speaker more than by meaning. On the SOAP visit it put the patient's lines under Subjective and most of the clinician's under Objective, including the metformin change (Plan), and put "Sounds good." under Assessment. Short answers ("No.") are quoted without the question they answer.
 - **It quotes too much.** Run 1 quoted nearly the whole visit (55 of 57 lines) and the whole strategy call. Run 2 asks for "at most about a third of the lines": the visit halved, but the 4B ignored the number on the two long meetings (58 and 71 lines). The number stays in the prompt; it is not a fix.
 - **Repeats removed.** Run 1 quoted 18 lines twice under different headings. Kusema now keeps a repeated line only under the later heading (the template's conclusions: Plan, Next steps, Action items).
+- **Length is now capped in code:** at most 6 lines under each heading, the ones most relevant to that heading (its own words and cue words, numbers and dates, commitments; short filler counts against a line), on a tie the model's order. A line cut under one heading can still stay under another the model also put it under. The verbatim check and the facts check are unchanged.
 - **Conclusion:** extract mode is safe (no invented content) but rough (long, loosely sorted). The "Draft, check against the transcript" line is needed; full notes stay with a 30B-class model or cloud AI, as decided.
 
 ### Correction pass with the review rules
@@ -209,6 +210,26 @@ Five fictional dictations, each sent twice, with today's default cleanup prompt 
 
 - **Quality: instructions first is better.** With the transcript first, the 4B treated a dictated request as an instruction to itself. With the instructions first it cleaned the text it was given. Kept.
 - **Speed: no gain on Qwen3.5.** The expected saving came from reusing the instructions between requests. Qwen3.5's hybrid (recurrent) layers let llama.cpp reuse only an identical prompt, not a shared start, so every new dictation reads the whole prompt (about 6 s of the 7–8 s). The "same dictation again" speed-up with the transcript first is only that identical-prompt reuse; it doesn't happen in real use. This run measured the prompt at about 300 tokens, against the 600 estimated in step 1, which is why a dictation takes 7–8 s here rather than 20 s. A shorter default prompt is the remaining way to speed cleanup up on CPU.
+
+## End-to-end run in the app (before v0.6.0-beta.3)
+
+Measured 2026-12-29 in an isolated debug build on the same computer: first-run setup simulated as a Standard computer (16 GB, 6 threads, 11 GB free), role Law, recommendation accepted. Downloads came from the pinned mirrors and were checked against their SHA-256. Dictation used fictional speech (Windows text-to-speech) through a debug-only command, with no microphone.
+
+| Step                                                                | Time                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Speech model (Parakeet English, 697 MB), Accept to ready            | 18 s alone; 30 s while the AI also downloaded (now in order) |
+| First dictation after that (13 s of speech)                         | 0.5 s                                                        |
+| Built-in AI (runtime and Qwen3.5 4B, 2.9 GB)                        | 2 min 12 s – 2 min 29 s                                      |
+| Built-in AI start (8k context, memory check passed with 11 GB free) | 7–10 s                                                       |
+| Dictation cleanup: first, with the start                            | 21 s                                                         |
+| Dictation cleanup: after that (and the timing after the download)   | 1.4–1.8 s                                                    |
+| Extract notes, Law intake (71 turns, 8 headings)                    | 3 min 9 s                                                    |
+| Basic tier speed check (Parakeet, 3 s of made-up speech)            | 0.1 s: 29.7× real time, Parakeet kept                        |
+
+- The 4B runs on this computer's GTX 1650 (llama.cpp offloads to the graphics card by itself), which is why cleanup took 1.4–1.8 s here, not the 7–8 s measured on the processor. The figure next to the switch is what each computer measures.
+- Cleanup turned "Thursday, no sorry, Wednesday at 10 can you send her…" into "…to Wednesday at 10. Please send her…" and added nothing.
+- Extract notes: every line verbatim; the cap cut three headings to 6 lines (from 8, 7 and 10). Placement is still rough (the client's age under contact details).
+- Found and fixed in this run: the AI downloaded alongside the speech model (setup now waits for the speech model); cleanup did nothing with no prompt picked (it now uses the default); SkipSetup ran twice under React's development double run and started each download twice (now once per launch); the SkipSetup download question was sent before the page could show it (now asked once the app has drawn); SkipSetup without ApproveDownloads had already approved the accuracy model's download (now only with the others).
 
 ## Appendix: the 35B run (not safe on this computer; not used for decisions)
 

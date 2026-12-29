@@ -158,6 +158,7 @@ export const RerunSetup: React.FC = () => {
       accuracy: has("accuracy") ? rec.accuracy.ticked : null,
       local_ai_model: localModel,
       privileged: has("privileged") ? rec.privileged.on : null,
+      ai_cleanup: null,
     });
     if (localModel || (has("accuracy") && rec.accuracy.ticked))
       commands.approveSetupDownloads(null, localModel).catch(console.error);

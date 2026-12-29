@@ -312,7 +312,16 @@
           "ask": "Kusema fragen",
           "askScreen": "Zu meinem Bildschirm fragen"
         },
-        "typeToKusema": "Um stattdessen eine Frage zu tippen:"
+        "typeToKusema": "Um stattdessen eine Frage zu tippen:",
+        "background": {
+          "title": "Wird noch im Hintergrund heruntergeladen:",
+          "localAi": "KI auf diesem Computer",
+          "accuracy": "Genauigkeitsmodell für Besprechungen",
+          "waiting": "wartet",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Du kannst Kusema jetzt verwenden. Notizen und Bereinigung funktionieren, sobald die KI heruntergeladen ist.",
+          "noteAccuracy": "Du kannst Kusema jetzt verwenden. Besprechungen erhalten den Genauigkeitsdurchgang, sobald dies heruntergeladen ist."
+        }
       },
       "role": {
         "title": "Womit arbeiten Sie hauptsächlich?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "KI-Bereinigung",
-        "description": "Optional. Überarbeitet diktierten Text mit einem KI-Modell, wenn du die Tastenkombination für die KI-Bereinigung verwendest: korrigiert Selbstkorrekturen und Grammatik, behält deine Aussage bei und fügt nie Fakten hinzu."
+        "description": "Optional. Überarbeitet diktierten Text mit einem KI-Modell, wenn du die Tastenkombination für die KI-Bereinigung verwendest: korrigiert Selbstkorrekturen und Grammatik, behält deine Aussage bei und fügt nie Fakten hinzu.",
+        "cost": "Dauert auf diesem Computer etwa {{seconds}} Sekunden länger pro Diktat"
       },
       "muteWhileRecording": {
         "label": "Während Aufnahme stummschalten",

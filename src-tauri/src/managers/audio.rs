@@ -395,6 +395,11 @@ fn create_capture_vad(
     ))
 }
 
+/// Kusema: the device an isolated debug run asks for instead of any real
+/// one. No input device has this id, so opening fails ("not available")
+/// after listing the devices and before any audio is captured.
+const ISOLATED_RUN_NO_MICROPHONE: &str = "kusema-isolated-run-no-microphone";
+
 /// 16 kHz mono in VAD-frame chunks, from `device` (`None`: the system
 /// default). `channel` picks one zero-based input channel; `None` averages
 /// them all.
@@ -403,6 +408,13 @@ fn microphone_config(
     channel: Option<u16>,
     frames_per_chunk: usize,
 ) -> RecorderConfig {
+    // Kusema: an isolated debug run never opens the real microphone (the
+    // mic test, dictation, the mic check and meetings all open it here).
+    let device = if crate::portable::is_debug_isolated() {
+        Some(ISOLATED_RUN_NO_MICROPHONE.to_string())
+    } else {
+        device
+    };
     RecorderConfig {
         device,
         channels: channel.map_or(Channels::MixToMono, Channels::Only),

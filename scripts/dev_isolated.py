@@ -42,8 +42,12 @@ STATE = DEBUG / "isolated-run.json"
 RUN_LOG = DEBUG / "isolated-run.log"
 APP_LOG = DATA / "logs" / "handy.log"
 READY_TEXT = "Shortcuts initialized successfully"
-# Setup logs this when it opens, before any shortcut.
-FIRST_RUN_READY_TEXT = "Setup: showing first-run setup"
+# Setup logs one of these when it opens (or is skipped by policy), before
+# any shortcut.
+FIRST_RUN_READY_TEXTS = (
+    "Setup: showing first-run setup",
+    "SkipSetup: applied the policies",
+)
 START_TIMEOUT_SECS = 580
 
 REAL = Path(os.environ["APPDATA"]) / "com.neulinc.kusema"
@@ -214,7 +218,9 @@ def start(args):
         if APP_LOG.exists():
             with open(APP_LOG, encoding="utf-8", errors="replace") as handle:
                 handle.seek(offset)
-                if (FIRST_RUN_READY_TEXT if args.first_run else READY_TEXT) in handle.read():
+                text = handle.read()
+                ready = FIRST_RUN_READY_TEXTS if args.first_run else (READY_TEXT,)
+                if any(marker in text for marker in ready):
                     break
     else:
         stop_run()

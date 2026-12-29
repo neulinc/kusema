@@ -312,7 +312,16 @@
           "ask": "Kusema에게 묻기",
           "askScreen": "내 화면에 대해 묻기"
         },
-        "typeToKusema": "대신 질문을 입력하려면:"
+        "typeToKusema": "대신 질문을 입력하려면:",
+        "background": {
+          "title": "백그라운드에서 다운로드하는 중:",
+          "localAi": "이 컴퓨터의 AI",
+          "accuracy": "회의 정확도 모델",
+          "waiting": "대기 중",
+          "size": "{{done}} / {{total}}GB",
+          "noteAi": "지금 바로 Kusema를 사용할 수 있습니다. 메모와 다듬기는 AI 다운로드가 끝나면 작동합니다.",
+          "noteAccuracy": "지금 바로 Kusema를 사용할 수 있습니다. 다운로드가 끝나면 회의에 정확도 보정이 적용됩니다."
+        }
       },
       "role": {
         "title": "주로 어떤 일을 하시나요?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "AI 정리",
-        "description": "선택 사항. AI 정리 단축키를 쓰면 받아쓴 텍스트를 AI 모델로 다시 씁니다. 말을 고친 부분과 문법을 바로잡고, 뜻은 그대로 두며, 사실을 덧붙이지 않습니다."
+        "description": "선택 사항. AI 정리 단축키를 쓰면 받아쓴 텍스트를 AI 모델로 다시 씁니다. 말을 고친 부분과 문법을 바로잡고, 뜻은 그대로 두며, 사실을 덧붙이지 않습니다.",
+        "cost": "이 컴퓨터에서는 받아쓰기마다 약 {{seconds}}초가 더 걸립니다"
       },
       "muteWhileRecording": {
         "label": "녹음 중 음소거",

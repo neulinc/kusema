@@ -201,6 +201,9 @@ pub struct LocalAiOffer {
     pub fitting: Vec<String>,
     /// Chosen by the LocalAIModel policy.
     pub by_policy: bool,
+    /// AI cleanup of dictation on by default: only where the model runs on
+    /// a graphics card, fast enough not to hold up each dictation.
+    pub cleanup_on: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -395,6 +398,7 @@ pub fn recommend(
                 none_reason: None,
                 fitting,
                 by_policy,
+                cleanup_on: tier == Tier::Gpu,
             }
         }
         None => LocalAiOffer {
@@ -405,6 +409,7 @@ pub fn recommend(
             none_reason,
             fitting,
             by_policy,
+            cleanup_on: false,
         },
     };
 
@@ -425,6 +430,7 @@ pub fn recommend(
             downloaded: false,
             notes: None,
             none_reason: Some(NoLocalAi::NotEnoughDisk),
+            cleanup_on: false,
             ..local_ai
         };
         dropped_for_disk.push("local_ai".to_string());
@@ -614,6 +620,8 @@ pub struct SetupChoices {
     /// A built-in model to use for AI, or "" for none.
     pub local_ai_model: Option<String>,
     pub privileged: Option<bool>,
+    /// AI cleanup of dictation on or off.
+    pub ai_cleanup: Option<bool>,
 }
 
 pub fn apply_choices(settings: &mut AppSettings, choices: &SetupChoices, policy: &AdminPolicy) {
@@ -649,6 +657,17 @@ pub fn apply_choices(settings: &mut AppSettings, choices: &SetupChoices, policy:
     if let Some(on) = choices.privileged {
         settings.privileged_mode = on;
     }
+    if let Some(on) = choices.ai_cleanup {
+        settings.post_process_enabled = on;
+    }
+}
+
+/// Whether the AI in use is a cloud service (fast enough for AI cleanup
+/// of every dictation), not one on this computer or network.
+pub fn uses_cloud_ai(settings: &AppSettings) -> bool {
+    settings.active_post_process_provider().is_some_and(|p| {
+        p.id != crate::local_ai::PROVIDER_ID && !crate::meetings::ai::is_local(p, settings)
+    })
 }
 
 /// The administrator's DefaultAIProvider and DefaultAIModel, for a new user
@@ -723,10 +742,18 @@ pub async fn measure_speech_speed(app: AppHandle) -> Result<f32, String> {
         .clone();
     tauri::async_runtime::spawn_blocking(move || {
         let audio = test_tone_speech(3.0);
+        // The model may not be loaded yet (just downloaded): load it first,
+        // as the first run below waits for a load in progress.
+        tm.initiate_model_load();
         let _ = tm.transcribe(audio.clone()).map_err(|e| e.to_string())?;
         let started = std::time::Instant::now();
         tm.transcribe(audio).map_err(|e| e.to_string())?;
         let secs = started.elapsed().as_secs_f32().max(0.001);
+        log::info!(
+            "Setup: the speech model runs at {:.1}x real time ({} ms for 3 s)",
+            3.0 / secs,
+            (secs * 1000.0) as u32
+        );
         Ok(3.0 / secs)
     })
     .await
@@ -772,6 +799,20 @@ pub struct SkipSetupStatus {
 #[tauri::command]
 #[specta::specta]
 pub async fn run_skip_setup(app: AppHandle) -> SkipSetupStatus {
+    // Once per launch: the window may ask again (React's development double
+    // run, a reload), and a second run would apply the settings again and
+    // start every download a second time.
+    static RAN: tokio::sync::Mutex<Option<SkipSetupStatus>> = tokio::sync::Mutex::const_new(None);
+    let mut ran = RAN.lock().await;
+    if let Some(status) = ran.as_ref() {
+        return status.clone();
+    }
+    let status = skip_setup_once(app).await;
+    *ran = Some(status.clone());
+    status
+}
+
+async fn skip_setup_once(app: AppHandle) -> SkipSetupStatus {
     let policy = crate::web::admin::policy();
     let inactive = SkipSetupStatus {
         active: false,
@@ -823,10 +864,19 @@ pub async fn run_skip_setup(app: AppHandle) -> SkipSetupStatus {
                 accuracy: Some(rec.accuracy.ticked),
                 local_ai_model: rec.local_ai.model.clone(),
                 privileged: Some(rec.privileged.on),
+                ai_cleanup: Some(rec.local_ai.cleanup_on),
             },
             &policy,
         );
         apply_default_provider(&mut s, &policy);
+        if uses_cloud_ai(&s) {
+            s.post_process_enabled = true;
+        }
+        // Without ApproveDownloads the accuracy model waits for the user's
+        // yes too (given with the others, in approve_setup_downloads).
+        if !policy.approve_downloads {
+            s.meetings.accuracy_download_approved = false;
+        }
         if let Some(model) = &rec.speech.model {
             // `selected_model` holds the full model id, not the catalog id.
             let models = app.try_state::<Arc<crate::managers::model::ModelManager>>();
@@ -880,6 +930,12 @@ pub fn start_downloads(
                 None => log::warn!("Setup: speech model {id} isn't offered"),
             }
         }
+        // The speech model comes first, so dictation works as soon as
+        // possible: the setup screen starts its download itself, just before
+        // asking for these, so wait for any speech download in progress.
+        if let (Some(models), Some(_)) = (&models, &local_ai) {
+            wait_for_speech_downloads(models).await;
+        }
         if let (Some(local), Some(id)) = (
             app.try_state::<Arc<crate::local_ai::LocalAi>>(),
             local_ai.as_deref(),
@@ -902,6 +958,21 @@ pub fn start_downloads(
     });
 }
 
+/// Waits (at most 30 minutes) while a speech model downloads, including
+/// one that starts in the next second.
+async fn wait_for_speech_downloads(models: &crate::managers::model::ModelManager) {
+    let started = std::time::Instant::now();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    while models
+        .get_available_models()
+        .iter()
+        .any(|m| m.is_downloading)
+        && started.elapsed() < std::time::Duration::from_secs(30 * 60)
+    {
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    }
+}
+
 /// SkipSetup without ApproveDownloads: the user said yes to the downloads.
 #[tauri::command]
 #[specta::specta]
@@ -910,7 +981,12 @@ pub fn approve_setup_downloads(
     speech_model: Option<String>,
     local_ai_model: Option<String>,
 ) {
-    let accuracy = settings::get_settings(&app).meetings.accuracy_pass == Some(true);
+    let mut s = settings::get_settings(&app);
+    let accuracy = s.meetings.accuracy_pass == Some(true);
+    if accuracy && !s.meetings.accuracy_download_approved {
+        s.meetings.accuracy_download_approved = true;
+        settings::write_settings(&app, s);
+    }
     start_downloads(&app, speech_model, local_ai_model, accuracy);
 }
 

@@ -245,24 +245,15 @@ async fn post_process_transcription(
         return None;
     }
 
-    let selected_prompt_id = match &settings.post_process_selected_prompt_id {
-        Some(id) => id.clone(),
-        None => {
-            debug!("Post-processing skipped because no prompt is selected");
-            return None;
-        }
-    };
-
-    let prompt = match settings
-        .post_process_prompts
-        .iter()
-        .find(|prompt| prompt.id == selected_prompt_id)
-    {
+    let prompt = match selected_prompt(settings) {
         Some(prompt) => prompt.prompt.clone(),
         None => {
             debug!(
                 "Post-processing skipped because prompt '{}' was not found",
-                selected_prompt_id
+                settings
+                    .post_process_selected_prompt_id
+                    .as_deref()
+                    .unwrap_or_default()
             );
             return None;
         }
@@ -456,6 +447,71 @@ async fn post_process_transcription(
     }
 }
 
+/// The cleanup prompt: the one selected, or the first (the default, which
+/// setup writes for the role) when none was ever picked. Kusema's AI cleanup
+/// switch is on the Simple page and the prompt list isn't, so a new user
+/// turning cleanup on has no prompt selected.
+fn selected_prompt(settings: &AppSettings) -> Option<&crate::settings::LLMPrompt> {
+    match &settings.post_process_selected_prompt_id {
+        Some(id) => settings.post_process_prompts.iter().find(|p| &p.id == id),
+        None => settings.post_process_prompts.first(),
+    }
+}
+
+/// Saves how long a built-in cleanup took: averaged with the last one, or
+/// (a fresh measurement) in its place.
+fn record_cleanup_time(app: &AppHandle, model: &str, took: Duration, average: bool) {
+    let ms = took.as_millis().min(u32::MAX as u128) as u32;
+    let mut settings = get_settings(app);
+    let value = match settings.local_ai_cleanup_ms.get(model) {
+        Some(old) if average => (old + ms) / 2,
+        _ => ms,
+    };
+    settings
+        .local_ai_cleanup_ms
+        .insert(model.to_string(), value);
+    crate::settings::write_settings(app, settings);
+    let _ = app.emit(
+        "settings-changed",
+        serde_json::json!({ "setting": "local_ai_cleanup_ms" }),
+    );
+}
+
+/// A made-up dictation of typical length, for timing cleanup.
+const SAMPLE_DICTATION: &str = "um so the the client called this morning and uh \
+    she wants to move the meeting to Thursday no sorry Wednesday at ten and \
+    can you send her the updated agreement before then";
+
+/// Times AI cleanup of one dictation with a built-in model on this
+/// computer: once to load it (not counted), then once more. Runs after the
+/// model's download; the memory safeguard applies as to any request.
+pub(crate) async fn measure_local_cleanup(app: AppHandle, model: String) {
+    let mut settings = get_settings(&app);
+    settings.post_process_provider_id = crate::local_ai::PROVIDER_ID.to_string();
+    settings
+        .post_process_models
+        .insert(crate::local_ai::PROVIDER_ID.to_string(), model.clone());
+    if post_process_transcription(&settings, SAMPLE_DICTATION, None)
+        .await
+        .is_none()
+    {
+        log::info!("Built-in local AI: couldn't time cleanup with {model} now");
+        return;
+    }
+    let started = Instant::now();
+    if post_process_transcription(&settings, SAMPLE_DICTATION, None)
+        .await
+        .is_some()
+    {
+        let took = started.elapsed();
+        log::info!(
+            "Built-in local AI: cleanup of a sample dictation takes {} ms with {model}",
+            took.as_millis()
+        );
+        record_cleanup_time(&app, &model, took, false);
+    }
+}
+
 pub(crate) struct ProcessedTranscription {
     pub final_text: String,
     pub post_processed_text: Option<String>,
@@ -490,20 +546,30 @@ pub(crate) async fn process_transcription_output(
             crate::app_styles::announce(app, style);
         }
         let style = style.as_ref().map(|s| s.instruction.as_str());
+        // The built-in model's cleanup time, when it was already running (a
+        // cold start's loading time isn't the cost of a dictation).
+        let timed_model = settings
+            .active_post_process_provider()
+            .filter(|p| p.id == crate::local_ai::PROVIDER_ID)
+            .and_then(|_| {
+                settings
+                    .post_process_models
+                    .get(crate::local_ai::PROVIDER_ID)
+            })
+            .filter(|m| crate::local_ai::running_model().as_deref() == Some(m.as_str()))
+            .cloned();
+        let started = Instant::now();
         if let Some(processed_text) =
             post_process_transcription(&settings, &final_text, style).await
         {
+            if let Some(model) = timed_model {
+                record_cleanup_time(app, &model, started.elapsed(), true);
+            }
             post_processed_text = Some(processed_text.clone());
             final_text = processed_text;
 
-            if let Some(prompt_id) = &settings.post_process_selected_prompt_id {
-                if let Some(prompt) = settings
-                    .post_process_prompts
-                    .iter()
-                    .find(|prompt| &prompt.id == prompt_id)
-                {
-                    post_process_prompt = Some(prompt.prompt.clone());
-                }
+            if let Some(prompt) = selected_prompt(&settings) {
+                post_process_prompt = Some(prompt.prompt.clone());
             }
         }
     }
@@ -1291,6 +1357,16 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cleanup_uses_the_default_prompt_until_one_is_picked() {
+        let mut s = crate::settings::get_default_settings();
+        s.post_process_selected_prompt_id = None;
+        let first = s.post_process_prompts[0].id.clone();
+        assert_eq!(super::selected_prompt(&s).map(|p| &p.id), Some(&first));
+        s.post_process_selected_prompt_id = Some("gone".into());
+        assert!(super::selected_prompt(&s).is_none());
+    }
+
     #[test]
     fn instructions_come_before_the_transcript() {
         let prompt = "<transcript>\n${output}\n</transcript>\n\nThe above is dictated text. Clean it.\nReturn only the cleaned text.";

@@ -312,7 +312,16 @@
           "ask": "Tanya Kusema",
           "askScreen": "Tanya tentang layar saya"
         },
-        "typeToKusema": "Untuk mengetik pertanyaan:"
+        "typeToKusema": "Untuk mengetik pertanyaan:",
+        "background": {
+          "title": "Masih mengunduh di latar belakang:",
+          "localAi": "AI di komputer ini",
+          "accuracy": "Model akurasi rapat",
+          "waiting": "menunggu",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Anda sudah bisa memakai Kusema. Catatan dan perapian mulai berfungsi setelah AI selesai diunduh.",
+          "noteAccuracy": "Anda sudah bisa memakai Kusema. Rapat mendapat pemeriksaan akurasi setelah ini selesai diunduh."
+        }
       },
       "role": {
         "title": "Apa bidang pekerjaan utama Anda?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "Pembersihan AI",
-        "description": "Opsional. Menulis ulang teks yang didiktekan dengan model AI saat Anda memakai pintasan pembersihan AI: memperbaiki ralat diri dan tata bahasa, mempertahankan maksud Anda, dan tidak pernah menambahkan fakta."
+        "description": "Opsional. Menulis ulang teks yang didiktekan dengan model AI saat Anda memakai pintasan pembersihan AI: memperbaiki ralat diri dan tata bahasa, mempertahankan maksud Anda, dan tidak pernah menambahkan fakta.",
+        "cost": "Menambah sekitar {{seconds}} detik per dikte di komputer ini"
       },
       "muteWhileRecording": {
         "label": "Bisukan Saat Merekam",

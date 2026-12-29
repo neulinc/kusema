@@ -312,7 +312,16 @@
           "ask": "Fråga Kusema",
           "askScreen": "Fråga om min skärm"
         },
-        "typeToKusema": "För att skriva en fråga i stället:"
+        "typeToKusema": "För att skriva en fråga i stället:",
+        "background": {
+          "title": "Laddas fortfarande ned i bakgrunden:",
+          "localAi": "AI på den här datorn",
+          "accuracy": "Noggrannhetsmodell för möten",
+          "waiting": "väntar",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Du kan använda Kusema nu. Anteckningar och städning fungerar när AI:n har laddats ned.",
+          "noteAccuracy": "Du kan använda Kusema nu. Möten får noggrannhetsgenomgången när detta har laddats ned."
+        }
       },
       "role": {
         "title": "Vad arbetar du mest med?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "AI-städning",
-        "description": "Valfritt. Skriver om dikterad text med en AI-modell när du använder kortkommandot för AI-städning: rättar självrättelser och grammatik, behåller det du menar och lägger aldrig till fakta."
+        "description": "Valfritt. Skriver om dikterad text med en AI-modell när du använder kortkommandot för AI-städning: rättar självrättelser och grammatik, behåller det du menar och lägger aldrig till fakta.",
+        "cost": "Lägger till ungefär {{seconds}} sekunder per diktering på den här datorn"
       },
       "muteWhileRecording": {
         "label": "Ljudlös under inspelning",

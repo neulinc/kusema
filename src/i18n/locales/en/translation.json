@@ -312,7 +312,16 @@
           "ask": "Ask Kusema",
           "askScreen": "Ask about my screen"
         },
-        "typeToKusema": "To type a question instead:"
+        "typeToKusema": "To type a question instead:",
+        "background": {
+          "title": "Still downloading in the background:",
+          "localAi": "AI on this computer",
+          "accuracy": "Meeting accuracy model",
+          "waiting": "waiting",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "You can use Kusema now. Notes and cleanup start working when the AI has finished downloading.",
+          "noteAccuracy": "You can use Kusema now. Meetings get the accuracy pass when this has finished downloading."
+        }
       },
       "role": {
         "title": "What do you mostly do?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "AI Cleanup",
-        "description": "Optional. Rewrites dictated text with an AI model when you use the AI cleanup shortcut: fixes self-corrections and grammar, keeps your meaning, and never adds facts."
+        "description": "Optional. Rewrites dictated text with an AI model when you use the AI cleanup shortcut: fixes self-corrections and grammar, keeps your meaning, and never adds facts.",
+        "cost": "Adds about {{seconds}} seconds per dictation on this computer"
       },
       "muteWhileRecording": {
         "label": "Mute While Recording",

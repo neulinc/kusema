@@ -40,7 +40,7 @@ import { Sidebar, SidebarSection, SECTIONS_CONFIG } from "./components/Sidebar";
 import { WhatsNewGate } from "./components/whats-new";
 import { KusemaKeysDialog } from "./components/shared/KusemaKeysDialog";
 import { saveTab } from "./components/settings/assistant/assistantTabs";
-import type { MemoryNotice, SetupPage } from "./bindings";
+import type { MemoryNotice, SetupPage, SkipSetupStatus } from "./bindings";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
 import { commands } from "@/bindings";
@@ -107,6 +107,10 @@ function App() {
   // Set when a returning user's selected model is a retired (ONNX) model that
   // is still on disk: they must update it before the app can transcribe.
   const [migrationModelId, setMigrationModelId] = useState<string | null>(null);
+  // SkipSetup's downloads waiting for the user's yes: asked once the app has
+  // rendered (a toast sent before the Toaster mounts is lost).
+  const [downloadApproval, setDownloadApproval] =
+    useState<SkipSetupStatus | null>(null);
   const [currentSection, setCurrentSection] =
     useState<SidebarSection>("general");
   const showHistory = useCallback(() => setCurrentSection("history"), []);
@@ -331,8 +335,16 @@ function App() {
   const runSkipSetup = async () => {
     const skip = await commands.runSkipSetup();
     if (!skip.active || !skip.needs_download_approval) return;
+    setDownloadApproval(skip);
+  };
+
+  useEffect(() => {
+    if (!downloadApproval || onboardingStep === null) return;
+    const skip = downloadApproval;
     const size = `${(skip.total_download_mb / 1024).toFixed(1)} GB`;
+    // A fixed id: asked once, however often this runs.
     toast(t("onboarding.skipSetup.title", { size }), {
+      id: "skip-setup-downloads",
       description: t("onboarding.skipSetup.description"),
       duration: Infinity,
       action: {
@@ -345,7 +357,8 @@ function App() {
       },
       cancel: { label: t("onboarding.skipSetup.notNow"), onClick: () => {} },
     });
-  };
+    setDownloadApproval(null);
+  }, [downloadApproval, onboardingStep, t]);
 
   const checkOnboardingStatus = async () => {
     try {

@@ -536,6 +536,10 @@ impl LocalAi {
         self.emit_status();
         if let Err(e) = &result {
             log::warn!("Built-in local AI: download of {} failed: {e}", model.id);
+        } else if model_downloaded(&self.dir, model) && runtime_present(&self.dir) {
+            // How long cleanup takes here, for the line next to its switch.
+            let (app, id) = (self.app.clone(), model.id.to_string());
+            tauri::async_runtime::spawn(crate::actions::measure_local_cleanup(app, id));
         }
         result
     }
@@ -722,6 +726,14 @@ pub async fn resolve(
         },
         key,
     ))
+}
+
+/// The built-in model running now, if any (a request to another model, or
+/// with nothing running, starts one first, which takes seconds).
+pub fn running_model() -> Option<String> {
+    let local_ai = get().ok()?;
+    let running = local_ai.running.lock().unwrap_or_else(|e| e.into_inner());
+    running.as_ref().map(|r| r.model_id.clone())
 }
 
 /// After a request: keeps the server from going idle, and turns a failure

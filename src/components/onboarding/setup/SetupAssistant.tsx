@@ -63,6 +63,7 @@ export const SetupAssistant: React.FC<SetupAssistantProps> = ({
   const { t } = useTranslation();
   const {
     getSetting,
+    updateSetting,
     setPostProcessProvider,
     updatePostProcessApiKey,
     updatePostProcessModel,
@@ -145,7 +146,8 @@ export const SetupAssistant: React.FC<SetupAssistantProps> = ({
     cloudModel,
   );
 
-  // AI cleanup stays off: choosing a model here only answers questions.
+  // A cloud AI is fast enough to clean up every dictation, so cleanup goes
+  // on with it; AI on this computer only answers questions here.
   const proceed = async () => {
     if (!preview && plan.kind !== "none") {
       setSaving(true);
@@ -155,6 +157,7 @@ export const SetupAssistant: React.FC<SetupAssistantProps> = ({
       } else {
         await updatePostProcessModel(plan.providerId, plan.model);
         await setPostProcessProvider(plan.providerId);
+        await updateSetting("post_process_enabled", true);
       }
       setSaving(false);
     }

@@ -96,6 +96,9 @@ export const SetupRecommend: React.FC<SetupRecommendProps> = ({
         privileged: rec.privileged.shown
           ? privileged && privilegedAllowed
           : null,
+        // Built-in AI cleans up dictation by default only on a graphics
+        // card; on the processor it would hold up each dictation.
+        ai_cleanup: ai === "other" ? null : !!chosen && rec.tier === "gpu",
       });
       // Downloads start now that their sizes were shown and accepted: the
       // speech model first, then the AI, then accuracy.

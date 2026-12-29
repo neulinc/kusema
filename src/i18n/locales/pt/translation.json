@@ -313,7 +313,16 @@
           "ask": "Perguntar ao Kusema",
           "askScreen": "Perguntar sobre minha tela"
         },
-        "typeToKusema": "Para digitar uma pergunta:"
+        "typeToKusema": "Para digitar uma pergunta:",
+        "background": {
+          "title": "Ainda a transferir em segundo plano:",
+          "localAi": "IA neste computador",
+          "accuracy": "Modelo de precisão para reuniões",
+          "waiting": "em espera",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Já pode usar o Kusema. As notas e a limpeza começam a funcionar quando a IA terminar de transferir.",
+          "noteAccuracy": "Já pode usar o Kusema. As reuniões recebem a passagem de precisão quando isto terminar de transferir."
+        }
       },
       "role": {
         "title": "O que você mais faz?",
@@ -1295,7 +1304,8 @@
       },
       "postProcessingToggle": {
         "label": "Limpeza com IA",
-        "description": "Opcional. Reescreve o texto ditado com um modelo de IA quando você usa o atalho de limpeza com IA: corrige autocorreções e gramática, mantém o sentido e nunca acrescenta fatos."
+        "description": "Opcional. Reescreve o texto ditado com um modelo de IA quando você usa o atalho de limpeza com IA: corrige autocorreções e gramática, mantém o sentido e nunca acrescenta fatos.",
+        "cost": "Adiciona cerca de {{seconds}} segundos por ditado neste computador"
       },
       "muteWhileRecording": {
         "label": "Silenciar Durante Gravação",

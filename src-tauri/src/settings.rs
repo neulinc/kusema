@@ -715,6 +715,11 @@ pub struct AppSettings {
     /// Kusema smart setup: the role picked in setup.
     #[serde(default)]
     pub setup_role: Option<crate::setup::smart::Role>,
+    /// Kusema: how long AI cleanup of one dictation takes with each
+    /// built-in model on this computer (ms), measured once after its
+    /// download and updated by real cleanups. Shown next to the switch.
+    #[serde(default)]
+    pub local_ai_cleanup_ms: HashMap<String, u32>,
 }
 
 fn default_live_preview() -> bool {
@@ -1447,6 +1452,7 @@ pub fn get_default_settings() -> AppSettings {
         adaptive_vad: default_adaptive_vad(),
         settings_mode: None,
         setup_role: None,
+        local_ai_cleanup_ms: HashMap::new(),
     }
 }
 

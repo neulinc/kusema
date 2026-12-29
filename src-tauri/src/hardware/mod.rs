@@ -198,6 +198,14 @@ pub(crate) fn simulated_info(name: &str) -> Option<HardwareInfo> {
             threads: 8,
             ..base
         },
+        // Standard (6 threads) with room for the 4B right now.
+        "standard16" => HardwareInfo {
+            ram_total_mb: gb(16),
+            ram_free_mb: gb(11),
+            commit_free_mb: gb(13),
+            threads: 6,
+            ..base
+        },
         "strong" => HardwareInfo {
             ram_total_mb: gb(28),
             ram_free_mb: gb(16),

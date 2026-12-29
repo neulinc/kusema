@@ -313,7 +313,16 @@
           "ask": "Pregunta al Kusema",
           "askScreen": "Pregunta sobre la meva pantalla"
         },
-        "typeToKusema": "Per escriure una pregunta:"
+        "typeToKusema": "Per escriure una pregunta:",
+        "background": {
+          "title": "Encara s'està baixant en segon pla:",
+          "localAi": "IA en aquest ordinador",
+          "accuracy": "Model de precisió de reunions",
+          "waiting": "en espera",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Ja pots fer servir el Kusema. Les notes i la neteja començaran a funcionar quan s'acabi de baixar la IA.",
+          "noteAccuracy": "Ja pots fer servir el Kusema. Les reunions tindran la passada de precisió quan s'acabi de baixar."
+        }
       },
       "role": {
         "title": "A què us dediqueu principalment?",
@@ -1295,7 +1304,8 @@
       },
       "postProcessingToggle": {
         "label": "Neteja amb IA",
-        "description": "Opcional. Reescriu el text dictat amb un model d'IA quan feu servir la drecera de neteja amb IA: corregeix les autocorreccions i la gramàtica, manté el que voleu dir i no hi afegeix mai fets."
+        "description": "Opcional. Reescriu el text dictat amb un model d'IA quan feu servir la drecera de neteja amb IA: corregeix les autocorreccions i la gramàtica, manté el que voleu dir i no hi afegeix mai fets.",
+        "cost": "Afegeix uns {{seconds}} segons per dictat en aquest ordinador"
       },
       "muteWhileRecording": {
         "label": "Silencia durant l'enregistrament",

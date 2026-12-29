@@ -26,6 +26,11 @@ pub const EXTRACT_NOTE: &str = "_Key lines quoted word for word from the transcr
 const OTHER_HEADING: &str = "Other key lines";
 /// A quote shorter than this many words must be a whole line.
 const MIN_EXCERPT_WORDS: usize = 3;
+/// The most lines kept under one heading, whatever the model picked: the
+/// most relevant to that heading (see `relevance`). Small models asked for
+/// a selection still copy long runs under one heading (measured: 19 lines
+/// under "Facts as described" on a 40-turn intake).
+pub const MAX_LINES_PER_HEADING: usize = 6;
 
 /// One turn of the transcript: start time, speaker, words.
 #[derive(Clone, Debug, PartialEq)]
@@ -92,8 +97,10 @@ pub fn build_extract_prompt(
         "something already picked.",
     ));
     p.push_str(&format!(
-        " Notes are a short selection, not a copy: pick at most about {} lines in all.\n\n",
-        line_budget(transcript)
+        " Notes are a short selection, not a copy: pick at most about {} lines in all, and no more than {} \
+         under any one heading.\n\n",
+        line_budget(transcript),
+        MAX_LINES_PER_HEADING
     ));
     p.push_str("HEADINGS\n");
     for heading in headings {
@@ -349,7 +356,295 @@ pub fn parse_reply(
     (groups, dropped)
 }
 
-/// Every part's quotes, merged: template order, then time order, no repeats.
+/* ─────────────────────── the cap on each heading ─────────────────────── */
+
+fn has_word(words: &[String], list: &[&str]) -> bool {
+    words.iter().any(|w| list.contains(&w.as_str()))
+}
+
+fn has_phrase(text: &str, list: &[&str]) -> bool {
+    list.iter().any(|p| text.contains(p))
+}
+
+const WEEKDAYS_AND_MONTHS: &[&str] = &[
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+    "today",
+    "tomorrow",
+    "tonight",
+    "week",
+    "month",
+    "year",
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+    "deadline",
+    "due",
+];
+
+/// Words that say what a heading collects, beyond its own words: (words in
+/// the heading, cue words, cue phrases). English, like the template
+/// headings.
+const HEADING_CUES: &[(&[&str], &[&str], &[&str])] = &[
+    (
+        &[
+            "action",
+            "tasks",
+            "next",
+            "follow",
+            "assignments",
+            "mine",
+            "others",
+            "unassigned",
+        ],
+        &[
+            "send", "call", "email", "check", "prepare", "draft", "review", "book", "schedule",
+        ],
+        &[
+            "i'll",
+            "we'll",
+            "you'll",
+            "he'll",
+            "she'll",
+            "they'll",
+            "i will",
+            "we will",
+            "will you",
+            "can you",
+            "could you",
+            "please",
+            "need to",
+            "needs to",
+            "going to",
+            "by ",
+            "follow up",
+        ],
+    ),
+    (
+        &["decisions", "motions"],
+        &[
+            "decided",
+            "decide",
+            "agreed",
+            "agree",
+            "approved",
+            "approve",
+            "final",
+            "vote",
+            "motion",
+            "settled",
+            "confirmed",
+        ],
+        &[
+            "let's",
+            "we'll go with",
+            "go ahead",
+            "moving the",
+            "we're going with",
+            "in favor",
+        ],
+    ),
+    (
+        &["dates", "deadlines"],
+        WEEKDAYS_AND_MONTHS,
+        &["by ", "no later than", "before the"],
+    ),
+    (
+        &["questions", "needed"],
+        &[
+            "what", "how", "why", "whether", "unclear", "unsure", "know", "find",
+        ],
+        &["?", "don't know", "not sure", "find out", "still need"],
+    ),
+    (
+        &["contact", "details"],
+        &[
+            "phone", "email", "address", "number", "name", "reach", "cell",
+        ],
+        &["@", "my name is", "call me"],
+    ),
+    (
+        &["documents", "evidence"],
+        &[
+            "document",
+            "documents",
+            "contract",
+            "agreement",
+            "letter",
+            "email",
+            "emails",
+            "photo",
+            "photos",
+            "receipt",
+            "receipts",
+            "record",
+            "records",
+            "report",
+            "lease",
+            "invoice",
+            "texts",
+            "statement",
+        ],
+        &[],
+    ),
+    (
+        &["goals"],
+        &[
+            "want", "wants", "hope", "goal", "prefer", "rather", "outcome",
+        ],
+        &["would like", "i'd like", "looking for"],
+    ),
+    (
+        &["facts", "narrative", "subjective"],
+        &[
+            "happened", "said", "told", "since", "started", "when", "after", "before", "feel",
+            "felt", "pain", "hurts",
+        ],
+        &["i've been", "it was", "there was"],
+    ),
+    (
+        &["objective", "data"],
+        &[
+            "pressure",
+            "temperature",
+            "pulse",
+            "rate",
+            "weight",
+            "exam",
+            "normal",
+            "results",
+            "level",
+            "measured",
+            "score",
+        ],
+        &[],
+    ),
+    (
+        &["assessment"],
+        &[
+            "likely",
+            "probably",
+            "diagnosis",
+            "consistent",
+            "suggests",
+            "think",
+            "looks",
+            "seems",
+            "risk",
+        ],
+        &["i think", "looks like", "consistent with"],
+    ),
+    (
+        &["plan"],
+        &[
+            "start",
+            "stop",
+            "prescribe",
+            "refer",
+            "test",
+            "tests",
+            "dose",
+            "increase",
+            "decrease",
+            "continue",
+            "return",
+            "file",
+            "send",
+        ],
+        &["follow up", "come back", "we'll", "i'll", "next time"],
+    ),
+];
+
+/// Filler that a reader never needs, whatever the heading.
+const FILLER: &[&str] = &[
+    "okay", "ok", "yeah", "yes", "no", "right", "sure", "thanks", "thank", "great", "good",
+    "perfect", "alright", "hmm", "um", "uh", "bye", "hello", "hi", "sounds",
+];
+
+fn lower_words(text: &str) -> Vec<String> {
+    text.split(|c: char| !(c.is_alphanumeric() || c == '\''))
+        .filter(|w| !w.is_empty())
+        .map(|w| w.to_lowercase())
+        .collect()
+}
+
+/// How well a quoted line fits a heading: the heading's own words, its cue
+/// words, and specifics a reader needs (numbers, dates, commitments); short
+/// filler counts against it. Ties go to the model's order.
+fn relevance(heading: &str, text: &str) -> i32 {
+    let text_lower = text.to_lowercase();
+    let words = lower_words(text);
+    let heading_words: Vec<String> = lower_words(heading)
+        .into_iter()
+        .filter(|w| w.len() >= 4 && !["other", "lines", "described", "still"].contains(&w.as_str()))
+        .collect();
+    let stem = |w: &str| w.chars().take(5).collect::<String>();
+    let mut score = 0;
+    for h in &heading_words {
+        if words.iter().any(|w| w.len() >= 4 && stem(w) == stem(h)) {
+            score += 2;
+        }
+    }
+    for (keys, cue_words, cue_phrases) in HEADING_CUES {
+        if heading_words.iter().any(|h| keys.contains(&h.as_str())) {
+            if has_word(&words, cue_words) {
+                score += 2;
+            }
+            if has_phrase(&text_lower, cue_phrases) {
+                score += 2;
+            }
+        }
+    }
+    if text.chars().any(|c| c.is_ascii_digit()) {
+        score += 1;
+    }
+    if has_word(&words, WEEKDAYS_AND_MONTHS) {
+        score += 1;
+    }
+    let content = words
+        .iter()
+        .filter(|w| !FILLER.contains(&w.as_str()))
+        .count();
+    if content <= 2 {
+        score -= 3;
+    } else if words.len() < 6 {
+        score -= 1;
+    }
+    score
+}
+
+/// At most `MAX_LINES_PER_HEADING` of a heading's quotes (given in the
+/// model's order): the most relevant, earlier in that order on a tie.
+fn keep_most_relevant(heading: &str, quotes: Vec<Quote>) -> Vec<Quote> {
+    if quotes.len() <= MAX_LINES_PER_HEADING {
+        return quotes;
+    }
+    let mut ranked: Vec<(i32, usize, Quote)> = quotes
+        .into_iter()
+        .enumerate()
+        .map(|(order, q)| (relevance(heading, &q.text), order, q))
+        .collect();
+    ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+    ranked.truncate(MAX_LINES_PER_HEADING);
+    ranked.into_iter().map(|(_, _, q)| q).collect()
+}
+
+/// Every part's quotes, merged: template order, then time order, no repeats,
+/// at most `MAX_LINES_PER_HEADING` under each heading.
 pub fn merge(parts: Vec<Vec<(String, Vec<Quote>)>>, headings: &[String]) -> String {
     let other = OTHER_HEADING.to_string();
     // A line the model put under two headings is kept under the later one
@@ -376,9 +671,24 @@ pub fn merge(parts: Vec<Vec<(String, Vec<Quote>)>>, headings: &[String]) -> Stri
         if quotes.is_empty() {
             continue;
         }
-        quotes.sort_by_key(|q| q.start_ms);
-        quotes.dedup();
+        let mut seen = Vec::new();
+        quotes.retain(|q| {
+            let new = !seen.contains(q);
+            seen.push(q.clone());
+            new
+        });
+        let picked = quotes.len();
+        let mut quotes = keep_most_relevant(heading, quotes);
+        if quotes.len() < picked {
+            log::info!(
+                "Meeting notes (extract): kept {} of {picked} lines under one heading",
+                quotes.len()
+            );
+        }
+        // Only lines kept here are placed: one cut here can still go under
+        // an earlier heading the model also put it under.
         placed.extend(quotes.iter().cloned());
+        quotes.sort_by_key(|q| q.start_ms);
         sections.push((position, heading, quotes));
     }
     sections.sort_by_key(|(position, _, _)| *position);
@@ -565,10 +875,88 @@ mod tests {
         );
     }
 
+    fn quote(sec: i64, text: &str) -> Quote {
+        Quote {
+            start_ms: sec * 1000,
+            speaker: "You".into(),
+            text: text.into(),
+        }
+    }
+
+    #[test]
+    fn each_heading_keeps_its_most_relevant_lines_in_time_order() {
+        // The model's order, as it copied them under one heading.
+        let picked = vec![
+            quote(1, "Okay."),
+            quote(2, "Yeah, sounds good to me."),
+            quote(3, "I'll send the signed lease to Maria by Friday."),
+            quote(4, "So that was the whole thing really."),
+            quote(5, "Can you call the landlord about the deposit?"),
+            quote(6, "We talked about it for a while."),
+            quote(7, "Tom will file the claim on March 3rd."),
+            quote(8, "Thanks everyone."),
+            quote(9, "Please book the follow-up for next week."),
+            quote(10, "We need to check the 2024 invoice."),
+            quote(11, "Anyway, it is what it is."),
+        ];
+        let headings = vec!["Action items".to_string()];
+        let body = merge(vec![vec![("Action items".into(), picked)]], &headings);
+        let lines: Vec<&str> = body.lines().skip(1).collect();
+        assert_eq!(lines.len(), MAX_LINES_PER_HEADING, "{body}");
+        for kept in [
+            "Maria by Friday",
+            "the landlord",
+            "March 3rd",
+            "book the follow-up",
+            "2024 invoice",
+        ] {
+            assert!(body.contains(kept), "{kept} missing from\n{body}");
+        }
+        for cut in ["Okay.", "Thanks everyone.", "sounds good"] {
+            assert!(!body.contains(cut), "{cut} kept in\n{body}");
+        }
+        // Time order on the page.
+        let times: Vec<&str> = lines.iter().map(|l| &l[2..9]).collect();
+        let mut sorted = times.clone();
+        sorted.sort();
+        assert_eq!(times, sorted);
+    }
+
+    #[test]
+    fn a_line_cut_under_one_heading_can_stay_under_another() {
+        let mut decisions: Vec<Quote> = (1..=5)
+            .map(|i| quote(i, &format!("We agreed on option {i} for the budget.")))
+            .collect();
+        decisions.push(quote(20, "Let's go ahead with the vendor."));
+        let actions: Vec<Quote> = (30..=36)
+            .map(|i| quote(i, &format!("I'll send item {i} by Monday.")))
+            .chain([quote(20, "Let's go ahead with the vendor.")])
+            .collect();
+        let headings = vec!["Decisions".to_string(), "Action items".to_string()];
+        let body = merge(
+            vec![vec![
+                ("Decisions".into(), decisions),
+                ("Action items".into(), actions),
+            ]],
+            &headings,
+        );
+        let (decision_part, action_part) = body.split_once("## Action items").unwrap();
+        assert!(decision_part.contains("go ahead with the vendor"), "{body}");
+        assert!(!action_part.contains("vendor"), "{body}");
+        assert_eq!(
+            action_part.lines().filter(|l| l.starts_with("- ")).count(),
+            6
+        );
+    }
+
     #[test]
     fn the_prompt_asks_for_a_selection() {
         let short = build_extract_prompt("[00:01] You: hi", &headings(), None);
         assert!(short.contains("at most about 8 lines"), "{short}");
+        assert!(
+            short.contains("no more than 6 under any one heading"),
+            "{short}"
+        );
         let long: String = (0..90)
             .map(|i| format!("[00:{i:02}] You: line {i}\n"))
             .collect();

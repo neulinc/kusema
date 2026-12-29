@@ -313,7 +313,16 @@
           "ask": "Preguntar a Kusema",
           "askScreen": "Preguntar sobre mi pantalla"
         },
-        "typeToKusema": "Para escribir una pregunta:"
+        "typeToKusema": "Para escribir una pregunta:",
+        "background": {
+          "title": "Todavía se está descargando en segundo plano:",
+          "localAi": "IA en este ordenador",
+          "accuracy": "Modelo de precisión para reuniones",
+          "waiting": "en espera",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Ya puedes usar Kusema. Las notas y la limpieza funcionarán cuando termine de descargarse la IA.",
+          "noteAccuracy": "Ya puedes usar Kusema. Las reuniones tendrán la pasada de precisión cuando esto termine de descargarse."
+        }
       },
       "role": {
         "title": "¿A qué se dedica principalmente?",
@@ -1295,7 +1304,8 @@
       },
       "postProcessingToggle": {
         "label": "Limpieza con IA",
-        "description": "Opcional. Reescribe el texto dictado con un modelo de IA cuando usas el atajo de limpieza con IA: corrige las autocorrecciones y la gramática, mantiene lo que quieres decir y nunca añade datos."
+        "description": "Opcional. Reescribe el texto dictado con un modelo de IA cuando usas el atajo de limpieza con IA: corrige las autocorrecciones y la gramática, mantiene lo que quieres decir y nunca añade datos.",
+        "cost": "Añade unos {{seconds}} segundos por dictado en este ordenador"
       },
       "muteWhileRecording": {
         "label": "Silenciar durante la grabación",

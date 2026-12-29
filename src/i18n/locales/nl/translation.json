@@ -312,7 +312,16 @@
           "ask": "Vraag het Kusema",
           "askScreen": "Vraag over mijn scherm"
         },
-        "typeToKusema": "Om in plaats daarvan een vraag te typen:"
+        "typeToKusema": "Om in plaats daarvan een vraag te typen:",
+        "background": {
+          "title": "Wordt nog op de achtergrond gedownload:",
+          "localAi": "AI op deze computer",
+          "accuracy": "Nauwkeurigheidsmodel voor vergaderingen",
+          "waiting": "wacht",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Je kunt Kusema nu gebruiken. Notities en opschonen werken zodra de AI is gedownload.",
+          "noteAccuracy": "Je kunt Kusema nu gebruiken. Vergaderingen krijgen de nauwkeurigheidsronde zodra dit is gedownload."
+        }
       },
       "role": {
         "title": "Wat doet u vooral?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "AI-opschoning",
-        "description": "Optioneel. Herschrijft gedicteerde tekst met een AI-model als je de sneltoets voor AI-opschoning gebruikt: herstelt zelfcorrecties en grammatica, behoudt wat je bedoelt en voegt nooit feiten toe."
+        "description": "Optioneel. Herschrijft gedicteerde tekst met een AI-model als je de sneltoets voor AI-opschoning gebruikt: herstelt zelfcorrecties en grammatica, behoudt wat je bedoelt en voegt nooit feiten toe.",
+        "cost": "Kost op deze computer ongeveer {{seconds}} seconden extra per dictaat"
       },
       "muteWhileRecording": {
         "label": "Dempen tijdens opname",

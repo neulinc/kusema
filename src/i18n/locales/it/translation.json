@@ -313,7 +313,16 @@
           "ask": "Chiedi a Kusema",
           "askScreen": "Chiedi del mio schermo"
         },
-        "typeToKusema": "Per scrivere una domanda invece:"
+        "typeToKusema": "Per scrivere una domanda invece:",
+        "background": {
+          "title": "Download ancora in corso in background:",
+          "localAi": "IA su questo computer",
+          "accuracy": "Modello di precisione per le riunioni",
+          "waiting": "in attesa",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Puoi già usare Kusema. Le note e la pulizia funzioneranno al termine del download dell'IA.",
+          "noteAccuracy": "Puoi già usare Kusema. Le riunioni avranno il passaggio di precisione al termine di questo download."
+        }
       },
       "role": {
         "title": "Di cosa ti occupi soprattutto?",
@@ -1295,7 +1304,8 @@
       },
       "postProcessingToggle": {
         "label": "Pulizia con IA",
-        "description": "Facoltativa. Riscrive il testo dettato con un modello di IA quando usi la scorciatoia della pulizia con IA: corregge le autocorrezioni e la grammatica, mantiene il senso e non aggiunge mai fatti."
+        "description": "Facoltativa. Riscrive il testo dettato con un modello di IA quando usi la scorciatoia della pulizia con IA: corregge le autocorrezioni e la grammatica, mantiene il senso e non aggiunge mai fatti.",
+        "cost": "Aggiunge circa {{seconds}} secondi per dettatura su questo computer"
       },
       "muteWhileRecording": {
         "label": "Silenzia durante la registrazione",

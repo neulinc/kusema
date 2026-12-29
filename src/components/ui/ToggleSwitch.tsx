@@ -12,6 +12,8 @@ interface ToggleSwitchProps {
   descriptionMode?: "inline" | "tooltip";
   grouped?: boolean;
   tooltipPosition?: "top" | "bottom";
+  /** A short line shown next to the switch. */
+  note?: string;
 }
 
 export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
@@ -24,6 +26,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
   descriptionMode = "tooltip",
   grouped = false,
   tooltipPosition = "top",
+  note,
 }) => {
   return (
     <SettingContainer
@@ -34,12 +37,19 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
       disabled={disabled}
       tooltipPosition={tooltipPosition}
     >
-      <Switch
-        checked={checked}
-        onChange={onChange}
-        disabled={disabled || isUpdating}
-        ariaLabel={label}
-      />
+      <div className="flex items-center gap-[10px]">
+        {note && (
+          <span className="max-w-[260px] text-end text-small leading-snug text-ink-2">
+            {note}
+          </span>
+        )}
+        <Switch
+          checked={checked}
+          onChange={onChange}
+          disabled={disabled || isUpdating}
+          ariaLabel={label}
+        />
+      </div>
       {isUpdating && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin"></div>

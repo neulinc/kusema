@@ -312,7 +312,16 @@
           "ask": "Hỏi Kusema",
           "askScreen": "Hỏi về màn hình của tôi"
         },
-        "typeToKusema": "Để gõ câu hỏi thay vào đó:"
+        "typeToKusema": "Để gõ câu hỏi thay vào đó:",
+        "background": {
+          "title": "Vẫn đang tải xuống trong nền:",
+          "localAi": "AI trên máy tính này",
+          "accuracy": "Mô hình độ chính xác cho cuộc họp",
+          "waiting": "đang chờ",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Bạn có thể dùng Kusema ngay. Ghi chú và làm gọn sẽ hoạt động khi AI tải xong.",
+          "noteAccuracy": "Bạn có thể dùng Kusema ngay. Cuộc họp sẽ được kiểm tra độ chính xác khi phần này tải xong."
+        }
       },
       "role": {
         "title": "Bạn chủ yếu làm việc trong lĩnh vực nào?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "Dọn Dẹp Bằng AI",
-        "description": "Tùy chọn. Viết lại văn bản đọc chính tả bằng mô hình AI khi bạn dùng phím tắt dọn dẹp bằng AI: sửa chỗ tự đính chính và ngữ pháp, giữ nguyên ý bạn và không bao giờ thêm thông tin."
+        "description": "Tùy chọn. Viết lại văn bản đọc chính tả bằng mô hình AI khi bạn dùng phím tắt dọn dẹp bằng AI: sửa chỗ tự đính chính và ngữ pháp, giữ nguyên ý bạn và không bao giờ thêm thông tin.",
+        "cost": "Thêm khoảng {{seconds}} giây cho mỗi lần đọc chính tả trên máy tính này"
       },
       "muteWhileRecording": {
         "label": "Tắt tiếng khi ghi âm",

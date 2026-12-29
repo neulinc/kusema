@@ -314,7 +314,16 @@
           "ask": "Zeptat se Kusemy",
           "askScreen": "Zeptat se na obrazovku"
         },
-        "typeToKusema": "Chcete-li místo toho otázku napsat:"
+        "typeToKusema": "Chcete-li místo toho otázku napsat:",
+        "background": {
+          "title": "Na pozadí se ještě stahuje:",
+          "localAi": "AI v tomto počítači",
+          "accuracy": "Model přesnosti schůzek",
+          "waiting": "čeká",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Kusemu už můžete používat. Poznámky a úpravy začnou fungovat, až se AI stáhne.",
+          "noteAccuracy": "Kusemu už můžete používat. Schůzky dostanou kontrolu přesnosti, až se toto stáhne."
+        }
       },
       "role": {
         "title": "Čemu se většinou věnujete?",
@@ -1298,7 +1307,8 @@
       },
       "postProcessingToggle": {
         "label": "Úprava pomocí AI",
-        "description": "Volitelné. Přepíše diktovaný text modelem AI, když použijete zkratku úpravy pomocí AI: opraví přeřeknutí a gramatiku, zachová smysl a nikdy nepřidá fakta."
+        "description": "Volitelné. Přepíše diktovaný text modelem AI, když použijete zkratku úpravy pomocí AI: opraví přeřeknutí a gramatiku, zachová smysl a nikdy nepřidá fakta.",
+        "cost": "Přidá asi {{seconds}} s ke každému diktátu na tomto počítači"
       },
       "muteWhileRecording": {
         "label": "Ztlumit při nahrávání",

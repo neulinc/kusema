@@ -314,7 +314,16 @@
           "ask": "Zapytaj Kusema",
           "askScreen": "Zapytaj o mój ekran"
         },
-        "typeToKusema": "Aby zamiast tego wpisać pytanie:"
+        "typeToKusema": "Aby zamiast tego wpisać pytanie:",
+        "background": {
+          "title": "Nadal pobieranie w tle:",
+          "localAi": "AI na tym komputerze",
+          "accuracy": "Model dokładności spotkań",
+          "waiting": "oczekuje",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Możesz już używać Kusemy. Notatki i porządkowanie zaczną działać po pobraniu AI.",
+          "noteAccuracy": "Możesz już używać Kusemy. Spotkania zyskają przebieg dokładności po zakończeniu tego pobierania."
+        }
       },
       "role": {
         "title": "Czym zajmujesz się najczęściej?",
@@ -1298,7 +1307,8 @@
       },
       "postProcessingToggle": {
         "label": "Porządkowanie przez AI",
-        "description": "Opcjonalne. Przepisuje dyktowany tekst modelem AI, gdy używasz skrótu porządkowania przez AI: poprawia autokorekty i gramatykę, zachowuje sens i nigdy nie dodaje faktów."
+        "description": "Opcjonalne. Przepisuje dyktowany tekst modelem AI, gdy używasz skrótu porządkowania przez AI: poprawia autokorekty i gramatykę, zachowuje sens i nigdy nie dodaje faktów.",
+        "cost": "Wydłuża każde dyktowanie o około {{seconds}} s na tym komputerze"
       },
       "muteWhileRecording": {
         "label": "Wycisz podczas nagrywania",

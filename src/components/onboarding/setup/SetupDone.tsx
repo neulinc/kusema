@@ -7,6 +7,7 @@ import { Button } from "../../ui/Button";
 import { Keycaps } from "../../shared/Keycaps";
 import { KusemaKeysCard } from "../../shared/KusemaKeysCard";
 import { useOnboardingStore } from "../onboardingStore";
+import { BackgroundDownloads } from "./BackgroundDownloads";
 import { SetupScreen } from "./SetupScreen";
 
 interface SetupDoneProps {
@@ -62,6 +63,7 @@ export const SetupDone: React.FC<SetupDoneProps> = ({
       <p className="m-0 text-small text-ink-2">
         {t("onboarding.setup.done.wins")}
       </p>
+      <BackgroundDownloads />
       <label
         htmlFor={atLoginId}
         className="flex cursor-pointer items-center gap-[10px]"

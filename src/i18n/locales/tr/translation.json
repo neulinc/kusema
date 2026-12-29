@@ -312,7 +312,16 @@
           "ask": "Kusema'ya sor",
           "askScreen": "Ekranım hakkında sor"
         },
-        "typeToKusema": "Bunun yerine soru yazmak için:"
+        "typeToKusema": "Bunun yerine soru yazmak için:",
+        "background": {
+          "title": "Arka planda indirilmeye devam ediyor:",
+          "localAi": "Bu bilgisayardaki yapay zekâ",
+          "accuracy": "Toplantı doğruluk modeli",
+          "waiting": "bekliyor",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Kusema'yı şimdi kullanabilirsiniz. Notlar ve düzenleme, yapay zekâ indirildiğinde çalışmaya başlar.",
+          "noteAccuracy": "Kusema'yı şimdi kullanabilirsiniz. Bu indirildiğinde toplantılar doğruluk geçişinden yararlanır."
+        }
       },
       "role": {
         "title": "En çok hangi alanda çalışıyorsunuz?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "Yapay Zekâ Temizliği",
-        "description": "İsteğe bağlı. Yapay zekâ temizliği kısayolunu kullandığınızda dikte edilen metni bir yapay zekâ modeliyle yeniden yazar: kendi düzeltmelerinizi ve dil bilgisini düzeltir, anlamı korur ve asla bilgi eklemez."
+        "description": "İsteğe bağlı. Yapay zekâ temizliği kısayolunu kullandığınızda dikte edilen metni bir yapay zekâ modeliyle yeniden yazar: kendi düzeltmelerinizi ve dil bilgisini düzeltir, anlamı korur ve asla bilgi eklemez.",
+        "cost": "Bu bilgisayarda her dikte için yaklaşık {{seconds}} saniye ekler"
       },
       "muteWhileRecording": {
         "label": "Kayıt Sırasında Sessize Al",

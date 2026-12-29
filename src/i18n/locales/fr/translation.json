@@ -313,7 +313,16 @@
           "ask": "Demander à Kusema",
           "askScreen": "Poser une question sur mon écran"
         },
-        "typeToKusema": "Pour taper une question à la place :"
+        "typeToKusema": "Pour taper une question à la place :",
+        "background": {
+          "title": "Téléchargement encore en cours en arrière-plan :",
+          "localAi": "IA sur cet ordinateur",
+          "accuracy": "Modèle de précision des réunions",
+          "waiting": "en attente",
+          "size": "{{done}} / {{total}} Go",
+          "noteAi": "Vous pouvez utiliser Kusema dès maintenant. Les notes et le nettoyage fonctionneront une fois l'IA téléchargée.",
+          "noteAccuracy": "Vous pouvez utiliser Kusema dès maintenant. Les réunions bénéficieront de la passe de précision une fois ce téléchargement terminé."
+        }
       },
       "role": {
         "title": "Que faites-vous surtout ?",
@@ -1295,7 +1304,8 @@
       },
       "postProcessingToggle": {
         "label": "Nettoyage par IA",
-        "description": "Facultatif. Réécrit le texte dicté avec un modèle d'IA quand vous utilisez le raccourci de nettoyage par IA : corrige les reprises et la grammaire, garde votre sens et n'ajoute jamais de faits."
+        "description": "Facultatif. Réécrit le texte dicté avec un modèle d'IA quand vous utilisez le raccourci de nettoyage par IA : corrige les reprises et la grammaire, garde votre sens et n'ajoute jamais de faits.",
+        "cost": "Ajoute environ {{seconds}} secondes par dictée sur cet ordinateur"
       },
       "muteWhileRecording": {
         "label": "Muet pendant l'enregistrement",

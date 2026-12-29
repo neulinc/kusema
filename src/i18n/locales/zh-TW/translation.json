@@ -312,7 +312,16 @@
           "ask": "問 Kusema",
           "askScreen": "詢問我的螢幕"
         },
-        "typeToKusema": "改為輸入問題："
+        "typeToKusema": "改為輸入問題：",
+        "background": {
+          "title": "仍在背景下載：",
+          "localAi": "這台電腦上的 AI",
+          "accuracy": "會議準確度模型",
+          "waiting": "等待中",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "現在就可以使用 Kusema。AI 下載完成後，筆記和整理功能即可使用。",
+          "noteAccuracy": "現在就可以使用 Kusema。下載完成後，會議將獲得準確度校對。"
+        }
       },
       "role": {
         "title": "您主要從事什麼工作?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "AI 整理",
-        "description": "選用。使用 AI 整理快速鍵時，以 AI 模型改寫聽寫的文字：修正口誤和文法，保留原意，絕不加入事實。"
+        "description": "選用。使用 AI 整理快速鍵時，以 AI 模型改寫聽寫的文字：修正口誤和文法，保留原意，絕不加入事實。",
+        "cost": "在這台電腦上，每次聽寫約多花 {{seconds}} 秒"
       },
       "muteWhileRecording": {
         "label": "錄製時靜音",

@@ -33,6 +33,8 @@ fn strong_law_gets_the_4b_and_privileged_mode_stays_off() {
     assert!(!r.speech.speed_check_needed);
     assert_eq!(r.local_ai.model.as_deref(), Some(ai_catalog::QWEN_4B));
     assert_eq!(r.local_ai.notes, Some(NotesMode::Extract));
+    // On the processor, cleanup would hold up each dictation: off.
+    assert!(!r.local_ai.cleanup_on);
     // The runtime comes with the first model.
     assert_eq!(r.local_ai.size_mb, 2_892 + 30);
     assert!(r.accuracy.shown && r.accuracy.ticked);
@@ -75,6 +77,19 @@ fn a_32_gb_computer_with_little_free_gets_the_4b() {
     assert_eq!(r.tier, Tier::Gpu);
     assert_eq!(r.local_ai.model.as_deref(), Some(ai_catalog::QWEN_4B));
     assert!(!r.privileged.shown);
+    // On a graphics card it's fast enough to be on by default.
+    assert!(r.local_ai.cleanup_on);
+}
+
+#[test]
+fn cloud_ai_counts_as_fast_and_local_ai_doesnt() {
+    let mut s = crate::settings::get_default_settings();
+    s.post_process_provider_id = crate::local_ai::PROVIDER_ID.into();
+    assert!(!uses_cloud_ai(&s));
+    s.post_process_provider_id = "ollama".into();
+    assert!(!uses_cloud_ai(&s));
+    s.post_process_provider_id = "openai".into();
+    assert!(uses_cloud_ai(&s));
 }
 
 #[test]
@@ -93,6 +108,14 @@ fn standard_gets_the_4b_unticked_accuracy() {
     );
     assert!(r.defaults.tutor);
     assert_eq!(r.defaults.meeting_template, "lecture");
+}
+
+#[test]
+fn standard_with_room_gets_the_4b_with_cleanup_off() {
+    let r = rec("standard16", Role::Law);
+    assert_eq!(r.tier, Tier::Standard);
+    assert_eq!(r.local_ai.model.as_deref(), Some(ai_catalog::QWEN_4B));
+    assert!(!r.local_ai.cleanup_on);
 }
 
 #[test]
@@ -191,9 +214,11 @@ fn applying_choices_sets_the_role_and_the_built_in_ai() {
             accuracy: Some(true),
             local_ai_model: Some(ai_catalog::QWEN_4B.into()),
             privileged: Some(false),
+            ai_cleanup: Some(true),
         },
         &policy,
     );
+    assert!(s.post_process_enabled);
     assert_eq!(s.setup_role, Some(Role::Healthcare));
     assert!(s.vocabulary_packs.medical && !s.vocabulary_packs.legal);
     assert_eq!(s.meetings.default_template, "soap");

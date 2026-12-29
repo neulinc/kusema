@@ -243,6 +243,8 @@ Today: Welcome (languages) → Permissions (if needed) → Microphone → Practi
 
 Setup doesn't change the cleanup style.
 
+**AI cleanup on or off.** Setup turns AI cleanup of dictation on only where it's fast enough not to hold up each dictation: the GPU tier with the built-in AI, or a cloud AI (chosen on the Assistant screen, or the administrator's DefaultAIProvider under SkipSetup). On the CPU tiers it stays off. After a built-in model downloads, Kusema times one cleanup of a made-up dictation, and real cleanups keep the figure current; next to the switch, Settings shows "Adds about N seconds per dictation on this computer". With no prompt ever picked, cleanup uses the default prompt (the role's), since the prompt list isn't on the Simple page.
+
 **Privileged mode** (Law and Healthcare only) is turned on only when the chosen local AI writes full notes (Qwen3.6 35B-A3B, or a 30B-class Ollama or LM Studio model). Otherwise it stays off, and the recommendation says why (mockup 4c). Role copy makes no compliance claims; templates still say "Draft for review".
 
 ### Existing users

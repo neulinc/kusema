@@ -312,7 +312,16 @@
           "ask": "Spørg Kusema",
           "askScreen": "Spørg om min skærm"
         },
-        "typeToKusema": "For at skrive et spørgsmål i stedet:"
+        "typeToKusema": "For at skrive et spørgsmål i stedet:",
+        "background": {
+          "title": "Downloader stadig i baggrunden:",
+          "localAi": "AI på denne computer",
+          "accuracy": "Model til mødenøjagtighed",
+          "waiting": "venter",
+          "size": "{{done}} / {{total}} GB",
+          "noteAi": "Du kan bruge Kusema nu. Noter og oprydning virker, når AI'en er downloadet.",
+          "noteAccuracy": "Du kan bruge Kusema nu. Møder får nøjagtighedsgennemgangen, når dette er downloadet."
+        }
       },
       "role": {
         "title": "Hvad arbejder du mest med?",
@@ -1292,7 +1301,8 @@
       },
       "postProcessingToggle": {
         "label": "AI-oprydning",
-        "description": "Valgfri. Omskriver dikteret tekst med en AI-model, når du bruger genvejen til AI-oprydning: retter selvkorrektioner og grammatik, bevarer det, du mener, og tilføjer aldrig fakta."
+        "description": "Valgfri. Omskriver dikteret tekst med en AI-model, når du bruger genvejen til AI-oprydning: retter selvkorrektioner og grammatik, bevarer det, du mener, og tilføjer aldrig fakta.",
+        "cost": "Tilføjer cirka {{seconds}} sekunder pr. diktat på denne computer"
       },
       "muteWhileRecording": {
         "label": "Mute under optagelse",

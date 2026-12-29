@@ -5,7 +5,8 @@ use crate::settings::{get_settings, write_settings, ModelUnloadTimeout};
 use serde::Serialize;
 use specta::Type;
 use std::sync::Arc;
-use tauri::{AppHandle, State};
+use std::time::{Duration, Instant};
+use tauri::{AppHandle, Manager, State};
 
 #[derive(Serialize, Type)]
 pub struct ModelLoadStatus {
@@ -56,4 +57,79 @@ pub fn unload_model_manually(
     transcription_manager.ensure_model_unlocked()?;
     transcription_manager.request_unload();
     Ok(())
+}
+
+/// What `debug_dictate_wav` did, with timings in ms.
+#[derive(Serialize, Type)]
+pub struct DebugDictation {
+    pub model: Option<String>,
+    pub text: String,
+    pub cleaned: Option<String>,
+    pub load_ms: u64,
+    pub transcribe_ms: u64,
+    pub cleanup_ms: Option<u64>,
+}
+
+/// Isolated debug runs only (`scripts/dev_isolated.py`): dictation of a
+/// 16 kHz mono WAV through the real pipeline (speech model, then AI cleanup
+/// when asked), for end-to-end checks without a microphone. Opens no
+/// recorder, pastes nothing and touches no clipboard: it returns the text.
+#[tauri::command]
+#[specta::specta]
+pub async fn debug_dictate_wav(
+    app: AppHandle,
+    path: String,
+    cleanup: bool,
+) -> Result<DebugDictation, String> {
+    if !crate::portable::is_debug_isolated() {
+        return Err("Only available in an isolated debug run.".into());
+    }
+    let tm = app
+        .try_state::<Arc<TranscriptionManager>>()
+        .ok_or("The speech engine isn't ready")?
+        .inner()
+        .clone();
+    let audio = crate::meetings::source::read_wav_16k_mono(std::path::Path::new(&path))
+        .map_err(|e| e.to_string())?;
+    let (text, load_ms, transcribe_ms) = tauri::async_runtime::spawn_blocking(move || {
+        let started = Instant::now();
+        if !tm.is_model_loaded() {
+            tm.initiate_model_load();
+            while !tm.is_model_loaded() {
+                if started.elapsed() > Duration::from_secs(300) {
+                    return Err("The speech model didn't load in 5 minutes".to_string());
+                }
+                std::thread::sleep(Duration::from_millis(100));
+            }
+        }
+        let load_ms = started.elapsed().as_millis() as u64;
+        let started = Instant::now();
+        let text = tm.transcribe(audio).map_err(|e| e.to_string())?;
+        Ok((text, load_ms, started.elapsed().as_millis() as u64))
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    let (cleaned, cleanup_ms) = if cleanup {
+        let started = Instant::now();
+        let out = crate::actions::process_transcription_output(&app, &text, true).await;
+        (
+            out.post_processed_text,
+            Some(started.elapsed().as_millis() as u64),
+        )
+    } else {
+        (None, None)
+    };
+    Ok(DebugDictation {
+        model: tm_model(&app),
+        text,
+        cleaned,
+        load_ms,
+        transcribe_ms,
+        cleanup_ms,
+    })
+}
+
+fn tm_model(app: &AppHandle) -> Option<String> {
+    app.try_state::<Arc<TranscriptionManager>>()
+        .and_then(|tm| tm.get_current_model())
 }
