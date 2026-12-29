@@ -15,7 +15,9 @@
     "kusemaKeys": "Teclas do Kusema",
     "startMeeting": "Iniciar reunião…",
     "stopMeeting": "Parar reunião",
-    "meetingRecording": "Gravando reunião"
+    "meetingRecording": "Gravando reunião",
+    "downloadFailedTitle": "Uma transferência não terminou",
+    "downloadFailedBody": "A transferência de {{name}} não terminou. Abra o Kusema para tentar novamente."
   },
   "sidebar": {
     "general": "Geral",
@@ -263,6 +265,7 @@
         "typing": "Digitando...",
         "success": "É isso. Dizer \"comma\" e \"period\" insere os sinais.",
         "waiting": "Seu modelo de voz ainda está sendo baixado. Esta área vai funcionar assim que ele estiver pronto.",
+        "failed": "O modelo de voz não terminou de transferir. Tente novamente abaixo e esta caixa funcionará quando estiver pronto.",
         "continuous": "Para ditados longos, pressione <keys/> e o Kusema ouve até você pressionar de novo. Acostumado com o Dragon? Em Geral, dá para usar o + do teclado numérico.",
         "continuousRunning": "O ditado contínuo está ativado. Suas palavras aparecem na área a cada pausa. Pressione {{stop}} para parar.",
         "continuousEnded": "Isso é o ditado contínuo. Nos seus outros apps, suas palavras são digitadas onde está o cursor.",
@@ -316,12 +319,16 @@
         "typeToKusema": "Para digitar uma pergunta:",
         "background": {
           "title": "Ainda a transferir em segundo plano:",
+          "titleFailed": "Estas transferências não terminaram:",
           "localAi": "IA neste computador",
           "accuracy": "Modelo de precisão para reuniões",
           "waiting": "em espera",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Já pode usar o Kusema. As notas e a limpeza começam a funcionar quando a IA terminar de transferir.",
-          "noteAccuracy": "Já pode usar o Kusema. As reuniões recebem a passagem de precisão quando isto terminar de transferir."
+          "noteAccuracy": "Já pode usar o Kusema. As reuniões recebem a passagem de precisão quando isto terminar de transferir.",
+          "failed": "A transferência falhou",
+          "stopped": "Não está a transferir",
+          "noteFailed": "Já pode usar o Kusema. Tente transferir de novo aqui ou mais tarde nas Definições."
         }
       },
       "role": {
@@ -374,7 +381,9 @@
           "unsupported": "A IA integrada ainda não está disponível neste sistema.",
           "fullNotes": "Escreve notas de reunião completas. Nada sai deste computador.",
           "extractNotes": "Limpa ditados e responde perguntas. As notas de reunião são linhas importantes citadas palavra por palavra da transcrição; resumos escritos precisam de um modelo maior ou de uma IA na nuvem. Nada sai deste computador.",
-          "usEu": "De um desenvolvedor dos EUA/UE, para organizações com políticas sobre a origem dos modelos."
+          "usEu": "De um desenvolvedor dos EUA/UE, para organizações com políticas sobre a origem dos modelos.",
+          "cleanupTimed": "Limpeza do ditado: o Kusema mede-a quando a IA terminar de transferir e ativa-a se demorar 3 segundos ou menos.",
+          "titleDownloaded": "IA neste computador: {{model}} (já transferida)"
         },
         "privileged": "Modo Privileged: bloquear toda IA na nuvem",
         "privilegedNote": "Para assuntos que precisam ficar neste computador. Você pode desativá-lo a qualquer momento.",
@@ -384,7 +393,8 @@
         "drafts": "As notas da IA são rascunhos. Confira-as com a transcrição.",
         "customize": "Personalizar",
         "hideChoices": "Ocultar opções",
-        "accept": "Baixar {{size}} e continuar"
+        "accept": "Baixar {{size}} e continuar",
+        "speechSize": "Reconhecimento de voz: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1152,7 +1162,9 @@
           "runtime": "O primeiro download inclui também o mecanismo de IA ({{size}}).",
           "correctionUses": "A correção de transcrições usa {{model}}.",
           "correctionUnavailable": "A correção de transcrições não está disponível: o modelo escolhido não é usado para isso. Baixe o Qwen3.5 4B para usá-lo na correção.",
-          "name": "Integrada (neste computador)"
+          "name": "Integrada (neste computador)",
+          "downloadFailed": "A transferência não terminou: {{error}}",
+          "retry": "Tentar novamente"
         }
       },
       "prompts": {
@@ -1737,7 +1749,16 @@
       "accuracy": "Passagem de precisão para reuniões",
       "privileged": "Modo Privileged",
       "on": "Ativado",
-      "off": "Desativado"
+      "off": "Desativado",
+      "size": "Transferência de {{size}}",
+      "total": "Total a transferir: {{size}}",
+      "aiPrivate": "Mais privado (nada sai deste computador). As notas serão rascunhos mais simples do que com a sua IA atual. Transferência de {{size}}.",
+      "aiPrivateDownloaded": "Mais privado (nada sai deste computador). As notas serão rascunhos mais simples do que com a sua IA atual. Já transferida.",
+      "aiPrivateFull": "Mais privado (nada sai deste computador). Transferência de {{size}}.",
+      "aiPrivateFullDownloaded": "Mais privado (nada sai deste computador). Já transferida.",
+      "cleanupSlow": "A limpeza do ditado vai demorar cerca de {{seconds}} segundos neste computador.",
+      "cleanupOff": "Desativar a limpeza do ditado",
+      "cleanupUnknown": "O Kusema mede a limpeza do ditado após a transferência e desativa-a se demorar mais de 3 segundos neste computador."
     }
   },
   "footer": {

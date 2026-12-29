@@ -15,7 +15,9 @@
     "kusemaKeys": "Tecles del Kusema",
     "startMeeting": "Inicia una reunió…",
     "stopMeeting": "Atura la reunió",
-    "meetingRecording": "S'està enregistrant una reunió"
+    "meetingRecording": "S'està enregistrant una reunió",
+    "downloadFailedTitle": "Una baixada no s'ha completat",
+    "downloadFailedBody": "{{name}} no s'ha acabat de baixar. Obre el Kusema per tornar-ho a provar."
   },
   "sidebar": {
     "general": "General",
@@ -263,6 +265,7 @@
         "typing": "S'està escrivint...",
         "success": "Això és. Si dieu \"comma\" i \"period\", s'escriuen els signes.",
         "waiting": "El model de veu encara s'està baixant. Aquest quadre funcionarà tan bon punt estigui a punt.",
+        "failed": "El model de veu no s'ha acabat de baixar. Torna-ho a provar a sota i aquest quadre funcionarà quan estigui a punt.",
         "continuous": "Per a dictats llargs, premeu <keys/> i el Kusema escoltarà fins que el torneu a prémer. Veniu del Dragon? A General podeu fer servir el + del teclat numèric.",
         "continuousRunning": "El dictat continu està activat. Les vostres paraules apareixen al quadre a cada pausa. Premeu {{stop}} per aturar-lo.",
         "continuousEnded": "Això és el dictat continu. A les altres aplicacions, les paraules s'escriuen on hi ha el cursor.",
@@ -316,12 +319,16 @@
         "typeToKusema": "Per escriure una pregunta:",
         "background": {
           "title": "Encara s'està baixant en segon pla:",
+          "titleFailed": "Aquestes baixades no s'han completat:",
           "localAi": "IA en aquest ordinador",
           "accuracy": "Model de precisió de reunions",
           "waiting": "en espera",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Ja pots fer servir el Kusema. Les notes i la neteja començaran a funcionar quan s'acabi de baixar la IA.",
-          "noteAccuracy": "Ja pots fer servir el Kusema. Les reunions tindran la passada de precisió quan s'acabi de baixar."
+          "noteAccuracy": "Ja pots fer servir el Kusema. Les reunions tindran la passada de precisió quan s'acabi de baixar.",
+          "failed": "La baixada ha fallat",
+          "stopped": "No s'està baixant",
+          "noteFailed": "Ja pots fer servir el Kusema. Torna a provar la baixada aquí o més tard a la Configuració."
         }
       },
       "role": {
@@ -374,7 +381,9 @@
           "unsupported": "La IA integrada encara no està disponible en aquest sistema.",
           "fullNotes": "Escriu notes de reunió completes. No surt res d'aquest ordinador.",
           "extractNotes": "Neteja dictats i respon preguntes. Les notes de reunió són línies clau citades paraula per paraula de la transcripció; els resums redactats necessiten un model més gran o una IA al núvol. No surt res d'aquest ordinador.",
-          "usEu": "D'un desenvolupador dels EUA/UE, per a organitzacions amb polítiques sobre l'origen dels models."
+          "usEu": "D'un desenvolupador dels EUA/UE, per a organitzacions amb polítiques sobre l'origen dels models.",
+          "cleanupTimed": "Neteja del dictat: el Kusema la mesura quan s'ha baixat la IA i l'activa si triga 3 segons o menys.",
+          "titleDownloaded": "IA en aquest ordinador: {{model}} (ja baixada)"
         },
         "privileged": "Mode Privileged: bloquejar tota IA al núvol",
         "privilegedNote": "Per als assumptes que s'han de quedar en aquest ordinador. El podeu desactivar en qualsevol moment.",
@@ -384,7 +393,8 @@
         "drafts": "Les notes de la IA són esborranys. Compareu-les amb la transcripció.",
         "customize": "Personalitza",
         "hideChoices": "Amaga les opcions",
-        "accept": "Baixa {{size}} i continua"
+        "accept": "Baixa {{size}} i continua",
+        "speechSize": "Reconeixement de veu: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1152,7 +1162,9 @@
           "runtime": "La primera baixada inclou també el motor d'IA ({{size}}).",
           "correctionUses": "La correcció de transcripcions fa servir {{model}}.",
           "correctionUnavailable": "La correcció de transcripcions no està disponible: el model triat no s'utilitza per a això. Baixeu Qwen3.5 4B per fer-lo servir per a la correcció.",
-          "name": "Integrada (en aquest ordinador)"
+          "name": "Integrada (en aquest ordinador)",
+          "downloadFailed": "La baixada no s'ha completat: {{error}}",
+          "retry": "Torna-ho a provar"
         }
       },
       "prompts": {
@@ -1737,7 +1749,16 @@
       "accuracy": "Passada de precisió de reunions",
       "privileged": "Mode Privileged",
       "on": "Activat",
-      "off": "Desactivat"
+      "off": "Desactivat",
+      "size": "Baixada de {{size}}",
+      "total": "Total per baixar: {{size}}",
+      "aiPrivate": "Més privat (res no surt d'aquest ordinador). Les notes seran esborranys més senzills que amb la teva IA actual. Baixada de {{size}}.",
+      "aiPrivateDownloaded": "Més privat (res no surt d'aquest ordinador). Les notes seran esborranys més senzills que amb la teva IA actual. Ja baixada.",
+      "aiPrivateFull": "Més privat (res no surt d'aquest ordinador). Baixada de {{size}}.",
+      "aiPrivateFullDownloaded": "Més privat (res no surt d'aquest ordinador). Ja baixada.",
+      "cleanupSlow": "La neteja del dictat trigarà uns {{seconds}} segons en aquest ordinador.",
+      "cleanupOff": "Desactiva la neteja del dictat",
+      "cleanupUnknown": "El Kusema mesura la neteja del dictat després de la baixada i la desactiva si triga més de 3 segons en aquest ordinador."
     }
   },
   "footer": {

@@ -720,6 +720,17 @@ pub struct AppSettings {
     /// download and updated by real cleanups. Shown next to the switch.
     #[serde(default)]
     pub local_ai_cleanup_ms: HashMap<String, u32>,
+    /// Kusema: setup's AI cleanup choice for the built-in AI is a first
+    /// guess, decided by its first timing (on if it takes
+    /// `local_ai::FAST_CLEANUP_MS` or less). Cleared once decided, or when
+    /// the user flips the switch.
+    #[serde(default)]
+    pub cleanup_auto_pending: bool,
+    /// Kusema: the built-in AI model whose download setup started (the user
+    /// accepted it, or the administrator's ApproveDownloads did). If Kusema
+    /// quits before it finishes, it starts again at the next launch.
+    #[serde(default)]
+    pub local_ai_download_approved: Option<String>,
 }
 
 fn default_live_preview() -> bool {
@@ -1453,6 +1464,8 @@ pub fn get_default_settings() -> AppSettings {
         settings_mode: None,
         setup_role: None,
         local_ai_cleanup_ms: HashMap::new(),
+        cleanup_auto_pending: false,
+        local_ai_download_approved: None,
     }
 }
 

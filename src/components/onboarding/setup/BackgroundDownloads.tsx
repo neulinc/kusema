@@ -5,6 +5,7 @@ import { commands, type BuiltInAiStatus } from "@/bindings";
 import { useSettings } from "@/hooks/useSettings";
 import { BUILT_IN_ID } from "@/lib/localProviders";
 import { useModelStore } from "@/stores/modelStore";
+import { Button } from "../../ui/Button";
 
 interface LocalAiProgress {
   model: string;
@@ -13,12 +14,16 @@ interface LocalAiProgress {
 }
 
 const GB = 1024 * 1024 * 1024;
+const STALLED_AFTER_MS = 5000;
 
 interface Row {
   key: string;
   label: string;
   /** Bytes done and in all, or null while it waits its turn. */
   progress: { downloaded: number; total: number } | null;
+  /** The download failed (with this error): Retry tries it again. */
+  failed: string | null;
+  retry: () => void;
 }
 
 /**
@@ -33,6 +38,8 @@ export const BackgroundDownloads: React.FC = () => {
   const [aiProgress, setAiProgress] = useState<LocalAiProgress | null>(null);
   const models = useModelStore((s) => s.models);
   const modelProgress = useModelStore((s) => s.downloadProgress);
+  const failedDownloads = useModelStore((s) => s.failedDownloads);
+  const retryDownload = useModelStore((s) => s.retryDownload);
 
   useEffect(() => {
     commands.getLocalAiStatus().then(setStatus).catch(console.error);
@@ -49,6 +56,21 @@ export const BackgroundDownloads: React.FC = () => {
     };
   }, []);
 
+  // Nothing has downloaded for a while: a row still "waiting" isn't queued
+  // behind anything (say Kusema quit mid-download), so it offers Try again.
+  const running =
+    models.some((m) => m.is_downloading) ||
+    (status?.models.some((m) => m.downloading) ?? false);
+  const [stalled, setStalled] = useState(false);
+  useEffect(() => {
+    if (running) {
+      setStalled(false);
+      return;
+    }
+    const timer = setTimeout(() => setStalled(true), STALLED_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [running]);
+
   const rows: Row[] = [];
 
   const aiId =
@@ -64,6 +86,11 @@ export const BackgroundDownloads: React.FC = () => {
         ai.downloading && aiProgress?.model === ai.id && aiProgress.total > 0
           ? aiProgress
           : null,
+      failed: ai.downloading ? null : (ai.download_error ?? null),
+      retry: () => {
+        setAiProgress(null);
+        commands.downloadLocalAiModel(ai.id).catch(console.error);
+      },
     });
   }
 
@@ -81,10 +108,15 @@ export const BackgroundDownloads: React.FC = () => {
       key: "accuracy",
       label: t("onboarding.setup.done.background.accuracy"),
       progress: p && p.total > 0 ? p : null,
+      failed: failedDownloads[accuracy.id] ?? null,
+      retry: () => void retryDownload(accuracy.id),
     });
   }
 
   if (rows.length === 0) return null;
+  // Not downloading and not failed: stopped, once nothing else is running.
+  const stopped = (r: Row) => !r.failed && !r.progress && stalled;
+  const needsRetry = (r: Row) => !!r.failed || stopped(r);
 
   const gb = (bytes: number) =>
     (bytes / GB).toLocaleString(i18n.language, {
@@ -95,7 +127,11 @@ export const BackgroundDownloads: React.FC = () => {
   return (
     <div className="flex flex-col gap-[6px] text-small" role="status">
       <p className="m-0 font-medium">
-        {t("onboarding.setup.done.background.title")}
+        {t(
+          rows.every(needsRetry)
+            ? "onboarding.setup.done.background.titleFailed"
+            : "onboarding.setup.done.background.title",
+        )}
       </p>
       {rows.map((row) => (
         <div
@@ -103,7 +139,22 @@ export const BackgroundDownloads: React.FC = () => {
           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[12px] ps-[12px]"
         >
           <span className="min-w-0 truncate">{row.label}</span>
-          {row.progress ? (
+          {needsRetry(row) ? (
+            <span className="flex items-center gap-[8px]">
+              {row.failed ? (
+                <span className="text-error" title={row.failed}>
+                  {t("onboarding.setup.done.background.failed")}
+                </span>
+              ) : (
+                <span className="text-ink-2">
+                  {t("onboarding.setup.done.background.stopped")}
+                </span>
+              )}
+              <Button variant="secondary" size="sm" onClick={row.retry}>
+                {t("onboarding.setup.retryDownload")}
+              </Button>
+            </span>
+          ) : row.progress ? (
             <span className="flex items-center gap-[8px] text-ink-2 tabular-nums">
               <span
                 className="h-[6px] w-[96px] overflow-hidden rounded-full bg-line"
@@ -129,9 +180,11 @@ export const BackgroundDownloads: React.FC = () => {
         </div>
       ))}
       <p className="m-0 text-ink-2">
-        {rows.some((r) => r.key === "ai")
-          ? t("onboarding.setup.done.background.noteAi")
-          : t("onboarding.setup.done.background.noteAccuracy")}
+        {rows.some(needsRetry)
+          ? t("onboarding.setup.done.background.noteFailed")
+          : rows.some((r) => r.key === "ai")
+            ? t("onboarding.setup.done.background.noteAi")
+            : t("onboarding.setup.done.background.noteAccuracy")}
       </p>
     </div>
   );

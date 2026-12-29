@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema 키",
     "startMeeting": "회의 시작…",
     "stopMeeting": "회의 중지",
-    "meetingRecording": "회의 녹음 중"
+    "meetingRecording": "회의 녹음 중",
+    "downloadFailedTitle": "다운로드가 완료되지 않았습니다",
+    "downloadFailedBody": "{{name}} 다운로드가 완료되지 않았습니다. Kusema를 열어 다시 시도하세요."
   },
   "sidebar": {
     "general": "일반",
@@ -262,6 +264,7 @@
         "typing": "입력하는 중...",
         "success": "바로 그겁니다. \"comma\"와 \"period\"라고 말하면 문장 부호가 입력됩니다.",
         "waiting": "음성 모델을 아직 다운로드하는 중입니다. 준비되는 대로 이 상자를 쓸 수 있습니다.",
+        "failed": "음성 모델 다운로드가 끝나지 않았습니다. 아래에서 다시 시도하세요. 준비되면 이 상자가 작동합니다.",
         "continuous": "길게 받아쓰려면 <keys/>를 누르세요. 다시 누를 때까지 Kusema가 계속 듣습니다. Dragon을 쓰셨나요? 일반에서 숫자 키패드 +로 설정할 수 있습니다.",
         "continuousRunning": "연속 받아쓰기가 켜져 있습니다. 말을 멈출 때마다 상자에 표시됩니다. 멈추려면 {{stop}}을 누르세요.",
         "continuousEnded": "이것이 연속 받아쓰기입니다. 다른 앱에서는 커서 위치에 입력됩니다.",
@@ -315,12 +318,16 @@
         "typeToKusema": "대신 질문을 입력하려면:",
         "background": {
           "title": "백그라운드에서 다운로드하는 중:",
+          "titleFailed": "다음 다운로드가 완료되지 않았습니다:",
           "localAi": "이 컴퓨터의 AI",
           "accuracy": "회의 정확도 모델",
           "waiting": "대기 중",
           "size": "{{done}} / {{total}}GB",
           "noteAi": "지금 바로 Kusema를 사용할 수 있습니다. 메모와 다듬기는 AI 다운로드가 끝나면 작동합니다.",
-          "noteAccuracy": "지금 바로 Kusema를 사용할 수 있습니다. 다운로드가 끝나면 회의에 정확도 보정이 적용됩니다."
+          "noteAccuracy": "지금 바로 Kusema를 사용할 수 있습니다. 다운로드가 끝나면 회의에 정확도 보정이 적용됩니다.",
+          "failed": "다운로드 실패",
+          "stopped": "다운로드 중이 아님",
+          "noteFailed": "지금 바로 Kusema를 사용할 수 있습니다. 여기서 또는 나중에 설정에서 다시 다운로드하세요."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "내장 AI는 아직 이 시스템에서 사용할 수 없습니다.",
           "fullNotes": "완전한 회의 노트를 작성합니다. 아무것도 이 컴퓨터 밖으로 나가지 않습니다.",
           "extractNotes": "받아쓰기를 정리하고 질문에 답합니다. 회의 노트는 녹취록에서 그대로 인용한 핵심 문장입니다. 요약문을 작성하려면 더 큰 모델이나 클라우드 AI가 필요합니다. 아무것도 이 컴퓨터 밖으로 나가지 않습니다.",
-          "usEu": "미국/EU 개발사의 모델로, 모델 출처 정책이 있는 조직용입니다."
+          "usEu": "미국/EU 개발사의 모델로, 모델 출처 정책이 있는 조직용입니다.",
+          "cleanupTimed": "받아쓰기 다듬기: AI 다운로드가 끝나면 Kusema가 시간을 재고, 3초 이하이면 켭니다.",
+          "titleDownloaded": "이 컴퓨터의 AI: {{model}} (이미 다운로드됨)"
         },
         "privileged": "Privileged 모드: 모든 클라우드 AI 차단",
         "privilegedNote": "이 컴퓨터에만 있어야 하는 사안용입니다. 언제든지 끌 수 있습니다.",
@@ -383,7 +392,8 @@
         "drafts": "AI 노트는 초안입니다. 녹취록과 대조해 확인하세요.",
         "customize": "사용자 지정",
         "hideChoices": "선택 항목 숨기기",
-        "accept": "{{size}} 다운로드 후 계속"
+        "accept": "{{size}} 다운로드 후 계속",
+        "speechSize": "음성 인식: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "첫 다운로드에는 AI 엔진({{size}})도 포함됩니다.",
           "correctionUses": "녹취록 수정에는 {{model}}을(를) 사용합니다.",
           "correctionUnavailable": "녹취록 수정을 사용할 수 없습니다: 선택한 모델은 이 용도로 사용되지 않습니다. 수정에 사용하려면 Qwen3.5 4B를 다운로드하세요.",
-          "name": "내장(이 컴퓨터)"
+          "name": "내장(이 컴퓨터)",
+          "downloadFailed": "다운로드가 완료되지 않았습니다: {{error}}",
+          "retry": "다시 시도"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "회의 정확도 보정",
       "privileged": "Privileged 모드",
       "on": "켜짐",
-      "off": "꺼짐"
+      "off": "꺼짐",
+      "size": "{{size}} 다운로드",
+      "total": "총 다운로드: {{size}}",
+      "aiPrivate": "더 비공개적입니다(이 컴퓨터 밖으로 아무것도 나가지 않음). 메모는 현재 AI보다 간단한 초안이 됩니다. {{size}} 다운로드.",
+      "aiPrivateDownloaded": "더 비공개적입니다(이 컴퓨터 밖으로 아무것도 나가지 않음). 메모는 현재 AI보다 간단한 초안이 됩니다. 이미 다운로드됨.",
+      "aiPrivateFull": "더 비공개적입니다(이 컴퓨터 밖으로 아무것도 나가지 않음). {{size}} 다운로드.",
+      "aiPrivateFullDownloaded": "더 비공개적입니다(이 컴퓨터 밖으로 아무것도 나가지 않음). 이미 다운로드됨.",
+      "cleanupSlow": "이 컴퓨터에서 받아쓰기 다듬기에 약 {{seconds}}초가 걸립니다.",
+      "cleanupOff": "받아쓰기 다듬기 끄기",
+      "cleanupUnknown": "다운로드 후 Kusema가 받아쓰기 다듬기 시간을 재고, 이 컴퓨터에서 3초보다 오래 걸리면 끕니다."
     }
   },
   "footer": {

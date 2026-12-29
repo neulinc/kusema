@@ -15,7 +15,9 @@
     "kusemaKeys": "Tombol Kusema",
     "startMeeting": "Mulai rapat…",
     "stopMeeting": "Hentikan rapat",
-    "meetingRecording": "Rapat sedang direkam"
+    "meetingRecording": "Rapat sedang direkam",
+    "downloadFailedTitle": "Unduhan tidak selesai",
+    "downloadFailedBody": "{{name}} tidak selesai diunduh. Buka Kusema untuk mencoba lagi."
   },
   "sidebar": {
     "general": "Umum",
@@ -262,6 +264,7 @@
         "typing": "Mengetik...",
         "success": "Begitulah. Mengucapkan \"comma\" dan \"period\" akan mengetik tandanya.",
         "waiting": "Model ucapan Anda masih diunduh. Kotak ini akan berfungsi begitu model siap.",
+        "failed": "Model suara Anda belum selesai diunduh. Coba lagi di bawah, dan kotak ini akan berfungsi setelah siap.",
         "continuous": "Untuk dikte yang lebih panjang, tekan <keys/> dan Kusema akan mendengarkan sampai Anda menekannya lagi. Terbiasa dengan Dragon? Anda bisa memakai Numpad + di Umum.",
         "continuousRunning": "Dikte berkelanjutan aktif. Kata-kata Anda muncul di kotak setiap kali Anda jeda. Tekan {{stop}} untuk menghentikannya.",
         "continuousEnded": "Itulah dikte berkelanjutan. Di aplikasi lain, kata-kata Anda diketik di posisi kursor.",
@@ -315,12 +318,16 @@
         "typeToKusema": "Untuk mengetik pertanyaan:",
         "background": {
           "title": "Masih mengunduh di latar belakang:",
+          "titleFailed": "Unduhan ini tidak selesai:",
           "localAi": "AI di komputer ini",
           "accuracy": "Model akurasi rapat",
           "waiting": "menunggu",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Anda sudah bisa memakai Kusema. Catatan dan perapian mulai berfungsi setelah AI selesai diunduh.",
-          "noteAccuracy": "Anda sudah bisa memakai Kusema. Rapat mendapat pemeriksaan akurasi setelah ini selesai diunduh."
+          "noteAccuracy": "Anda sudah bisa memakai Kusema. Rapat mendapat pemeriksaan akurasi setelah ini selesai diunduh.",
+          "failed": "Unduhan gagal",
+          "stopped": "Tidak sedang diunduh",
+          "noteFailed": "Anda sudah bisa memakai Kusema. Coba unduh lagi di sini, atau nanti di Pengaturan."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "AI bawaan belum tersedia di sistem ini.",
           "fullNotes": "Menulis catatan rapat lengkap. Tidak ada yang keluar dari komputer ini.",
           "extractNotes": "Merapikan dikte dan menjawab pertanyaan. Catatan rapat berupa baris penting yang dikutip kata demi kata dari transkrip; ringkasan tertulis memerlukan model yang lebih besar atau AI cloud. Tidak ada yang keluar dari komputer ini.",
-          "usEu": "Dari pengembang AS/UE, untuk organisasi dengan kebijakan asal model."
+          "usEu": "Dari pengembang AS/UE, untuk organisasi dengan kebijakan asal model.",
+          "cleanupTimed": "Perapian dikte: Kusema mengukur waktunya setelah AI selesai diunduh, dan menyalakannya jika memakan waktu 3 detik atau kurang.",
+          "titleDownloaded": "AI di komputer ini: {{model}} (sudah diunduh)"
         },
         "privileged": "Mode Privileged: blokir semua AI cloud",
         "privilegedNote": "Untuk perkara yang harus tetap di komputer ini. Anda dapat mematikannya kapan saja.",
@@ -383,7 +392,8 @@
         "drafts": "Catatan AI adalah draf. Periksa dengan transkrip.",
         "customize": "Sesuaikan",
         "hideChoices": "Sembunyikan pilihan",
-        "accept": "Unduh {{size}} dan lanjutkan"
+        "accept": "Unduh {{size}} dan lanjutkan",
+        "speechSize": "Pengenalan suara: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "Unduhan pertama juga mencakup mesin AI ({{size}}).",
           "correctionUses": "Koreksi transkrip menggunakan {{model}}.",
           "correctionUnavailable": "Koreksi transkrip tidak tersedia: model yang dipilih tidak digunakan untuk itu. Unduh Qwen3.5 4B untuk menggunakannya dalam koreksi.",
-          "name": "Bawaan (di komputer ini)"
+          "name": "Bawaan (di komputer ini)",
+          "downloadFailed": "Unduhan tidak selesai: {{error}}",
+          "retry": "Coba lagi"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Pemeriksaan akurasi rapat",
       "privileged": "Mode Privileged",
       "on": "Aktif",
-      "off": "Nonaktif"
+      "off": "Nonaktif",
+      "size": "Unduhan {{size}}",
+      "total": "Total unduhan: {{size}}",
+      "aiPrivate": "Lebih privat (tidak ada yang keluar dari komputer ini). Catatan akan berupa draf yang lebih sederhana daripada dengan AI Anda saat ini. Unduhan {{size}}.",
+      "aiPrivateDownloaded": "Lebih privat (tidak ada yang keluar dari komputer ini). Catatan akan berupa draf yang lebih sederhana daripada dengan AI Anda saat ini. Sudah diunduh.",
+      "aiPrivateFull": "Lebih privat (tidak ada yang keluar dari komputer ini). Unduhan {{size}}.",
+      "aiPrivateFullDownloaded": "Lebih privat (tidak ada yang keluar dari komputer ini). Sudah diunduh.",
+      "cleanupSlow": "Perapian dikte akan memakan waktu sekitar {{seconds}} detik di komputer ini.",
+      "cleanupOff": "Matikan perapian dikte",
+      "cleanupUnknown": "Kusema mengukur waktu perapian dikte setelah unduhan, dan mematikannya jika memakan waktu lebih dari 3 detik di komputer ini."
     }
   },
   "footer": {

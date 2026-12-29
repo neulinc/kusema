@@ -15,7 +15,9 @@
     "kusemaKeys": "Teclas de Kusema",
     "startMeeting": "Iniciar reunión…",
     "stopMeeting": "Detener reunión",
-    "meetingRecording": "Grabando reunión"
+    "meetingRecording": "Grabando reunión",
+    "downloadFailedTitle": "Una descarga no ha terminado",
+    "downloadFailedBody": "{{name}} no ha terminado de descargarse. Abre Kusema para volver a intentarlo."
   },
   "sidebar": {
     "general": "General",
@@ -263,6 +265,7 @@
         "typing": "Escribiendo...",
         "success": "Eso es. Al decir \"comma\" y \"period\" se escriben los signos.",
         "waiting": "Tu modelo de voz todavía se está descargando. Este cuadro funcionará en cuanto esté listo.",
+        "failed": "El modelo de voz no ha terminado de descargarse. Vuelve a intentarlo abajo y este cuadro funcionará cuando esté listo.",
         "continuous": "Para dictados largos, pulsa <keys/> y Kusema escuchará hasta que lo vuelvas a pulsar. ¿Vienes de Dragon? Puedes usar el + del teclado numérico en General.",
         "continuousRunning": "El dictado continuo está activado. Tus palabras aparecen en el cuadro en cada pausa. Pulsa {{stop}} para detenerlo.",
         "continuousEnded": "Eso es el dictado continuo. En tus otras aplicaciones, tus palabras se escriben donde está el cursor.",
@@ -316,12 +319,16 @@
         "typeToKusema": "Para escribir una pregunta:",
         "background": {
           "title": "Todavía se está descargando en segundo plano:",
+          "titleFailed": "Estas descargas no han terminado:",
           "localAi": "IA en este ordenador",
           "accuracy": "Modelo de precisión para reuniones",
           "waiting": "en espera",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Ya puedes usar Kusema. Las notas y la limpieza funcionarán cuando termine de descargarse la IA.",
-          "noteAccuracy": "Ya puedes usar Kusema. Las reuniones tendrán la pasada de precisión cuando esto termine de descargarse."
+          "noteAccuracy": "Ya puedes usar Kusema. Las reuniones tendrán la pasada de precisión cuando esto termine de descargarse.",
+          "failed": "La descarga ha fallado",
+          "stopped": "No se está descargando",
+          "noteFailed": "Ya puedes usar Kusema. Vuelve a intentar la descarga aquí o más tarde en Ajustes."
         }
       },
       "role": {
@@ -374,7 +381,9 @@
           "unsupported": "La IA integrada aún no está disponible en este sistema.",
           "fullNotes": "Escribe notas de reunión completas. Nada sale de este ordenador.",
           "extractNotes": "Limpia dictados y responde preguntas. Las notas de reunión son líneas clave citadas palabra por palabra de la transcripción; los resúmenes redactados necesitan un modelo más grande o una IA en la nube. Nada sale de este ordenador.",
-          "usEu": "De un desarrollador de EE. UU. o la UE, para organizaciones con políticas sobre el origen de los modelos."
+          "usEu": "De un desarrollador de EE. UU. o la UE, para organizaciones con políticas sobre el origen de los modelos.",
+          "cleanupTimed": "Limpieza del dictado: Kusema la mide cuando la IA se ha descargado y la activa si tarda 3 segundos o menos.",
+          "titleDownloaded": "IA en este ordenador: {{model}} (ya descargada)"
         },
         "privileged": "Modo Privileged: bloquear toda IA en la nube",
         "privilegedNote": "Para asuntos que deben quedarse en este ordenador. Puede desactivarlo en cualquier momento.",
@@ -384,7 +393,8 @@
         "drafts": "Las notas de la IA son borradores. Compárelas con la transcripción.",
         "customize": "Personalizar",
         "hideChoices": "Ocultar opciones",
-        "accept": "Descargar {{size}} y continuar"
+        "accept": "Descargar {{size}} y continuar",
+        "speechSize": "Reconocimiento de voz: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1152,7 +1162,9 @@
           "runtime": "La primera descarga incluye también el motor de IA ({{size}}).",
           "correctionUses": "La corrección de transcripciones usa {{model}}.",
           "correctionUnavailable": "La corrección de transcripciones no está disponible: el modelo elegido no se usa para ello. Descargue Qwen3.5 4B para usarlo en la corrección.",
-          "name": "Integrada (en este ordenador)"
+          "name": "Integrada (en este ordenador)",
+          "downloadFailed": "La descarga no ha terminado: {{error}}",
+          "retry": "Reintentar"
         }
       },
       "prompts": {
@@ -1737,7 +1749,16 @@
       "accuracy": "Pasada de precisión para reuniones",
       "privileged": "Modo Privileged",
       "on": "Activado",
-      "off": "Desactivado"
+      "off": "Desactivado",
+      "size": "Descarga de {{size}}",
+      "total": "Descarga total: {{size}}",
+      "aiPrivate": "Más privado (nada sale de este ordenador). Las notas serán borradores más sencillos que con tu IA actual. Descarga de {{size}}.",
+      "aiPrivateDownloaded": "Más privado (nada sale de este ordenador). Las notas serán borradores más sencillos que con tu IA actual. Ya descargada.",
+      "aiPrivateFull": "Más privado (nada sale de este ordenador). Descarga de {{size}}.",
+      "aiPrivateFullDownloaded": "Más privado (nada sale de este ordenador). Ya descargada.",
+      "cleanupSlow": "La limpieza del dictado tardará unos {{seconds}} segundos en este ordenador.",
+      "cleanupOff": "Desactivar la limpieza del dictado",
+      "cleanupUnknown": "Kusema mide la limpieza del dictado tras la descarga y la desactiva si tarda más de 3 segundos en este ordenador."
     }
   },
   "footer": {

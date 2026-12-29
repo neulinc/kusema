@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema-Tasten",
     "startMeeting": "Besprechung starten…",
     "stopMeeting": "Besprechung beenden",
-    "meetingRecording": "Besprechung wird aufgezeichnet"
+    "meetingRecording": "Besprechung wird aufgezeichnet",
+    "downloadFailedTitle": "Ein Download wurde nicht abgeschlossen",
+    "downloadFailedBody": "{{name}} wurde nicht vollständig heruntergeladen. Öffne Kusema, um es erneut zu versuchen."
   },
   "sidebar": {
     "general": "Allgemein",
@@ -262,6 +264,7 @@
         "typing": "Schreibt...",
         "success": "Genau so. Wenn du \"comma\" und \"period\" sagst, werden die Zeichen gesetzt.",
         "waiting": "Dein Sprachmodell wird noch heruntergeladen. Dieses Feld funktioniert, sobald es bereit ist.",
+        "failed": "Dein Sprachmodell wurde nicht fertig heruntergeladen. Versuche es unten erneut; dieses Feld funktioniert, sobald es bereit ist.",
         "continuous": "Für längeres Diktieren drücke <keys/>: Kusema hört zu, bis du die Taste erneut drückst. Von Dragon gewohnt? Unter Allgemein kannst du dafür Num + einstellen.",
         "continuousRunning": "Fortlaufendes Diktieren ist an. Deine Wörter erscheinen bei jeder Pause im Feld. Drücke {{stop}}, um es zu beenden.",
         "continuousEnded": "Das war fortlaufendes Diktieren. In deinen anderen Apps wird an der Cursorposition geschrieben.",
@@ -315,12 +318,16 @@
         "typeToKusema": "Um stattdessen eine Frage zu tippen:",
         "background": {
           "title": "Wird noch im Hintergrund heruntergeladen:",
+          "titleFailed": "Diese Downloads wurden nicht abgeschlossen:",
           "localAi": "KI auf diesem Computer",
           "accuracy": "Genauigkeitsmodell für Besprechungen",
           "waiting": "wartet",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Du kannst Kusema jetzt verwenden. Notizen und Bereinigung funktionieren, sobald die KI heruntergeladen ist.",
-          "noteAccuracy": "Du kannst Kusema jetzt verwenden. Besprechungen erhalten den Genauigkeitsdurchgang, sobald dies heruntergeladen ist."
+          "noteAccuracy": "Du kannst Kusema jetzt verwenden. Besprechungen erhalten den Genauigkeitsdurchgang, sobald dies heruntergeladen ist.",
+          "failed": "Download fehlgeschlagen",
+          "stopped": "Wird nicht heruntergeladen",
+          "noteFailed": "Du kannst Kusema jetzt verwenden. Versuche den Download hier erneut oder später in den Einstellungen."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "Die integrierte KI ist auf diesem System noch nicht verfügbar.",
           "fullNotes": "Schreibt vollständige Besprechungsnotizen. Nichts verlässt diesen Computer.",
           "extractNotes": "Bereinigt Diktate und beantwortet Fragen. Besprechungsnotizen sind wörtlich zitierte Schlüsselzeilen aus dem Protokoll; geschriebene Zusammenfassungen brauchen ein größeres Modell oder eine Cloud-KI. Nichts verlässt diesen Computer.",
-          "usEu": "Von einem Entwickler aus den USA/der EU, für Organisationen mit Richtlinien zur Modellherkunft."
+          "usEu": "Von einem Entwickler aus den USA/der EU, für Organisationen mit Richtlinien zur Modellherkunft.",
+          "cleanupTimed": "Diktatbereinigung: Kusema misst sie, sobald die KI heruntergeladen ist, und schaltet sie ein, wenn sie höchstens 3 Sekunden dauert.",
+          "titleDownloaded": "KI auf diesem Computer: {{model}} (bereits heruntergeladen)"
         },
         "privileged": "Privileged-Modus: jede Cloud-KI sperren",
         "privilegedNote": "Für Angelegenheiten, die auf diesem Computer bleiben müssen. Sie können ihn jederzeit ausschalten.",
@@ -383,7 +392,8 @@
         "drafts": "KI-Notizen sind Entwürfe. Prüfen Sie sie anhand des Protokolls.",
         "customize": "Anpassen",
         "hideChoices": "Auswahl ausblenden",
-        "accept": "{{size}} herunterladen und weiter"
+        "accept": "{{size}} herunterladen und weiter",
+        "speechSize": "Spracherkennung: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "Der erste Download enthält auch die KI-Laufzeit ({{size}}).",
           "correctionUses": "Die Protokollkorrektur verwendet {{model}}.",
           "correctionUnavailable": "Die Protokollkorrektur ist nicht verfügbar: Das gewählte Modell wird dafür nicht verwendet. Laden Sie Qwen3.5 4B herunter, um es für die Korrektur zu nutzen.",
-          "name": "Integriert (auf diesem Computer)"
+          "name": "Integriert (auf diesem Computer)",
+          "downloadFailed": "Der Download wurde nicht abgeschlossen: {{error}}",
+          "retry": "Erneut versuchen"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Genauigkeitsdurchlauf für Besprechungen",
       "privileged": "Privileged-Modus",
       "on": "Ein",
-      "off": "Aus"
+      "off": "Aus",
+      "size": "{{size}} Download",
+      "total": "Download insgesamt: {{size}}",
+      "aiPrivate": "Privater (nichts verlässt diesen Computer). Die Notizen werden einfachere Entwürfe als mit deiner jetzigen KI. {{size}} Download.",
+      "aiPrivateDownloaded": "Privater (nichts verlässt diesen Computer). Die Notizen werden einfachere Entwürfe als mit deiner jetzigen KI. Bereits heruntergeladen.",
+      "aiPrivateFull": "Privater (nichts verlässt diesen Computer). {{size}} Download.",
+      "aiPrivateFullDownloaded": "Privater (nichts verlässt diesen Computer). Bereits heruntergeladen.",
+      "cleanupSlow": "Die Diktatbereinigung dauert auf diesem Computer etwa {{seconds}} Sekunden.",
+      "cleanupOff": "Diktatbereinigung ausschalten",
+      "cleanupUnknown": "Kusema misst die Diktatbereinigung nach dem Download und schaltet sie aus, wenn sie auf diesem Computer länger als 3 Sekunden dauert."
     }
   },
   "footer": {

@@ -659,6 +659,9 @@ pub fn apply_choices(settings: &mut AppSettings, choices: &SetupChoices, policy:
     }
     if let Some(on) = choices.ai_cleanup {
         settings.post_process_enabled = on;
+        // With the built-in AI, this is a guess until its first timing.
+        settings.cleanup_auto_pending =
+            settings.post_process_provider_id == crate::local_ai::PROVIDER_ID;
     }
 }
 
@@ -871,6 +874,7 @@ async fn skip_setup_once(app: AppHandle) -> SkipSetupStatus {
         apply_default_provider(&mut s, &policy);
         if uses_cloud_ai(&s) {
             s.post_process_enabled = true;
+            s.cleanup_auto_pending = false;
         }
         // Without ApproveDownloads the accuracy model waits for the user's
         // yes too (given with the others, in approve_setup_downloads),
@@ -915,6 +919,13 @@ pub fn start_downloads(
     local_ai: Option<String>,
     accuracy: bool,
 ) {
+    if let Some(id) = &local_ai {
+        let mut s = settings::get_settings(app);
+        if s.local_ai_download_approved.as_ref() != Some(id) {
+            s.local_ai_download_approved = Some(id.clone());
+            settings::write_settings(app, s);
+        }
+    }
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         let models = app
@@ -924,7 +935,7 @@ pub fn start_downloads(
             match speech_model_info(models, id) {
                 Some(m) if !m.is_downloaded => {
                     if let Err(e) = models.download_model(&m.id).await {
-                        log::warn!("Setup download of {} failed: {e}", m.id);
+                        download_failed(&app, &m.id, &m.name, &e.to_string());
                     }
                 }
                 Some(_) => {}
@@ -949,14 +960,52 @@ pub fn start_downloads(
         if accuracy {
             let id = crate::meetings::settings::ACCURACY_MODEL;
             if let Some(models) = &models {
-                if models.get_model_info(id).is_some_and(|m| !m.is_downloaded) {
+                if let Some(m) = models.get_model_info(id).filter(|m| !m.is_downloaded) {
                     if let Err(e) = models.download_model(id).await {
-                        log::warn!("Setup download of {id} failed: {e}");
+                        download_failed(&app, id, &m.name, &e.to_string());
                     }
                 }
             }
         }
     });
+}
+
+/// Kusema: at launch, starts again the setup downloads that were approved
+/// but hadn't finished when Kusema quit, so the Done screen and Settings
+/// never show "waiting" for a download that isn't running.
+pub fn resume_setup_downloads(app: &AppHandle) {
+    let s = settings::get_settings(app);
+    let builtin = crate::local_ai::PROVIDER_ID;
+    let local_ai = s.local_ai_download_approved.clone().filter(|id| {
+        s.post_process_provider_id == builtin
+            && s.post_process_models.get(builtin) == Some(id)
+            && app
+                .try_state::<Arc<crate::local_ai::LocalAi>>()
+                .is_some_and(|l| !l.installed(id))
+    });
+    let accuracy = s.meetings.accuracy_pass == Some(true)
+        && s.meetings.accuracy_download_approved
+        && app
+            .try_state::<Arc<crate::managers::model::ModelManager>>()
+            .and_then(|m| m.get_model_info(crate::meetings::settings::ACCURACY_MODEL))
+            .is_some_and(|m| !m.is_downloaded);
+    if local_ai.is_none() && !accuracy {
+        return;
+    }
+    log::info!("Setup: starting again the downloads that didn't finish");
+    start_downloads(app, None, local_ai, accuracy);
+}
+
+/// A background download failed: the window shows it with Retry (the same
+/// event as a download started from a model picker), and a notification
+/// says so if the window isn't in front.
+fn download_failed(app: &AppHandle, id: &str, name: &str, error: &str) {
+    log::warn!("Setup download of {id} failed: {error}");
+    let _ = app.emit(
+        "model-download-failed",
+        serde_json::json!({ "model_id": id, "error": error }),
+    );
+    crate::notify::download_failed(app, name);
 }
 
 /// Waits (at most 30 minutes) while a speech model downloads, including

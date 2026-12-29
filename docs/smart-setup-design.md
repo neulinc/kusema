@@ -243,7 +243,11 @@ Today: Welcome (languages) → Permissions (if needed) → Microphone → Practi
 
 Setup doesn't change the cleanup style.
 
-**AI cleanup on or off.** Setup turns AI cleanup of dictation on only where it's fast enough not to hold up each dictation: the GPU tier with the built-in AI, or a cloud AI (chosen on the Assistant screen, or the administrator's DefaultAIProvider under SkipSetup). On the CPU tiers it stays off. After a built-in model downloads, Kusema times one cleanup of a made-up dictation, and real cleanups keep the figure current; next to the switch, Settings shows "Adds about N seconds per dictation on this computer". With no prompt ever picked, cleanup uses the default prompt (the role's), since the prompt list isn't on the Simple page.
+**AI cleanup on or off, by measured speed.** With a cloud AI (chosen on the Assistant screen, or the administrator's DefaultAIProvider under SkipSetup), AI cleanup of dictation is on. With the built-in AI, the tier is only a first guess (on for the GPU tier, off for the CPU tiers): once the model has downloaded, Kusema times one cleanup of a made-up dictation and decides. At 3 seconds or less (`local_ai::FAST_CLEANUP_MS`) cleanup is turned on, otherwise off. Example: on a GTX 1650 the 4B takes about 1.4–1.8 s, so cleanup is on even though the tier is Strong (CPU). The decision is made once (`cleanup_auto_pending`). If the user flips the switch first, or turns cleanup off in Re-run setup, their choice stands. Real cleanups keep the figure current, and next to the switch Settings shows "Adds about N seconds per dictation on this computer". With no prompt ever picked, cleanup uses the default prompt (the role's), since the prompt list isn't on the Simple page.
+
+**Download sizes.** Every line that downloads something shows its size, and the Accept button (first run) or a "Total download" line (Re-run setup) shows the total before anything starts.
+
+**Failed downloads.** A background download that fails shows "Download failed" with **Try again** on the Done screen and in Settings, plus a Windows notification if the window isn't in front. The failure is kept by the backend, so a window that opens later still shows it. Downloads that were approved but cut short by quitting start again at the next launch. If nothing is downloading for 5 seconds, a row still marked "waiting" shows "Not downloading" with Try again, so it never waits on nothing.
 
 **Privileged mode** (Law and Healthcare only) is turned on only when the chosen local AI writes full notes (Qwen3.6 35B-A3B, or a 30B-class Ollama or LM Studio model). Otherwise it stays off, and the recommendation says why (mockup 4c). Role copy makes no compliance claims; templates still say "Draft for review".
 
@@ -251,6 +255,8 @@ Setup doesn't change the cleanup style.
 
 - Never shown setup again.
 - **Settings → General → Re-run setup** runs the same screens, then shows a **"Current → Suggested"** list of changes, each with its own tick box, and changes nothing until **Apply**. Meetings, history, vocabulary and keys are never touched.
+- If the user already has a working AI they chose (a cloud AI with a key, or a local server with a model), switching to the built-in AI starts **unticked**, with the trade-off spelled out: "More private (nothing leaves this computer). Notes will be simpler drafts than with your current AI. 2.8 GB download." The template change also starts unticked.
+- If the switch would make dictation cleanup slower than 3 seconds (measured on this computer), the dialog says "Dictation cleanup will take about N seconds on this computer" and offers "Turn dictation cleanup off" (ticked). Not measured yet: cleanup stays on, and the timing after the download decides.
 
 ---
 
@@ -407,6 +413,8 @@ Moves on by itself after the check, held for at least 1 s so it can be read.
 │  You can use Kusema now. Notes and cleanup start working     │
 │  when the AI has finished downloading.                       │
 │                                                              │
+│  (failed) Meeting accuracy model  Download failed [Try again]│
+│                                                              │
 │  ☐ Start Kusema when I sign in                               │
 │                                     [ Open Kusema ]          │
 └──────────────────────────────────────────────────────────────┘
@@ -418,9 +426,14 @@ Moves on by itself after the check, held for at least 1 s so it can be read.
 │  Here's what would change                                    │
 │                                                              │
 │  ☑ Speech recognition   Whisper small → Parakeet English     │
-│  ☑ AI                   None → On this computer (5.7 GB)     │
+│                         · 697 MB download                    │
+│  ☐ AI   Anthropic claude-haiku-5-5 → On this computer: 4B    │
+│         More private (nothing leaves this computer). Notes   │
+│         will be simpler drafts than with your current AI.    │
+│         2.8 GB download.                                     │
 │  ☐ Meeting template     General → Client intake              │
 │                                                              │
+│  Total download: 697 MB                                      │
 │  Your meetings, history, words and keys aren't affected.     │
 │                                    [ Cancel ]  [ Apply ]     │
 ```

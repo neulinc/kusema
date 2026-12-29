@@ -131,6 +131,13 @@ export const BuiltInLocalAi: React.FC = () => {
               {n}
             </p>
           ))}
+          {m.download_error && !m.downloading && (
+            <p className="m-0 text-error" role="alert">
+              {t("settings.postProcessing.api.builtIn.downloadFailed", {
+                error: m.download_error,
+              })}
+            </p>
+          )}
           {status.running?.model === m.id && (
             <p className="m-0 text-ink-2">
               {t("settings.postProcessing.api.builtIn.running", {
@@ -175,12 +182,14 @@ export const BuiltInLocalAi: React.FC = () => {
               disabled={!m.allowed}
               onClick={() => run(commands.downloadLocalAiModel(m.id))}
             >
-              {t("settings.postProcessing.api.builtIn.download", {
-                size: sizeLabel(
-                  m.size_mb +
-                    (status.runtime_ready ? 0 : status.runtime_size_mb),
-                ),
-              })}
+              {m.download_error
+                ? t("settings.postProcessing.api.builtIn.retry")
+                : t("settings.postProcessing.api.builtIn.download", {
+                    size: sizeLabel(
+                      m.size_mb +
+                        (status.runtime_ready ? 0 : status.runtime_size_mb),
+                    ),
+                  })}
             </Button>
           )}
         </div>

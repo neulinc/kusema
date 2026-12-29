@@ -219,6 +219,8 @@ fn applying_choices_sets_the_role_and_the_built_in_ai() {
         &policy,
     );
     assert!(s.post_process_enabled);
+    // With the built-in AI, the first timing decides cleanup.
+    assert!(s.cleanup_auto_pending);
     assert_eq!(s.setup_role, Some(Role::Healthcare));
     assert!(s.vocabulary_packs.medical && !s.vocabulary_packs.legal);
     assert_eq!(s.meetings.default_template, "soap");

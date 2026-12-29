@@ -1,7 +1,7 @@
 {
   "name": "kusema-app",
   "private": true,
-  "version": "0.6.0-beta.3",
+  "version": "0.6.0-beta.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,7 +29,8 @@
     "check:quality": "bun run check:translations && bun run check:model-languages && bun run check:catalog && bun run test:keyboard && bun run typecheck && bun run lint && bun run format:check",
     "test:frontend": "bun scripts/run-frontend-tests.ts",
     "test:rust": "cd src-tauri && cargo test",
-    "check": "bun run check:quality && bun run test:frontend && bun run credits --check && bun run test:rust"
+    "check:release-build": "cd src-tauri && cargo check --release --locked --features tauri/custom-protocol",
+    "check": "bun run check:quality && bun run test:frontend && bun run credits --check && bun run test:rust && bun run check:release-build"
   },
   "dependencies": {
     "@handy-computer/models": "0.2.3",

@@ -15,7 +15,9 @@
     "kusemaKeys": "Phím Kusema",
     "startMeeting": "Bắt đầu cuộc họp…",
     "stopMeeting": "Dừng cuộc họp",
-    "meetingRecording": "Đang ghi cuộc họp"
+    "meetingRecording": "Đang ghi cuộc họp",
+    "downloadFailedTitle": "Một tệp tải xuống chưa hoàn tất",
+    "downloadFailedBody": "{{name}} chưa tải xuống xong. Mở Kusema để thử lại."
   },
   "sidebar": {
     "general": "Chung",
@@ -262,6 +264,7 @@
         "typing": "Đang gõ...",
         "success": "Đúng vậy. Nói \"comma\" và \"period\" sẽ gõ ra dấu câu.",
         "waiting": "Mô hình giọng nói vẫn đang tải xuống. Ô này sẽ hoạt động ngay khi mô hình sẵn sàng.",
+        "failed": "Mô hình giọng nói chưa tải xong. Hãy thử lại bên dưới, ô này sẽ hoạt động khi mô hình sẵn sàng.",
         "continuous": "Để đọc chính tả lâu hơn, nhấn <keys/> và Kusema sẽ nghe cho đến khi bạn nhấn lại. Quen dùng Dragon? Bạn có thể đặt phím Numpad + trong mục Chung.",
         "continuousRunning": "Đang bật đọc chính tả liên tục. Chữ của bạn hiện trong ô mỗi lần bạn ngừng. Nhấn {{stop}} để dừng.",
         "continuousEnded": "Đó là đọc chính tả liên tục. Trong các ứng dụng khác, chữ được gõ tại vị trí con trỏ.",
@@ -315,12 +318,16 @@
         "typeToKusema": "Để gõ câu hỏi thay vào đó:",
         "background": {
           "title": "Vẫn đang tải xuống trong nền:",
+          "titleFailed": "Các mục sau chưa tải xong:",
           "localAi": "AI trên máy tính này",
           "accuracy": "Mô hình độ chính xác cho cuộc họp",
           "waiting": "đang chờ",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Bạn có thể dùng Kusema ngay. Ghi chú và làm gọn sẽ hoạt động khi AI tải xong.",
-          "noteAccuracy": "Bạn có thể dùng Kusema ngay. Cuộc họp sẽ được kiểm tra độ chính xác khi phần này tải xong."
+          "noteAccuracy": "Bạn có thể dùng Kusema ngay. Cuộc họp sẽ được kiểm tra độ chính xác khi phần này tải xong.",
+          "failed": "Tải xuống thất bại",
+          "stopped": "Không đang tải xuống",
+          "noteFailed": "Bạn có thể dùng Kusema ngay. Hãy thử tải lại tại đây, hoặc sau trong Cài đặt."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "AI tích hợp chưa khả dụng trên hệ thống này.",
           "fullNotes": "Viết ghi chú cuộc họp đầy đủ. Không có gì rời khỏi máy tính này.",
           "extractNotes": "Làm gọn văn bản đọc chính tả và trả lời câu hỏi. Ghi chú cuộc họp là các dòng quan trọng trích nguyên văn từ bản ghi; tóm tắt bằng lời cần mô hình lớn hơn hoặc AI đám mây. Không có gì rời khỏi máy tính này.",
-          "usEu": "Từ nhà phát triển Mỹ/EU, dành cho tổ chức có chính sách về nguồn gốc mô hình."
+          "usEu": "Từ nhà phát triển Mỹ/EU, dành cho tổ chức có chính sách về nguồn gốc mô hình.",
+          "cleanupTimed": "Làm gọn văn bản đọc chính tả: Kusema đo thời gian khi AI tải xong, và bật nó nếu mất 3 giây trở xuống.",
+          "titleDownloaded": "AI trên máy tính này: {{model}} (đã tải xuống)"
         },
         "privileged": "Chế độ Privileged: chặn mọi AI đám mây",
         "privilegedNote": "Dành cho những việc phải ở lại máy tính này. Bạn có thể tắt bất cứ lúc nào.",
@@ -383,7 +392,8 @@
         "drafts": "Ghi chú AI là bản nháp. Hãy đối chiếu với bản ghi.",
         "customize": "Tùy chỉnh",
         "hideChoices": "Ẩn lựa chọn",
-        "accept": "Tải {{size}} và tiếp tục"
+        "accept": "Tải {{size}} và tiếp tục",
+        "speechSize": "Nhận dạng giọng nói: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "Lần tải đầu tiên cũng bao gồm công cụ AI ({{size}}).",
           "correctionUses": "Sửa bản ghi dùng {{model}}.",
           "correctionUnavailable": "Sửa bản ghi không khả dụng: mô hình đã chọn không được dùng cho việc này. Tải Qwen3.5 4B để dùng nó cho việc sửa.",
-          "name": "Tích hợp (trên máy tính này)"
+          "name": "Tích hợp (trên máy tính này)",
+          "downloadFailed": "Tải xuống chưa hoàn tất: {{error}}",
+          "retry": "Thử lại"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Lượt chính xác cho cuộc họp",
       "privileged": "Chế độ Privileged",
       "on": "Bật",
-      "off": "Tắt"
+      "off": "Tắt",
+      "size": "Tải xuống {{size}}",
+      "total": "Tổng dung lượng tải xuống: {{size}}",
+      "aiPrivate": "Riêng tư hơn (không có gì rời khỏi máy tính này). Ghi chú sẽ là bản nháp đơn giản hơn so với AI hiện tại của bạn. Tải xuống {{size}}.",
+      "aiPrivateDownloaded": "Riêng tư hơn (không có gì rời khỏi máy tính này). Ghi chú sẽ là bản nháp đơn giản hơn so với AI hiện tại của bạn. Đã tải xuống.",
+      "aiPrivateFull": "Riêng tư hơn (không có gì rời khỏi máy tính này). Tải xuống {{size}}.",
+      "aiPrivateFullDownloaded": "Riêng tư hơn (không có gì rời khỏi máy tính này). Đã tải xuống.",
+      "cleanupSlow": "Làm gọn văn bản đọc chính tả sẽ mất khoảng {{seconds}} giây trên máy tính này.",
+      "cleanupOff": "Tắt làm gọn văn bản đọc chính tả",
+      "cleanupUnknown": "Kusema đo thời gian làm gọn sau khi tải xuống, và tắt nó nếu mất hơn 3 giây trên máy tính này."
     }
   },
   "footer": {

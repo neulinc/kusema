@@ -15,7 +15,9 @@
     "kusemaKeys": "Klawisze Kusema",
     "startMeeting": "Rozpocznij spotkanie…",
     "stopMeeting": "Zatrzymaj spotkanie",
-    "meetingRecording": "Trwa nagrywanie spotkania"
+    "meetingRecording": "Trwa nagrywanie spotkania",
+    "downloadFailedTitle": "Pobieranie nie zostało ukończone",
+    "downloadFailedBody": "Pobieranie {{name}} nie zostało ukończone. Otwórz Kusemę, aby spróbować ponownie."
   },
   "sidebar": {
     "general": "Ogólne",
@@ -264,6 +266,7 @@
         "typing": "Wpisuję...",
         "success": "Właśnie tak. Powiedzenie \"comma\" i \"period\" wstawia znaki.",
         "waiting": "Model mowy nadal się pobiera. To pole zadziała, gdy tylko będzie gotowy.",
+        "failed": "Model mowy nie pobrał się do końca. Spróbuj ponownie poniżej, a to pole zadziała, gdy będzie gotowy.",
         "continuous": "Przy dłuższym dyktowaniu naciśnij <keys/>, a Kusema będzie słuchać, dopóki nie naciśniesz ponownie. Znasz Dragona? W sekcji Ogólne możesz ustawić Numpad +.",
         "continuousRunning": "Dyktowanie ciągłe jest włączone. Twoje słowa pojawiają się w polu po każdej pauzie. Naciśnij {{stop}}, aby zakończyć.",
         "continuousEnded": "Tak działa dyktowanie ciągłe. W innych aplikacjach słowa są wpisywane w miejscu kursora.",
@@ -317,12 +320,16 @@
         "typeToKusema": "Aby zamiast tego wpisać pytanie:",
         "background": {
           "title": "Nadal pobieranie w tle:",
+          "titleFailed": "Te pobierania nie zostały ukończone:",
           "localAi": "AI na tym komputerze",
           "accuracy": "Model dokładności spotkań",
           "waiting": "oczekuje",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Możesz już używać Kusemy. Notatki i porządkowanie zaczną działać po pobraniu AI.",
-          "noteAccuracy": "Możesz już używać Kusemy. Spotkania zyskają przebieg dokładności po zakończeniu tego pobierania."
+          "noteAccuracy": "Możesz już używać Kusemy. Spotkania zyskają przebieg dokładności po zakończeniu tego pobierania.",
+          "failed": "Pobieranie nie powiodło się",
+          "stopped": "Nie pobiera się",
+          "noteFailed": "Możesz już używać Kusemy. Spróbuj pobrać ponownie tutaj albo później w Ustawieniach."
         }
       },
       "role": {
@@ -375,7 +382,9 @@
           "unsupported": "Wbudowane AI nie jest jeszcze dostępne w tym systemie.",
           "fullNotes": "Pisze pełne notatki ze spotkań. Nic nie opuszcza tego komputera.",
           "extractNotes": "Porządkuje dyktowanie i odpowiada na pytania. Notatki ze spotkań to kluczowe wiersze cytowane dosłownie z transkrypcji; pisane podsumowania wymagają większego modelu lub AI w chmurze. Nic nie opuszcza tego komputera.",
-          "usEu": "Od twórcy z USA/UE, dla organizacji z zasadami dotyczącymi pochodzenia modeli."
+          "usEu": "Od twórcy z USA/UE, dla organizacji z zasadami dotyczącymi pochodzenia modeli.",
+          "cleanupTimed": "Porządkowanie dyktowania: Kusema mierzy jego czas po pobraniu AI i włącza je, jeśli trwa 3 sekundy lub krócej.",
+          "titleDownloaded": "AI na tym komputerze: {{model}} (już pobrany)"
         },
         "privileged": "Tryb Privileged: blokuj całe AI w chmurze",
         "privilegedNote": "Do spraw, które muszą pozostać na tym komputerze. Możesz go wyłączyć w dowolnej chwili.",
@@ -385,7 +394,8 @@
         "drafts": "Notatki AI to szkice. Porównaj je z transkrypcją.",
         "customize": "Dostosuj",
         "hideChoices": "Ukryj opcje",
-        "accept": "Pobierz {{size}} i kontynuuj"
+        "accept": "Pobierz {{size}} i kontynuuj",
+        "speechSize": "Rozpoznawanie mowy: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1155,7 +1165,9 @@
           "runtime": "Pierwsze pobranie obejmuje też silnik AI ({{size}}).",
           "correctionUses": "Poprawianie transkrypcji używa modelu {{model}}.",
           "correctionUnavailable": "Poprawianie transkrypcji jest niedostępne: wybrany model nie jest do tego używany. Pobierz Qwen3.5 4B, aby używać go do poprawiania.",
-          "name": "Wbudowane (na tym komputerze)"
+          "name": "Wbudowane (na tym komputerze)",
+          "downloadFailed": "Pobieranie nie zostało ukończone: {{error}}",
+          "retry": "Spróbuj ponownie"
         }
       },
       "prompts": {
@@ -1743,7 +1755,16 @@
       "accuracy": "Przebieg dokładności spotkań",
       "privileged": "Tryb Privileged",
       "on": "Wł.",
-      "off": "Wył."
+      "off": "Wył.",
+      "size": "Pobieranie {{size}}",
+      "total": "Łącznie do pobrania: {{size}}",
+      "aiPrivate": "Bardziej prywatnie (nic nie opuszcza tego komputera). Notatki będą prostszymi szkicami niż z obecną AI. Pobieranie {{size}}.",
+      "aiPrivateDownloaded": "Bardziej prywatnie (nic nie opuszcza tego komputera). Notatki będą prostszymi szkicami niż z obecną AI. Już pobrany.",
+      "aiPrivateFull": "Bardziej prywatnie (nic nie opuszcza tego komputera). Pobieranie {{size}}.",
+      "aiPrivateFullDownloaded": "Bardziej prywatnie (nic nie opuszcza tego komputera). Już pobrany.",
+      "cleanupSlow": "Porządkowanie dyktowania potrwa na tym komputerze około {{seconds}} s.",
+      "cleanupOff": "Wyłącz porządkowanie dyktowania",
+      "cleanupUnknown": "Kusema mierzy czas porządkowania dyktowania po pobraniu i wyłącza je, jeśli na tym komputerze trwa dłużej niż 3 sekundy."
     }
   },
   "footer": {

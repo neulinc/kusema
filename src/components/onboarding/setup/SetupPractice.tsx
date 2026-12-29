@@ -14,6 +14,8 @@ interface SetupPracticeProps {
   os: OSType;
   /** The speech model is on disk. */
   ready: boolean;
+  /** Its download stopped (the footer offers Try again). */
+  failed?: boolean;
   download: React.ReactNode;
   onBack: () => void;
   onContinue: () => void;
@@ -24,6 +26,7 @@ export const SetupPractice: React.FC<SetupPracticeProps> = ({
   progress,
   os,
   ready,
+  failed = false,
   download,
   onBack,
   onContinue,
@@ -103,7 +106,11 @@ export const SetupPractice: React.FC<SetupPracticeProps> = ({
               : done
                 ? t("onboarding.setup.practice.success")
                 : !ready
-                  ? t("onboarding.setup.practice.waiting")
+                  ? t(
+                      failed
+                        ? "onboarding.setup.practice.failed"
+                        : "onboarding.setup.practice.waiting",
+                    )
                   : "";
   const problem =
     continuousTry === "none" &&

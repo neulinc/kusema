@@ -56,9 +56,24 @@ pub async fn download_model(
             "model-download-failed",
             serde_json::json!({ "model_id": &model_id, "error": error }),
         );
+        // Kusema: a notification too, if the window isn't in front.
+        let name = model_manager
+            .get_model_info(&model_id)
+            .map_or_else(|| model_id.clone(), |m| m.name);
+        crate::notify::download_failed(&app_handle, &name);
     }
 
     result
+}
+
+/// Kusema: models whose last download failed (id → reason), for a window
+/// that opened after the failure event.
+#[tauri::command]
+#[specta::specta]
+pub fn get_failed_downloads(
+    model_manager: State<'_, Arc<ModelManager>>,
+) -> std::collections::HashMap<String, String> {
+    model_manager.failed_downloads()
 }
 
 /// Whether the language detector is on disk.

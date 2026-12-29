@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema 按键",
     "startMeeting": "开始会议…",
     "stopMeeting": "停止会议",
-    "meetingRecording": "正在录制会议"
+    "meetingRecording": "正在录制会议",
+    "downloadFailedTitle": "有一项下载未完成",
+    "downloadFailedBody": "{{name}} 未下载完成。打开 Kusema 重试。"
   },
   "sidebar": {
     "general": "通用",
@@ -262,6 +264,7 @@
         "typing": "正在输入...",
         "success": "就是这样。说 \"comma\" 和 \"period\" 会输入对应的标点。",
         "waiting": "语音模型仍在下载。准备好后这个框就能用了。",
+        "failed": "语音模型没有下载完成。请在下方重试，准备好后此框即可使用。",
         "continuous": "要长时间听写，请按 <keys/>，Kusema 会一直听，直到您再按一次。用过 Dragon？可以在\"通用\"中设为数字键盘 +。",
         "continuousRunning": "连续听写已开启。每次停顿时，您说的话会出现在框中。按 {{stop}} 结束。",
         "continuousEnded": "这就是连续听写。在其他应用中，文字会输入到光标所在位置。",
@@ -315,12 +318,16 @@
         "typeToKusema": "改为输入问题：",
         "background": {
           "title": "仍在后台下载：",
+          "titleFailed": "以下下载未完成：",
           "localAi": "这台电脑上的 AI",
           "accuracy": "会议准确度模型",
           "waiting": "等待中",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "现在就可以使用 Kusema。AI 下载完成后，笔记和整理功能即可使用。",
-          "noteAccuracy": "现在就可以使用 Kusema。下载完成后，会议将获得准确度校对。"
+          "noteAccuracy": "现在就可以使用 Kusema。下载完成后，会议将获得准确度校对。",
+          "failed": "下载失败",
+          "stopped": "未在下载",
+          "noteFailed": "现在就可以使用 Kusema。可在此处重试下载，或稍后在设置中重试。"
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "此系统暂不支持内置 AI。",
           "fullNotes": "撰写完整的会议笔记。任何内容都不会离开这台电脑。",
           "extractNotes": "整理听写内容并回答问题。会议笔记是从转写中逐字引用的关键语句;撰写摘要需要更大的模型或云端 AI。任何内容都不会离开这台电脑。",
-          "usEu": "来自美国/欧盟开发者,适合对模型来源有政策要求的组织。"
+          "usEu": "来自美国/欧盟开发者,适合对模型来源有政策要求的组织。",
+          "cleanupTimed": "听写整理：AI 下载完成后，Kusema 会测量用时；3 秒或更短则开启。",
+          "titleDownloaded": "这台电脑上的 AI：{{model}}(已下载)"
         },
         "privileged": "Privileged 模式:阻止所有云端 AI",
         "privilegedNote": "用于必须留在这台电脑上的事务。您可以随时关闭。",
@@ -383,7 +392,8 @@
         "drafts": "AI 笔记是草稿。请对照转写核对。",
         "customize": "自定义",
         "hideChoices": "隐藏选项",
-        "accept": "下载 {{size}} 并继续"
+        "accept": "下载 {{size}} 并继续",
+        "speechSize": "语音识别：{{model}}({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "首次下载还包括 AI 引擎({{size}})。",
           "correctionUses": "转写校正使用 {{model}}。",
           "correctionUnavailable": "转写校正不可用:所选模型不用于此用途。下载 Qwen3.5 4B 即可用于校正。",
-          "name": "内置(本机)"
+          "name": "内置(本机)",
+          "downloadFailed": "下载未完成：{{error}}",
+          "retry": "重试"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "会议精确度处理",
       "privileged": "Privileged 模式",
       "on": "开启",
-      "off": "关闭"
+      "off": "关闭",
+      "size": "下载 {{size}}",
+      "total": "总下载量：{{size}}",
+      "aiPrivate": "更私密(不会有任何内容离开这台电脑)。笔记会是比当前 AI 更简单的草稿。下载 {{size}}。",
+      "aiPrivateDownloaded": "更私密(不会有任何内容离开这台电脑)。笔记会是比当前 AI 更简单的草稿。已下载。",
+      "aiPrivateFull": "更私密(不会有任何内容离开这台电脑)。下载 {{size}}。",
+      "aiPrivateFullDownloaded": "更私密(不会有任何内容离开这台电脑)。已下载。",
+      "cleanupSlow": "在这台电脑上，听写整理约需 {{seconds}} 秒。",
+      "cleanupOff": "关闭听写整理",
+      "cleanupUnknown": "下载完成后，Kusema 会测量听写整理的用时；如果在这台电脑上超过 3 秒，就将其关闭。"
     }
   },
   "footer": {

@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema-taster",
     "startMeeting": "Start møde…",
     "stopMeeting": "Stop møde",
-    "meetingRecording": "Møde optages"
+    "meetingRecording": "Møde optages",
+    "downloadFailedTitle": "En download blev ikke færdig",
+    "downloadFailedBody": "{{name}} blev ikke færdig med at downloade. Åbn Kusema for at prøve igen."
   },
   "sidebar": {
     "general": "Generelt",
@@ -262,6 +264,7 @@
         "typing": "Skriver...",
         "success": "Sådan. Når du siger \"comma\" og \"period\", indsættes tegnene.",
         "waiting": "Din talemodel downloades stadig. Feltet virker, så snart den er klar.",
+        "failed": "Talemodellen blev ikke færdig med at downloade. Prøv igen nedenfor, så virker feltet, når den er klar.",
         "continuous": "Til længere diktat skal du trykke på <keys/>, så lytter Kusema, indtil du trykker igen. Vant til Dragon? Under Generelt kan du bruge Numpad +.",
         "continuousRunning": "Løbende diktat er slået til. Dine ord vises i feltet ved hver pause. Tryk på {{stop}} for at stoppe.",
         "continuousEnded": "Det var løbende diktat. I dine andre apps skrives dine ord ved markøren.",
@@ -315,12 +318,16 @@
         "typeToKusema": "For at skrive et spørgsmål i stedet:",
         "background": {
           "title": "Downloader stadig i baggrunden:",
+          "titleFailed": "Disse downloads blev ikke færdige:",
           "localAi": "AI på denne computer",
           "accuracy": "Model til mødenøjagtighed",
           "waiting": "venter",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Du kan bruge Kusema nu. Noter og oprydning virker, når AI'en er downloadet.",
-          "noteAccuracy": "Du kan bruge Kusema nu. Møder får nøjagtighedsgennemgangen, når dette er downloadet."
+          "noteAccuracy": "Du kan bruge Kusema nu. Møder får nøjagtighedsgennemgangen, når dette er downloadet.",
+          "failed": "Download mislykkedes",
+          "stopped": "Downloader ikke",
+          "noteFailed": "Du kan bruge Kusema nu. Prøv downloadet igen her eller senere i Indstillinger."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "Den indbyggede AI er endnu ikke tilgængelig på dette system.",
           "fullNotes": "Skriver fulde mødenoter. Intet forlader denne computer.",
           "extractNotes": "Renser dikteringer og besvarer spørgsmål. Mødenoter er nøglelinjer citeret ordret fra udskriften; skrevne resuméer kræver en større model eller en cloud-AI. Intet forlader denne computer.",
-          "usEu": "Fra en udvikler i USA/EU, til organisationer med regler om modellers oprindelse."
+          "usEu": "Fra en udvikler i USA/EU, til organisationer med regler om modellers oprindelse.",
+          "cleanupTimed": "Oprydning af diktat: Kusema tager tid på den, når AI'en er downloadet, og slår den til, hvis den tager 3 sekunder eller mindre.",
+          "titleDownloaded": "AI på denne computer: {{model}} (allerede downloadet)"
         },
         "privileged": "Privileged-tilstand: bloker al cloud-AI",
         "privilegedNote": "Til sager, der skal blive på denne computer. Du kan slå den fra når som helst.",
@@ -383,7 +392,8 @@
         "drafts": "AI-noter er udkast. Tjek dem mod udskriften.",
         "customize": "Tilpas",
         "hideChoices": "Skjul valg",
-        "accept": "Hent {{size}}, og fortsæt"
+        "accept": "Hent {{size}}, og fortsæt",
+        "speechSize": "Talegenkendelse: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "Den første download indeholder også AI-motoren ({{size}}).",
           "correctionUses": "Rettelse af udskrifter bruger {{model}}.",
           "correctionUnavailable": "Rettelse af udskrifter er ikke tilgængelig: den valgte model bruges ikke til det. Hent Qwen3.5 4B for at bruge den til rettelse.",
-          "name": "Indbygget (på denne computer)"
+          "name": "Indbygget (på denne computer)",
+          "downloadFailed": "Downloadet blev ikke færdigt: {{error}}",
+          "retry": "Prøv igen"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Nøjagtighedsgennemgang af møder",
       "privileged": "Privileged-tilstand",
       "on": "Til",
-      "off": "Fra"
+      "off": "Fra",
+      "size": "Download på {{size}}",
+      "total": "Download i alt: {{size}}",
+      "aiPrivate": "Mere privat (intet forlader denne computer). Noterne bliver enklere udkast end med din nuværende AI. Download på {{size}}.",
+      "aiPrivateDownloaded": "Mere privat (intet forlader denne computer). Noterne bliver enklere udkast end med din nuværende AI. Allerede downloadet.",
+      "aiPrivateFull": "Mere privat (intet forlader denne computer). Download på {{size}}.",
+      "aiPrivateFullDownloaded": "Mere privat (intet forlader denne computer). Allerede downloadet.",
+      "cleanupSlow": "Oprydning af diktat vil tage cirka {{seconds}} sekunder på denne computer.",
+      "cleanupOff": "Slå oprydning af diktat fra",
+      "cleanupUnknown": "Kusema tager tid på oprydningen af diktat efter downloadet og slår den fra, hvis den tager mere end 3 sekunder på denne computer."
     }
   },
   "footer": {

@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema-toetsen",
     "startMeeting": "Vergadering starten…",
     "stopMeeting": "Vergadering stoppen",
-    "meetingRecording": "Vergadering wordt opgenomen"
+    "meetingRecording": "Vergadering wordt opgenomen",
+    "downloadFailedTitle": "Een download is niet voltooid",
+    "downloadFailedBody": "{{name}} is niet volledig gedownload. Open Kusema om het opnieuw te proberen."
   },
   "sidebar": {
     "general": "Algemeen",
@@ -262,6 +264,7 @@
         "typing": "Typt...",
         "success": "Zo werkt het. Als je \"comma\" en \"period\" zegt, worden de leestekens getypt.",
         "waiting": "Je spraakmodel wordt nog gedownload. Dit vak werkt zodra het klaar is.",
+        "failed": "Je spraakmodel is niet helemaal gedownload. Probeer het hieronder opnieuw; dit vak werkt zodra het klaar is.",
         "continuous": "Voor langer dicteren druk je op <keys/>: Kusema luistert tot je opnieuw drukt. Gewend aan Dragon? Onder Algemeen kun je hiervoor Numpad + instellen.",
         "continuousRunning": "Doorlopend dicteren staat aan. Je woorden verschijnen bij elke pauze in het vak. Druk op {{stop}} om te stoppen.",
         "continuousEnded": "Dat is doorlopend dicteren. In je andere apps worden je woorden getypt waar de cursor staat.",
@@ -315,12 +318,16 @@
         "typeToKusema": "Om in plaats daarvan een vraag te typen:",
         "background": {
           "title": "Wordt nog op de achtergrond gedownload:",
+          "titleFailed": "Deze downloads zijn niet voltooid:",
           "localAi": "AI op deze computer",
           "accuracy": "Nauwkeurigheidsmodel voor vergaderingen",
           "waiting": "wacht",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Je kunt Kusema nu gebruiken. Notities en opschonen werken zodra de AI is gedownload.",
-          "noteAccuracy": "Je kunt Kusema nu gebruiken. Vergaderingen krijgen de nauwkeurigheidsronde zodra dit is gedownload."
+          "noteAccuracy": "Je kunt Kusema nu gebruiken. Vergaderingen krijgen de nauwkeurigheidsronde zodra dit is gedownload.",
+          "failed": "Download mislukt",
+          "stopped": "Wordt niet gedownload",
+          "noteFailed": "Je kunt Kusema nu gebruiken. Probeer de download hier opnieuw, of later in Instellingen."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "De ingebouwde AI is nog niet beschikbaar op dit systeem.",
           "fullNotes": "Schrijft volledige vergadernotities. Er verlaat niets deze computer.",
           "extractNotes": "Maakt dictaten op en beantwoordt vragen. Vergadernotities zijn sleutelregels die letterlijk uit het transcript zijn geciteerd; geschreven samenvattingen vragen een groter model of een cloud-AI. Er verlaat niets deze computer.",
-          "usEu": "Van een ontwikkelaar uit de VS/EU, voor organisaties met beleid over de herkomst van modellen."
+          "usEu": "Van een ontwikkelaar uit de VS/EU, voor organisaties met beleid over de herkomst van modellen.",
+          "cleanupTimed": "Opschonen van dictaat: Kusema meet het zodra de AI is gedownload en zet het aan als het 3 seconden of minder duurt.",
+          "titleDownloaded": "AI op deze computer: {{model}} (al gedownload)"
         },
         "privileged": "Privileged-modus: alle cloud-AI blokkeren",
         "privilegedNote": "Voor zaken die op deze computer moeten blijven. U kunt hem altijd uitzetten.",
@@ -383,7 +392,8 @@
         "drafts": "AI-notities zijn concepten. Controleer ze aan de hand van het transcript.",
         "customize": "Aanpassen",
         "hideChoices": "Keuzes verbergen",
-        "accept": "{{size}} downloaden en doorgaan"
+        "accept": "{{size}} downloaden en doorgaan",
+        "speechSize": "Spraakherkenning: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "De eerste download bevat ook de AI-runtime ({{size}}).",
           "correctionUses": "Transcriptcorrectie gebruikt {{model}}.",
           "correctionUnavailable": "Transcriptcorrectie is niet beschikbaar: het gekozen model wordt daar niet voor gebruikt. Download Qwen3.5 4B om het voor correctie te gebruiken.",
-          "name": "Ingebouwd (op deze computer)"
+          "name": "Ingebouwd (op deze computer)",
+          "downloadFailed": "De download is niet voltooid: {{error}}",
+          "retry": "Opnieuw proberen"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Nauwkeurigheidsronde voor vergaderingen",
       "privileged": "Privileged-modus",
       "on": "Aan",
-      "off": "Uit"
+      "off": "Uit",
+      "size": "Download van {{size}}",
+      "total": "Totaal te downloaden: {{size}}",
+      "aiPrivate": "Privéer (niets verlaat deze computer). Notities worden eenvoudigere concepten dan met je huidige AI. Download van {{size}}.",
+      "aiPrivateDownloaded": "Privéer (niets verlaat deze computer). Notities worden eenvoudigere concepten dan met je huidige AI. Al gedownload.",
+      "aiPrivateFull": "Privéer (niets verlaat deze computer). Download van {{size}}.",
+      "aiPrivateFullDownloaded": "Privéer (niets verlaat deze computer). Al gedownload.",
+      "cleanupSlow": "Opschonen van dictaat duurt op deze computer ongeveer {{seconds}} seconden.",
+      "cleanupOff": "Opschonen van dictaat uitzetten",
+      "cleanupUnknown": "Kusema meet het opschonen van dictaat na de download en zet het uit als het op deze computer langer dan 3 seconden duurt."
     }
   },
   "footer": {

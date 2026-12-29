@@ -33,6 +33,7 @@ mod meetings;
 mod memory;
 mod mic_check;
 mod network;
+mod notify;
 mod overlay;
 #[cfg(target_os = "windows")]
 mod overlay_recovery;
@@ -269,6 +270,8 @@ fn initialize_core_logic(app_handle: &AppHandle) {
         }
         Err(e) => log::error!("Meetings unavailable: {e:#}"),
     }
+    // Kusema: setup downloads cut short by quitting start again.
+    setup::smart::resume_setup_downloads(app_handle);
 
     // Note: Shortcuts are NOT initialized here.
     // The frontend is responsible for calling the `initialize_shortcuts` command
@@ -857,6 +860,7 @@ pub fn run(cli_args: CliArgs) {
             commands::models::get_available_models,
             commands::models::get_model_info,
             commands::models::download_model,
+            commands::models::get_failed_downloads,
             commands::models::download_language_detector,
             commands::models::is_language_detector_downloaded,
             commands::models::delete_model,

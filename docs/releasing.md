@@ -73,7 +73,11 @@ endpoint in `tauri.conf.json`.
    short, user-facing lines. Users see them once in the app after updating
    ("What's new"), and the workflow uses the same file as the GitHub Release
    text. The workflow fails if the file is missing.
-3. **Check:** `bun run check` (see [Checks and CI](#checks-and-ci) below). If
+3. **Check:** `bun run check` (see [Checks and CI](#checks-and-ci) below). It
+   includes `bun run check:release-build`, a compile of the release profile
+   with the release build's features (`cargo check --release --features
+tauri/custom-protocol`): code that only exists in debug builds (behind
+   `#[cfg(debug_assertions)]`) compiles in every test but breaks the release. If
    `credits --check` fails, run `bun run credits` and commit the result.
    **Security advisories:** run `cargo audit` in `src-tauri` (install once
    with `cargo install cargo-audit --locked`); the release workflow runs it too
@@ -86,28 +90,39 @@ endpoint in `tauri.conf.json`.
    (OpenSSL's and SQLCipher's versions are in About → Credits). For an
    advisory that doesn't apply, add it to `src-tauri/.cargo/audit.toml` with
    the reason.
-4. **Commit and tag**, then push both:
+4. **Commit and push main, without the tag:**
 
    ```powershell
    git commit -am "Release 0.2.1"
-   git tag v0.2.1
-   git push origin main v0.2.1
+   git push origin main
    ```
 
-   The tag must be `v` + the version in `tauri.conf.json`, or the workflow
-   stops before building.
+5. **Wait for every workflow on that commit to pass** (test, code quality,
+   nix build check and the rest; `gh run list -R neulinc/kusema`), and only
+   then **tag and push the tag on its own**:
 
-5. **Watch the run** in the Actions tab (~30–40 min). It creates a draft
-   release, builds and uploads, and publishes the release only once
-   `latest.json`, both installers and their `.sig` files are all there. If it
-   fails, the draft stays unpublished and users see nothing; delete the draft
-   and the tag (`git push --delete origin v0.2.1`), fix, and tag again.
-6. **Verify the release** on GitHub: it's marked **Latest**, and has
+   ```powershell
+   git tag v0.2.1
+   git push origin v0.2.1
+   ```
+
+   Never push a tag together with main, and never tag a commit whose
+   workflows haven't all passed. The tag must be `v` + the version in
+   `tauri.conf.json`, or the release workflow stops before building.
+
+6. **Watch the release run** in the Actions tab (~30–40 min). It creates a
+   draft release, builds and uploads, and publishes the release only once
+   `latest.json`, the installers and their `.sig` files are all there. If it
+   fails, the draft stays unpublished and users see nothing. **Don't delete,
+   move or re-push the tag without the maintainer's OK**: report the failure
+   first, then (once agreed) delete the draft and the tag
+   (`git push --delete origin v0.2.1`), fix, and go through steps 4–5 again.
+7. **Verify the release** on GitHub: it's marked **Latest**, and has
    `Kusema_<version>_x64-setup.exe`, `Kusema_<version>_x64_en-US.msi`, their
    `.sig` files and `latest.json`. Open
    <https://github.com/neulinc/kusema/releases/latest/download/latest.json> and
    check it shows the new version.
-7. **Test the update** on a machine (or VM) with the previous version: the
+8. **Test the update** on a machine (or VM) with the previous version: the
    footer shows "Update available" (or use **Check for Updates…** in the tray);
    install it; Kusema restarts on the new version with settings, models,
    Kokoro voices and the API key still there, and shows the release notes.
@@ -130,8 +145,10 @@ the pre-release version in all three files and its own release notes
 
 ```powershell
 git commit -am "Release 0.6.0-beta.1"
+git push origin main
+# wait until every workflow on this commit has passed, then:
 git tag v0.6.0-beta.1
-git push origin main v0.6.0-beta.1
+git push origin v0.6.0-beta.1
 ```
 
 **What the workflow publishes for a beta.** It sees the `-` in the version and:
@@ -185,11 +202,12 @@ The `DisableBetaUpdates` admin policy hides the switch (see
 Every push to `main` runs the workflows in `.github/workflows/`. The local
 commands run the same steps, so run them before pushing:
 
-| Workflow                          | Runs on          | Local command           | What it runs                                                                                                                     |
-| --------------------------------- | ---------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `code quality` (code-quality.yml) | Ubuntu           | `bun run check:quality` | `check:translations`, `check:model-languages`, `check:catalog`, `test:keyboard`, `lint`, `format:check`, in the workflow's order |
-| `test` (test.yml)                 | **Ubuntu 24.04** | `bun run test:rust`     | `cargo test` in `src-tauri`                                                                                                      |
-| (not in CI)                       |                  | `bun run test:frontend` | every standalone `src/**/*.test.ts`                                                                                              |
+| Workflow                          | Runs on          | Local command                 | What it runs                                                                                                                                                       |
+| --------------------------------- | ---------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `code quality` (code-quality.yml) | Ubuntu           | `bun run check:quality`       | `check:translations`, `check:model-languages`, `check:catalog`, `test:keyboard`, `lint`, `format:check`, in the workflow's order                                   |
+| `test` (test.yml)                 | **Ubuntu 24.04** | `bun run test:rust`           | `cargo test` in `src-tauri`                                                                                                                                        |
+| `test` (test.yml), second step    | **Ubuntu 24.04** | `bun run check:release-build` | `cargo check --release --locked --features tauri/custom-protocol`: the release build's profile and features, so debug-only code fails here, not in the release run |
+| (not in CI)                       |                  | `bun run test:frontend`       | every standalone `src/**/*.test.ts`                                                                                                                                |
 
 `bun run check` runs all of them, plus `credits --check`.
 

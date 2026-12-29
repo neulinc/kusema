@@ -15,7 +15,9 @@
     "kusemaKeys": "Klávesy Kusemy",
     "startMeeting": "Zahájit schůzku…",
     "stopMeeting": "Ukončit schůzku",
-    "meetingRecording": "Nahrává se schůzka"
+    "meetingRecording": "Nahrává se schůzka",
+    "downloadFailedTitle": "Stahování se nedokončilo",
+    "downloadFailedBody": "{{name}} se nedostáhl(a). Otevřete Kusemu a zkuste to znovu."
   },
   "sidebar": {
     "general": "Obecné",
@@ -264,6 +266,7 @@
         "typing": "Píšu...",
         "success": "Přesně tak. Když řeknete \"comma\" a \"period\", vloží se znaménka.",
         "waiting": "Váš model řeči se stále stahuje. Toto pole začne fungovat, jakmile bude připraven.",
+        "failed": "Model řeči se nedostáhl. Zkuste to znovu níže a toto pole začne fungovat, jakmile bude připraven.",
         "continuous": "Pro delší diktování stiskněte <keys/> a Kusema bude poslouchat, dokud klávesu nestisknete znovu. Zvyklí na Dragon? V sekci Obecné můžete nastavit Num +.",
         "continuousRunning": "Souvislé diktování je zapnuté. Vaše slova se objeví v poli po každé pauze. Ukončíte ho klávesou {{stop}}.",
         "continuousEnded": "To bylo souvislé diktování. V ostatních aplikacích se slova píší na místo kurzoru.",
@@ -317,12 +320,16 @@
         "typeToKusema": "Chcete-li místo toho otázku napsat:",
         "background": {
           "title": "Na pozadí se ještě stahuje:",
+          "titleFailed": "Tato stahování se nedokončila:",
           "localAi": "AI v tomto počítači",
           "accuracy": "Model přesnosti schůzek",
           "waiting": "čeká",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Kusemu už můžete používat. Poznámky a úpravy začnou fungovat, až se AI stáhne.",
-          "noteAccuracy": "Kusemu už můžete používat. Schůzky dostanou kontrolu přesnosti, až se toto stáhne."
+          "noteAccuracy": "Kusemu už můžete používat. Schůzky dostanou kontrolu přesnosti, až se toto stáhne.",
+          "failed": "Stažení selhalo",
+          "stopped": "Nestahuje se",
+          "noteFailed": "Kusemu už můžete používat. Zkuste stažení znovu zde nebo později v Nastavení."
         }
       },
       "role": {
@@ -375,7 +382,9 @@
           "unsupported": "Vestavěná AI zatím v tomto systému není k dispozici.",
           "fullNotes": "Píše úplné poznámky ze schůzek. Nic neopouští tento počítač.",
           "extractNotes": "Upravuje diktování a odpovídá na otázky. Poznámky ze schůzek jsou klíčové řádky citované doslovně z přepisu; psaná shrnutí vyžadují větší model nebo cloudovou AI. Nic neopouští tento počítač.",
-          "usEu": "Od vývojáře z USA/EU, pro organizace s pravidly o původu modelů."
+          "usEu": "Od vývojáře z USA/EU, pro organizace s pravidly o původu modelů.",
+          "cleanupTimed": "Úprava diktátu: Kusema ji po stažení AI změří a zapne ji, pokud trvá nejvýše 3 sekundy.",
+          "titleDownloaded": "AI v tomto počítači: {{model}} (už staženo)"
         },
         "privileged": "Režim Privileged: blokovat veškerou cloudovou AI",
         "privilegedNote": "Pro záležitosti, které musí zůstat v tomto počítači. Můžete ho kdykoli vypnout.",
@@ -385,7 +394,8 @@
         "drafts": "Poznámky AI jsou koncepty. Porovnejte je s přepisem.",
         "customize": "Přizpůsobit",
         "hideChoices": "Skrýt možnosti",
-        "accept": "Stáhnout {{size}} a pokračovat"
+        "accept": "Stáhnout {{size}} a pokračovat",
+        "speechSize": "Rozpoznávání řeči: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1155,7 +1165,9 @@
           "runtime": "První stažení zahrnuje i modul AI ({{size}}).",
           "correctionUses": "Opravy přepisů používají {{model}}.",
           "correctionUnavailable": "Opravy přepisů nejsou k dispozici: vybraný model se k tomu nepoužívá. Stáhněte Qwen3.5 4B a použijte ho k opravám.",
-          "name": "Vestavěná (v tomto počítači)"
+          "name": "Vestavěná (v tomto počítači)",
+          "downloadFailed": "Stahování se nedokončilo: {{error}}",
+          "retry": "Zkusit znovu"
         }
       },
       "prompts": {
@@ -1743,7 +1755,16 @@
       "accuracy": "Průchod přesnosti schůzek",
       "privileged": "Režim Privileged",
       "on": "Zapnuto",
-      "off": "Vypnuto"
+      "off": "Vypnuto",
+      "size": "Stažení {{size}}",
+      "total": "Celkem ke stažení: {{size}}",
+      "aiPrivate": "Soukromější (nic neopustí tento počítač). Poznámky budou jednodušší koncepty než s vaší současnou AI. Stažení {{size}}.",
+      "aiPrivateDownloaded": "Soukromější (nic neopustí tento počítač). Poznámky budou jednodušší koncepty než s vaší současnou AI. Už staženo.",
+      "aiPrivateFull": "Soukromější (nic neopustí tento počítač). Stažení {{size}}.",
+      "aiPrivateFullDownloaded": "Soukromější (nic neopustí tento počítač). Už staženo.",
+      "cleanupSlow": "Úprava diktátu bude na tomto počítači trvat asi {{seconds}} s.",
+      "cleanupOff": "Vypnout úpravu diktátu",
+      "cleanupUnknown": "Kusema po stažení změří, jak dlouho úprava diktátu trvá, a vypne ji, pokud na tomto počítači trvá déle než 3 sekundy."
     }
   },
   "footer": {

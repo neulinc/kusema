@@ -15,7 +15,9 @@
     "kusemaKeys": "Tasti di Kusema",
     "startMeeting": "Avvia riunione…",
     "stopMeeting": "Interrompi riunione",
-    "meetingRecording": "Registrazione riunione in corso"
+    "meetingRecording": "Registrazione riunione in corso",
+    "downloadFailedTitle": "Un download non è stato completato",
+    "downloadFailedBody": "Il download di {{name}} non è stato completato. Apri Kusema per riprovare."
   },
   "sidebar": {
     "general": "Generale",
@@ -263,6 +265,7 @@
         "typing": "Scrittura...",
         "success": "Ecco fatto. Dicendo \"comma\" e \"period\" vengono inseriti i segni.",
         "waiting": "Il modello vocale si sta ancora scaricando. Questo riquadro funzionerà appena sarà pronto.",
+        "failed": "Il modello vocale non ha finito di scaricarsi. Riprova qui sotto: questa casella funzionerà quando sarà pronto.",
         "continuous": "Per dettature lunghe, premi <keys/> e Kusema ascolta finché non lo premi di nuovo. Abituato a Dragon? In Generale puoi impostare il tasto + del tastierino numerico.",
         "continuousRunning": "La dettatura continua è attiva. Le tue parole compaiono nel riquadro a ogni pausa. Premi {{stop}} per fermarla.",
         "continuousEnded": "Questa è la dettatura continua. Nelle altre app, le tue parole vengono scritte dove si trova il cursore.",
@@ -316,12 +319,16 @@
         "typeToKusema": "Per scrivere una domanda invece:",
         "background": {
           "title": "Download ancora in corso in background:",
+          "titleFailed": "Questi download non sono stati completati:",
           "localAi": "IA su questo computer",
           "accuracy": "Modello di precisione per le riunioni",
           "waiting": "in attesa",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Puoi già usare Kusema. Le note e la pulizia funzioneranno al termine del download dell'IA.",
-          "noteAccuracy": "Puoi già usare Kusema. Le riunioni avranno il passaggio di precisione al termine di questo download."
+          "noteAccuracy": "Puoi già usare Kusema. Le riunioni avranno il passaggio di precisione al termine di questo download.",
+          "failed": "Download non riuscito",
+          "stopped": "Download fermo",
+          "noteFailed": "Puoi già usare Kusema. Riprova il download qui o più tardi nelle Impostazioni."
         }
       },
       "role": {
@@ -374,7 +381,9 @@
           "unsupported": "L'IA integrata non è ancora disponibile su questo sistema.",
           "fullNotes": "Scrive note di riunione complete. Nulla lascia questo computer.",
           "extractNotes": "Ripulisce le dettature e risponde alle domande. Le note di riunione sono righe chiave citate parola per parola dalla trascrizione; i riassunti scritti richiedono un modello più grande o un'IA nel cloud. Nulla lascia questo computer.",
-          "usEu": "Da uno sviluppatore di USA/UE, per le organizzazioni con criteri sull'origine dei modelli."
+          "usEu": "Da uno sviluppatore di USA/UE, per le organizzazioni con criteri sull'origine dei modelli.",
+          "cleanupTimed": "Pulizia della dettatura: Kusema la misura dopo il download dell'IA e la attiva se richiede 3 secondi o meno.",
+          "titleDownloaded": "IA su questo computer: {{model}} (già scaricata)"
         },
         "privileged": "Modalità Privileged: blocca ogni IA nel cloud",
         "privilegedNote": "Per le questioni che devono restare su questo computer. Puoi disattivarla in qualsiasi momento.",
@@ -384,7 +393,8 @@
         "drafts": "Le note dell'IA sono bozze. Confrontale con la trascrizione.",
         "customize": "Personalizza",
         "hideChoices": "Nascondi scelte",
-        "accept": "Scarica {{size}} e continua"
+        "accept": "Scarica {{size}} e continua",
+        "speechSize": "Riconoscimento vocale: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1152,7 +1162,9 @@
           "runtime": "Il primo download include anche il motore IA ({{size}}).",
           "correctionUses": "La correzione delle trascrizioni usa {{model}}.",
           "correctionUnavailable": "La correzione delle trascrizioni non è disponibile: il modello scelto non viene usato per questo. Scarica Qwen3.5 4B per usarlo per la correzione.",
-          "name": "Integrata (su questo computer)"
+          "name": "Integrata (su questo computer)",
+          "downloadFailed": "Il download non è stato completato: {{error}}",
+          "retry": "Riprova"
         }
       },
       "prompts": {
@@ -1737,7 +1749,16 @@
       "accuracy": "Passaggio di precisione per le riunioni",
       "privileged": "Modalità Privileged",
       "on": "Attivo",
-      "off": "Disattivo"
+      "off": "Disattivo",
+      "size": "Download di {{size}}",
+      "total": "Download totale: {{size}}",
+      "aiPrivate": "Più riservato (nulla lascia questo computer). Le note saranno bozze più semplici rispetto alla tua IA attuale. Download di {{size}}.",
+      "aiPrivateDownloaded": "Più riservato (nulla lascia questo computer). Le note saranno bozze più semplici rispetto alla tua IA attuale. Già scaricata.",
+      "aiPrivateFull": "Più riservato (nulla lascia questo computer). Download di {{size}}.",
+      "aiPrivateFullDownloaded": "Più riservato (nulla lascia questo computer). Già scaricata.",
+      "cleanupSlow": "La pulizia della dettatura richiederà circa {{seconds}} secondi su questo computer.",
+      "cleanupOff": "Disattiva la pulizia della dettatura",
+      "cleanupUnknown": "Kusema misura la pulizia della dettatura dopo il download e la disattiva se richiede più di 3 secondi su questo computer."
     }
   },
   "footer": {

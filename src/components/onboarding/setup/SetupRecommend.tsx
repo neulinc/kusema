@@ -191,6 +191,19 @@ export const SetupRecommend: React.FC<SetupRecommendProps> = ({
     </button>
   );
 
+  // What choosing a built-in model downloads: the model, and the runtime
+  // with the first one.
+  const aiSize = (m: BuiltInModelStatus) =>
+    m.downloaded ? 0 : m.size_mb + runtimeMb;
+
+  const aiTitle = (m: BuiltInModelStatus) =>
+    aiSize(m) > 0
+      ? t("onboarding.setup.recommend.ai.title", {
+          model: m.label,
+          size: size(aiSize(m)),
+        })
+      : t("onboarding.setup.recommend.ai.titleDownloaded", { model: m.label });
+
   const total = rec
     ? (rec.speech_size_mb || 0) +
       (rec.accuracy.shown && accuracy && !rec.accuracy.downloaded
@@ -247,11 +260,18 @@ export const SetupRecommend: React.FC<SetupRecommendProps> = ({
         <>
           <div className="flex flex-col gap-[2px]">
             <span className="font-medium">
-              {t("onboarding.setup.recommend.speech", {
-                model: rec.speech.model
-                  ? speechName(rec.speech.model)
-                  : t("onboarding.setup.recommend.speechDefault"),
-              })}
+              {rec.speech_size_mb > 0
+                ? t("onboarding.setup.recommend.speechSize", {
+                    model: rec.speech.model
+                      ? speechName(rec.speech.model)
+                      : t("onboarding.setup.recommend.speechDefault"),
+                    size: size(rec.speech_size_mb),
+                  })
+                : t("onboarding.setup.recommend.speech", {
+                    model: rec.speech.model
+                      ? speechName(rec.speech.model)
+                      : t("onboarding.setup.recommend.speechDefault"),
+                  })}
             </span>
             {rec.speech.speed_check_needed && (
               <span className="text-small text-ink-2">
@@ -274,10 +294,7 @@ export const SetupRecommend: React.FC<SetupRecommendProps> = ({
             <div className="flex flex-col gap-[2px]">
               <span className="font-medium">
                 {chosen
-                  ? t("onboarding.setup.recommend.ai.title", {
-                      model: chosen.label,
-                      size: size(chosen.size_mb),
-                    })
+                  ? aiTitle(chosen)
                   : ai === "other"
                     ? t("onboarding.setup.recommend.ai.other")
                     : t("onboarding.setup.recommend.ai.none")}
@@ -285,6 +302,11 @@ export const SetupRecommend: React.FC<SetupRecommendProps> = ({
               <span className="text-small text-ink-2">
                 {chosen ? aiNote(chosen) : noAiReason}
               </span>
+              {chosen && (
+                <span className="text-small text-ink-2">
+                  {t("onboarding.setup.recommend.ai.cleanupTimed")}
+                </span>
+              )}
             </div>
           )}
 
@@ -294,16 +316,7 @@ export const SetupRecommend: React.FC<SetupRecommendProps> = ({
               aria-label={t("onboarding.setup.recommend.ai.choose")}
               className="flex flex-col gap-[8px] rounded-lg border border-line-strong px-[14px] py-[10px]"
             >
-              {fitting.map((m) =>
-                aiRow(
-                  m.id,
-                  t("onboarding.setup.recommend.ai.title", {
-                    model: m.label,
-                    size: size(m.size_mb),
-                  }),
-                  aiNote(m),
-                ),
-              )}
+              {fitting.map((m) => aiRow(m.id, aiTitle(m), aiNote(m)))}
               {aiRow(
                 "other",
                 t("onboarding.setup.recommend.ai.other"),

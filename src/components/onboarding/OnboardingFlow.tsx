@@ -308,6 +308,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           progress={progress}
           os={osType}
           ready={modelReady}
+          failed={failed}
           download={download}
           onBack={back}
           onContinue={next}

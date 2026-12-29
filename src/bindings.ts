@@ -985,6 +985,13 @@ async downloadModel(modelId: string) : Promise<Result<null, string>> {
 }
 },
 /**
+ * Kusema: models whose last download failed (id → reason), for a window
+ * that opened after the failure event.
+ */
+async getFailedDownloads() : Promise<Partial<{ [key in string]: string }>> {
+    return await TAURI_INVOKE("get_failed_downloads");
+},
+/**
  * Download the language detector on its own. Progress, completion,
  * cancellation and failure use the model download events under
  * `LANGUAGE_DETECTOR_ID`.
@@ -2826,7 +2833,20 @@ setup_role?: Role | null;
  * built-in model on this computer (ms), measured once after its
  * download and updated by real cleanups. Shown next to the switch.
  */
-local_ai_cleanup_ms?: Partial<{ [key in string]: number }> }
+local_ai_cleanup_ms?: Partial<{ [key in string]: number }>; 
+/**
+ * Kusema: setup's AI cleanup choice for the built-in AI is a first
+ * guess, decided by its first timing (on if it takes
+ * `local_ai::FAST_CLEANUP_MS` or less). Cleared once decided, or when
+ * the user flips the switch.
+ */
+cleanup_auto_pending?: boolean; 
+/**
+ * Kusema: the built-in AI model whose download setup started (the user
+ * accepted it, or the administrator's ApproveDownloads did). If Kusema
+ * quits before it finishes, it starts again at the next launch.
+ */
+local_ai_download_approved?: string | null }
 /**
  * One style and the programs it's for.
  */
@@ -2914,6 +2934,10 @@ export type BetaAvailability = "available" |
 export type BindingResponse = { success: boolean; binding: ShortcutBinding | null; error: string | null }
 export type BuiltInAiStatus = { supported: boolean; runtime_ready: boolean; runtime_size_mb: number; free_ram_mb: number; models: BuiltInModelStatus[]; running: RunningInfo | null }
 export type BuiltInModelStatus = { id: string; label: string; developer: string; origin: Origin; license: string; size_mb: number; notes: NotesMode; correction_ok: boolean; downloaded: boolean; downloading: boolean; 
+/**
+ * Why its last download failed, until it's tried again.
+ */
+download_error: string | null; 
 /**
  * The administrator's LocalAIModel policy allows it.
  */

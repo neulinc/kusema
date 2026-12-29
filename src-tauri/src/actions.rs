@@ -509,7 +509,44 @@ pub(crate) async fn measure_local_cleanup(app: AppHandle, model: String) {
             took.as_millis()
         );
         record_cleanup_time(&app, &model, took, false);
+        decide_cleanup_default(&app, &model);
     }
+}
+
+/// Setup's cleanup choice for the built-in AI was a guess (see
+/// `cleanup_auto_pending`): the first timing decides it, unless the user
+/// has flipped the switch since or chose another AI.
+fn decide_cleanup_default(app: &AppHandle, model: &str) {
+    let mut settings = get_settings(app);
+    let Some(ms) = settings.local_ai_cleanup_ms.get(model).copied() else {
+        return;
+    };
+    let uses_it = settings.post_process_provider_id == crate::local_ai::PROVIDER_ID
+        && settings
+            .post_process_models
+            .get(crate::local_ai::PROVIDER_ID)
+            .map(String::as_str)
+            == Some(model);
+    if !settings.cleanup_auto_pending || !uses_it {
+        return;
+    }
+    let on = cleanup_default_for(ms);
+    log::info!(
+        "Built-in local AI: cleanup takes {ms} ms here, so AI cleanup is {} by default",
+        if on { "on" } else { "off" }
+    );
+    settings.post_process_enabled = on;
+    settings.cleanup_auto_pending = false;
+    crate::settings::write_settings(app, settings);
+    let _ = app.emit(
+        "settings-changed",
+        serde_json::json!({ "setting": "post_process_enabled" }),
+    );
+}
+
+/// On by default when one dictation's cleanup is quick.
+fn cleanup_default_for(ms: u32) -> bool {
+    ms <= crate::local_ai::FAST_CLEANUP_MS
 }
 
 pub(crate) struct ProcessedTranscription {
@@ -1357,6 +1394,15 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cleanup_is_on_by_default_only_when_quick() {
+        // Measured: the 4B on a GTX 1650 1.4–1.8 s; on the processor 7–8 s.
+        assert!(super::cleanup_default_for(1_805));
+        assert!(super::cleanup_default_for(3_000));
+        assert!(!super::cleanup_default_for(3_001));
+        assert!(!super::cleanup_default_for(7_500));
+    }
+
     #[test]
     fn cleanup_uses_the_default_prompt_until_one_is_picked() {
         let mut s = crate::settings::get_default_settings();

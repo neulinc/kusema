@@ -58,6 +58,30 @@ pub fn is_debug_isolated() -> bool {
     cfg!(debug_assertions) && std::env::var_os("KUSEMA_DEBUG_ISOLATED").is_some()
 }
 
+/// Kusema: isolated test runs only. `KUSEMA_DEBUG_FAIL_DOWNLOADS=all` (or a
+/// comma-separated list of model ids) makes the first download of each listed
+/// model fail, so the error and Retry can be tested. Retrying then works.
+pub fn debug_download_failure(model_id: &str) -> Option<String> {
+    if !is_debug_isolated() {
+        return None;
+    }
+    let list = std::env::var("KUSEMA_DEBUG_FAIL_DOWNLOADS").ok()?;
+    let listed = list
+        .split(',')
+        .map(str::trim)
+        .any(|id| id == "all" || id == model_id);
+    if !listed {
+        return None;
+    }
+    static FAILED: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+    let mut failed = FAILED.lock().ok()?;
+    if failed.iter().any(|id| id == model_id) {
+        return None;
+    }
+    failed.push(model_id.to_string());
+    Some("the connection was lost (test failure)".to_string())
+}
+
 /// Kusema: an isolated run with no isolated data folder must not go any further.
 /// Stops the app before anything can read or write real data.
 pub fn enforce_debug_isolation() {

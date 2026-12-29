@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema Keys",
     "startMeeting": "Start Meeting…",
     "stopMeeting": "Stop Meeting",
-    "meetingRecording": "Meeting recording"
+    "meetingRecording": "Meeting recording",
+    "downloadFailedTitle": "A download didn't finish",
+    "downloadFailedBody": "{{name}} didn't finish downloading. Open Kusema to try again."
   },
   "sidebar": {
     "general": "General",
@@ -262,6 +264,7 @@
         "typing": "Typing...",
         "success": "That's it. Saying \"comma\" and \"period\" types the marks.",
         "waiting": "Your speech model is still downloading. This box will work as soon as it's ready.",
+        "failed": "Your speech model didn't finish downloading. Try again below, and this box will work once it's ready.",
         "continuous": "For longer dictation, press <keys/> to keep listening until you press it again. Used to Dragon? You can set this to Numpad + under General.",
         "continuousRunning": "Continuous dictation is on. Your words appear in the box each time you pause. Press {{stop}} to stop it.",
         "continuousEnded": "That's continuous dictation. In your other apps, your words are typed at the cursor.",
@@ -315,12 +318,16 @@
         "typeToKusema": "To type a question instead:",
         "background": {
           "title": "Still downloading in the background:",
+          "titleFailed": "These downloads didn't finish:",
           "localAi": "AI on this computer",
           "accuracy": "Meeting accuracy model",
           "waiting": "waiting",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "You can use Kusema now. Notes and cleanup start working when the AI has finished downloading.",
-          "noteAccuracy": "You can use Kusema now. Meetings get the accuracy pass when this has finished downloading."
+          "noteAccuracy": "You can use Kusema now. Meetings get the accuracy pass when this has finished downloading.",
+          "failed": "Download failed",
+          "stopped": "Not downloading",
+          "noteFailed": "You can use Kusema now. Try the download again here, or later in Settings."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "The built-in AI isn't available on this system yet.",
           "fullNotes": "Writes full meeting notes. Nothing leaves this computer.",
           "extractNotes": "Cleans up dictation and answers questions. Meeting notes are key lines quoted word for word from the transcript; written summaries need a larger model or a cloud AI. Nothing leaves this computer.",
-          "usEu": "From a US/EU developer, for organizations with model-origin policies."
+          "usEu": "From a US/EU developer, for organizations with model-origin policies.",
+          "cleanupTimed": "Dictation cleanup: Kusema times it once the AI is downloaded, and turns it on if it takes 3 seconds or less.",
+          "titleDownloaded": "AI on this computer: {{model}} (already downloaded)"
         },
         "privileged": "Privileged mode: block all cloud AI",
         "privilegedNote": "For matters that must stay on this computer. You can turn it off at any time.",
@@ -383,7 +392,8 @@
         "drafts": "AI notes are drafts. Check them against the transcript.",
         "customize": "Customize",
         "hideChoices": "Hide choices",
-        "accept": "Download {{size}} and continue"
+        "accept": "Download {{size}} and continue",
+        "speechSize": "Speech recognition: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "The first download also includes the AI runtime ({{size}}).",
           "correctionUses": "Transcript correction uses {{model}}.",
           "correctionUnavailable": "Transcript correction is unavailable: the selected model isn't used for it. Download Qwen3.5 4B to use it for correction.",
-          "name": "Built-in (on this computer)"
+          "name": "Built-in (on this computer)",
+          "downloadFailed": "The download didn't finish: {{error}}",
+          "retry": "Try again"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Meeting accuracy pass",
       "privileged": "Privileged mode",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "size": "{{size}} download",
+      "total": "Total download: {{size}}",
+      "aiPrivate": "More private (nothing leaves this computer). Notes will be simpler drafts than with your current AI. {{size}} download.",
+      "aiPrivateDownloaded": "More private (nothing leaves this computer). Notes will be simpler drafts than with your current AI. Already downloaded.",
+      "aiPrivateFull": "More private (nothing leaves this computer). {{size}} download.",
+      "aiPrivateFullDownloaded": "More private (nothing leaves this computer). Already downloaded.",
+      "cleanupSlow": "Dictation cleanup will take about {{seconds}} seconds on this computer.",
+      "cleanupOff": "Turn dictation cleanup off",
+      "cleanupUnknown": "Kusema times dictation cleanup after the download, and turns it off if it takes more than 3 seconds on this computer."
     }
   },
   "footer": {

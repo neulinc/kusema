@@ -38,6 +38,10 @@ use tauri::{AppHandle, Emitter, Manager};
 
 /// The provider id.
 pub const PROVIDER_ID: &str = "kusema_local";
+/// AI cleanup of a dictation taking this long or less is quick enough to be
+/// on by default (a graphics card: about 1.5–2 s for the 4B; the processor:
+/// 7–8 s).
+pub const FAST_CLEANUP_MS: u32 = 3_000;
 /// Its address in the settings: only "on this computer" matters there; the
 /// real port is chosen at each launch.
 const PLACEHOLDER_URL: &str = "http://127.0.0.1/v1";
@@ -91,6 +95,9 @@ pub struct LocalAi {
     /// One start at a time.
     starting: tokio::sync::Mutex<()>,
     downloading: Mutex<Option<(String, CancellationToken)>>,
+    /// The last download that failed (model id, error), until it's tried
+    /// again: shown with Retry instead of "waiting".
+    failed: Mutex<Option<(String, String)>>,
     watchdog_started: AtomicBool,
     /// The watchdog stopped the model for memory since the last request
     /// finished: that request's failure is explained with the message.
@@ -116,6 +123,7 @@ pub fn init(app: &AppHandle) {
         running: Mutex::new(None),
         starting: tokio::sync::Mutex::new(()),
         downloading: Mutex::new(None),
+        failed: Mutex::new(None),
         watchdog_started: AtomicBool::new(false),
         stopped_for_memory: AtomicBool::new(false),
     });
@@ -487,6 +495,11 @@ impl LocalAi {
                 context: r.context,
             });
         let runtime_ready = runtime_present(&self.dir);
+        let failed = self
+            .failed
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone();
         let models = catalog::MODELS
             .iter()
             .map(|m| BuiltInModelStatus {
@@ -500,6 +513,10 @@ impl LocalAi {
                 correction_ok: m.correction_ok,
                 downloaded: model_downloaded(&self.dir, m),
                 downloading: downloading.as_deref() == Some(m.id),
+                download_error: failed
+                    .as_ref()
+                    .filter(|(id, _)| id == m.id)
+                    .map(|(_, e)| e.clone()),
                 allowed: allowed(m.id),
                 fits_now: memory::choose_context(m, memory::MIN_CONTEXT, free),
                 memory_measured: m.measured,
@@ -517,6 +534,12 @@ impl LocalAi {
 
     /// Downloads the runtime (if missing) and `model_id`. Resumes; returns
     /// Ok when cancelled.
+    /// Kusema: `model_id` and the runtime are both on disk.
+    pub fn installed(&self, model_id: &str) -> bool {
+        catalog::model(model_id)
+            .is_some_and(|m| model_downloaded(&self.dir, m) && runtime_present(&self.dir))
+    }
+
     pub async fn download(&self, model_id: &str) -> Result<(), String> {
         let model = catalog::model(model_id).ok_or("Unknown built-in AI model")?;
         if !allowed(model.id) {
@@ -530,12 +553,18 @@ impl LocalAi {
             }
             *slot = Some((model.id.to_string(), token.clone()));
         }
+        *self.failed.lock().unwrap_or_else(|e| e.into_inner()) = None;
         self.emit_status();
         let result = self.fetch(model, &token).await;
         *self.downloading.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        if let Err(e) = &result {
+            *self.failed.lock().unwrap_or_else(|e| e.into_inner()) =
+                Some((model.id.to_string(), e.clone()));
+        }
         self.emit_status();
         if let Err(e) = &result {
             log::warn!("Built-in local AI: download of {} failed: {e}", model.id);
+            crate::notify::download_failed(&self.app, model.label);
         } else if model_downloaded(&self.dir, model) && runtime_present(&self.dir) {
             // How long cleanup takes here, for the line next to its switch.
             let (app, id) = (self.app.clone(), model.id.to_string());
@@ -545,6 +574,9 @@ impl LocalAi {
     }
 
     async fn fetch(&self, model: &BuiltInModel, token: &CancellationToken) -> Result<(), String> {
+        if let Some(e) = crate::portable::debug_download_failure(model.id) {
+            return Err(e);
+        }
         fs::create_dir_all(self.dir.join("models")).map_err(|e| e.to_string())?;
         let runtime_needed = !runtime_present(&self.dir);
         let runtime_size = if runtime_needed {
@@ -794,6 +826,8 @@ pub struct BuiltInModelStatus {
     pub correction_ok: bool,
     pub downloaded: bool,
     pub downloading: bool,
+    /// Why its last download failed, until it's tried again.
+    pub download_error: Option<String>,
     /// The administrator's LocalAIModel policy allows it.
     pub allowed: bool,
     /// Whether it would load right now, at the smallest context.

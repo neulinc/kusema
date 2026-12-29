@@ -32,6 +32,8 @@ interface ModelsStore {
   downloadingModels: Record<string, true>;
   verifyingModels: Record<string, true>;
   downloadProgress: Record<string, DownloadProgress>;
+  /** Downloads that failed, with the error, until they're tried again. */
+  failedDownloads: Record<string, string>;
   loading: boolean;
   error: string | null;
   initialized: boolean;
@@ -44,6 +46,9 @@ interface ModelsStore {
   rescanLocalModels: () => Promise<void>;
   selectModel: (modelId: string) => Promise<boolean>;
   downloadModel: (modelId: string) => Promise<boolean>;
+  /** Tries a failed background download again (the meetings accuracy
+   * model): unlike `downloadModel`, it doesn't become the dictation model. */
+  retryDownload: (modelId: string) => Promise<boolean>;
   cancelDownload: (modelId: string) => Promise<boolean>;
   deleteModel: (modelId: string) => Promise<boolean>;
   getModelInfo: (modelId: string) => ModelInfo | undefined;
@@ -65,6 +70,7 @@ export const useModelStore = create<ModelsStore>()(
     downloadingModels: {},
     verifyingModels: {},
     downloadProgress: {},
+    failedDownloads: {},
     loading: true,
     error: null,
     initialized: false,
@@ -160,8 +166,31 @@ export const useModelStore = create<ModelsStore>()(
       }
     },
 
+    retryDownload: async (modelId: string) => {
+      set(
+        produce((state) => {
+          delete state.failedDownloads[modelId];
+          state.downloadingModels[modelId] = true;
+        }),
+      );
+      const result = await commands.downloadModel(modelId).catch(() => null);
+      if (result?.status !== "ok")
+        set(
+          produce((state) => {
+            delete state.downloadingModels[modelId];
+            delete state.downloadProgress[modelId];
+          }),
+        );
+      return result?.status === "ok";
+    },
+
     downloadModel: async (modelId: string) => {
       requestedDownloads.add(modelId);
+      set(
+        produce((state) => {
+          delete state.failedDownloads[modelId];
+        }),
+      );
       try {
         set({ error: null });
         set(
@@ -267,6 +296,18 @@ export const useModelStore = create<ModelsStore>()(
 
       // Load initial data
       await Promise.all([loadModels(), loadCurrentModel()]);
+      // Downloads that failed before this window was listening (Kusema).
+      commands
+        .getFailedDownloads()
+        .then((failed) =>
+          set(
+            produce((state) => {
+              for (const [id, error] of Object.entries(failed))
+                if (error) state.failedDownloads[id] = error;
+            }),
+          ),
+        )
+        .catch(console.error);
 
       // Set up event listeners
       listen<DownloadProgress>("model-download-progress", (event) => {
@@ -274,6 +315,7 @@ export const useModelStore = create<ModelsStore>()(
         set(
           produce((state) => {
             state.downloadProgress[progress.model_id] = progress;
+            delete state.failedDownloads[progress.model_id];
           }),
         );
       });
@@ -285,6 +327,7 @@ export const useModelStore = create<ModelsStore>()(
             delete state.downloadingModels[modelId];
             delete state.verifyingModels[modelId];
             delete state.downloadProgress[modelId];
+            delete state.failedDownloads[modelId];
           }),
         );
         get().loadModels();
@@ -299,6 +342,7 @@ export const useModelStore = create<ModelsStore>()(
               delete state.downloadingModels[modelId];
               delete state.verifyingModels[modelId];
               delete state.downloadProgress[modelId];
+              state.failedDownloads[modelId] = error;
               state.error = error;
             }),
           );

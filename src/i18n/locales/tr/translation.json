@@ -15,7 +15,9 @@
     "kusemaKeys": "Kusema tuşları",
     "startMeeting": "Toplantı başlat…",
     "stopMeeting": "Toplantıyı durdur",
-    "meetingRecording": "Toplantı kaydediliyor"
+    "meetingRecording": "Toplantı kaydediliyor",
+    "downloadFailedTitle": "Bir indirme tamamlanmadı",
+    "downloadFailedBody": "{{name}} indirilmesi tamamlanmadı. Yeniden denemek için Kusema'yı açın."
   },
   "sidebar": {
     "general": "Genel",
@@ -262,6 +264,7 @@
         "typing": "Yazılıyor...",
         "success": "İşte bu kadar. \"comma\" ve \"period\" demek işaretleri yazar.",
         "waiting": "Konuşma modeliniz hâlâ indiriliyor. Bu kutu, model hazır olur olmaz çalışacak.",
+        "failed": "Konuşma modeliniz tam inmedi. Aşağıdan yeniden deneyin; hazır olduğunda bu kutu çalışır.",
         "continuous": "Uzun dikteler için <keys/> tuşuna basın; Kusema siz tekrar basana kadar dinler. Dragon'a mı alışkınsınız? Genel bölümünden Num + tuşunu ayarlayabilirsiniz.",
         "continuousRunning": "Sürekli dikte açık. Kelimeleriniz her duraklamada kutuda görünür. Durdurmak için {{stop}} tuşuna basın.",
         "continuousEnded": "Sürekli dikte budur. Diğer uygulamalarınızda kelimeler imlecin olduğu yere yazılır.",
@@ -315,12 +318,16 @@
         "typeToKusema": "Bunun yerine soru yazmak için:",
         "background": {
           "title": "Arka planda indirilmeye devam ediyor:",
+          "titleFailed": "Bu indirmeler tamamlanmadı:",
           "localAi": "Bu bilgisayardaki yapay zekâ",
           "accuracy": "Toplantı doğruluk modeli",
           "waiting": "bekliyor",
           "size": "{{done}} / {{total}} GB",
           "noteAi": "Kusema'yı şimdi kullanabilirsiniz. Notlar ve düzenleme, yapay zekâ indirildiğinde çalışmaya başlar.",
-          "noteAccuracy": "Kusema'yı şimdi kullanabilirsiniz. Bu indirildiğinde toplantılar doğruluk geçişinden yararlanır."
+          "noteAccuracy": "Kusema'yı şimdi kullanabilirsiniz. Bu indirildiğinde toplantılar doğruluk geçişinden yararlanır.",
+          "failed": "İndirme başarısız oldu",
+          "stopped": "İndirilmiyor",
+          "noteFailed": "Kusema'yı şimdi kullanabilirsiniz. İndirmeyi burada veya daha sonra Ayarlar'da yeniden deneyin."
         }
       },
       "role": {
@@ -373,7 +380,9 @@
           "unsupported": "Yerleşik yapay zekâ bu sistemde henüz kullanılamıyor.",
           "fullNotes": "Tam toplantı notları yazar. Hiçbir şey bu bilgisayardan çıkmaz.",
           "extractNotes": "Dikteleri düzenler ve soruları yanıtlar. Toplantı notları dökümden kelimesi kelimesine alıntılanan önemli satırlardır; yazılı özetler için daha büyük bir model veya bulut yapay zekâsı gerekir. Hiçbir şey bu bilgisayardan çıkmaz.",
-          "usEu": "ABD/AB'li bir geliştiriciden; model kökeni kuralları olan kuruluşlar için."
+          "usEu": "ABD/AB'li bir geliştiriciden; model kökeni kuralları olan kuruluşlar için.",
+          "cleanupTimed": "Dikte düzenleme: Kusema, yapay zekâ indirildiğinde süresini ölçer ve 3 saniye veya daha kısa sürerse açar.",
+          "titleDownloaded": "Bu bilgisayardaki yapay zekâ: {{model}} (zaten indirildi)"
         },
         "privileged": "Privileged modu: tüm bulut yapay zekâsını engelle",
         "privilegedNote": "Bu bilgisayarda kalması gereken konular için. İstediğiniz zaman kapatabilirsiniz.",
@@ -383,7 +392,8 @@
         "drafts": "Yapay zekâ notları taslaktır. Dökümle karşılaştırın.",
         "customize": "Özelleştir",
         "hideChoices": "Seçenekleri gizle",
-        "accept": "{{size}} indir ve devam et"
+        "accept": "{{size}} indir ve devam et",
+        "speechSize": "Konuşma tanıma: {{model}} ({{size}})"
       }
     },
     "skipSetup": {
@@ -1149,7 +1159,9 @@
           "runtime": "İlk indirme yapay zekâ motorunu da içerir ({{size}}).",
           "correctionUses": "Döküm düzeltme {{model}} kullanır.",
           "correctionUnavailable": "Döküm düzeltme kullanılamıyor: seçili model bunun için kullanılmaz. Düzeltme için Qwen3.5 4B'yi indirin.",
-          "name": "Yerleşik (bu bilgisayarda)"
+          "name": "Yerleşik (bu bilgisayarda)",
+          "downloadFailed": "İndirme tamamlanmadı: {{error}}",
+          "retry": "Yeniden dene"
         }
       },
       "prompts": {
@@ -1731,7 +1743,16 @@
       "accuracy": "Toplantı doğruluk geçişi",
       "privileged": "Privileged modu",
       "on": "Açık",
-      "off": "Kapalı"
+      "off": "Kapalı",
+      "size": "{{size}} indirme",
+      "total": "Toplam indirme: {{size}}",
+      "aiPrivate": "Daha gizli (bu bilgisayardan hiçbir şey çıkmaz). Notlar, mevcut yapay zekânıza göre daha basit taslaklar olur. {{size}} indirme.",
+      "aiPrivateDownloaded": "Daha gizli (bu bilgisayardan hiçbir şey çıkmaz). Notlar, mevcut yapay zekânıza göre daha basit taslaklar olur. Zaten indirildi.",
+      "aiPrivateFull": "Daha gizli (bu bilgisayardan hiçbir şey çıkmaz). {{size}} indirme.",
+      "aiPrivateFullDownloaded": "Daha gizli (bu bilgisayardan hiçbir şey çıkmaz). Zaten indirildi.",
+      "cleanupSlow": "Dikte düzenleme bu bilgisayarda yaklaşık {{seconds}} saniye sürecek.",
+      "cleanupOff": "Dikte düzenlemeyi kapat",
+      "cleanupUnknown": "Kusema indirmeden sonra dikte düzenlemenin süresini ölçer ve bu bilgisayarda 3 saniyeden uzun sürerse kapatır."
     }
   },
   "footer": {

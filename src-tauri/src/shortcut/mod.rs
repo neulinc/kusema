@@ -1102,6 +1102,8 @@ pub fn change_auto_submit_key_setting(app: AppHandle, key: String) -> Result<(),
 pub fn change_post_process_enabled_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
     let mut settings = settings::get_settings(&app);
     settings.post_process_enabled = enabled;
+    // The user decided: setup's first guess no longer waits for a timing.
+    settings.cleanup_auto_pending = false;
     settings::write_settings(&app, settings.clone());
 
     // Register or unregister the post-processing shortcut

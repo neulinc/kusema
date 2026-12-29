@@ -1,6 +1,6 @@
 [package]
 name = "handy"
-version = "0.6.0-beta.3"
+version = "0.6.0-beta.4"
 description = "Kusema"
 authors = ["Neulinc", "cjpais"]
 edition = "2021"
@@ -190,6 +190,7 @@ winreg = "0.55"
 # Kusema Meetings: `#[implement]` (the output device watcher) expands to
 # paths in windows-core; the version windows 0.61 uses.
 windows-core = "0.61"
+tauri-winrt-notification = "0.8"
 
 # Whisper backend per Windows arch. x86_64 ships the Vulkan GPU backend and
 # keeps the dynamic-backends posture (loadable per-ISA CPU modules + Vulkan),

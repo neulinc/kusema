@@ -5,6 +5,11 @@ import { useSettings } from "@/hooks/useSettings";
 import { useModelStore } from "@/stores/modelStore";
 import { BUILT_IN_ID, providerLabel } from "@/lib/localProviders";
 import { repoIdOf } from "@/lib/models/retired";
+import {
+  cleanupAfterSwitch,
+  formatSize,
+  hasChosenWorkingAi,
+} from "@/lib/setupChanges";
 import { Button } from "../../ui/Button";
 import { Dialog } from "../../ui/Dialog";
 import { Radio } from "../../ui/Radio";
@@ -19,6 +24,12 @@ interface Change {
   label: string;
   from: string;
   to: string;
+  /** What applying it downloads (0: nothing). */
+  sizeMb: number;
+  /** A line under it, when the change needs explaining. */
+  note?: string;
+  /** Ticked when the dialog opens. */
+  ticked: boolean;
 }
 
 /**
@@ -28,7 +39,7 @@ interface Change {
  * words and keys are never touched.
  */
 export const RerunSetup: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { settings, refreshSettings } = useSettings();
   const models = useModelStore((s) => s.models);
   const selectModel = useModelStore((s) => s.selectModel);
@@ -38,6 +49,8 @@ export const RerunSetup: React.FC = () => {
   const [rec, setRec] = useState<Recommendation | null>(null);
   const [aiLabel, setAiLabel] = useState("");
   const [ticked, setTicked] = useState<Set<ChangeId>>(new Set());
+  // Switching to the built-in AI would slow cleanup: also turn it off.
+  const [cleanupOff, setCleanupOff] = useState(true);
   const [busy, setBusy] = useState(false);
 
   const start = () => {
@@ -91,6 +104,11 @@ export const RerunSetup: React.FC = () => {
         label: t("settings.rerun.speech"),
         from: nameOf(settings.selected_model),
         to: nameOf(rec.speech.model),
+        sizeMb:
+          suggestedSpeech && !suggestedSpeech.is_downloaded
+            ? suggestedSpeech.size_mb
+            : 0,
+        ticked: true,
       });
     const provider = settings.post_process_provider_id ?? "";
     const aiModels = settings.post_process_models ?? {};
@@ -110,6 +128,18 @@ export const RerunSetup: React.FC = () => {
         label: t("settings.rerun.ai"),
         from: `${currentAi} ${aiModels[provider] ?? ""}`.trim(),
         to: t("settings.rerun.builtIn", { model: aiLabel }),
+        sizeMb: rec.local_ai.size_mb,
+        // The user picked an AI that works: switching it for a smaller
+        // local model is theirs to choose, so it starts unticked.
+        ...(hasChosenWorkingAi(settings)
+          ? {
+              ticked: false,
+              note: t(
+                `settings.rerun.${rec.local_ai.notes === "full" ? "aiPrivateFull" : "aiPrivate"}${rec.local_ai.size_mb > 0 ? "" : "Downloaded"}`,
+                { size: formatSize(rec.local_ai.size_mb) },
+              ),
+            }
+          : { ticked: true }),
       });
     if (meetings && rec.defaults.meeting_template !== meetings.default_template)
       out.push({
@@ -117,6 +147,9 @@ export const RerunSetup: React.FC = () => {
         label: t("settings.rerun.template"),
         from: templateName(meetings.default_template),
         to: templateName(rec.defaults.meeting_template),
+        sizeMb: 0,
+        // A choice the user may have made on purpose.
+        ticked: false,
       });
     if (
       rec.accuracy.shown &&
@@ -127,6 +160,11 @@ export const RerunSetup: React.FC = () => {
         label: t("settings.rerun.accuracy"),
         from: yesNo(meetings?.accuracy_pass ?? false),
         to: yesNo(rec.accuracy.ticked),
+        sizeMb:
+          rec.accuracy.ticked && !rec.accuracy.downloaded
+            ? rec.accuracy.size_mb
+            : 0,
+        ticked: true,
       });
     if (
       rec.privileged.shown &&
@@ -137,15 +175,25 @@ export const RerunSetup: React.FC = () => {
         label: t("settings.rerun.privileged"),
         from: yesNo(settings.privileged_mode ?? false),
         to: yesNo(rec.privileged.on),
+        sizeMb: 0,
+        ticked: true,
       });
     return out;
   }, [rec, settings, models, aiLabel, suggestedSpeech, t]);
 
-  // Everything ticked by default except the meeting template (a choice the
-  // user may have made on purpose).
   React.useEffect(() => {
-    setTicked(new Set(changes.map((c) => c.id).filter((id) => id !== "role")));
+    setTicked(new Set(changes.filter((c) => c.ticked).map((c) => c.id)));
+    setCleanupOff(true);
   }, [changes]);
+
+  // What switching to the built-in AI does to dictation cleanup.
+  const cleanup =
+    rec?.local_ai.model && settings
+      ? cleanupAfterSwitch(settings, rec.local_ai.model)
+      : ({ kind: "same" } as const);
+  const totalMb = changes
+    .filter((c) => ticked.has(c.id))
+    .reduce((sum, c) => sum + c.sizeMb, 0);
 
   const apply = async () => {
     if (!rec) return;
@@ -158,8 +206,14 @@ export const RerunSetup: React.FC = () => {
       accuracy: has("accuracy") ? rec.accuracy.ticked : null,
       local_ai_model: localModel,
       privileged: has("privileged") ? rec.privileged.on : null,
-      ai_cleanup: null,
+      // Not measured yet: stays on, and the timing after the download
+      // decides (on if quick).
+      ai_cleanup: localModel && cleanup.kind === "unknown" ? true : null,
     });
+    // Slow here and the user said off: their choice, which the timing after
+    // the download doesn't overrule (the switch's own command records that).
+    if (localModel && cleanup.kind === "slow" && cleanupOff)
+      await commands.changePostProcessEnabledSetting(false);
     if (localModel || (has("accuracy") && rec.accuracy.ticked))
       commands.approveSetupDownloads(null, localModel).catch(console.error);
     const speech = has("speech") ? suggestedSpeech : undefined;
@@ -258,14 +312,53 @@ export const RerunSetup: React.FC = () => {
                     setTicked(next);
                   }}
                 />
-                <span>
-                  <span className="font-medium">{c.label}</span>{" "}
-                  <span className="text-ink-2">
-                    {t("settings.rerun.fromTo", { from: c.from, to: c.to })}
+                <span className="flex flex-col">
+                  <span>
+                    <span className="font-medium">{c.label}</span>{" "}
+                    <span className="text-ink-2">
+                      {t("settings.rerun.fromTo", { from: c.from, to: c.to })}
+                    </span>
+                    {c.sizeMb > 0 && !c.note && (
+                      <span className="text-ink-2">
+                        {" · "}
+                        {t("settings.rerun.size", {
+                          size: formatSize(c.sizeMb),
+                        })}
+                      </span>
+                    )}
                   </span>
+                  {c.note && <span className="text-ink-2">{c.note}</span>}
                 </span>
               </label>
             ))}
+            {ticked.has("ai") && cleanup.kind === "slow" && (
+              <div className="flex flex-col gap-1 ps-[24px] text-sm">
+                <span className="text-ink-2">
+                  {t("settings.rerun.cleanupSlow", {
+                    seconds: cleanup.seconds.toLocaleString(i18n.language),
+                  })}
+                </span>
+                <label className="flex cursor-pointer items-center gap-2">
+                  <input
+                    type="checkbox"
+                    className="size-[16px] shrink-0 accent-background-ui"
+                    checked={cleanupOff}
+                    onChange={(ev) => setCleanupOff(ev.target.checked)}
+                  />
+                  {t("settings.rerun.cleanupOff")}
+                </label>
+              </div>
+            )}
+            {ticked.has("ai") && cleanup.kind === "unknown" && (
+              <p className="m-0 ps-[24px] text-sm text-ink-2">
+                {t("settings.rerun.cleanupUnknown")}
+              </p>
+            )}
+            {totalMb > 0 && (
+              <p className="m-0 text-sm font-medium" role="status">
+                {t("settings.rerun.total", { size: formatSize(totalMb) })}
+              </p>
+            )}
             <p className="m-0 text-sm text-ink-2">
               {t("settings.rerun.untouched")}
             </p>

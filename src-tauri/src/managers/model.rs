@@ -875,6 +875,10 @@ pub struct ModelManager {
     /// One language detector transfer at a time, however many downloads
     /// want it.
     detector_download: tokio::sync::Mutex<()>,
+    /// Kusema: why each model's last download failed, until it's tried again.
+    /// Kept here (not only sent as an event) so a window that opens or
+    /// reloads after the failure still shows it with Retry.
+    failed_downloads: Mutex<HashMap<String, String>>,
 }
 
 impl ModelManager {
@@ -1078,6 +1082,7 @@ impl ModelManager {
             models_dir,
             available_models: Mutex::new(available_models),
             cancel_flags: Arc::new(Mutex::new(HashMap::new())),
+            failed_downloads: Mutex::new(HashMap::new()),
             is_rescanning: Arc::new(AtomicBool::new(false)),
             detector_download: tokio::sync::Mutex::new(()),
         };
@@ -1845,11 +1850,9 @@ impl ModelManager {
 
         // Register a cancellation token so `cancel_download` can abort this
         // transfer promptly. The guard removes it on every exit path.
-        let cancel_token = CancellationToken::new();
-        {
-            let mut flags = self.cancel_flags.lock().unwrap();
-            flags.insert(model_id.clone(), cancel_token.clone());
-        }
+        let Some(cancel_token) = self.register_download(&model_id) else {
+            return self.wait_for_running_download(&model_id).await;
+        };
 
         let mut cleanup = DownloadCleanup {
             available_models: &self.available_models,
@@ -2267,7 +2270,61 @@ impl ModelManager {
         }
     }
 
+    /// Kusema: registers a download of `model_id` and returns its cancellation
+    /// token, or `None` if one is already running. One lock for the check and
+    /// the insert, so two requests (Retry clicked twice, or setup and Settings)
+    /// can't both write the same `.partial` file and corrupt it.
+    fn register_download(&self, model_id: &str) -> Option<CancellationToken> {
+        let mut flags = self.cancel_flags.lock().unwrap();
+        if flags.contains_key(model_id) {
+            return None;
+        }
+        let token = CancellationToken::new();
+        flags.insert(model_id.to_string(), token.clone());
+        Some(token)
+    }
+
+    /// Kusema: a second request for a model that's already downloading waits
+    /// for that download and reports how it ended.
+    async fn wait_for_running_download(&self, model_id: &str) -> Result<()> {
+        info!("{model_id} is already downloading; waiting for that download");
+        while self.cancel_flags.lock().unwrap().contains_key(model_id) {
+            tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+        }
+        let done = self
+            .available_models
+            .lock()
+            .unwrap()
+            .get(model_id)
+            .is_some_and(|m| m.is_downloaded);
+        if done {
+            Ok(())
+        } else {
+            Err(anyhow::anyhow!("the download of {model_id} didn't finish"))
+        }
+    }
+
     pub async fn download_model(&self, model_id: &str) -> Result<()> {
+        self.failed_downloads.lock().unwrap().remove(model_id);
+        let result = match crate::portable::debug_download_failure(model_id) {
+            Some(e) => Err(anyhow::anyhow!(e)),
+            None => self.download_model_inner(model_id).await,
+        };
+        if let Err(e) = &result {
+            self.failed_downloads
+                .lock()
+                .unwrap()
+                .insert(model_id.to_string(), e.to_string());
+        }
+        result
+    }
+
+    /// Kusema: models whose last download failed, with the reason.
+    pub fn failed_downloads(&self) -> HashMap<String, String> {
+        self.failed_downloads.lock().unwrap().clone()
+    }
+
+    async fn download_model_inner(&self, model_id: &str) -> Result<()> {
         let model_info = {
             let models = self.available_models.lock().unwrap();
             models.get(model_id).cloned()
@@ -2311,11 +2368,9 @@ impl ModelManager {
         }
 
         // Create cancellation token for this download
-        let cancel_token = CancellationToken::new();
-        {
-            let mut flags = self.cancel_flags.lock().unwrap();
-            flags.insert(model_id.to_string(), cancel_token.clone());
-        }
+        let Some(cancel_token) = self.register_download(model_id) else {
+            return self.wait_for_running_download(model_id).await;
+        };
 
         // Guard ensures is_downloading and cancel_flags are cleaned up on every
         // error path. Disarmed only on success (which sets is_downloaded = true).

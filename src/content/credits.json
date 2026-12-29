@@ -1246,6 +1246,12 @@
   },
   {
    "name": "getrandom",
+   "version": "0.4.1",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/rust-random/getrandom"
+  },
+  {
+   "name": "getrandom",
    "version": "0.3.4",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/rust-random/getrandom"
@@ -1253,12 +1259,6 @@
   {
    "name": "getrandom",
    "version": "0.2.17",
-   "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/rust-random/getrandom"
-  },
-  {
-   "name": "getrandom",
-   "version": "0.4.1",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/rust-random/getrandom"
   },
@@ -2907,6 +2907,12 @@
    "url": "https://github.com/tauri-apps/tauri"
   },
   {
+   "name": "tauri-winrt-notification",
+   "version": "0.8.1",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/tauri-apps/winrt-notification"
+  },
+  {
    "name": "tempfile",
    "version": "3.25.0",
    "license": "MIT OR Apache-2.0",
@@ -3394,19 +3400,13 @@
   },
   {
    "name": "windows_x86_64_msvc",
-   "version": "0.53.1",
-   "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/microsoft/windows-rs"
-  },
-  {
-   "name": "windows_x86_64_msvc",
    "version": "0.52.6",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/microsoft/windows-rs"
   },
   {
    "name": "windows_x86_64_msvc",
-   "version": "0.48.5",
+   "version": "0.53.1",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/microsoft/windows-rs"
   },
@@ -3550,37 +3550,19 @@
   },
   {
    "name": "windows-sys",
-   "version": "0.60.2",
-   "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/microsoft/windows-rs"
-  },
-  {
-   "name": "windows-sys",
-   "version": "0.52.0",
-   "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/microsoft/windows-rs"
-  },
-  {
-   "name": "windows-sys",
-   "version": "0.59.0",
-   "license": "MIT OR Apache-2.0",
-   "url": "https://github.com/microsoft/windows-rs"
-  },
-  {
-   "name": "windows-sys",
    "version": "0.61.2",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/microsoft/windows-rs"
   },
   {
    "name": "windows-sys",
-   "version": "0.48.0",
+   "version": "0.60.2",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/microsoft/windows-rs"
   },
   {
-   "name": "windows-targets",
-   "version": "0.53.5",
+   "name": "windows-sys",
+   "version": "0.59.0",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/microsoft/windows-rs"
   },
@@ -3592,7 +3574,7 @@
   },
   {
    "name": "windows-targets",
-   "version": "0.48.5",
+   "version": "0.53.5",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/microsoft/windows-rs"
   },
