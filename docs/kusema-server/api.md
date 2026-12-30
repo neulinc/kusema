@@ -46,7 +46,7 @@ The app and the server are released separately, so a firm can run, for example, 
   "ai_api": "/ai/v1",
   "key_pin": "sha256/9f2c…",
   "enrollment": { "url": "/api/v1/enroll", "methods": ["token"] },
-  "sign_in": ["entra_id", "local"]
+  "sign_in": ["oidc", "local"]
 }
 ```
 
@@ -97,14 +97,25 @@ Errors: `enrollment_token_invalid`, `enrollment_token_used_up`, `enrollment_toke
 
 ## 5. Sign-in
 
-| Endpoint                          | Purpose                                                                                                        |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `GET /api/v1/auth/methods`        | The sign-in methods on, and for Entra ID: `authorize_url`, `client_id`, `scopes`                               |
-| `POST /api/v1/auth/oidc/exchange` | `{ code, code_verifier, redirect_uri }` from the system-browser flow (PKCE, loopback redirect). Returns tokens |
-| `POST /api/v1/auth/password`      | Local accounts: `{ username, password, totp }`. Returns tokens. Rate-limited per device and per user           |
-| `POST /api/v1/auth/refresh`       | `{ refresh_token }` returns new tokens; the old refresh token stops working                                    |
-| `POST /api/v1/auth/logout`        | Ends this session                                                                                              |
-| `GET /api/v1/me`                  | `{ user_id, display_name, email, roles, groups }`                                                              |
+| Endpoint                          | Purpose                                                                                                                                             |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/auth/methods`        | The sign-in methods on. For each OIDC provider: `{ provider_id, display_name, issuer, authorization_endpoint, client_id, scopes }` (section 5.1)    |
+| `POST /api/v1/auth/oidc/exchange` | `{ provider_id, code, code_verifier, redirect_uri }` from the system-browser flow (authorization code with PKCE, loopback redirect). Returns tokens |
+| `POST /api/v1/auth/password`      | Local accounts: `{ username, password, totp }`. Returns tokens. Rate-limited per device and per user                                                |
+| `POST /api/v1/auth/refresh`       | `{ refresh_token }` returns new tokens; the old refresh token stops working                                                                         |
+| `POST /api/v1/auth/logout`        | Ends this session                                                                                                                                   |
+| `GET /api/v1/me`                  | `{ user_id, display_name, email, roles, groups }`                                                                                                   |
+
+### 5.1 OIDC providers
+
+Sign-in uses generic OpenID Connect, so the API names no particular provider:
+
+- **Microsoft Entra ID** is the first one Kusema Server supports and tests.
+- **Google Workspace** may be added later with no API change: one more entry in `auth/methods`.
+- The server validates the ID token (issuer, audience, signature, nonce) and maps the provider's user and group claims to its own users and groups.
+- The app never sees a password or the provider's tokens, only Kusema Server's own tokens.
+
+Local accounts (`auth/password`) are for firms without an OIDC provider.
 
 Tokens response:
 
@@ -162,7 +173,7 @@ Uses `ETag`. The app fetches it at start, after sign-in, and every 15 minutes.
     "MaxAudioRetentionDays": 30,
     "ServerAllowedInPrivileged": 1,
     "ServerCloudFallback": 0,
-    "ServerAccuracyPass": "user_choice",
+    "ServerAccuracyPass": 0,
     "ServerCleanup": 0,
     "MinimumAppVersion": "0.7.0"
   },
@@ -229,7 +240,12 @@ The app's updater uses the server's manifest instead of GitHub's when the server
 
 ## 9. Transcription jobs (accuracy pass)
 
-These are the only endpoints that receive audio. The app sends audio only when the user or IT has turned on the server accuracy pass, and records it in the ledger with data kind `audio`.
+These are the only endpoints that receive audio. The app sends audio only when IT has turned on the server accuracy pass by policy (`ServerAccuracyPass`, off by default). It records each upload in the ledger with data kind `audio`.
+
+**Deletion:**
+
+- The server deletes the uploaded audio **as soon as transcription finishes**, whether it succeeded or failed, and also when a job is cancelled or expires before it runs.
+- The result is deleted **when the app confirms it has it** (`DELETE /api/v1/transcription/jobs/{id}`), or **24 hours after it's ready**, whichever comes first.
 
 ### `POST /api/v1/transcription/jobs`
 
@@ -268,12 +284,12 @@ The two streams of a meeting (microphone and system audio) are uploaded separate
 }
 ```
 
-| Endpoint                                             | Notes                                                                                                                                                                                                         |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PUT /api/v1/transcription/jobs/{id}/audio/{stream}` | Upload in pieces with `Content-Range`. `HEAD` returns `Upload-Offset` to resume after a lost connection. The server checks the SHA-256 when the upload is complete                                            |
-| `GET /api/v1/transcription/jobs/{id}`                | `{ status: "uploading" \| "queued" \| "running" \| "done" \| "failed" \| "cancelled", position, progress, est_seconds, error }`                                                                               |
-| `GET /api/v1/transcription/jobs/{id}/result`         | Segments for each stream: `{ stream, start, end, text, words: [{ start, end, text, p }] }`. Fetching the result deletes the audio (design.md, section 5.2); the result itself is kept until fetched or expiry |
-| `DELETE /api/v1/transcription/jobs/{id}`             | Cancel, and delete the audio and any result                                                                                                                                                                   |
+| Endpoint                                             | Notes                                                                                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `PUT /api/v1/transcription/jobs/{id}/audio/{stream}` | Upload in pieces with `Content-Range`. `HEAD` returns `Upload-Offset` to resume after a lost connection. The server checks the SHA-256 when the upload is complete |
+| `GET /api/v1/transcription/jobs/{id}`                | `{ status: "uploading" \| "queued" \| "running" \| "done" \| "failed" \| "cancelled", position, progress, est_seconds, error }`                                    |
+| `GET /api/v1/transcription/jobs/{id}/result`         | Segments for each stream: `{ stream, start, end, text, words: [{ start, end, text, p }] }`. The audio is already gone by now. `410 result_expired` after 24 hours  |
+| `DELETE /api/v1/transcription/jobs/{id}`             | Confirms receipt once the app has saved the result: the server deletes the result. Before that, it cancels the job and deletes any audio. Idempotent               |
 
 The app polls status with growing gaps (2 s, up to 30 s). A push channel can come later as a capability (`events`).
 
@@ -281,10 +297,25 @@ The app polls status with growing gaps (2 s, up to 30 s). A push channel can com
 
 ### Matters
 
-| Endpoint                      | Notes                                                                                                             |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `GET /api/v1/kb/matters`      | Only the matters this user can read: `{ id, name, client, my_access: "read" \| "add" }`                           |
-| `GET /api/v1/kb/matters/{id}` | Details and document count; `404` (never `403`) for a matter the user can't read, so its existence isn't revealed |
+| Endpoint                      | Notes                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| `GET /api/v1/kb/matters`      | Only the matters this user can read: `{ id, name, client, my_access: "read" \| "add" }` |
+| `GET /api/v1/kb/matters/{id}` | Details and document count                                                              |
+
+### Matter privacy
+
+**Any request that names a matter the user can't read gets `404 matter_not_found`, never `403`.** That covers:
+
+- matter details;
+- search and answer (a matter in `matters`);
+- uploads;
+- documents and their content (a document in such a matter);
+- transcription jobs (`matter`);
+- any request with `Kusema-Matter`.
+
+So a user can't tell an existing matter they're walled off from one that doesn't exist. The response, its timing and the audit record (which does note the real reason) are the same in both cases.
+
+The only `403` about a matter is `matter_forbidden`, for a user who can read the matter but tries to add or delete in it.
 
 ### Search
 
@@ -327,12 +358,12 @@ The app polls status with growing gaps (2 s, up to 30 s). A push channel can com
 
 ### Documents
 
-| Endpoint                                 | Notes                                                                                                           |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `POST /api/v1/kb/matters/{id}/documents` | Upload (needs `add` access): multipart, with `Idempotency-Key`. Returns `{ document_id, status: "processing" }` |
-| `GET /api/v1/kb/documents/{id}`          | Metadata and processing status                                                                                  |
-| `GET /api/v1/kb/documents/{id}/content`  | The original file, for "open the source". Each open is audited                                                  |
-| `DELETE /api/v1/kb/documents/{id}`       | Needs `add` access and the matter's delete rule                                                                 |
+| Endpoint                                 | Notes                                                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/v1/kb/matters/{id}/documents` | Upload (needs `add` access; read-only access gets `403 matter_forbidden`): multipart, with `Idempotency-Key`. Returns `{ document_id, status: "processing" }` |
+| `GET /api/v1/kb/documents/{id}`          | Metadata and processing status                                                                                                                                |
+| `GET /api/v1/kb/documents/{id}/content`  | The original file, for "open the source". Each open is audited                                                                                                |
+| `DELETE /api/v1/kb/documents/{id}`       | Needs `add` access and the matter's delete rule                                                                                                               |
 
 ### Web search
 
@@ -346,31 +377,33 @@ The app polls status with growing gaps (2 s, up to 30 s). A push channel can com
 
 ```json
 {
-  "type": "https://kusema.app/errors/matter_forbidden",
-  "title": "You don't have access to this matter.",
-  "status": 403,
-  "code": "matter_forbidden",
+  "type": "https://neulinc.com/kusema/errors/matter_not_found",
+  "title": "No such matter.",
+  "status": 404,
+  "code": "matter_not_found",
   "request_id": "6f1c…"
 }
 ```
 
-`title` is plain English for logs. The app shows its own translated message for each `code`.
+`type` is always `https://neulinc.com/kusema/errors/{code}`. `title` is plain English for logs. The app shows its own translated message for each `code`.
 
-| `code`                                                  | Status | App behaviour                                                         |
-| ------------------------------------------------------- | ------ | --------------------------------------------------------------------- |
-| `device_not_enrolled`                                   | 401    | Offer to enrol                                                        |
-| `device_revoked`                                        | 403    | Drop to local-only; tell the user IT removed this computer            |
-| `sign_in_required`                                      | 401    | Refresh the token, or ask the user to sign in                         |
-| `user_disabled`                                         | 403    | Sign out; local features keep working                                 |
-| `policy_forbids`                                        | 403    | Use the local path if there is one; say IT keeps this on the computer |
-| `matter_forbidden`                                      | 403    | Say so; never retry                                                   |
-| `privileged_refused`                                    | 403    | Privileged mode message; never fall back to the cloud                 |
-| `app_too_old`                                           | 426    | Offer the update                                                      |
-| `queue_full`                                            | 429    | Wait `Retry-After`, or apply the offline rules                        |
-| `model_loading`                                         | 503    | Same                                                                  |
-| `model_unavailable`                                     | 404    | Ask for the model list again                                          |
-| `upload_incomplete`, `checksum_mismatch`                | 409    | Resume or start the upload again                                      |
-| `enrollment_token_invalid` (and `_used_up`, `_expired`) | 400    | Ask for a new code                                                    |
+| `code`                                                  | Status | App behaviour                                                                                                |
+| ------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
+| `device_not_enrolled`                                   | 401    | Offer to enrol                                                                                               |
+| `device_revoked`                                        | 403    | Drop to local-only; tell the user IT removed this computer                                                   |
+| `sign_in_required`                                      | 401    | Refresh the token, or ask the user to sign in                                                                |
+| `user_disabled`                                         | 403    | Sign out; local features keep working                                                                        |
+| `policy_forbids`                                        | 403    | Use the local path if there is one; say IT keeps this on the computer                                        |
+| `matter_not_found`                                      | 404    | "This matter isn't available to you" (the same words whether it doesn't exist or is walled off); never retry |
+| `matter_forbidden`                                      | 403    | Only when the user can read the matter but not add or delete in it: say so                                   |
+| `privileged_refused`                                    | 403    | Privileged mode message; never fall back to the cloud                                                        |
+| `app_too_old`                                           | 426    | Offer the update                                                                                             |
+| `queue_full`                                            | 429    | Wait `Retry-After`, or apply the offline rules                                                               |
+| `model_loading`                                         | 503    | Same                                                                                                         |
+| `model_unavailable`                                     | 404    | Ask for the model list again                                                                                 |
+| `upload_incomplete`, `checksum_mismatch`                | 409    | Resume or start the upload again                                                                             |
+| `result_expired`                                        | 410    | The transcription result was deleted after 24 hours; offer to run the pass again                             |
+| `enrollment_token_invalid` (and `_used_up`, `_expired`) | 400    | Ask for a new code                                                                                           |
 
 ## 12. Contract tests
 

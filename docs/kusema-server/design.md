@@ -2,7 +2,7 @@
 
 **Status:** draft for review, 2026-12-29. Nothing here is built.
 
-Kusema Server is a separate future project, in its own repository (`neulinc/kusema-server`). Work on it starts after the v0.6.0 Windows launch and the Linux beta. The scope comes from the build plan's "Kusema Server" section. The app–server contract is in [api.md](api.md). Decisions still open are in section 15.
+Kusema Server is a separate future project, in its own repository (`neulinc/kusema-server`). Work on it starts after the v0.6.0 Windows launch and the Linux beta. The scope comes from the build plan's "Kusema Server" section. The app–server contract is in [api.md](api.md). Decisions, both decided and still open, are in section 15.
 
 ## 1. What it is
 
@@ -11,7 +11,7 @@ Kusema Server is one server for a firm. The Kusema apps on the firm's computers 
 **First version:**
 
 1. **Shared large models.** Every computer gets full meeting notes, questions and the correction pass. The planned default model is **Qwen3.6 35B-A3B**, already pinned and mirrored at `kusema/Qwen3.6-35B-A3B-GGUF`.
-2. **Heavy transcription, opt-in.** The meetings accuracy pass runs on the server when the user or IT chooses it. Diarization comes later.
+2. **Heavy transcription, opt-in.** The meetings accuracy pass can run on the server. It's off by default, and only IT can turn it on, by policy (D8). Diarization comes later.
 3. **Firm-wide knowledge base** with per-matter permissions: the shared index from KB3.
 4. **Private SearXNG** for web searches that stay under the firm's control.
 5. **Model and update cache with IT-approved rollout.** Computers download models and app updates from the server, and only versions IT has approved.
@@ -65,7 +65,7 @@ Kusema Server is one server for a firm. The Kusema apps on the firm's computers 
 | **AI service**             | Runs one `llama-server` per approved model with a fixed number of parallel slots. Gives an OpenAI-compatible API to the gateway only. Loads models with `--no-repack`. A memory guard like the app's refuses to load what doesn't fit | llama.cpp (MIT), the same pinned builds as the app                                                     |
 | **Transcription workers**  | Run accuracy-pass jobs (Whisper large-v3-turbo, the model the app already uses for the pass) on uploaded meeting audio, on the GPU when there is one                                                                                  | transcribe-cpp                                                                                         |
 | **Knowledge base**         | Takes in documents per matter, extracts text, builds the full-text and embedding index, answers searches with citations, and enforces per-matter permissions on every read                                                            | PostgreSQL (PostgreSQL License) with pgvector (PostgreSQL License); extraction as in the app's KB1–KB2 |
-| **Search**                 | A private SearXNG instance. The gateway is its only client, so search needs sign-in like everything else                                                                                                                              | SearXNG (AGPL-3.0, run unmodified as its own container; licence question in D2)                        |
+| **Search**                 | A private SearXNG instance. The gateway is its only client, so search needs sign-in like everything else. Not built into our image: the Compose file pulls SearXNG's official, unmodified upstream image (D2)                         | SearXNG (AGPL-3.0), official upstream image, unmodified                                                |
 | **Model and update cache** | Downloads approved models from Neulinc's mirror and approved app updates from Neulinc's release feed, checks them, and serves them to the apps                                                                                        | Content-addressed file store (by SHA-256)                                                              |
 | **Admin web page**         | Enrol devices, manage users and groups, matters and their permissions, policies, model and update approval, audit log viewer, health                                                                                                  | Served by the gateway; the same sign-in as the apps, with an admin role                                |
 
@@ -96,11 +96,12 @@ Before enrolling, the app reads `/.well-known/kusema-server`, which gives the na
 
 ### 4.3 Signing in each user
 
-- **Microsoft accounts (Entra ID) is the preferred method** (open decision D3).
-  - OpenID Connect, authorization code with PKCE, in the system browser with a loopback redirect, so the app never sees the password.
-  - Most law and healthcare offices already have Microsoft 365, and Entra applies their MFA and conditional-access rules.
-  - Entra groups can drive matter permissions (section 10).
-- **Local accounts on the server**, for firms without Microsoft 365: username, password and a TOTP second factor, managed on the admin page.
+- **Generic OpenID Connect** (decided, D3):
+  - Authorization code with PKCE, in the system browser with a loopback redirect, so the app never sees the password.
+  - **Microsoft Entra ID is the first provider** supported and tested. Most law and healthcare offices already have Microsoft 365, and Entra applies their MFA and conditional-access rules.
+  - **Google Workspace** may follow later with no change to the API.
+  - The provider's groups can drive matter permissions (section 10).
+- **Local accounts on the server**, for firms without an OIDC provider: username, password and a TOTP second factor, managed on the admin page.
 - **Tokens:**
   - The server issues a short-lived access token (15 minutes) and a refresh token (default 30 days, set by policy).
   - Both are bound to the device certificate, so a token copied to another computer doesn't work.
@@ -131,8 +132,8 @@ Before enrolling, the app reads `/.well-known/kusema-server`, which gives the na
   - Deleting a matter destroys its key, so backups of that matter become unreadable too.
 - **Transcription audio:**
   - Encrypted with a key for that one job.
-  - Deleted as soon as the app has fetched the result, or after 24 hours (policy), whichever comes first.
-  - The audio itself is never kept, never indexed and never backed up.
+  - **Deleted as soon as transcription finishes**, whether it succeeded or failed, and also when a job is cancelled or expires before it runs. It's never kept, never indexed and never backed up.
+- **Transcription results:** deleted when the app confirms it has them (`DELETE /api/v1/transcription/jobs/{id}`), or 24 hours after they're ready, whichever comes first.
 - **AI requests and answers aren't stored.** The server keeps only the audit record (section 6). Logs never contain prompts, transcripts or documents.
 
 ## 6. Audit log
@@ -150,7 +151,7 @@ Before enrolling, the app reads `/.well-known/kusema-server`, which gives the na
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | **Dictation transcription**             | **Always local**                                                                                                                                       | Speed and privacy. The speech model stays on the computer, and setup still downloads it    |
 | Live meeting transcript                 | Local                                                                                                                                                  | Same as dictation                                                                          |
-| Meeting accuracy pass                   | **Server, opt-in** (the user, or IT by policy); otherwise local or off as today                                                                        | The only feature that sends **audio**. Labelled as such in the ledger (section 9)          |
+| Meeting accuracy pass                   | **Server only if IT turns it on by policy** (off by default); otherwise local or off as today                                                          | The only feature that sends **audio**. Labelled as such in the ledger (section 9)          |
 | Meeting notes, titles, follow-up emails | Server (full notes with the 35B)                                                                                                                       | Instead of extract-mode notes from a small local model                                     |
 | Questions about a meeting               | Server                                                                                                                                                 |                                                                                            |
 | Correction pass                         | Server                                                                                                                                                 |                                                                                            |
@@ -190,8 +191,10 @@ The ledger in the app (`network/ledger.rs`) gets one new destination type and on
 
 - **Destination:** each server request is listed as **"Your firm's server (name)"**, a separate kind from "cloud" and "this computer", with the server's name from enrollment. The Privacy page counts server requests separately from cloud ones.
 - **New data kind `audio`:**
-  - Today the ledger has no audio kind, and the Privacy page shows 0 bytes of audio sent, because no code path can send audio. Server transcription changes that, so the Privacy page must say so plainly: "Audio sent to the cloud: 0 bytes. Audio sent to your firm's server: 120 MB (accuracy pass, 3 meetings)."
-  - Without the opt-in, no code path can send audio. A test checks that only the transcription-job upload can produce `audio`, the same way a test already checks that no HTTP client exists outside `network`.
+  - Today the ledger has no audio kind, and the Privacy page shows 0 bytes of audio sent, because no code path can send audio. The server accuracy pass changes that.
+  - **The Privacy page says (decided, D8):** "Audio never leaves your computer, unless your firm turns on the server accuracy pass. Then it goes only to your firm's own server, and is deleted once transcribed."
+  - When the pass is on, the page also shows the amounts: "Audio sent to the cloud: 0 bytes. Audio sent to your firm's server: 120 MB (accuracy pass, 3 meetings)."
+  - Without the policy, no code path can send audio. A test checks that only the transcription-job upload can produce `audio`, the same way a test already checks that no HTTP client exists outside `network`.
 - **New purposes:**
   - `transcription_job`;
   - `kb_search` and `kb_answer`;
@@ -203,10 +206,11 @@ The ledger in the app (`network/ledger.rs`) gets one new destination type and on
 ## 10. The firm knowledge base and permissions
 
 - **Matters** are the unit of permission. A matter has an owner, members (users or groups) and a level for each member: read, or read and add.
-- **Groups** come from Entra ID when Microsoft sign-in is used, or are managed on the admin page. A Clio or MyCase source is "later".
+- **Groups** come from the OIDC provider (Entra ID first), or are managed on the admin page. A Clio or MyCase source is "later".
 - **Enforced on the server, on every request:** search, answer, opening a document. A search never returns, counts or hints at a passage from a matter the user can't read, and answers cite only passages the user can read.
 - **The app sends the matter** it's working in (for example, from the meeting's matter field) with each request, and the server checks it. A user can ask across all the matters they can read.
 - **Ethical walls:** a matter can exclude named users or groups, which overrides any group that would include them.
+- **Walled-off matters look like missing ones.** Any request naming a matter the user can't read gets `404 matter_not_found`, never `403`, so a user can't tell a matter they're excluded from from one that doesn't exist ([api.md](api.md), "Matter privacy"). The audit log records the real reason.
 - **Every read is audited:** each document opened and each passage returned to an answer.
 
 ## 11. Privileged mode and the firm's own server
@@ -218,6 +222,7 @@ Today Privileged mode refuses all cloud AI, with an option to allow the local ne
 - **Requests made in Privileged mode** carry `Kusema-Privileged: 1`.
   - The server must never pass such a request to anything outside itself (no cloud provider, even when central API keys exist later). If it can't serve the request locally, it refuses with `privileged_refused`, and the audit log records the refusal.
   - The server states in its capabilities whether it can forward to the cloud at all. In the first version it can't.
+- **The server accuracy pass in Privileged mode:** allowed only when `ServerAllowedInPrivileged` is on as well as the pass itself. Otherwise Privileged mode keeps meeting audio on the computer.
 - **Without the policy,** Privileged mode treats the server like any other non-local destination and refuses it. The user sees why, and that IT can change it.
 
 ## 12. Updates and models
@@ -244,7 +249,7 @@ Benchmark finding (`docs/smart-setup-benchmark.md`): Qwen3.6 35B-A3B needs its 2
 | **Recommended (small office)** | 5–20 people                         | **64 GB RAM or more, plus a GPU with 24 GB of memory** (for example, an RTX 4090 or RTX A5000 class card), 8–16 cores, 2 TB NVMe | The 35B on the GPU with a few parallel slots: questions in seconds, notes in about a minute. Accuracy pass on the GPU. Room for the knowledge base index                                  |
 | **Larger office**              | 20–50 people                        | 128 GB RAM, 48 GB of GPU memory (one large card or two), 16+ cores, 4 TB NVMe                                                    | More parallel slots, transcription alongside AI without slowing it, a vision model for screen questions                                                                                   |
 
-These figures are estimates until Kusema Server's own benchmark runs on each tier, with the same test transcripts as the app's benchmark. The memory guard and the queue keep a smaller server slow, never failing. Open decision D1 covers which hardware Neulinc recommends or sells.
+These figures are estimates until Kusema Server's own benchmark runs on each tier, with the same test transcripts as the app's benchmark. The memory guard and the queue keep a smaller server slow, never failing. Neulinc publishes these specifications and certifies 2–3 machines against them (D1).
 
 ## 14. Testing
 
@@ -259,18 +264,35 @@ These figures are estimates until Kusema Server's own benchmark runs on each tie
   - a rogue server answering DNS-SD;
   - audit chain tampering.
 
-## 15. Open decisions
+## 15. Decisions
 
-| #      | Decision                         | Options                                                                                                                                                                      | Notes                                                                                                                                                                                                                                      |
-| ------ | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **D1** | **Hardware**                     | Recommend specifications only; sell a pre-built appliance; or certify a few models (a mini PC for the minimum tier, a workstation with a 24 GB GPU for the recommended tier) | Selling hardware means support, shipping and warranty                                                                                                                                                                                      |
-| **D2** | **Licensing**                    | Server licence (proprietary, source-available or open source); pricing (per server, per user or per device)                                                                  | **SearXNG is AGPL-3.0.** Shipping it, even unmodified, in our image or bundle means offering its source. The alternative is to have the firm install it separately with our guide (`docs/searxng-hosting.md`). The models are Apache-2.0   |
-| **D3** | **Sign-in method**               | Entra ID only; Entra ID plus local accounts (recommended); also Google Workspace                                                                                             | Local accounts mean we handle passwords and TOTP ourselves                                                                                                                                                                                 |
-| **D4** | **Neulinc-hosted or on-site**    | On-site only (recommended for v1); Neulinc-hosted per firm; both                                                                                                             | Hosting changes the privacy story ("your firm's server" becomes "Neulinc's server for your firm") and the ledger label. It also brings data-processing agreements, regions and our own security programme. No compliance claims either way |
-| D5     | Packaging                        | Docker Compose bundle, appliance image, or both                                                                                                                              | Both share the same containers                                                                                                                                                                                                             |
-| D6     | Access from outside the office   | VPN only; public address with mutual TLS; both                                                                                                                               |                                                                                                                                                                                                                                            |
-| D7     | Unlocking the master key at boot | TPM (unattended); passphrase (a person at each reboot)                                                                                                                       |                                                                                                                                                                                                                                            |
-| D8     | Audio leaving the computer       | Allow the opt-in server accuracy pass as designed; or keep "audio never leaves the computer" absolute and run the accuracy pass only locally                                 | Changes the Privacy page's wording and the app's privacy promise                                                                                                                                                                           |
-| D9     | Policy precedence                | Computer policy (Group Policy, `policy.json`) wins over server policy where both set a value (recommended); or the server wins                                               |                                                                                                                                                                                                                                            |
-| D10    | Matter permissions source        | Managed on the admin page; Entra groups; Clio or MyCase later                                                                                                                |                                                                                                                                                                                                                                            |
-| D11    | AI cleanup on the server         | Never; or allowed when fast enough (as designed)                                                                                                                             |                                                                                                                                                                                                                                            |
+### Decided (2026-12-29)
+
+- **D1 Hardware. Decided 2026-12-29.**
+  - Neulinc publishes recommended specifications (section 13) and certifies 2–3 machines against them.
+  - Neulinc doesn't sell appliances.
+  - Firms buy certified hardware themselves; Neulinc installs and supports Kusema Server on it.
+- **D2 Licensing. Decided 2026-12-29.**
+  - Kusema Server is licensed MIT, like the app.
+  - **SearXNG (AGPL-3.0) is not built into our image.** The Compose file pulls SearXNG's official, unmodified upstream image. The install documentation says so, with a link to SearXNG's source and licence, and points to `docs/searxng-hosting.md`.
+  - The models are Apache-2.0.
+- **D3 Sign-in. Decided 2026-12-29.** Generic OIDC, with Microsoft Entra ID first and Google Workspace possible later, plus local accounts (username, password, TOTP) for firms without an OIDC provider.
+- **D4 Hosting. Decided 2026-12-29.**
+  - On-site only for v1.
+  - A Neulinc-hosted dedicated server may come later as a separate offer. That would change the ledger label and the privacy wording, and bring data-processing agreements. No compliance claims either way.
+- **D8 Audio leaving the computer. Decided 2026-12-29.**
+  - The server accuracy pass is opt-in: off by default, and turned on only by IT policy (`ServerAccuracyPass`).
+  - It's logged in the ledger as data kind `audio`.
+  - It's allowed in Privileged mode only when `ServerAllowedInPrivileged` is also on.
+  - The Privacy page says: "Audio never leaves your computer, unless your firm turns on the server accuracy pass. Then it goes only to your firm's own server, and is deleted once transcribed."
+
+### Still open
+
+| #   | Decision                         | Options                                                                          | Recommendation                                                                                                                               |
+| --- | -------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| D5  | Packaging                        | Docker Compose bundle, appliance image, or both (they share the same containers) | The Compose bundle first: it's what Neulinc installs on certified machines (D1). An image can follow if installs repeat enough to justify it |
+| D6  | Access from outside the office   | VPN only; public address with mutual TLS; both                                   | The firm's VPN for v1; a public address with mutual TLS later, as an option                                                                  |
+| D7  | Unlocking the master key at boot | TPM (unattended); passphrase (a person at each reboot)                           | TPM, with a recovery passphrase the firm keeps offline                                                                                       |
+| D9  | Policy precedence                | Computer policy (Group Policy, `policy.json`) wins; or the server wins           | Computer policy wins where both set a value; Settings shows where each locked value came from                                                |
+| D10 | Matter permissions source        | The admin page; OIDC groups; Clio or MyCase later                                | The admin page plus OIDC groups for v1; Clio and MyCase later                                                                                |
+| D11 | AI cleanup on the server         | Never; or allowed when fast enough                                               | Allowed only by policy (`ServerCleanup`, off by default) and only when the server answers within the app's 3-second limit                    |
