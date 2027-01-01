@@ -1435,6 +1435,11 @@
         "components": "Componentes de código aberto ({{count}})",
         "notices": "Textos completos das licenças",
         "loading": "Carregando..."
+      },
+      "kutuma": {
+        "title": "Também da Neulinc: Kutuma",
+        "description": "A aplicação de transferência de ficheiros da Neulinc",
+        "button": "Saber mais"
       }
     },
     "privacy": {
@@ -1545,6 +1550,24 @@
       "meetingAudio": {
         "title": "Áudio de reuniões enviado para fora deste computador: 0 bytes",
         "description": "As reuniões são gravadas, transcritas e armazenadas neste computador, criptografadas. Nada em Reuniões envia áudio ou texto, e Reuniões ainda não usa IA."
+      },
+      "exports": {
+        "title": "Exportações",
+        "description": "Cópias de notas de reuniões feitas para outra aplicação: qual reunião e quando, nunca o conteúdo.",
+        "empty": "Ainda não há exportações.",
+        "columns": {
+          "what": "O quê",
+          "meeting": "Reunião",
+          "format": "Formato"
+        },
+        "kinds": {
+          "kutuma_notes": "Notas exportadas para o Kutuma"
+        },
+        "meeting": "Reunião {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2441,6 +2464,19 @@
         "instructionsPlaceholder": "O que cada seção deve conter, com suas palavras.",
         "stored": "Armazenado criptografado com suas reuniões."
       }
+    },
+    "kutuma": {
+      "send": "Enviar com o Kutuma",
+      "warningTitle": "Enviar com o Kutuma?",
+      "warning": "Isto cria uma cópia normal, não encriptada, destas notas para enviar. É apagada após 24 horas.",
+      "format": "Formato",
+      "cancel": "Cancelar",
+      "continue": "Abrir no Kutuma",
+      "opened": "O Kutuma está aberto com as notas. Escolha lá para onde as enviar.",
+      "missingTitle": "O Kutuma não está instalado",
+      "missing": "O Kutuma, a aplicação de transferência de ficheiros da Neulinc, não está neste computador. Nada foi exportado.",
+      "get": "Obter o Kutuma",
+      "turnedOff": "Desativado pelo seu administrador."
     }
   }
 }

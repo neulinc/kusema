@@ -15,6 +15,7 @@ import { CreditsSettings } from "./CreditsSettings";
 
 const SOURCE_URL = "https://github.com/neulinc/kusema";
 const ORGANIZATIONS_URL = "https://neulinc.com/kusema";
+const KUTUMA_URL = "https://neulinc.com/kutuma/";
 const REPORT_URL = "https://github.com/neulinc/kusema/issues/new/choose";
 
 export const AboutSettings: React.FC = () => {
@@ -49,6 +50,20 @@ export const AboutSettings: React.FC = () => {
             onClick={() => open(ORGANIZATIONS_URL)}
           >
             {t("settings.about.organizations.button")}
+          </Button>
+        </SettingContainer>
+
+        <SettingContainer
+          title={t("settings.about.kutuma.title")}
+          description={t("settings.about.kutuma.description")}
+          grouped={true}
+        >
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => open(KUTUMA_URL)}
+          >
+            {t("settings.about.kutuma.button")}
           </Button>
         </SettingContainer>
 

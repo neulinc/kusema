@@ -22,6 +22,7 @@
 //! | `DefaultAIModel`     | REG_SZ    | Its model                                              |
 //! | `ApproveDownloads`   | REG_DWORD | 1: models these policies name download without asking  |
 //! | `SettingsMode`       | REG_SZ    | simple, advanced or simple-locked                      |
+//! | `DisableKutumaSend`  | REG_DWORD | 1: no "Send with Kutuma" on a meeting's notes          |
 //!
 //! Reserved, not read yet: `OrganizationServerUrl`, for "Your organization's
 //! Kusema Server" (a separate future project; see docs/kusema-build-plan.md).
@@ -79,6 +80,9 @@ pub struct AdminPolicy {
     pub approve_downloads: bool,
     /// "simple", "advanced" or "simple-locked".
     pub settings_mode: Option<String>,
+    /// Kusema Meetings: no "Send with Kutuma" button, and the export for
+    /// Kutuma is refused.
+    pub disable_kutuma_send: bool,
 }
 
 /// Reserved for "Your organization's Kusema Server": planned, not read yet.
@@ -171,6 +175,9 @@ fn read_registry() -> AdminPolicy {
             .get_value::<u32, _>("ApproveDownloads")
             .is_ok_and(|v| v != 0),
         settings_mode: word("SettingsMode"),
+        disable_kutuma_send: key
+            .get_value::<u32, _>("DisableKutumaSend")
+            .is_ok_and(|v| v != 0),
         disable_web_access,
         hidden_providers,
         searxng_url,

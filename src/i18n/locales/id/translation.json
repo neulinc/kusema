@@ -1432,6 +1432,11 @@
         "components": "Komponen sumber terbuka ({{count}})",
         "notices": "Teks lisensi lengkap",
         "loading": "Memuat..."
+      },
+      "kutuma": {
+        "title": "Juga dari Neulinc: Kutuma",
+        "description": "Aplikasi transfer file dari Neulinc",
+        "button": "Pelajari lebih lanjut"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Audio rapat yang dikirim keluar dari komputer ini: 0 byte",
         "description": "Rapat direkam, ditranskripsikan, dan disimpan di komputer ini dalam keadaan terenkripsi. Tidak ada apa pun di Rapat yang mengunggah audio atau teks, dan Rapat belum menggunakan AI."
+      },
+      "exports": {
+        "title": "Ekspor",
+        "description": "Salinan catatan rapat yang dibuat untuk aplikasi lain: rapat mana dan kapan, tidak pernah isinya.",
+        "empty": "Belum ada ekspor.",
+        "columns": {
+          "what": "Apa",
+          "meeting": "Rapat",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Catatan diekspor untuk Kutuma"
+        },
+        "meeting": "Rapat {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Isi setiap bagian, dengan kata-kata Anda sendiri.",
         "stored": "Disimpan terenkripsi bersama rapat Anda."
       }
+    },
+    "kutuma": {
+      "send": "Kirim dengan Kutuma",
+      "warningTitle": "Kirim dengan Kutuma?",
+      "warning": "Ini membuat salinan biasa yang tidak dienkripsi dari catatan ini untuk dikirim. Salinan dihapus setelah 24 jam.",
+      "format": "Format",
+      "cancel": "Batal",
+      "continue": "Buka di Kutuma",
+      "opened": "Kutuma terbuka dengan catatan ini. Pilih di sana ke mana catatan dikirim.",
+      "missingTitle": "Kutuma belum terpasang",
+      "missing": "Kutuma, aplikasi transfer file dari Neulinc, tidak ada di komputer ini. Tidak ada yang diekspor.",
+      "get": "Dapatkan Kutuma",
+      "turnedOff": "Dinonaktifkan oleh administrator Anda."
     }
   }
 }

@@ -130,6 +130,17 @@ pub fn app_data_dir(app: &tauri::AppHandle) -> Result<PathBuf, tauri::Error> {
     }
 }
 
+/// Kusema: portable-aware replacement for `app.path().app_local_data_dir()`
+/// (`%LOCALAPPDATA%\com.neulinc.kusema` on Windows): for files that belong
+/// to this computer only and never roam with the user's profile.
+pub fn app_local_data_dir(app: &tauri::AppHandle) -> Result<PathBuf, tauri::Error> {
+    if let Some(dir) = data_dir() {
+        Ok(dir.clone())
+    } else {
+        app.path().app_local_data_dir()
+    }
+}
+
 /// Portable-aware replacement for `app.path().app_log_dir()`.
 pub fn app_log_dir(app: &tauri::AppHandle) -> Result<PathBuf, tauri::Error> {
     if let Some(dir) = data_dir() {

@@ -20,6 +20,7 @@ import { SettingsGroup } from "../../ui/SettingsGroup";
 import { ToggleSwitch } from "../../ui/ToggleSwitch";
 import { ShortcutInput } from "../ShortcutInput";
 import { PrivilegedChip, PrivilegedToggle } from "./PrivilegedToggle";
+import { ExportLedger } from "./ExportLedger";
 import { WebLedger } from "./WebLedger";
 
 const PURPOSES: Purpose[] = [
@@ -385,6 +386,7 @@ export const PrivacySettings: React.FC = () => {
         </div>
       </SettingsGroup>
       <WebLedger />
+      <ExportLedger />
       {privileged && (
         <div className="flex justify-center">
           <PrivilegedChip />

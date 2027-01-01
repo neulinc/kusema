@@ -1432,6 +1432,11 @@
         "components": "Komponenter med öppen källkod ({{count}})",
         "notices": "Fullständiga licenstexter",
         "loading": "Läser in..."
+      },
+      "kutuma": {
+        "title": "Också från Neulinc: Kutuma",
+        "description": "Neulincs app för filöverföring",
+        "button": "Läs mer"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Mötesljud som skickats från den här datorn: 0 byte",
         "description": "Möten spelas in, transkriberas och lagras krypterade på den här datorn. Inget i Möten laddar upp ljud eller text, och Möten använder ingen AI ännu."
+      },
+      "exports": {
+        "title": "Exporter",
+        "description": "Kopior av mötesanteckningar gjorda för en annan app: vilket möte och när, aldrig innehållet.",
+        "empty": "Inga exporter än.",
+        "columns": {
+          "what": "Vad",
+          "meeting": "Möte",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Anteckningar exporterade för Kutuma"
+        },
+        "meeting": "Möte {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Vad varje avsnitt ska innehålla, med dina ord.",
         "stored": "Lagras krypterad med dina möten."
       }
+    },
+    "kutuma": {
+      "send": "Skicka med Kutuma",
+      "warningTitle": "Skicka med Kutuma?",
+      "warning": "Det här gör en vanlig, okrypterad kopia av anteckningarna att skicka. Den raderas efter 24 timmar.",
+      "format": "Format",
+      "cancel": "Avbryt",
+      "continue": "Öppna i Kutuma",
+      "opened": "Kutuma är öppet med anteckningarna. Välj där vart de ska skickas.",
+      "missingTitle": "Kutuma är inte installerat",
+      "missing": "Kutuma, Neulincs app för filöverföring, finns inte på den här datorn. Inget exporterades.",
+      "get": "Hämta Kutuma",
+      "turnedOff": "Avstängt av din administratör."
     }
   }
 }

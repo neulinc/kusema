@@ -1435,6 +1435,11 @@
         "components": "Componentes de código abierto ({{count}})",
         "notices": "Textos completos de las licencias",
         "loading": "Cargando..."
+      },
+      "kutuma": {
+        "title": "También de Neulinc: Kutuma",
+        "description": "La aplicación de transferencia de archivos de Neulinc",
+        "button": "Más información"
       }
     },
     "privacy": {
@@ -1545,6 +1550,24 @@
       "meetingAudio": {
         "title": "Audio de reuniones enviado fuera de este equipo: 0 bytes",
         "description": "Las reuniones se graban, transcriben y guardan en este equipo, cifradas. Nada en Reuniones sube audio ni texto, y Reuniones aún no usa IA."
+      },
+      "exports": {
+        "title": "Exportaciones",
+        "description": "Copias de notas de reuniones hechas para otra aplicación: qué reunión y cuándo, nunca el contenido.",
+        "empty": "Aún no hay exportaciones.",
+        "columns": {
+          "what": "Qué",
+          "meeting": "Reunión",
+          "format": "Formato"
+        },
+        "kinds": {
+          "kutuma_notes": "Notas exportadas para Kutuma"
+        },
+        "meeting": "Reunión {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2441,6 +2464,19 @@
         "instructionsPlaceholder": "Qué debe contener cada sección, con tus palabras.",
         "stored": "Se guarda cifrada con tus reuniones."
       }
+    },
+    "kutuma": {
+      "send": "Enviar con Kutuma",
+      "warningTitle": "¿Enviar con Kutuma?",
+      "warning": "Se crea una copia normal, sin cifrar, de estas notas para enviarla. Se elimina pasadas 24 horas.",
+      "format": "Formato",
+      "cancel": "Cancelar",
+      "continue": "Abrir en Kutuma",
+      "opened": "Kutuma está abierto con las notas. Elige allí adónde enviarlas.",
+      "missingTitle": "Kutuma no está instalado",
+      "missing": "Kutuma, la aplicación de transferencia de archivos de Neulinc, no está en este equipo. No se ha exportado nada.",
+      "get": "Obtener Kutuma",
+      "turnedOff": "Desactivado por tu administrador."
     }
   }
 }

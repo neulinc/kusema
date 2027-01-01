@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { save } from "@tauri-apps/plugin-dialog";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import { toast } from "sonner";
@@ -19,6 +20,7 @@ import {
   type NotesEvent,
   type NotesProgress,
 } from "@/bindings";
+import { useAdminPolicy } from "@/lib/cloudProviders";
 import { copyToClipboard } from "../settings/history/clipboard";
 import { Alert } from "../ui/Alert";
 import { Button } from "../ui/Button";
@@ -531,6 +533,9 @@ export const QuestionsPanel: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
   );
 };
 
+/** Where to get Kutuma, Neulinc's file transfer app. */
+export const KUTUMA_URL = "https://neulinc.com/kutuma/";
+
 const safeFileName = (title: string) =>
   title
     .replace(/[\\/:*?"<>|]+/g, " ")
@@ -546,6 +551,11 @@ export const SharePanel: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
   const [email, setEmail] = useState<{ subject: string; body: string } | null>(
     null,
   );
+  const policy = useAdminPolicy();
+  // "Send with Kutuma": the warning (with the format), or "not installed".
+  const [kutuma, setKutuma] = useState<"warning" | "missing" | null>(null);
+  const [kutumaFormat, setKutumaFormat] = useState<MeetingExportFormat>("docx");
+  const [sendingKutuma, setSendingKutuma] = useState(false);
 
   const labels = (): ExportLabels => ({
     subtitle: `${new Intl.DateTimeFormat(i18n.language, {
@@ -583,6 +593,38 @@ export const SharePanel: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
     );
     if (r.status === "error") toast.error(r.error);
     else toast.success(t("meetings.share.exported"));
+  };
+
+  /** Checks for Kutuma first: if it's missing, nothing is exported. */
+  const startKutuma = async () => {
+    const availability = await commands.kutumaAvailability();
+    if (availability === "available") {
+      setKutumaFormat("docx");
+      setKutuma("warning");
+    } else if (availability === "not_installed") {
+      setKutuma("missing");
+    } else {
+      toast.error(t("meetings.kutuma.turnedOff"));
+    }
+  };
+
+  /** After the warning: exports to the outbox and opens Kutuma with it. */
+  const sendKutuma = async () => {
+    setSendingKutuma(true);
+    const r = await commands.sendMeetingWithKutuma(
+      meeting.id,
+      kutumaFormat,
+      withTranscript,
+      labels(),
+      true,
+    );
+    setSendingKutuma(false);
+    setKutuma(null);
+    if (r.status === "error") toast.error(r.error);
+    else if (r.data === "opened") toast.success(t("meetings.kutuma.opened"));
+    else if (r.data === "not_installed") setKutuma("missing");
+    else if (r.data === "turned_off")
+      toast.error(t("meetings.kutuma.turnedOff"));
   };
 
   const copy = async () => {
@@ -656,6 +698,15 @@ export const SharePanel: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
           <Button size="sm" variant="secondary" onClick={() => void copy()}>
             {t("meetings.share.copy")}
           </Button>
+          {!policy.disable_kutuma_send && (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void startKutuma()}
+            >
+              {t("meetings.kutuma.send")}
+            </Button>
+          )}
           <Button
             size="sm"
             variant="secondary"
@@ -683,6 +734,69 @@ export const SharePanel: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
         )}
       </div>
       {gate.dialog}
+      <Dialog
+        open={kutuma === "warning"}
+        onOpenChange={(open) => !open && !sendingKutuma && setKutuma(null)}
+        title={t("meetings.kutuma.warningTitle")}
+        closeLabel={t("meetings.kutuma.cancel")}
+        footer={
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button
+              variant="secondary"
+              disabled={sendingKutuma}
+              onClick={() => setKutuma(null)}
+            >
+              {t("meetings.kutuma.cancel")}
+            </Button>
+            <Button disabled={sendingKutuma} onClick={() => void sendKutuma()}>
+              {t("meetings.kutuma.continue")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3 text-sm">
+          <p className="m-0">{t("meetings.kutuma.warning")}</p>
+          <fieldset className="space-y-1.5">
+            <legend className="mb-1 text-ink-3">
+              {t("meetings.kutuma.format")}
+            </legend>
+            {(["docx", "markdown"] as const).map((format) => (
+              <label key={format} className="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="kutuma-format"
+                  value={format}
+                  checked={kutumaFormat === format}
+                  onChange={() => setKutumaFormat(format)}
+                />
+                {format === "docx"
+                  ? t("meetings.share.word")
+                  : t("meetings.share.markdown")}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </Dialog>
+      <Dialog
+        open={kutuma === "missing"}
+        onOpenChange={(open) => !open && setKutuma(null)}
+        title={t("meetings.kutuma.missingTitle")}
+        closeLabel={t("common.close")}
+        footer={
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="secondary" onClick={() => setKutuma(null)}>
+              {t("common.close")}
+            </Button>
+            <Button
+              onClick={() => void openUrl(KUTUMA_URL).catch(console.error)}
+            >
+              {t("meetings.kutuma.get")}
+            </Button>
+          </div>
+        }
+      >
+        <p className="m-0 text-sm">{t("meetings.kutuma.missing")}</p>
+      </Dialog>
       <Dialog
         open={email != null}
         onOpenChange={(open) => !open && setEmail(null)}

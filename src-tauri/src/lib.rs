@@ -270,6 +270,8 @@ fn initialize_core_logic(app_handle: &AppHandle) {
         }
         Err(e) => log::error!("Meetings unavailable: {e:#}"),
     }
+    // Kusema Meetings: copies made for Kutuma last at most a day.
+    meetings::kutuma::start_outbox_cleanup(app_handle);
     // Kusema: setup downloads cut short by quitting start again.
     setup::smart::resume_setup_downloads(app_handle);
 
@@ -1005,6 +1007,8 @@ pub fn run(cli_args: CliArgs) {
             meetings::assist::draft_meeting_email,
             meetings::assist::open_meeting_email,
             meetings::assist::export_meeting,
+            meetings::kutuma::kutuma_availability,
+            meetings::kutuma::send_meeting_with_kutuma,
             meetings::assist::meeting_as_markdown,
             meetings::assist::edit_meeting_ai_notes,
             meetings::assist::set_meeting_template,
@@ -1022,6 +1026,7 @@ pub fn run(cli_args: CliArgs) {
             meetings::assist::save_note_template,
             meetings::assist::delete_note_template,
             network::get_web_ledger,
+            network::get_export_ledger,
             tts::get_tts_voices,
             tts::preview_tts_voice,
             tts::change_assistant_speak_replies_setting,

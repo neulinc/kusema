@@ -2136,6 +2136,21 @@ async exportMeeting(meetingId: number, format: MeetingExportFormat, includeTrans
     else return { status: "error", error: e  as any };
 }
 },
+async kutumaAvailability() : Promise<KutumaAvailability> {
+    return await TAURI_INVOKE("kutuma_availability");
+},
+/**
+ * "Send with Kutuma", after the warning. `confirmed` is false if the user
+ * cancelled (then nothing happens).
+ */
+async sendMeetingWithKutuma(meetingId: number, format: MeetingExportFormat, includeTranscript: boolean, labels: ExportLabels, confirmed: boolean) : Promise<Result<KutumaSendOutcome, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("send_meeting_with_kutuma", { meetingId, format, includeTranscript, labels, confirmed }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * The export as Markdown text, for Copy.
  */
@@ -2277,6 +2292,17 @@ async deleteNoteTemplate(id: number) : Promise<Result<null, string>> {
 async getWebLedger(since: number | null) : Promise<Result<WebEntry[], string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("get_web_ledger", { since }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Kusema Meetings: notes exported for another app, newest first.
+ */
+async getExportLedger(since: number | null) : Promise<Result<ExportEntry[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_export_ledger", { since }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -2496,7 +2522,12 @@ approve_downloads: boolean;
 /**
  * "simple", "advanced" or "simple-locked".
  */
-settings_mode: string | null }
+settings_mode: string | null; 
+/**
+ * Kusema Meetings: no "Send with Kutuma" button, and the export for
+ * Kutuma is refused.
+ */
+disable_kutuma_send: boolean }
 /**
  * What the Cleanup settings say about AI cleanup's provider.
  */
@@ -3087,9 +3118,30 @@ export type DictationStatusEvent = { phase: DictationPhase; notice: DictationNot
 started_at_ms: number }
 export type EmailDraft = { subject: string; body: string }
 /**
+ * One local export, as listed on the Privacy page.
+ */
+export type ExportEntry = { id: number; 
+/**
+ * Seconds since the epoch.
+ */
+timestamp: number; kind: ExportKind; meeting_id: number; 
+/**
+ * "docx" or "markdown".
+ */
+format: string }
+/**
  * The file formats Kusema writes.
  */
 export type ExportFormat = "json" | "csv"
+/**
+ * Kusema Meetings: what kind of local export.
+ */
+export type ExportKind = 
+/**
+ * "Notes exported for Kutuma": an unencrypted copy of a meeting's notes
+ * in the Kutuma outbox, handed to Kutuma to send.
+ */
+"kutuma_notes"
 /**
  * Headings and labels, translated by the UI.
  */
@@ -3261,6 +3313,34 @@ is_laptop: boolean;
  * Suggest the Copilot key: it's been seen and Right Ctrl hasn't.
  */
 suggest_copilot: boolean }
+/**
+ * Whether "Send with Kutuma" can go ahead.
+ */
+export type KutumaAvailability = "available" | "not_installed" | 
+/**
+ * `DisableKutumaSend`.
+ */
+"turned_off"
+/**
+ * What a send did.
+ */
+export type KutumaSendOutcome = 
+/**
+ * Kutuma was started with the file.
+ */
+"opened" | 
+/**
+ * The user didn't confirm the warning: nothing was written.
+ */
+"not_confirmed" | 
+/**
+ * Kutuma isn't installed: nothing was written.
+ */
+"not_installed" | 
+/**
+ * `DisableKutumaSend`: nothing was written.
+ */
+"turned_off"
 export type LLMPrompt = { id: string; name: string; prompt: string }
 /**
  * When Handy's spoken-language detector picks the language for Auto.

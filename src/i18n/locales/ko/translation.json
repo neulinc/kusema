@@ -1432,6 +1432,11 @@
         "components": "오픈 소스 구성 요소({{count}})",
         "notices": "라이선스 전문",
         "loading": "불러오는 중..."
+      },
+      "kutuma": {
+        "title": "Neulinc의 다른 앱: Kutuma",
+        "description": "Neulinc의 파일 전송 앱",
+        "button": "자세히 알아보기"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "이 컴퓨터 밖으로 전송된 회의 오디오: 0바이트",
         "description": "회의는 이 컴퓨터에서 녹음되고 텍스트로 변환되어 암호화된 상태로 저장됩니다. 회의 기능은 오디오나 텍스트를 업로드하지 않으며, 아직 AI를 사용하지 않습니다."
+      },
+      "exports": {
+        "title": "내보내기",
+        "description": "다른 앱용으로 만든 회의 메모 사본: 어떤 회의인지와 시간만 기록하며 내용은 기록하지 않습니다.",
+        "empty": "아직 내보낸 항목이 없습니다.",
+        "columns": {
+          "what": "항목",
+          "meeting": "회의",
+          "format": "형식"
+        },
+        "kinds": {
+          "kutuma_notes": "Kutuma용으로 메모를 내보냄"
+        },
+        "meeting": "회의 {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "각 섹션에 들어갈 내용을 내 말로 적으세요.",
         "stored": "회의와 함께 암호화되어 저장됩니다."
       }
+    },
+    "kutuma": {
+      "send": "Kutuma로 보내기",
+      "warningTitle": "Kutuma로 보낼까요?",
+      "warning": "보내기 위해 이 메모의 암호화되지 않은 일반 사본을 만듭니다. 사본은 24시간 후에 삭제됩니다.",
+      "format": "형식",
+      "cancel": "취소",
+      "continue": "Kutuma에서 열기",
+      "opened": "메모와 함께 Kutuma가 열렸습니다. 보낼 곳은 Kutuma에서 선택하세요.",
+      "missingTitle": "Kutuma가 설치되어 있지 않습니다",
+      "missing": "Neulinc의 파일 전송 앱 Kutuma가 이 컴퓨터에 없습니다. 아무것도 내보내지 않았습니다.",
+      "get": "Kutuma 받기",
+      "turnedOff": "관리자가 사용 중지했습니다."
     }
   }
 }

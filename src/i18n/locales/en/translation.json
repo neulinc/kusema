@@ -1432,6 +1432,11 @@
         "components": "Open-source components ({{count}})",
         "notices": "Full license texts",
         "loading": "Loading..."
+      },
+      "kutuma": {
+        "title": "Also from Neulinc: Kutuma",
+        "description": "Neulinc's file transfer app",
+        "button": "Learn more"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Meeting audio sent off this computer: 0 bytes",
         "description": "Meetings are recorded, transcribed and stored on this computer, encrypted. Nothing in Meetings uploads audio or text, and there's no AI in Meetings yet."
+      },
+      "exports": {
+        "title": "Exports",
+        "description": "Copies of meeting notes made for another app: which meeting and when, never the content.",
+        "empty": "No exports yet.",
+        "columns": {
+          "what": "What",
+          "meeting": "Meeting",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Notes exported for Kutuma"
+        },
+        "meeting": "Meeting {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "What each section should contain, in your words.",
         "stored": "Stored encrypted with your meetings."
       }
+    },
+    "kutuma": {
+      "send": "Send with Kutuma",
+      "warningTitle": "Send with Kutuma?",
+      "warning": "This makes a normal, unencrypted copy of these notes to send. It's deleted after 24 hours.",
+      "format": "Format",
+      "cancel": "Cancel",
+      "continue": "Open in Kutuma",
+      "opened": "Kutuma is open with the notes. Choose where to send them there.",
+      "missingTitle": "Kutuma isn't installed",
+      "missing": "Kutuma, Neulinc's file transfer app, isn't on this computer. Nothing was exported.",
+      "get": "Get Kutuma",
+      "turnedOff": "Turned off by your administrator."
     }
   }
 }

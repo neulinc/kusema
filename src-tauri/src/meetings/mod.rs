@@ -12,6 +12,8 @@
 //!   `export` (Markdown, Word, the email link), `ai` (which AI, and the
 //!   local-only rules), `accuracy` (the pass with a larger model),
 //!   `settings`, and `assist`, which wires them to the app.
+//! - `kutuma`: "Send with Kutuma", an unencrypted copy of the notes in an
+//!   outbox that empties itself after 24 hours, handed to Kutuma.
 //!
 //! Audio never leaves this computer. Text leaves only when the user asks
 //! for notes, an answer or an email draft, only to the AI the rules in `ai`
@@ -33,6 +35,7 @@ mod demo_seed;
 pub mod export;
 pub mod extract;
 pub mod facts;
+pub mod kutuma;
 pub mod level;
 #[cfg(test)]
 #[path = "local_ai_bench_tests.rs"]

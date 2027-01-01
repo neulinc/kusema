@@ -695,7 +695,7 @@ impl MeetingsManager {
         Ok(EmailDraft { subject, body })
     }
 
-    fn export_content(&self, meeting_id: i64) -> Result<ExportParts, String> {
+    pub(super) fn export_content(&self, meeting_id: i64) -> Result<ExportParts, String> {
         let (ctx, m) = self.meeting(meeting_id)?;
         let segments = ctx
             .store

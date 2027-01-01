@@ -14,8 +14,8 @@ mod privileged;
 pub mod public_only;
 
 pub use ledger::{
-    DataKind, DestinationCount, LedgerEntry, LedgerFilter, Purpose, RequestResult, WebEntry,
-    WebKind,
+    DataKind, DestinationCount, ExportEntry, ExportKind, LedgerEntry, LedgerFilter, Purpose,
+    RequestResult, WebEntry, WebKind,
 };
 pub use policy::Rules;
 pub use privileged::*;
@@ -514,6 +514,23 @@ pub fn record_web(
     };
     (gate.on_change)();
     id
+}
+
+/// Kusema Meetings: lists a local export (a meeting's notes copied for
+/// Kutuma) on the Privacy page. Errors if the ledger isn't available, so the
+/// caller can refuse to make an unrecorded copy.
+pub fn record_export(kind: ExportKind, meeting_id: i64, format: &str) -> Result<(), String> {
+    let gate = gate().ok_or_else(|| "The privacy ledger isn't available.".to_string())?;
+    let ledger = gate
+        .ledger
+        .as_ref()
+        .ok_or_else(|| "The privacy ledger isn't available.".to_string())?;
+    let result = ledger
+        .record_export(now(), kind, meeting_id, format)
+        .map(|_| ())
+        .map_err(|e| format!("Couldn't record the export in the privacy ledger: {e}"));
+    (gate.on_change)();
+    result
 }
 
 /// Fills in how a listed web request went.

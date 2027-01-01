@@ -1432,6 +1432,11 @@
         "components": "Open-Source-Komponenten ({{count}})",
         "notices": "Vollständige Lizenztexte",
         "loading": "Wird geladen..."
+      },
+      "kutuma": {
+        "title": "Ebenfalls von Neulinc: Kutuma",
+        "description": "Die Dateiübertragungs-App von Neulinc",
+        "button": "Mehr erfahren"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Besprechungsaudio, das diesen Computer verlassen hat: 0 Byte",
         "description": "Besprechungen werden auf diesem Computer aufgezeichnet, transkribiert und verschlüsselt gespeichert. Nichts in Besprechungen lädt Audio oder Text hoch, und Besprechungen nutzen noch keine KI."
+      },
+      "exports": {
+        "title": "Exporte",
+        "description": "Kopien von Besprechungsnotizen für eine andere App: welche Besprechung und wann, nie der Inhalt.",
+        "empty": "Noch keine Exporte.",
+        "columns": {
+          "what": "Was",
+          "meeting": "Besprechung",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Notizen für Kutuma exportiert"
+        },
+        "meeting": "Besprechung {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Was in jeden Abschnitt gehört, in deinen Worten.",
         "stored": "Verschlüsselt mit deinen Besprechungen gespeichert."
       }
+    },
+    "kutuma": {
+      "send": "Mit Kutuma senden",
+      "warningTitle": "Mit Kutuma senden?",
+      "warning": "Dabei entsteht eine normale, unverschlüsselte Kopie dieser Notizen zum Senden. Sie wird nach 24 Stunden gelöscht.",
+      "format": "Format",
+      "cancel": "Abbrechen",
+      "continue": "In Kutuma öffnen",
+      "opened": "Kutuma ist mit den Notizen geöffnet. Wählen Sie dort, wohin sie gesendet werden.",
+      "missingTitle": "Kutuma ist nicht installiert",
+      "missing": "Kutuma, die Dateiübertragungs-App von Neulinc, ist auf diesem Computer nicht vorhanden. Es wurde nichts exportiert.",
+      "get": "Kutuma herunterladen",
+      "turnedOff": "Von Ihrem Administrator deaktiviert."
     }
   }
 }

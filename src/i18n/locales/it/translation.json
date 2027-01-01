@@ -1435,6 +1435,11 @@
         "components": "Componenti open source ({{count}})",
         "notices": "Testi completi delle licenze",
         "loading": "Caricamento..."
+      },
+      "kutuma": {
+        "title": "Sempre da Neulinc: Kutuma",
+        "description": "L'app di trasferimento file di Neulinc",
+        "button": "Scopri di più"
       }
     },
     "privacy": {
@@ -1545,6 +1550,24 @@
       "meetingAudio": {
         "title": "Audio delle riunioni inviato fuori da questo computer: 0 byte",
         "description": "Le riunioni vengono registrate, trascritte e salvate su questo computer, cifrate. Niente in Riunioni carica audio o testo, e Riunioni non usa ancora l'IA."
+      },
+      "exports": {
+        "title": "Esportazioni",
+        "description": "Copie di note di riunione fatte per un'altra app: quale riunione e quando, mai il contenuto.",
+        "empty": "Ancora nessuna esportazione.",
+        "columns": {
+          "what": "Cosa",
+          "meeting": "Riunione",
+          "format": "Formato"
+        },
+        "kinds": {
+          "kutuma_notes": "Note esportate per Kutuma"
+        },
+        "meeting": "Riunione {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2441,6 +2464,19 @@
         "instructionsPlaceholder": "Cosa deve contenere ogni sezione, con parole tue.",
         "stored": "Salvato cifrato con le tue riunioni."
       }
+    },
+    "kutuma": {
+      "send": "Invia con Kutuma",
+      "warningTitle": "Inviare con Kutuma?",
+      "warning": "Viene creata una copia normale, non cifrata, di queste note da inviare. Viene eliminata dopo 24 ore.",
+      "format": "Formato",
+      "cancel": "Annulla",
+      "continue": "Apri in Kutuma",
+      "opened": "Kutuma è aperto con le note. Scegli lì dove inviarle.",
+      "missingTitle": "Kutuma non è installato",
+      "missing": "Kutuma, l'app di trasferimento file di Neulinc, non è su questo computer. Non è stato esportato nulla.",
+      "get": "Scarica Kutuma",
+      "turnedOff": "Disattivato dal tuo amministratore."
     }
   }
 }

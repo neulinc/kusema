@@ -1432,6 +1432,11 @@
         "components": "Thành phần mã nguồn mở ({{count}})",
         "notices": "Toàn văn giấy phép",
         "loading": "Đang tải..."
+      },
+      "kutuma": {
+        "title": "Cũng từ Neulinc: Kutuma",
+        "description": "Ứng dụng chuyển tệp của Neulinc",
+        "button": "Tìm hiểu thêm"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Âm thanh cuộc họp đã gửi ra khỏi máy tính này: 0 byte",
         "description": "Cuộc họp được ghi, chép lời và lưu trên máy tính này ở dạng mã hóa. Không có gì trong Cuộc họp tải âm thanh hay văn bản lên, và Cuộc họp chưa dùng AI."
+      },
+      "exports": {
+        "title": "Bản xuất",
+        "description": "Các bản sao ghi chú cuộc họp được tạo cho ứng dụng khác: cuộc họp nào và khi nào, không bao giờ có nội dung.",
+        "empty": "Chưa có bản xuất nào.",
+        "columns": {
+          "what": "Nội dung",
+          "meeting": "Cuộc họp",
+          "format": "Định dạng"
+        },
+        "kinds": {
+          "kutuma_notes": "Ghi chú đã xuất cho Kutuma"
+        },
+        "meeting": "Cuộc họp {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Mỗi mục cần có gì, theo lời của bạn.",
         "stored": "Được lưu mã hóa cùng các cuộc họp của bạn."
       }
+    },
+    "kutuma": {
+      "send": "Gửi bằng Kutuma",
+      "warningTitle": "Gửi bằng Kutuma?",
+      "warning": "Thao tác này tạo một bản sao thông thường, không mã hóa của các ghi chú này để gửi. Bản sao bị xóa sau 24 giờ.",
+      "format": "Định dạng",
+      "cancel": "Hủy",
+      "continue": "Mở trong Kutuma",
+      "opened": "Kutuma đã mở cùng các ghi chú. Hãy chọn nơi gửi trong Kutuma.",
+      "missingTitle": "Chưa cài đặt Kutuma",
+      "missing": "Kutuma, ứng dụng chuyển tệp của Neulinc, không có trên máy tính này. Không có gì được xuất.",
+      "get": "Tải Kutuma",
+      "turnedOff": "Đã bị quản trị viên tắt."
     }
   }
 }

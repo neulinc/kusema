@@ -82,6 +82,7 @@ const NO_POLICY: AdminPolicy = {
   default_ai_model: null,
   approve_downloads: false,
   settings_mode: null,
+  disable_kutuma_send: false,
 };
 
 let cached: AdminPolicy | null = null;

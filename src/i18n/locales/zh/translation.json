@@ -1432,6 +1432,11 @@
         "components": "开源组件（{{count}}）",
         "notices": "完整许可证文本",
         "loading": "正在加载..."
+      },
+      "kutuma": {
+        "title": "Neulinc 的其他应用：Kutuma",
+        "description": "Neulinc 的文件传输应用",
+        "button": "了解更多"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "发送到这台电脑以外的会议音频:0 字节",
         "description": "会议在这台电脑上录制、转写并加密保存。会议功能不会上传任何音频或文字,目前也不使用 AI。"
+      },
+      "exports": {
+        "title": "导出",
+        "description": "为其他应用制作的会议笔记副本：只记录是哪场会议和时间，从不记录内容。",
+        "empty": "还没有导出记录。",
+        "columns": {
+          "what": "内容",
+          "meeting": "会议",
+          "format": "格式"
+        },
+        "kinds": {
+          "kutuma_notes": "已为 Kutuma 导出笔记"
+        },
+        "meeting": "会议 {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "用你自己的话说明每个章节应包含什么。",
         "stored": "与你的会议一起加密存储。"
       }
+    },
+    "kutuma": {
+      "send": "用 Kutuma 发送",
+      "warningTitle": "用 Kutuma 发送？",
+      "warning": "这会生成这些笔记的普通未加密副本用于发送。副本会在 24 小时后删除。",
+      "format": "格式",
+      "cancel": "取消",
+      "continue": "在 Kutuma 中打开",
+      "opened": "Kutuma 已打开并载入笔记。请在 Kutuma 中选择发送到哪里。",
+      "missingTitle": "未安装 Kutuma",
+      "missing": "这台电脑上没有 Neulinc 的文件传输应用 Kutuma。未导出任何内容。",
+      "get": "获取 Kutuma",
+      "turnedOff": "已被管理员关闭。"
     }
   }
 }

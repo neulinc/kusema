@@ -1432,6 +1432,11 @@
         "components": "Açık kaynak bileşenler ({{count}})",
         "notices": "Lisansların tam metinleri",
         "loading": "Yükleniyor..."
+      },
+      "kutuma": {
+        "title": "Yine Neulinc'ten: Kutuma",
+        "description": "Neulinc'in dosya aktarım uygulaması",
+        "button": "Daha fazla bilgi"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Bu bilgisayardan gönderilen toplantı sesi: 0 bayt",
         "description": "Toplantılar bu bilgisayarda kaydedilir, metne dökülür ve şifrelenmiş olarak saklanır. Toplantılar hiçbir ses veya metin yüklemez ve henüz yapay zekâ kullanmaz."
+      },
+      "exports": {
+        "title": "Dışa aktarımlar",
+        "description": "Başka bir uygulama için yapılan toplantı notu kopyaları: hangi toplantı ve ne zaman, içerik asla.",
+        "empty": "Henüz dışa aktarım yok.",
+        "columns": {
+          "what": "Ne",
+          "meeting": "Toplantı",
+          "format": "Biçim"
+        },
+        "kinds": {
+          "kutuma_notes": "Notlar Kutuma için dışa aktarıldı"
+        },
+        "meeting": "Toplantı {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Her bölümün ne içermesi gerektiği, kendi sözlerinizle.",
         "stored": "Toplantılarınızla birlikte şifreli saklanır."
       }
+    },
+    "kutuma": {
+      "send": "Kutuma ile gönder",
+      "warningTitle": "Kutuma ile gönderilsin mi?",
+      "warning": "Bu, gönderilmek üzere bu notların normal, şifrelenmemiş bir kopyasını oluşturur. Kopya 24 saat sonra silinir.",
+      "format": "Biçim",
+      "cancel": "İptal",
+      "continue": "Kutuma'da aç",
+      "opened": "Kutuma notlarla açıldı. Nereye gönderileceğini orada seçin.",
+      "missingTitle": "Kutuma yüklü değil",
+      "missing": "Neulinc'in dosya aktarım uygulaması Kutuma bu bilgisayarda yok. Hiçbir şey dışa aktarılmadı.",
+      "get": "Kutuma'yı edinin",
+      "turnedOff": "Yöneticiniz tarafından kapatıldı."
     }
   }
 }

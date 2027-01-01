@@ -1438,6 +1438,11 @@
         "components": "Komponenty open source ({{count}})",
         "notices": "Pełne teksty licencji",
         "loading": "Wczytywanie..."
+      },
+      "kutuma": {
+        "title": "Także od Neulinc: Kutuma",
+        "description": "Aplikacja Neulinc do przesyłania plików",
+        "button": "Dowiedz się więcej"
       }
     },
     "privacy": {
@@ -1551,6 +1556,24 @@
       "meetingAudio": {
         "title": "Dźwięk spotkań wysłany poza ten komputer: 0 bajtów",
         "description": "Spotkania są nagrywane, transkrybowane i przechowywane na tym komputerze w postaci zaszyfrowanej. Nic w Spotkaniach nie wysyła dźwięku ani tekstu, a Spotkania nie korzystają jeszcze z AI."
+      },
+      "exports": {
+        "title": "Eksporty",
+        "description": "Kopie notatek ze spotkań zrobione dla innej aplikacji: które spotkanie i kiedy, nigdy treść.",
+        "empty": "Brak eksportów.",
+        "columns": {
+          "what": "Co",
+          "meeting": "Spotkanie",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Notatki wyeksportowane do Kutuma"
+        },
+        "meeting": "Spotkanie {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2450,6 +2473,19 @@
         "instructionsPlaceholder": "Co ma zawierać każda sekcja, własnymi słowami.",
         "stored": "Przechowywany w postaci zaszyfrowanej razem ze spotkaniami."
       }
+    },
+    "kutuma": {
+      "send": "Wyślij przez Kutuma",
+      "warningTitle": "Wysłać przez Kutuma?",
+      "warning": "Powstanie zwykła, niezaszyfrowana kopia tych notatek do wysłania. Zostanie usunięta po 24 godzinach.",
+      "format": "Format",
+      "cancel": "Anuluj",
+      "continue": "Otwórz w Kutuma",
+      "opened": "Kutuma jest otwarta z notatkami. Wybierz tam, dokąd je wysłać.",
+      "missingTitle": "Kutuma nie jest zainstalowana",
+      "missing": "Kutuma, aplikacji Neulinc do przesyłania plików, nie ma na tym komputerze. Nic nie zostało wyeksportowane.",
+      "get": "Pobierz Kutuma",
+      "turnedOff": "Wyłączone przez administratora."
     }
   }
 }

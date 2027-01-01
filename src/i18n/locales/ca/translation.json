@@ -1435,6 +1435,11 @@
         "components": "Components de codi obert ({{count}})",
         "notices": "Textos complets de les llicències",
         "loading": "S'està carregant..."
+      },
+      "kutuma": {
+        "title": "També de Neulinc: Kutuma",
+        "description": "L'aplicació de transferència de fitxers de Neulinc",
+        "button": "Més informació"
       }
     },
     "privacy": {
@@ -1545,6 +1550,24 @@
       "meetingAudio": {
         "title": "Àudio de reunions enviat fora d'aquest ordinador: 0 bytes",
         "description": "Les reunions s'enregistren, es transcriuen i es desen en aquest ordinador, xifrades. Res de Reunions no puja àudio ni text, i Reunions encara no fa servir IA."
+      },
+      "exports": {
+        "title": "Exportacions",
+        "description": "Còpies de notes de reunions fetes per a una altra aplicació: quina reunió i quan, mai el contingut.",
+        "empty": "Encara no hi ha exportacions.",
+        "columns": {
+          "what": "Què",
+          "meeting": "Reunió",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Notes exportades per a Kutuma"
+        },
+        "meeting": "Reunió {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2441,6 +2464,19 @@
         "instructionsPlaceholder": "Què ha de contenir cada secció, amb les vostres paraules.",
         "stored": "Es desa xifrada amb les vostres reunions."
       }
+    },
+    "kutuma": {
+      "send": "Envia amb Kutuma",
+      "warningTitle": "Vols enviar amb Kutuma?",
+      "warning": "Es crea una còpia normal, sense xifrar, d'aquestes notes per enviar-la. S'elimina al cap de 24 hores.",
+      "format": "Format",
+      "cancel": "Cancel·la",
+      "continue": "Obre a Kutuma",
+      "opened": "Kutuma és obert amb les notes. Tria-hi on enviar-les.",
+      "missingTitle": "Kutuma no està instal·lat",
+      "missing": "Kutuma, l'aplicació de transferència de fitxers de Neulinc, no és en aquest ordinador. No s'ha exportat res.",
+      "get": "Obtén Kutuma",
+      "turnedOff": "Desactivat pel teu administrador."
     }
   }
 }

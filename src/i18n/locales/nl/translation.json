@@ -1432,6 +1432,11 @@
         "components": "Opensourcecomponenten ({{count}})",
         "notices": "Volledige licentieteksten",
         "loading": "Laden..."
+      },
+      "kutuma": {
+        "title": "Ook van Neulinc: Kutuma",
+        "description": "De app voor bestandsoverdracht van Neulinc",
+        "button": "Meer informatie"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Vergaderaudio die deze computer heeft verlaten: 0 bytes",
         "description": "Vergaderingen worden op deze computer opgenomen, uitgeschreven en versleuteld opgeslagen. Niets in Vergaderingen uploadt audio of tekst, en Vergaderingen gebruikt nog geen AI."
+      },
+      "exports": {
+        "title": "Exports",
+        "description": "Kopieën van vergadernotities voor een andere app: welke vergadering en wanneer, nooit de inhoud.",
+        "empty": "Nog geen exports.",
+        "columns": {
+          "what": "Wat",
+          "meeting": "Vergadering",
+          "format": "Formaat"
+        },
+        "kinds": {
+          "kutuma_notes": "Notities geëxporteerd voor Kutuma"
+        },
+        "meeting": "Vergadering {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Wat elke sectie moet bevatten, in je eigen woorden.",
         "stored": "Versleuteld opgeslagen bij je vergaderingen."
       }
+    },
+    "kutuma": {
+      "send": "Verzenden met Kutuma",
+      "warningTitle": "Verzenden met Kutuma?",
+      "warning": "Hiermee wordt een gewone, onversleutelde kopie van deze notities gemaakt om te verzenden. Die wordt na 24 uur verwijderd.",
+      "format": "Formaat",
+      "cancel": "Annuleren",
+      "continue": "Openen in Kutuma",
+      "opened": "Kutuma is geopend met de notities. Kies daar waarheen ze gaan.",
+      "missingTitle": "Kutuma is niet geïnstalleerd",
+      "missing": "Kutuma, de app voor bestandsoverdracht van Neulinc, staat niet op deze computer. Er is niets geëxporteerd.",
+      "get": "Kutuma downloaden",
+      "turnedOff": "Uitgeschakeld door je beheerder."
     }
   }
 }

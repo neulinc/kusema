@@ -1432,6 +1432,11 @@
         "components": "Open source-komponenter ({{count}})",
         "notices": "Fulde licenstekster",
         "loading": "Indlæser..."
+      },
+      "kutuma": {
+        "title": "Også fra Neulinc: Kutuma",
+        "description": "Neulincs app til filoverførsel",
+        "button": "Læs mere"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "Mødelyd sendt væk fra denne computer: 0 byte",
         "description": "Møder optages, transskriberes og gemmes krypteret på denne computer. Intet i Møder uploader lyd eller tekst, og Møder bruger endnu ikke AI."
+      },
+      "exports": {
+        "title": "Eksporter",
+        "description": "Kopier af mødenoter lavet til en anden app: hvilket møde og hvornår, aldrig indholdet.",
+        "empty": "Ingen eksporter endnu.",
+        "columns": {
+          "what": "Hvad",
+          "meeting": "Møde",
+          "format": "Format"
+        },
+        "kinds": {
+          "kutuma_notes": "Noter eksporteret til Kutuma"
+        },
+        "meeting": "Møde {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "Hvad hvert afsnit skal indeholde, med dine ord.",
         "stored": "Gemt krypteret sammen med dine møder."
       }
+    },
+    "kutuma": {
+      "send": "Send med Kutuma",
+      "warningTitle": "Send med Kutuma?",
+      "warning": "Det laver en almindelig, ukrypteret kopi af noterne, som kan sendes. Den slettes efter 24 timer.",
+      "format": "Format",
+      "cancel": "Annuller",
+      "continue": "Åbn i Kutuma",
+      "opened": "Kutuma er åben med noterne. Vælg der, hvor de skal sendes hen.",
+      "missingTitle": "Kutuma er ikke installeret",
+      "missing": "Kutuma, Neulincs app til filoverførsel, findes ikke på denne computer. Intet blev eksporteret.",
+      "get": "Hent Kutuma",
+      "turnedOff": "Slået fra af din administrator."
     }
   }
 }

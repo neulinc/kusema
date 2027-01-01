@@ -1432,6 +1432,11 @@
         "components": "オープンソース コンポーネント ({{count}})",
         "notices": "ライセンス全文",
         "loading": "読み込み中..."
+      },
+      "kutuma": {
+        "title": "Neulinc のアプリ: Kutuma",
+        "description": "Neulinc のファイル転送アプリ",
+        "button": "詳しく見る"
       }
     },
     "privacy": {
@@ -1539,6 +1544,24 @@
       "meetingAudio": {
         "title": "このコンピューターの外に送信された会議音声: 0 バイト",
         "description": "会議はこのコンピューター上で録音・文字起こしされ、暗号化して保存されます。会議機能が音声やテキストをアップロードすることはなく、まだ AI も使用していません。"
+      },
+      "exports": {
+        "title": "エクスポート",
+        "description": "別のアプリ用に作成した会議メモのコピー。記録されるのはどの会議かと日時だけで、内容は含まれません。",
+        "empty": "エクスポートはまだありません。",
+        "columns": {
+          "what": "内容",
+          "meeting": "会議",
+          "format": "形式"
+        },
+        "kinds": {
+          "kutuma_notes": "Kutuma 用にメモをエクスポート"
+        },
+        "meeting": "会議 {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2432,6 +2455,19 @@
         "instructionsPlaceholder": "各セクションに書く内容を、自分の言葉で。",
         "stored": "会議と一緒に暗号化して保存されます。"
       }
+    },
+    "kutuma": {
+      "send": "Kutuma で送信",
+      "warningTitle": "Kutuma で送信しますか？",
+      "warning": "送信用に、このメモの通常の（暗号化されていない）コピーを作成します。コピーは 24 時間後に削除されます。",
+      "format": "形式",
+      "cancel": "キャンセル",
+      "continue": "Kutuma で開く",
+      "opened": "メモを渡して Kutuma を開きました。送信先は Kutuma で選んでください。",
+      "missingTitle": "Kutuma がインストールされていません",
+      "missing": "Neulinc のファイル転送アプリ Kutuma がこのコンピューターにありません。何もエクスポートされていません。",
+      "get": "Kutuma を入手",
+      "turnedOff": "管理者によってオフにされています。"
     }
   }
 }

@@ -1438,6 +1438,11 @@
         "components": "Open-source komponenty ({{count}})",
         "notices": "Úplná znění licencí",
         "loading": "Načítání..."
+      },
+      "kutuma": {
+        "title": "Také od Neulinc: Kutuma",
+        "description": "Aplikace Neulinc pro přenos souborů",
+        "button": "Další informace"
       }
     },
     "privacy": {
@@ -1551,6 +1556,24 @@
       "meetingAudio": {
         "title": "Zvuk schůzek odeslaný mimo tento počítač: 0 bajtů",
         "description": "Schůzky se nahrávají, přepisují a ukládají v tomto počítači zašifrované. Nic ve Schůzkách neodesílá zvuk ani text a Schůzky zatím nepoužívají AI."
+      },
+      "exports": {
+        "title": "Exporty",
+        "description": "Kopie poznámek ze schůzek pro jinou aplikaci: která schůzka a kdy, nikdy obsah.",
+        "empty": "Zatím žádné exporty.",
+        "columns": {
+          "what": "Co",
+          "meeting": "Schůzka",
+          "format": "Formát"
+        },
+        "kinds": {
+          "kutuma_notes": "Poznámky exportované pro Kutuma"
+        },
+        "meeting": "Schůzka {{id}}",
+        "formats": {
+          "docx": "Word",
+          "markdown": "Markdown"
+        }
       }
     },
     "cleanup": {
@@ -2450,6 +2473,19 @@
         "instructionsPlaceholder": "Co má každý oddíl obsahovat, vlastními slovy.",
         "stored": "Ukládá se šifrovaně spolu se schůzkami."
       }
+    },
+    "kutuma": {
+      "send": "Odeslat přes Kutuma",
+      "warningTitle": "Odeslat přes Kutuma?",
+      "warning": "Vytvoří se běžná, nešifrovaná kopie těchto poznámek k odeslání. Po 24 hodinách se smaže.",
+      "format": "Formát",
+      "cancel": "Zrušit",
+      "continue": "Otevřít v Kutuma",
+      "opened": "Kutuma je otevřená s poznámkami. Tam vyberte, kam je poslat.",
+      "missingTitle": "Kutuma není nainstalovaná",
+      "missing": "Kutuma, aplikace Neulinc pro přenos souborů, na tomto počítači není. Nic nebylo exportováno.",
+      "get": "Získat Kutuma",
+      "turnedOff": "Vypnuto správcem."
     }
   }
 }

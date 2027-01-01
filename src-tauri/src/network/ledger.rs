@@ -5,6 +5,10 @@
 //! `web_requests`, with the search text or the address, because that's what
 //! the user needs to see to know what went out. Nothing else is kept there:
 //! never a result, a page or the question that led to it.
+//!
+//! Kusema Meetings: copies of a meeting's notes made for another app
+//! (Kutuma) are listed in a third table, `exports`: what kind of export,
+//! the meeting's id, the format and the time. Never a title or content.
 
 use anyhow::Result;
 use rusqlite::{params, params_from_iter, types::Value, Connection};
@@ -212,6 +216,42 @@ pub struct WebEntry {
     pub result: RequestResult,
 }
 
+/// Kusema Meetings: what kind of local export.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum ExportKind {
+    /// "Notes exported for Kutuma": an unencrypted copy of a meeting's notes
+    /// in the Kutuma outbox, handed to Kutuma to send.
+    KutumaNotes,
+}
+
+impl ExportKind {
+    fn as_str(self) -> &'static str {
+        match self {
+            ExportKind::KutumaNotes => "kutuma_notes",
+        }
+    }
+
+    fn parse(value: &str) -> Option<Self> {
+        match value {
+            "kutuma_notes" => Some(ExportKind::KutumaNotes),
+            _ => None,
+        }
+    }
+}
+
+/// One local export, as listed on the Privacy page.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]
+pub struct ExportEntry {
+    pub id: i64,
+    /// Seconds since the epoch.
+    pub timestamp: i64,
+    pub kind: ExportKind,
+    pub meeting_id: i64,
+    /// "docx" or "markdown".
+    pub format: String,
+}
+
 const SCHEMA: &str = "CREATE TABLE IF NOT EXISTS requests (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         timestamp INTEGER NOT NULL,
@@ -232,7 +272,15 @@ const SCHEMA: &str = "CREATE TABLE IF NOT EXISTS requests (
         bytes_received INTEGER,
         result TEXT NOT NULL
     );
-    CREATE INDEX IF NOT EXISTS web_requests_timestamp ON web_requests (timestamp);";
+    CREATE INDEX IF NOT EXISTS web_requests_timestamp ON web_requests (timestamp);
+    CREATE TABLE IF NOT EXISTS exports (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        timestamp INTEGER NOT NULL,
+        kind TEXT NOT NULL,
+        meeting_id INTEGER NOT NULL,
+        format TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS exports_timestamp ON exports (timestamp);";
 
 /// The longest search text or address kept, in characters.
 const MAX_WEB_DETAIL: usize = 2000;
@@ -294,7 +342,56 @@ impl Ledger {
         let conn = self.connection()?;
         conn.execute("DELETE FROM requests", [])?;
         conn.execute("DELETE FROM web_requests", [])?;
+        conn.execute("DELETE FROM exports", [])?;
         Ok(())
+    }
+
+    /// Kusema Meetings: lists a copy of a meeting's notes made for another
+    /// app. Only the meeting's id, the format and the time: no content.
+    pub fn record_export(
+        &self,
+        timestamp: i64,
+        kind: ExportKind,
+        meeting_id: i64,
+        format: &str,
+    ) -> Result<i64> {
+        let conn = self.connection()?;
+        conn.execute(
+            "INSERT INTO exports (timestamp, kind, meeting_id, format) VALUES (?1, ?2, ?3, ?4)",
+            params![timestamp, kind.as_str(), meeting_id, format],
+        )?;
+        Ok(conn.last_insert_rowid())
+    }
+
+    pub fn list_exports(&self, since: Option<i64>, limit: i64) -> Result<Vec<ExportEntry>> {
+        let conn = self.connection()?;
+        let mut statement = conn.prepare(
+            "SELECT id, timestamp, kind, meeting_id, format
+             FROM exports WHERE timestamp >= ?1 ORDER BY id DESC LIMIT ?2",
+        )?;
+        let rows = statement.query_map(params![since.unwrap_or(0), limit], |row| {
+            let kind: String = row.get(2)?;
+            Ok((
+                kind,
+                ExportEntry {
+                    id: row.get(0)?,
+                    timestamp: row.get(1)?,
+                    kind: ExportKind::KutumaNotes, // replaced below
+                    meeting_id: row.get(3)?,
+                    format: row.get(4)?,
+                },
+            ))
+        })?;
+        let mut entries = Vec::new();
+        for row in rows {
+            let (kind, mut entry) = row?;
+            // A kind from a newer version is skipped, not misreported.
+            if let Some(kind) = ExportKind::parse(&kind) {
+                entry.kind = kind;
+                entries.push(entry);
+            }
+        }
+        Ok(entries)
     }
 
     /// Kusema web search: lists a search or a link read. `results` and
@@ -423,7 +520,8 @@ fn prune(conn: &Connection, cutoff: i64) -> Result<usize> {
         "DELETE FROM web_requests WHERE timestamp < ?1",
         params![cutoff],
     )?;
-    Ok(conn.execute("DELETE FROM requests WHERE timestamp < ?1", params![cutoff])? + web)
+    let exports = conn.execute("DELETE FROM exports WHERE timestamp < ?1", params![cutoff])?;
+    Ok(conn.execute("DELETE FROM requests WHERE timestamp < ?1", params![cutoff])? + web + exports)
 }
 
 fn list(conn: &Connection, filter: &LedgerFilter, limit: i64) -> Result<Vec<LedgerEntry>> {
@@ -819,6 +917,40 @@ mod tests {
         let kept = list_web(&conn, None, 1).unwrap();
         assert_eq!(kept[0].id, id);
         assert_eq!(kept[0].detail.chars().count(), MAX_WEB_DETAIL);
+    }
+
+    #[test]
+    fn exports_are_listed_without_content_and_follow_retention_and_clear() {
+        let dir = tempfile::tempdir().unwrap();
+        let ledger = Ledger::open(&dir.path().join("ledger.db")).unwrap();
+        ledger
+            .record_export(100, ExportKind::KutumaNotes, 7, "docx")
+            .unwrap();
+        ledger
+            .record_export(200, ExportKind::KutumaNotes, 9, "markdown")
+            .unwrap();
+        let listed = ledger.list_exports(None, 10).unwrap();
+        assert_eq!(listed.len(), 2);
+        assert_eq!(listed[0].meeting_id, 9);
+        assert_eq!(listed[0].format, "markdown");
+        assert_eq!(listed[1].kind, ExportKind::KutumaNotes);
+
+        // Only these columns: nowhere to put a title or notes.
+        let conn = Connection::open(dir.path().join("ledger.db")).unwrap();
+        let mut columns: Vec<String> = conn
+            .prepare("SELECT name FROM pragma_table_info('exports')")
+            .unwrap()
+            .query_map([], |row| row.get(0))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        columns.sort();
+        assert_eq!(columns, ["format", "id", "kind", "meeting_id", "timestamp"]);
+
+        ledger.prune(150).unwrap();
+        assert_eq!(ledger.list_exports(None, 10).unwrap().len(), 1);
+        ledger.clear().unwrap();
+        assert!(ledger.list_exports(None, 10).unwrap().is_empty());
     }
 
     #[test]
