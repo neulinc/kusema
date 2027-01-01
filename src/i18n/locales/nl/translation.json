@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Verzenden met Kutuma",
       "warningTitle": "Verzenden met Kutuma?",
-      "warning": "Hiermee wordt een gewone, onversleutelde kopie van deze notities gemaakt om te verzenden. Die wordt na 24 uur verwijderd.",
+      "warning": "Hiermee wordt een gewone, onversleutelde kopie van deze notities gemaakt om te verzenden. Kusema verwijdert die na 24 uur, de eerstvolgende keer dat het actief is.",
       "format": "Formaat",
       "cancel": "Annuleren",
       "continue": "Openen in Kutuma",

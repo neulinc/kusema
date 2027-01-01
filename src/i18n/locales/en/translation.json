@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Send with Kutuma",
       "warningTitle": "Send with Kutuma?",
-      "warning": "This makes a normal, unencrypted copy of these notes to send. It's deleted after 24 hours.",
+      "warning": "This makes a normal, unencrypted copy of these notes to send. Kusema deletes it after 24 hours, the next time it's running.",
       "format": "Format",
       "cancel": "Cancel",
       "continue": "Open in Kutuma",

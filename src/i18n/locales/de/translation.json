@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Mit Kutuma senden",
       "warningTitle": "Mit Kutuma senden?",
-      "warning": "Dabei entsteht eine normale, unverschlüsselte Kopie dieser Notizen zum Senden. Sie wird nach 24 Stunden gelöscht.",
+      "warning": "Dabei entsteht eine normale, unverschlüsselte Kopie dieser Notizen zum Senden. Kusema löscht sie nach 24 Stunden, sobald es das nächste Mal läuft.",
       "format": "Format",
       "cancel": "Abbrechen",
       "continue": "In Kutuma öffnen",

@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Send med Kutuma",
       "warningTitle": "Send med Kutuma?",
-      "warning": "Det laver en almindelig, ukrypteret kopi af noterne, som kan sendes. Den slettes efter 24 timer.",
+      "warning": "Det laver en almindelig, ukrypteret kopi af noterne, som kan sendes. Kusema sletter den efter 24 timer, næste gang Kusema kører.",
       "format": "Format",
       "cancel": "Annuller",
       "continue": "Åbn i Kutuma",

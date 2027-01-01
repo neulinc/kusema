@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Gửi bằng Kutuma",
       "warningTitle": "Gửi bằng Kutuma?",
-      "warning": "Thao tác này tạo một bản sao thông thường, không mã hóa của các ghi chú này để gửi. Bản sao bị xóa sau 24 giờ.",
+      "warning": "Thao tác này tạo một bản sao thông thường, không mã hóa của các ghi chú này để gửi. Kusema xóa bản sao sau 24 giờ, vào lần tiếp theo Kusema đang chạy.",
       "format": "Định dạng",
       "cancel": "Hủy",
       "continue": "Mở trong Kutuma",

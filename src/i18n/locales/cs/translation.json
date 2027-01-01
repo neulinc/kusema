@@ -2477,7 +2477,7 @@
     "kutuma": {
       "send": "Odeslat přes Kutuma",
       "warningTitle": "Odeslat přes Kutuma?",
-      "warning": "Vytvoří se běžná, nešifrovaná kopie těchto poznámek k odeslání. Po 24 hodinách se smaže.",
+      "warning": "Vytvoří se běžná, nešifrovaná kopie těchto poznámek k odeslání. Kusema ji po 24 hodinách smaže, až bude příště spuštěná.",
       "format": "Formát",
       "cancel": "Zrušit",
       "continue": "Otevřít v Kutuma",

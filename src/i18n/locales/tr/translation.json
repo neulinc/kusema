@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Kutuma ile gönder",
       "warningTitle": "Kutuma ile gönderilsin mi?",
-      "warning": "Bu, gönderilmek üzere bu notların normal, şifrelenmemiş bir kopyasını oluşturur. Kopya 24 saat sonra silinir.",
+      "warning": "Bu, gönderilmek üzere bu notların normal, şifrelenmemiş bir kopyasını oluşturur. Kusema kopyayı 24 saat sonra, bir sonraki çalıştığında siler.",
       "format": "Biçim",
       "cancel": "İptal",
       "continue": "Kutuma'da aç",

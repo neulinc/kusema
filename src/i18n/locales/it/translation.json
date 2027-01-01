@@ -2468,7 +2468,7 @@
     "kutuma": {
       "send": "Invia con Kutuma",
       "warningTitle": "Inviare con Kutuma?",
-      "warning": "Viene creata una copia normale, non cifrata, di queste note da inviare. Viene eliminata dopo 24 ore.",
+      "warning": "Viene creata una copia normale, non cifrata, di queste note da inviare. Kusema la elimina dopo 24 ore, la prossima volta che è in esecuzione.",
       "format": "Formato",
       "cancel": "Annulla",
       "continue": "Apri in Kutuma",

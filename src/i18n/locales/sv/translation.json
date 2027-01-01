@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Skicka med Kutuma",
       "warningTitle": "Skicka med Kutuma?",
-      "warning": "Det här gör en vanlig, okrypterad kopia av anteckningarna att skicka. Den raderas efter 24 timmar.",
+      "warning": "Det här gör en vanlig, okrypterad kopia av anteckningarna att skicka. Kusema raderar den efter 24 timmar, nästa gång Kusema körs.",
       "format": "Format",
       "cancel": "Avbryt",
       "continue": "Öppna i Kutuma",

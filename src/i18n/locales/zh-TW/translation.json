@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "用 Kutuma 傳送",
       "warningTitle": "要用 Kutuma 傳送嗎？",
-      "warning": "這會建立這些筆記的一般未加密副本以供傳送。副本會在 24 小時後刪除。",
+      "warning": "這會建立這些筆記的一般未加密副本以供傳送。24 小時後，Kusema 會在下次執行時將其刪除。",
       "format": "格式",
       "cancel": "取消",
       "continue": "在 Kutuma 中開啟",

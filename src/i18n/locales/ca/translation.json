@@ -2468,7 +2468,7 @@
     "kutuma": {
       "send": "Envia amb Kutuma",
       "warningTitle": "Vols enviar amb Kutuma?",
-      "warning": "Es crea una còpia normal, sense xifrar, d'aquestes notes per enviar-la. S'elimina al cap de 24 hores.",
+      "warning": "Es crea una còpia normal, sense xifrar, d'aquestes notes per enviar-la. Kusema l'elimina al cap de 24 hores, la propera vegada que estigui en funcionament.",
       "format": "Format",
       "cancel": "Cancel·la",
       "continue": "Obre a Kutuma",

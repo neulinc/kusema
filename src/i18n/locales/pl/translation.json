@@ -2477,7 +2477,7 @@
     "kutuma": {
       "send": "Wyślij przez Kutuma",
       "warningTitle": "Wysłać przez Kutuma?",
-      "warning": "Powstanie zwykła, niezaszyfrowana kopia tych notatek do wysłania. Zostanie usunięta po 24 godzinach.",
+      "warning": "Powstanie zwykła, niezaszyfrowana kopia tych notatek do wysłania. Kusema usunie ją po 24 godzinach, gdy następnym razem będzie uruchomiona.",
       "format": "Format",
       "cancel": "Anuluj",
       "continue": "Otwórz w Kutuma",

@@ -2459,7 +2459,7 @@
     "kutuma": {
       "send": "Kirim dengan Kutuma",
       "warningTitle": "Kirim dengan Kutuma?",
-      "warning": "Ini membuat salinan biasa yang tidak dienkripsi dari catatan ini untuk dikirim. Salinan dihapus setelah 24 jam.",
+      "warning": "Ini membuat salinan biasa yang tidak dienkripsi dari catatan ini untuk dikirim. Kusema menghapusnya setelah 24 jam, saat Kusema berjalan berikutnya.",
       "format": "Format",
       "cancel": "Batal",
       "continue": "Buka di Kutuma",
